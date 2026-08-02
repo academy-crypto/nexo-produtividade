@@ -1,0 +1,6 @@
+{
+  "name": "Organizador de Produtividade Pessoal",
+  "description": "Um sistema completo de organização pessoal para planejar o dia, registrar tarefas, monitorar hábitos, acompanhar metas estratégicas e realizar revisões semanais focadas em produtividade real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

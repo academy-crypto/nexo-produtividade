@@ -1,0 +1,14 @@
+node_modules
+.env
+.env.local
+*.log
+doc
+Implementar
+assets
+*.zip
+*.md
+!README.md
+src
+public
+scripts
+.vscode
