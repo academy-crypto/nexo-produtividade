@@ -8,7 +8,5 @@ assets
 *.zip
 *.md
 !README.md
-src
-public
-scripts
+scripts/README.md
 .vscode
