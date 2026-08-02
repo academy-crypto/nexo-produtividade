@@ -2587,8 +2587,8 @@ async function startServer() {
 
   startNotificationScheduler();
 
-  app.listen(Number(PORT), '127.0.0.1', () => {
-    console.log(`[FULL-STACK] Express server running on http://localhost:${PORT}`);
+  app.listen(Number(PORT), '0.0.0.0', () => {
+    console.log(`[FULL-STACK] Express server running on http://0.0.0.0:${PORT}`);
   });
 }
 
