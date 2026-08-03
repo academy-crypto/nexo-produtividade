@@ -1,0 +1,135 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useState, useEffect, useCallback } from 'react';
+import { supabase } from '../supabaseClient';
+import type { Session } from '@supabase/supabase-js';
+import { prefs, saveGoogleRefreshToken } from '../data/repository';
+
+export function useAppAuth() {
+  const [currentPath, setCurrentPath] = useState(() => window.location.pathname);
+  const [session, setSession] = useState<Session | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [hasEnteredApp, setHasEnteredApp] = useState(() => prefs.getHasEnteredApp());
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+
+  const [userName, setUserName] = useState<string>(() => prefs.getUserName());
+  const [userEmail, setUserEmail] = useState<string>(() => prefs.getUserEmail());
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      setAuthLoading(false);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      setSession(session);
+
+      if (event === 'SIGNED_IN' && session?.user) {
+        const googleName = session.user.user_metadata?.full_name as string | undefined;
+        prefs.setLastUserId(session.user.id);
+        setUserName(googleName || session.user.email?.split('@')[0] || '');
+        setUserEmail(session.user.email || '');
+
+        const providerRefreshToken = (session as unknown as { provider_refresh_token?: string })
+          .provider_refresh_token;
+        if (providerRefreshToken && session.access_token) {
+          saveGoogleRefreshToken(session.access_token, providerRefreshToken);
+        }
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (session?.user?.email && !userEmail) {
+      setUserEmail(session.user.email);
+    }
+  }, [session, userEmail]);
+
+  useEffect(() => { prefs.setUserName(userName); }, [userName]);
+  useEffect(() => { prefs.setUserEmail(userEmail); }, [userEmail]);
+
+  const handleLogout = useCallback(async () => {
+    prefs.setUserName('');
+    prefs.setUserEmail('');
+    prefs.setLastUserId('');
+    setUserName('');
+    setUserEmail('');
+    await supabase.auth.signOut();
+  }, []);
+
+  const enterApp = useCallback((mode: 'login' | 'register' = 'login') => {
+    setAuthMode(mode);
+    prefs.setHasEnteredApp();
+    setHasEnteredApp(true);
+    window.history.pushState({}, '', '/');
+  }, []);
+
+  useEffect(() => {
+    const handleLocationChange = () => {
+      setCurrentPath(window.location.pathname);
+    };
+    window.addEventListener('popstate', handleLocationChange);
+
+    const originalPushState = window.history.pushState;
+    window.history.pushState = function (...args) {
+      originalPushState.apply(this, args);
+      handleLocationChange();
+    };
+
+    const originalReplaceState = window.history.replaceState;
+    window.history.replaceState = function (...args) {
+      originalReplaceState.apply(this, args);
+      handleLocationChange();
+    };
+
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.history.pushState = originalPushState;
+      window.history.replaceState = originalReplaceState;
+    };
+  }, []);
+
+  const handleOfflineLogin = useCallback(() => {
+    const mockSession = {
+      access_token: 'mock-offline-token',
+      token_type: 'bearer',
+      user: {
+        id: 'offline-dev-admin',
+        email: 'admin23@local.dev',
+        user_metadata: { full_name: 'Admin Dev' },
+        app_metadata: {},
+        aud: 'authenticated',
+        created_at: new Date().toISOString(),
+      },
+      expires_in: 3600,
+    } as unknown as Session;
+
+    prefs.setLastUserId('offline-dev-admin');
+    setUserName('Admin Dev');
+    setUserEmail('admin23@local.dev');
+    setSession(mockSession);
+    setAuthLoading(false);
+  }, []);
+
+  return {
+    currentPath,
+    session,
+    authLoading,
+    hasEnteredApp,
+    authMode,
+    enterApp,
+    userName,
+    setUserName,
+    userEmail,
+    setUserEmail,
+    handleLogout,
+    handleOfflineLogin,
+  };
+}

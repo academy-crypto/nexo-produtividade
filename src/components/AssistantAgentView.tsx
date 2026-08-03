@@ -5,7 +5,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { AIAgent } from '../types';
-import { Bot, Users, User, Play, Trash2, Shield, ChevronRight, Sparkles, Target, FileText, Lock, Plus, ArrowLeft } from 'lucide-react';
+import CreateAgentForm from './CreateAgentForm';
+import { Bot, Users, User, Play, Trash2, Shield, Target, Plus } from 'lucide-react';
 
 interface AssistantAgentViewProps {
   agents: AIAgent[];
@@ -13,162 +14,6 @@ interface AssistantAgentViewProps {
   onRunAgent: (agent: AIAgent) => void;
   onCreateAgent: (agentData: Partial<AIAgent>) => void;
   onDeleteAgent: (agentId: string) => void;
-}
-
-// ─── Create Agent Wizard ────────────────────────────────────────────────────
-
-interface WizardField {
-  id: string;
-  label: string;
-  description: string;
-  icon: React.ReactNode;
-  placeholder: string;
-  multiline?: boolean;
-  rows?: number;
-  mono?: boolean;
-  required?: boolean;
-}
-
-const wizardFields: WizardField[] = [
-  {
-    id: 'name',
-    label: 'Nome do Agente',
-    description: 'Escolha um nome claro e descritivo.',
-    icon: <Sparkles className="w-4 h-4 text-[#afc6ff]" />,
-    placeholder: 'Ex: Agente de Organização Semanal',
-    required: true,
-  },
-  {
-    id: 'description',
-    label: 'Descrição',
-    description: 'Resumo do papel e contexto do agente.',
-    icon: <FileText className="w-4 h-4 text-[#d0bcff]" />,
-    placeholder: 'Ex: Responsável por organizar prioridades semanais...',
-    multiline: true,
-    rows: 2,
-  },
-  {
-    id: 'goal',
-    label: 'Objetivo Central',
-    description: 'O que este agente deve alcançar de forma autônoma?',
-    icon: <Target className="w-4 h-4 text-emerald-400" />,
-    placeholder: 'Ex: Manter as tarefas da semana revisadas e priorizadas...',
-    multiline: true,
-    rows: 2,
-    required: true,
-  },
-  {
-    id: 'systemPrompt',
-    label: 'System Prompt',
-    description: 'Instruções de conduta, restrições e tom do agente.',
-    icon: <Lock className="w-4 h-4 text-amber-400" />,
-    placeholder: 'Você é um agente de produtividade. Sempre pergunte antes de criar ou excluir itens...',
-    multiline: true,
-    rows: 4,
-    mono: true,
-  },
-];
-
-function CreateAgentForm({ onCreateAgent, onCancel }: { onCreateAgent: (d: Partial<AIAgent>) => void; onCancel: () => void }) {
-  const [values, setValues] = useState<Record<string, string>>({
-    name: '', description: '', goal: '', systemPrompt: '',
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!values.name.trim() || !values.goal.trim()) return;
-    onCreateAgent({
-      name: values.name.trim(),
-      description: values.description.trim() || 'Superagente de produtividade.',
-      goal: values.goal.trim(),
-      systemPrompt: values.systemPrompt.trim() || `Você é o agente ${values.name.trim()}. Objetivo: ${values.goal.trim()}`,
-      defaultModel: 'gemini-1.5-flash',
-    });
-  };
-
-  const setValue = (id: string, val: string) => setValues(prev => ({ ...prev, [id]: val }));
-
-  return (
-    <form onSubmit={handleSubmit} className="max-w-2xl mx-auto">
-      {/* Header */}
-      <div className="flex items-center gap-3 mb-8">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="text-[#8c90a0] hover:text-[#e2e2e8] p-1.5 rounded-lg hover:bg-[#282a2e] transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-        </button>
-        <div>
-          <h2 className="text-xl font-semibold text-[#e2e2e8]">Configurar Superagente</h2>
-          <p className="text-sm text-[#8c90a0] mt-0.5">
-            Defina o comportamento, objetivo e restrições do agente.
-          </p>
-        </div>
-      </div>
-
-      <div className="space-y-5">
-        {wizardFields.map(field => (
-          <div key={field.id} className="bg-[#1e2024] border border-[#282a2e] hover:border-[#424754] rounded-xl p-4 transition-all">
-            <div className="flex items-center gap-2.5 mb-1">
-              {field.icon}
-              <label className="text-sm font-semibold text-[#e2e2e8]">
-                {field.label}
-                {field.required && <span className="text-rose-400 ml-0.5">*</span>}
-              </label>
-            </div>
-            <p className="text-xs text-[#8c90a0] mb-3">{field.description}</p>
-            {field.multiline ? (
-              <textarea
-                value={values[field.id]}
-                onChange={e => setValue(field.id, e.target.value)}
-                placeholder={field.placeholder}
-                rows={field.rows || 2}
-                required={field.required}
-                className={`w-full bg-[#111317] border border-[#282a2e] focus:border-[#528dff] rounded-lg px-3 py-2.5 text-sm text-[#e2e2e8] placeholder:text-[#8c90a0]/50 focus:outline-none resize-none transition-colors ${field.mono ? 'font-mono text-xs' : ''}`}
-              />
-            ) : (
-              <input
-                type="text"
-                value={values[field.id]}
-                onChange={e => setValue(field.id, e.target.value)}
-                placeholder={field.placeholder}
-                required={field.required}
-                className="w-full bg-[#111317] border border-[#282a2e] focus:border-[#528dff] rounded-lg px-3 py-2.5 text-sm text-[#e2e2e8] placeholder:text-[#8c90a0]/50 focus:outline-none transition-colors"
-              />
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Scope notice */}
-      <div className="mt-4 p-3 bg-emerald-400/5 border border-emerald-400/15 rounded-xl flex items-start gap-2.5">
-        <Shield className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-        <p className="text-xs text-[#8c90a0] leading-relaxed">
-          <span className="font-semibold text-emerald-400">Confirmação explícita ativa:</span>{' '}
-          Este agente nunca executará ações destrutivas sem confirmação manual do usuário.
-        </p>
-      </div>
-
-      {/* Footer buttons */}
-      <div className="flex justify-end gap-3 mt-6">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="px-4 py-2 rounded-lg text-sm font-medium text-[#8c90a0] hover:text-[#e2e2e8] hover:bg-[#282a2e] transition-colors"
-        >
-          Cancelar
-        </button>
-        <button
-          type="submit"
-          className="bg-[#528dff] hover:bg-[#6ba3ff] text-white text-sm font-semibold px-6 py-2 rounded-lg transition-all shadow-lg shadow-blue-600/20 flex items-center gap-2"
-        >
-          <Plus className="w-4 h-4" />
-          Salvar Agente
-        </button>
-      </div>
-    </form>
-  );
 }
 
 // ─── Agent Card ─────────────────────────────────────────────────────────────
@@ -221,7 +66,7 @@ function AgentCard({ agent, onRun, onDelete }: { agent: AIAgent; onRun: (a: AIAg
         </div>
         <button
           onClick={() => onRun(agent)}
-          className="bg-[#528dff]/10 hover:bg-[#528dff] text-[#afc6ff] hover:text-white border border-[#528dff]/30 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all"
+          className="bg-[#528dff]/10 hover:bg-[#528dff] text-[#afc6ff] hover:text-white border border-[#528dff]/30 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all cursor-pointer"
         >
           <Play className="w-3 h-3" />
           Iniciar
@@ -287,7 +132,7 @@ export default function AssistantAgentView({
           </div>
           <button
             onClick={() => setShowCreate(true)}
-            className="bg-[#528dff] hover:bg-[#6ba3ff] text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2 transition-all shadow-md shadow-blue-600/20 flex-shrink-0"
+            className="bg-[#528dff] hover:bg-[#6ba3ff] text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2 transition-all shadow-md shadow-blue-600/20 flex-shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Criar Agente
@@ -305,7 +150,7 @@ export default function AssistantAgentView({
             </p>
             <button
               onClick={() => setShowCreate(true)}
-              className="mt-2 text-sm font-semibold text-[#afc6ff] hover:text-white flex items-center gap-1.5 transition-colors"
+              className="mt-2 text-sm font-semibold text-[#afc6ff] hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Criar primeiro agente

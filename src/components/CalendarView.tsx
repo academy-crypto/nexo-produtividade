@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import { Task, Habit, DailyPlanning, Category, PriorityItem } from '../types';
 import { todayLocalStr, toLocalDateStr } from '../data/dateUtils';
-import { fetchGoogleCalendarEvents, GoogleCalendarEvent } from '../data/repository';
+import { fetchGoogleCalendarEvents, type GoogleCalendarEvent } from '../data/repository';
 
 interface CalendarViewProps {
   tasks: Task[];
