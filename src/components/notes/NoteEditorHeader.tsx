@@ -11,8 +11,10 @@ import SaveStatusBadge from './SaveStatusBadge';
 import type { SaveStatus } from './notesTypes';
 
 interface NoteEditorHeaderProps {
+    viewMode: 'view' | 'edit';
     isPreviewMode: boolean;
     onTogglePreview: () => void;
+    onEnterEditMode: () => void;
     canUndo: boolean;
     onUndo: () => void;
     canRedo: boolean;
@@ -24,8 +26,10 @@ interface NoteEditorHeaderProps {
 }
 
 export default function NoteEditorHeader({
+    viewMode,
     isPreviewMode,
     onTogglePreview,
+    onEnterEditMode,
     canUndo,
     onUndo,
     canRedo,
@@ -40,55 +44,70 @@ export default function NoteEditorHeader({
             {/* Barra de ferramentas */}
             <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                    {/* Toggle Edit/Preview */}
-                    <button
-                        onClick={onTogglePreview}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-semibold transition-colors"
-                        style={{
-                            backgroundColor: 'var(--bg-elevated)',
-                            color: 'var(--text-secondary)',
-                            border: '1px solid var(--border-subtle)',
-                        }}
-                    >
-                        {isPreviewMode ? (
-                            <>
-                                <span style={{ fontSize: '11px' }}>✏️</span>
-                                <span>Editar</span>
-                            </>
-                        ) : (
-                            <>
-                                <span style={{ fontSize: '11px' }}>👁️</span>
-                                <span>Preview</span>
-                            </>
-                        )}
-                    </button>
+                    {/* Botão Editar (apenas no modo view) */}
+                    {viewMode === 'view' && (
+                        <button
+                            onClick={onEnterEditMode}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors btn-primary-shine"
+                        >
+                            <span style={{ fontSize: '12px' }}>✏️</span>
+                            <span>Editar</span>
+                        </button>
+                    )}
 
-                    {/* Undo / Redo */}
-                    <div className="flex items-center gap-0.5">
+                    {/* Toggle Edit/Preview (apenas no modo edit) */}
+                    {viewMode === 'edit' && (
                         <button
-                            onClick={onUndo}
-                            disabled={!canUndo}
-                            className="px-1.5 py-0.5 rounded text-[11px] disabled:opacity-30 hover:bg-white/5 transition-colors"
-                            style={{ color: 'var(--text-muted)' }}
-                            title="Desfazer (Ctrl+Z)"
+                            onClick={onTogglePreview}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-semibold transition-colors"
+                            style={{
+                                backgroundColor: 'var(--bg-elevated)',
+                                color: 'var(--text-secondary)',
+                                border: '1px solid var(--border-subtle)',
+                            }}
                         >
-                            ↩
+                            {isPreviewMode ? (
+                                <>
+                                    <span style={{ fontSize: '11px' }}>✏️</span>
+                                    <span>Editar</span>
+                                </>
+                            ) : (
+                                <>
+                                    <span style={{ fontSize: '11px' }}>👁️</span>
+                                    <span>Preview</span>
+                                </>
+                            )}
                         </button>
-                        <button
-                            onClick={onRedo}
-                            disabled={!canRedo}
-                            className="px-1.5 py-0.5 rounded text-[11px] disabled:opacity-30 hover:bg-white/5 transition-colors"
-                            style={{ color: 'var(--text-muted)' }}
-                            title="Refazer (Ctrl+Y)"
-                        >
-                            ↪
-                        </button>
-                    </div>
+                    )}
+
+                    {/* Undo / Redo (apenas no modo edit) */}
+                    {viewMode === 'edit' && (
+                        <div className="flex items-center gap-0.5">
+                            <button
+                                onClick={onUndo}
+                                disabled={!canUndo}
+                                className="px-1.5 py-0.5 rounded text-[11px] disabled:opacity-30 hover:bg-white/5 transition-colors"
+                                style={{ color: 'var(--text-muted)' }}
+                                title="Desfazer (Ctrl+Z)"
+                            >
+                                ↩
+                            </button>
+                            <button
+                                onClick={onRedo}
+                                disabled={!canRedo}
+                                className="px-1.5 py-0.5 rounded text-[11px] disabled:opacity-30 hover:bg-white/5 transition-colors"
+                                style={{ color: 'var(--text-muted)' }}
+                                title="Refazer (Ctrl+Y)"
+                            >
+                                ↪
+                            </button>
+                        </div>
+                    )}
                 </div>
 
                 <div className="flex items-center gap-3">
-                    {/* Save status badge */}
-                    <SaveStatusBadge status={saveStatus} />
+                    {/* Save status badge (apenas no modo edit) */}
+                    {viewMode === 'edit' && <SaveStatusBadge status={saveStatus} />}
 
                     {/* Botão Excluir */}
                     <button
@@ -102,15 +121,24 @@ export default function NoteEditorHeader({
                 </div>
             </div>
 
-            {/* Input de título */}
-            <input
-                type="text"
-                value={title}
-                onChange={(e) => onTitleChange(e.target.value)}
-                className="w-full bg-transparent border-none outline-none font-syne font-bold text-lg"
-                style={{ color: 'var(--text-primary)', letterSpacing: '-0.03em' }}
-                placeholder="Título da nota..."
-            />
+            {/* Input de título (editável apenas no modo edit) */}
+            {viewMode === 'edit' ? (
+                <input
+                    type="text"
+                    value={title}
+                    onChange={(e) => onTitleChange(e.target.value)}
+                    className="w-full bg-transparent border-none outline-none font-syne font-bold text-lg"
+                    style={{ color: 'var(--text-primary)', letterSpacing: '-0.03em' }}
+                    placeholder="Título da nota..."
+                />
+            ) : (
+                <h1
+                    className="w-full font-syne font-bold text-lg"
+                    style={{ color: 'var(--text-primary)', letterSpacing: '-0.03em' }}
+                >
+                    {title || 'Sem Título'}
+                </h1>
+            )}
         </div>
     );
 }

@@ -46,19 +46,19 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             if (lang) {
                 children.push(React.createElement('div', {
                     key: nextKey(),
-                    className: 'text-[9px] font-mono mb-1',
-                    style: { color: 'var(--text-muted)' },
+                    className: 'text-[10px] font-mono mb-2 px-1 py-0.5 inline-block rounded',
+                    style: { color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' },
                 }, lang));
             }
             children.push(React.createElement('code', {
                 key: nextKey(),
-                className: 'text-[11px] font-mono whitespace-pre',
-                style: { color: 'var(--text-primary)' },
+                className: 'text-[12px] font-mono whitespace-pre block',
+                style: { color: 'var(--text-primary)', lineHeight: '1.6' },
             }, codeLines.join('\n')));
 
             elements.push(React.createElement('pre', {
                 key: nextKey(),
-                className: 'rounded-lg p-3 my-2 overflow-x-auto',
+                className: 'rounded-lg p-4 my-4 overflow-x-auto',
                 style: { backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)' },
             }, ...children));
             continue;
@@ -68,8 +68,8 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
         if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
             elements.push(React.createElement('hr', {
                 key: nextKey(),
-                className: 'my-3',
-                style: { borderColor: 'var(--border-subtle)' },
+                className: 'my-6',
+                style: { borderColor: 'var(--border-subtle)', borderWidth: '1px' },
             }));
             i++;
             continue;
@@ -81,15 +81,26 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             const level = headingMatch[1].length;
             const headingText = headingMatch[2];
             const sizes: Record<number, string> = {
-                1: 'text-lg',
-                2: 'text-base',
-                3: 'text-sm',
-                4: 'text-xs',
-                5: 'text-[11px]',
-                6: 'text-[10px]',
+                1: 'text-2xl',
+                2: 'text-xl',
+                3: 'text-lg',
+                4: 'text-base',
+                5: 'text-sm',
+                6: 'text-xs',
             };
-            const className = `${sizes[level] || 'text-[10px]'} font-bold mt-3 mb-1`;
-            const style: React.CSSProperties = { color: 'var(--text-primary)' };
+            const margins: Record<number, string> = {
+                1: 'mt-6 mb-4',
+                2: 'mt-5 mb-3',
+                3: 'mt-4 mb-3',
+                4: 'mt-4 mb-2',
+                5: 'mt-3 mb-2',
+                6: 'mt-3 mb-2',
+            };
+            const className = `${sizes[level] || 'text-xs'} ${margins[level] || 'mt-3 mb-2'} font-bold font-syne`;
+            const style: React.CSSProperties = { 
+                color: 'var(--text-primary)',
+                letterSpacing: level <= 2 ? '-0.02em' : '0',
+            };
             const tag = level <= 3 ? `h${level + 2}` : 'h6'; // mapeia H1→h3, H2→h4, etc.
 
             elements.push(React.createElement(
@@ -107,15 +118,18 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             while (i < lines.length && lines[i].trim().startsWith('> ')) {
                 quoteLines.push(React.createElement('p', {
                     key: i,
-                    className: 'text-xs italic',
+                    className: 'text-sm italic leading-relaxed',
                     style: { color: 'var(--text-secondary)' },
                 }, renderInlineMarkdown(lines[i].trim().slice(2))));
                 i++;
             }
             elements.push(React.createElement('blockquote', {
                 key: nextKey(),
-                className: 'border-l-3 pl-3 my-2 space-y-0.5',
-                style: { borderColor: 'var(--border-strong)' },
+                className: 'border-l-4 pl-4 py-2 my-4 space-y-2 rounded-r',
+                style: { 
+                    borderColor: 'var(--accent)',
+                    backgroundColor: 'var(--accent-soft)',
+                },
             }, ...quoteLines));
             continue;
         }
@@ -175,14 +189,14 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             let counter = 1;
             while (i < lines.length && lines[i].trim().match(/^\d+\.\s/)) {
                 const itemLine = lines[i].trim().replace(/^\d+\.\s/, '');
-                listItems.push(React.createElement('li', { key: i, className: 'flex gap-1.5 text-xs', style: { color: 'var(--text-primary)' } },
-                    React.createElement('span', { className: 'font-mono min-w-[16px]', style: { color: 'var(--text-muted)' } }, `${counter}.`),
-                    React.createElement('span', null, renderInlineMarkdown(itemLine)),
+                listItems.push(React.createElement('li', { key: i, className: 'flex gap-2 text-sm leading-relaxed mb-2', style: { color: 'var(--text-primary)' } },
+                    React.createElement('span', { className: 'font-mono font-semibold min-w-[20px]', style: { color: 'var(--accent)' } }, `${counter}.`),
+                    React.createElement('span', { className: 'flex-1' }, renderInlineMarkdown(itemLine)),
                 ));
                 counter++;
                 i++;
             }
-            elements.push(React.createElement('ol', { key: nextKey(), className: 'space-y-0.5 mt-1 mb-1 pl-1' }, ...listItems));
+            elements.push(React.createElement('ol', { key: nextKey(), className: 'space-y-1 my-3 pl-1' }, ...listItems));
             continue;
         }
 
@@ -191,19 +205,19 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             const listItems: React.ReactNode[] = [];
             while (i < lines.length && lines[i].trim().match(/^[-*]\s/)) {
                 const itemLine = lines[i].trim().replace(/^[-*]\s/, '');
-                listItems.push(React.createElement('li', { key: i, className: 'flex gap-1.5 text-xs', style: { color: 'var(--text-primary)' } },
-                    React.createElement('span', { style: { color: 'var(--text-muted)' } }, '\u2022'),
-                    React.createElement('span', null, renderInlineMarkdown(itemLine)),
+                listItems.push(React.createElement('li', { key: i, className: 'flex gap-2 text-sm leading-relaxed mb-2', style: { color: 'var(--text-primary)' } },
+                    React.createElement('span', { className: 'font-semibold min-w-[16px]', style: { color: 'var(--accent)' } }, '•'),
+                    React.createElement('span', { className: 'flex-1' }, renderInlineMarkdown(itemLine)),
                 ));
                 i++;
             }
-            elements.push(React.createElement('ul', { key: nextKey(), className: 'space-y-0.5 mt-1 mb-1' }, ...listItems));
+            elements.push(React.createElement('ul', { key: nextKey(), className: 'space-y-1 my-3' }, ...listItems));
             continue;
         }
 
         // Linha em branco
         if (trimmed === '') {
-            elements.push(React.createElement('div', { key: nextKey(), className: 'h-2' }));
+            elements.push(React.createElement('div', { key: nextKey(), className: 'h-4' }));
             i++;
             continue;
         }
@@ -211,7 +225,7 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
         // Parágrafo normal
         elements.push(React.createElement('p', {
             key: nextKey(),
-            className: 'text-xs leading-relaxed',
+            className: 'text-sm leading-loose mb-3',
             style: { color: 'var(--text-primary)' },
         }, renderInlineMarkdown(trimmed)));
         i++;
@@ -219,9 +233,9 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
 
     if (elements.length === 0) {
         return React.createElement('div', { className: 'min-h-0' },
-            React.createElement('span', { className: 'text-xs italic', style: { color: 'var(--text-muted)' } }, 'Sem conteúdo.'),
+            React.createElement('span', { className: 'text-sm italic', style: { color: 'var(--text-muted)' } }, 'Sem conteúdo.'),
         );
     }
 
-    return React.createElement('div', { className: 'notes-prose min-h-0' }, ...elements);
+    return React.createElement('div', { className: 'notes-prose min-h-0 py-2' }, ...elements);
 }

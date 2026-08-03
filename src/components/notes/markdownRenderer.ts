@@ -37,7 +37,7 @@ export function renderInlineMarkdown(text: string): React.ReactNode {
                     href: m[2],
                     target: '_blank',
                     rel: 'noopener noreferrer',
-                    className: 'underline hover:no-underline',
+                    className: 'underline hover:no-underline font-medium transition-colors',
                     style: { color: 'var(--accent)' },
                 }, m[1]);
             }
@@ -51,8 +51,12 @@ export function renderInlineMarkdown(text: string): React.ReactNode {
         if (part.startsWith('`') && part.endsWith('`')) {
             return React.createElement('code', {
                 key: i,
-                className: 'px-1 py-0.5 rounded text-[10px] font-mono',
-                style: { backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)' },
+                className: 'px-1.5 py-0.5 rounded text-[11px] font-mono',
+                style: { 
+                    backgroundColor: 'var(--accent-soft)', 
+                    color: 'var(--accent)',
+                    border: '1px solid var(--border-subtle)',
+                },
             }, part.slice(1, -1));
         }
         return part;

@@ -21,6 +21,7 @@ export function useNoteEditorState({ notes, setNotes }: UseNoteEditorStateProps)
     // ── Estado do editor ──────────────────────────────────────────
     const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
     const [isEditing, setIsEditing] = useState(false);
+    const [viewMode, setViewMode] = useState<'view' | 'edit'>('view'); // Modo de visualização ou edição
     const [isPreviewMode, setIsPreviewMode] = useState(false);
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
@@ -50,6 +51,7 @@ export function useNoteEditorState({ notes, setNotes }: UseNoteEditorStateProps)
         setNoteCategory(note.category || '');
         setNoteTags(note.tags || []);
         setIsEditing(true);
+        setViewMode('view'); // Abrir sempre em modo visualização
         setIsPreviewMode(false);
         setSaveStatus('idle');
         setContentHistory([note.content]);
@@ -160,6 +162,8 @@ export function useNoteEditorState({ notes, setNotes }: UseNoteEditorStateProps)
         setSelectedNoteId,
         isEditing,
         setIsEditing,
+        viewMode,
+        setViewMode,
         isPreviewMode,
         setIsPreviewMode,
         title,

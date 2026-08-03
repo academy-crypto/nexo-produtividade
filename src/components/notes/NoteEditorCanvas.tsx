@@ -10,17 +10,23 @@ import React from 'react';
 import MarkdownPreview from './MarkdownPreview';
 
 interface NoteEditorCanvasProps {
+    viewMode: 'view' | 'edit';
     isPreviewMode: boolean;
     content: string;
     onContentChange: (value: string) => void;
 }
 
 export default function NoteEditorCanvas({
+    viewMode,
     isPreviewMode,
     content,
     onContentChange,
 }: NoteEditorCanvasProps) {
-    if (isPreviewMode) {
+    // No modo view, sempre mostrar preview
+    // No modo edit, respeitar o toggle de preview
+    const shouldShowPreview = viewMode === 'view' || isPreviewMode;
+
+    if (shouldShowPreview) {
         return (
             <div className="flex-1 overflow-y-auto min-h-0 p-6">
                 <div className="mx-auto" style={{ maxWidth: '720px' }}>

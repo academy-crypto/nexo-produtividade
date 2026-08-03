@@ -18,6 +18,7 @@ interface NoteEditorPaneProps {
     isEditing: boolean;
     selectedNoteId: string | null;
     selectedNote: Note | undefined;
+    viewMode: 'view' | 'edit';
     isPreviewMode: boolean;
     title: string;
     content: string;
@@ -26,6 +27,7 @@ interface NoteEditorPaneProps {
     canRedo: boolean;
     // Handlers
     onTogglePreview: () => void;
+    onEnterEditMode: () => void;
     onUndo: () => void;
     onRedo: () => void;
     onTitleChange: (value: string) => void;
@@ -40,6 +42,7 @@ export default function NoteEditorPane({
     isEditing,
     selectedNoteId,
     selectedNote,
+    viewMode,
     isPreviewMode,
     title,
     content,
@@ -47,6 +50,7 @@ export default function NoteEditorPane({
     canUndo,
     canRedo,
     onTogglePreview,
+    onEnterEditMode,
     onUndo,
     onRedo,
     onTitleChange,
@@ -60,8 +64,10 @@ export default function NoteEditorPane({
         return (
             <div className="md:col-span-6 overflow-hidden flex flex-col min-h-0">
                 <NoteEditorHeader
+                    viewMode={viewMode}
                     isPreviewMode={isPreviewMode}
                     onTogglePreview={onTogglePreview}
+                    onEnterEditMode={onEnterEditMode}
                     canUndo={canUndo}
                     onUndo={onUndo}
                     canRedo={canRedo}
@@ -72,6 +78,7 @@ export default function NoteEditorPane({
                     onDelete={onDelete}
                 />
                 <NoteEditorCanvas
+                    viewMode={viewMode}
                     isPreviewMode={isPreviewMode}
                     content={content}
                     onContentChange={onContentChange}

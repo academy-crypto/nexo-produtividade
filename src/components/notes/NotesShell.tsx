@@ -198,6 +198,7 @@ export default function NotesShell(props: NotesShellProps) {
                     isEditing={editor.isEditing}
                     selectedNoteId={editor.selectedNoteId}
                     selectedNote={selectedNote}
+                    viewMode={editor.viewMode}
                     isPreviewMode={editor.isPreviewMode}
                     title={editor.title}
                     content={editor.content}
@@ -205,6 +206,7 @@ export default function NotesShell(props: NotesShellProps) {
                     canUndo={editor.historyIndex > 0}
                     canRedo={editor.historyIndex < editor.contentHistory.length - 1}
                     onTogglePreview={() => editor.setIsPreviewMode(!editor.isPreviewMode)}
+                    onEnterEditMode={() => editor.setViewMode('edit')}
                     onUndo={editor.handleUndoContent}
                     onRedo={editor.handleRedoContent}
                     onTitleChange={(val) => { editor.setTitle(val); editor.handleSave({ title: val }); }}
@@ -218,90 +220,99 @@ export default function NotesShell(props: NotesShellProps) {
                 <div className={`md:col-span-3 border-l notes-divider overflow-y-auto min-h-0 ${showContextMobile ? 'block' : 'hidden'} md:block`}>
                     {editor.isEditing && selectedNote ? (
                         <div className="p-3 space-y-4">
+                            {/* Metadados sempre visíveis, mas editáveis apenas em modo edit */}
                             <NoteMetadataCard
                                 createdAt={selectedNote.createdAt}
                                 updatedAt={selectedNote.updatedAt}
                                 noteCategory={editor.noteCategory as Category | ''}
-                                onCategoryChange={(val) => {
+                                onCategoryChange={editor.viewMode === 'edit' ? (val) => {
                                     editor.setNoteCategory(val);
                                     editor.handleSave({ category: val as Category });
-                                }}
+                                } : undefined}
                                 noteTags={editor.noteTags}
                                 tagInput={filters.tagInput}
-                                onTagInputChange={filters.setTagInput}
-                                onAddTag={() => filters.addTag(editor.noteTags, (newTags) => {
+                                onTagInputChange={editor.viewMode === 'edit' ? filters.setTagInput : undefined}
+                                onAddTag={editor.viewMode === 'edit' ? () => filters.addTag(editor.noteTags, (newTags) => {
                                     editor.setNoteTags(newTags);
                                     editor.handleSave({ tags: newTags });
-                                })}
-                                onRemoveTag={(tag) => filters.removeTag(tag, editor.noteTags, (newTags) => {
+                                }) : undefined}
+                                onRemoveTag={editor.viewMode === 'edit' ? (tag) => filters.removeTag(tag, editor.noteTags, (newTags) => {
                                     editor.setNoteTags(newTags);
                                     editor.handleSave({ tags: newTags });
-                                })}
+                                }) : undefined}
+                                readOnly={editor.viewMode === 'view'}
                             />
                             <NoteLinksCard
                                 linkedTaskId={editor.linkedTaskId}
-                                onLinkedTaskChange={(id) => { editor.setLinkedTaskId(id); editor.handleSave({ linkedTaskId: id }); }}
+                                onLinkedTaskChange={editor.viewMode === 'edit' ? (id) => { editor.setLinkedTaskId(id); editor.handleSave({ linkedTaskId: id }); } : undefined}
                                 linkedGoalId={editor.linkedGoalId}
-                                onLinkedGoalChange={(id) => { editor.setLinkedGoalId(id); editor.handleSave({ linkedGoalId: id }); }}
+                                onLinkedGoalChange={editor.viewMode === 'edit' ? (id) => { editor.setLinkedGoalId(id); editor.handleSave({ linkedGoalId: id }); } : undefined}
                                 tasks={tasks}
                                 goals={goals}
                                 relatedNotes={relatedNotes}
                                 onSelectNote={handleSelectNote}
+                                readOnly={editor.viewMode === 'view'}
                             />
-                            {aiSettings && !selectedNote.isDeleted && (
-                                <NoteAIActionsCard
-                                    hasAI={true}
-                                    aiLoading={ai.aiLoading}
-                                    hasContent={!!editor.content.trim()}
-                                    canExtractTasks={!!onCreateTaskViaAI}
-                                    onExtractTasks={() => ai.handleAIExtractTasks(editor.selectedNoteId, editor.content, editor.noteCategory || '')}
-                                    onSummarize={() => ai.handleAISummarize(editor.selectedNoteId, editor.content)}
-                                    aiFeedback={ai.aiFeedback}
-                                    contextualQuery={ai.contextualQuery}
-                                    onContextualQueryChange={ai.setContextualQuery}
-                                    onContextualSearch={() => ai.handleContextualSearch(editor.selectedNoteId)}
-                                    contextualLoading={ai.contextualLoading}
-                                    contextualAnswer={ai.contextualAnswer}
-                                    hasContextualSearch={!!onAIContextualSearch}
-                                    reviewPanelSlot={
-                                        <AISuggestionReviewPanel
-                                            pendingExtractedTasks={ai.pendingExtractedTasks}
-                                            onToggleTaskSelection={(i) => {
-                                                if (ai.pendingExtractedTasks) {
-                                                    const updated = {
-                                                        ...ai.pendingExtractedTasks,
-                                                        tasks: ai.pendingExtractedTasks.tasks.map((pt, pi) =>
-                                                            pi === i ? { ...pt, selected: !pt.selected } : pt
-                                                        ),
-                                                    };
-                                                    ai.setPendingExtractedTasks(updated);
-                                                }
-                                            }}
-                                            onConfirmExtractedTasks={() => ai.confirmExtractedTasks(editor.selectedNoteId)}
-                                            onCancelExtractedTasks={ai.cancelExtractedTasks}
-                                            pendingSummary={ai.pendingSummary}
-                                            onApplySummary={(mode) =>
-                                                ai.applySummary(mode, editor.selectedNoteId, editor.content, (newContent) => {
-                                                    editor.setContent(newContent);
-                                                    editor.handleSave({ content: newContent });
-                                                })
+                            
+                            {/* Ações de IA e anexos apenas no modo edit */}
+                            {editor.viewMode === 'edit' && (
+                                <>
+                                    {aiSettings && !selectedNote.isDeleted && (
+                                        <NoteAIActionsCard
+                                            hasAI={true}
+                                            aiLoading={ai.aiLoading}
+                                            hasContent={!!editor.content.trim()}
+                                            canExtractTasks={!!onCreateTaskViaAI}
+                                            onExtractTasks={() => ai.handleAIExtractTasks(editor.selectedNoteId, editor.content, editor.noteCategory || '')}
+                                            onSummarize={() => ai.handleAISummarize(editor.selectedNoteId, editor.content)}
+                                            aiFeedback={ai.aiFeedback}
+                                            contextualQuery={ai.contextualQuery}
+                                            onContextualQueryChange={ai.setContextualQuery}
+                                            onContextualSearch={() => ai.handleContextualSearch(editor.selectedNoteId)}
+                                            contextualLoading={ai.contextualLoading}
+                                            contextualAnswer={ai.contextualAnswer}
+                                            hasContextualSearch={!!onAIContextualSearch}
+                                            reviewPanelSlot={
+                                                <AISuggestionReviewPanel
+                                                    pendingExtractedTasks={ai.pendingExtractedTasks}
+                                                    onToggleTaskSelection={(i) => {
+                                                        if (ai.pendingExtractedTasks) {
+                                                            const updated = {
+                                                                ...ai.pendingExtractedTasks,
+                                                                tasks: ai.pendingExtractedTasks.tasks.map((pt, pi) =>
+                                                                    pi === i ? { ...pt, selected: !pt.selected } : pt
+                                                                ),
+                                                            };
+                                                            ai.setPendingExtractedTasks(updated);
+                                                        }
+                                                    }}
+                                                    onConfirmExtractedTasks={() => ai.confirmExtractedTasks(editor.selectedNoteId)}
+                                                    onCancelExtractedTasks={ai.cancelExtractedTasks}
+                                                    pendingSummary={ai.pendingSummary}
+                                                    onApplySummary={(mode) =>
+                                                        ai.applySummary(mode, editor.selectedNoteId, editor.content, (newContent) => {
+                                                            editor.setContent(newContent);
+                                                            editor.handleSave({ content: newContent });
+                                                        })
+                                                    }
+                                                    onCopySummary={ai.copySummary}
+                                                    onDiscardSummary={ai.discardSummary}
+                                                />
                                             }
-                                            onCopySummary={ai.copySummary}
-                                            onDiscardSummary={ai.discardSummary}
                                         />
-                                    }
-                                />
+                                    )}
+                                    <NoteAttachmentsCard
+                                        attachments={noteAttachments}
+                                        isUploading={att.isUploadingAttachment}
+                                        downloadingId={att.downloadingAttachmentId}
+                                        uploadFeedback={att.uploadFeedback}
+                                        onDownload={att.handleDownloadAttachment}
+                                        onDeleteConfirm={att.handleDeleteAttachmentConfirm}
+                                        onFileSelected={(e) => att.handleFileSelected(e, editor.selectedNoteId)}
+                                        formatFileSize={att.formatFileSize}
+                                    />
+                                </>
                             )}
-                            <NoteAttachmentsCard
-                                attachments={noteAttachments}
-                                isUploading={att.isUploadingAttachment}
-                                downloadingId={att.downloadingAttachmentId}
-                                uploadFeedback={att.uploadFeedback}
-                                onDownload={att.handleDownloadAttachment}
-                                onDeleteConfirm={att.handleDeleteAttachmentConfirm}
-                                onFileSelected={(e) => att.handleFileSelected(e, editor.selectedNoteId)}
-                                formatFileSize={att.formatFileSize}
-                            />
                         </div>
                     ) : (
                         <div className="flex flex-col items-center justify-center p-6 text-center h-full">
