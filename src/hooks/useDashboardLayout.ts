@@ -14,7 +14,8 @@ export type WidgetId =
     | 'dailyBriefing' | 'timeline' | 'wellbeing' | 'overdue'
     | 'priorities' | 'habits' | 'tasksToday' | 'aiHabits'
     | 'criticalNext' | 'goalsInProgress' | 'weekNumbers'
-    | 'recentNotes' | 'activePlans' | 'recentAttachments';
+    | 'recentNotes' | 'activePlans' | 'recentAttachments'
+    | 'executionChain';
 
 interface WidgetEntry { id: WidgetId; visible: boolean; order: number }
 

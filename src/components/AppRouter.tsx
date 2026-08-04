@@ -192,6 +192,7 @@ export default function AppRouter({
           plans={plans}
           attachments={attachments}
           planning={planning}
+          setPlanning={setPlanning}
           reviews={reviews}
           setActiveTab={setActiveTab}
           toggleTaskStatus={toggleTaskStatus}
@@ -210,6 +211,7 @@ export default function AppRouter({
           tasks={tasks}
           setTasks={setTasks}
           goals={goals}
+          plans={plans}
           taskTemplates={taskTemplates}
           setTaskTemplates={setTaskTemplates}
           selectedTaskId={selectedTaskId}
@@ -278,6 +280,8 @@ export default function AppRouter({
           plans={plans}
           setPlans={setPlans}
           goals={goals}
+          recentPlanningEntries={recentPlanningEntries}
+          reviews={reviews}
           initialTab="daily"
         />
       );

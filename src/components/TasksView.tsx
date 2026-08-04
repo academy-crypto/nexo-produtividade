@@ -24,7 +24,7 @@ import {
   Download,
   Loader2
 } from 'lucide-react';
-import { Task, Goal, TaskTemplate, Category, Priority, TaskStatus, Note, Attachment } from '../types';
+import { Task, Goal, TaskTemplate, Category, Priority, TaskStatus, Note, Attachment, Plan } from '../types';
 import { getAttachmentSignedUrl } from '../data/repository';
 import { todayLocalStr, toLocalDateStr } from '../data/dateUtils';
 import ConfirmDialog from './ConfirmDialog';
@@ -56,6 +56,11 @@ interface TasksViewProps {
   /** B2/Q11: meta vinda do GoalsView via "+ Criar Tarefa Vinculada", pra abrir o modal de criação já com ela selecionada. */
   prefillGoalId?: string | null;
   setPrefillGoalId?: (id: string | null) => void;
+  /** FASE 2.5 — Planos disponíveis para vínculo com tarefas. */
+  plans?: Plan[];
+  /** FASE 2.5 — Plano vindo do PlanningView, pra abrir o modal de criação já com ele selecionado. */
+  prefillPlanId?: string | null;
+  setPrefillPlanId?: (id: string | null) => void;
 }
 
 export default function TasksView({
@@ -79,6 +84,9 @@ export default function TasksView({
   onRetryCalendarSync,
   prefillGoalId,
   setPrefillGoalId,
+  plans,
+  prefillPlanId,
+  setPrefillPlanId,
 }: TasksViewProps) {
   // Local states for filtering
   const [search, setSearch] = useState('');
@@ -130,6 +138,8 @@ export default function TasksView({
   const [estimateMinutes, setEstimateMinutes] = useState<number>(0);
   const [recurrence, setRecurrence] = useState<'none' | 'daily' | 'weekly' | 'monthly'>('none');
   const [goalId, setGoalId] = useState<string>('');
+  // FASE 2.5 — Vínculo com Plano
+  const [planId, setPlanId] = useState<string>('');
   const [subtasks, setSubtasks] = useState<{ id: string; title: string; completed: boolean }[]>([]);
   const [newSubtaskTitle, setNewSubtaskTitle] = useState('');
   // Fase 2.1 — Notas ligadas inline
@@ -1001,6 +1011,31 @@ export default function TasksView({
                 </div>
 
               </div>
+
+              {/* FASE 2.5 — Plan Link */}
+              {plans && plans.length > 0 && (
+                <div className="space-y-1 border-t border-zinc-100 dark:border-zinc-800 pt-3">
+                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                    <span>📋</span> Plano (opcional)
+                  </label>
+                  <select
+                    id="task-plan-select"
+                    value={planId}
+                    onChange={(e) => setPlanId(e.target.value)}
+                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 text-zinc-950 dark:text-white"
+                  >
+                    <option value="">— Nenhum plano —</option>
+                    {plans.filter(p => p.status === 'active').map(p => (
+                      <option key={p.id} value={p.id}>{p.title}</option>
+                    ))}
+                  </select>
+                  {planId && (
+                    <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono mt-0.5">
+                      📋 Esta tarefa está vinculada ao plano "{plans.find(p => p.id === planId)?.title || '?'}"
+                    </p>
+                  )}
+                </div>
+              )}
 
               {/* Goal Link */}
               {goals.length > 0 && (

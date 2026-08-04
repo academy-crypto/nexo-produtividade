@@ -28,6 +28,8 @@ export interface Task {
   recurrence?: 'none' | 'daily' | 'weekly' | 'monthly';
   /** Optional link to a Goal — enables the task→goal traceability chain */
   goalId?: string;
+  /** FASE 2.5 — Optional link to a Plan — enables the task→plan execution chain. */
+  planId?: string;
   /** M-05: Optional link to original Task ID for recurring instances */
   parentTaskId?: string;
   /** Timestamp when task was completed (A2) */
@@ -111,6 +113,10 @@ export interface Habit {
 export interface PriorityItem {
   text: string;
   taskId?: string;
+  /** FASE 1.1 — Permite concluir prioridades sem tarefa vinculada no Dashboard. */
+  completed?: boolean;
+  /** FASE 3.3 — Time slot HH:MM para time blocking da prioridade. */
+  timeSlot?: string;
 }
 
 export interface DailyPlanning {
@@ -154,6 +160,12 @@ export interface Plan {
   duration: PlanDuration;
   status: PlanStatus;
   goalId?: string; // Fase 6.5 — plano de longo prazo pode apontar pra uma meta
+  /** FASE 1.2 — Data de início do plano (opcional, YYYY-MM-DD). */
+  startDate?: string;
+  /** FASE 1.2 — Data alvo de conclusão (opcional, YYYY-MM-DD). */
+  targetDate?: string;
+  /** FASE 2.1 — Etapas do plano, reaproveita estrutura de Milestone das Metas. */
+  milestones?: Milestone[];
   createdAt: string;
 }
 
@@ -292,6 +304,29 @@ export type TaskTemplate = {
   taskRecurrence?: 'none' | 'daily' | 'weekly' | 'monthly';
   subtasks?: { id: string; title: string; completed: boolean }[];
 };
+
+/** FASE 2.3 — Template de planejamento diário. */
+export interface PlanningTemplate {
+  id: string;
+  title: string;
+  mainFocus: string;
+  priorities: PriorityItem[];
+  quickNotes: string;
+  waterTarget: number;
+  mood: DailyPlanning['mood'];
+  createdAt: string;
+}
+
+/** FASE 2.3 — Template de plano de longo prazo. */
+export interface PlanTemplate {
+  id: string;
+  title: string;
+  description: string;
+  category: PlanCategory;
+  duration: PlanDuration;
+  milestones: Milestone[];
+  createdAt: string;
+}
 
 /**
  * Fase 3.1 — Histórico e Auditoria.

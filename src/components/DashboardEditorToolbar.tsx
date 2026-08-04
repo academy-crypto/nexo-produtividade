@@ -39,6 +39,7 @@ const WIDGET_LABELS: Record<WidgetId, string> = {
     recentNotes: 'Notas Recentes',
     activePlans: 'Planos Ativos',
     recentAttachments: 'Anexos Recentes',
+    executionChain: 'Cadeia de Execução',
 };
 
 const PRESET_LABELS: Record<string, string> = {
@@ -59,8 +60,8 @@ export default function DashboardEditorToolbar({
                     <button
                         onClick={onToggleEdit}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${editing
-                                ? 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'
-                                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700'
+                            ? 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'
+                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                             }`}
                     >
                         <Settings2 className="w-3.5 h-3.5" />

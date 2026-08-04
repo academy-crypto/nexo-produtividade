@@ -29,6 +29,8 @@ import { todayLocalStr, toLocalDateStr } from '../data/dateUtils';
 import { prefs } from '../data/repository';
 import DailyBriefingCard from './DailyBriefingCard';
 import DailyTimelineCard from './DailyTimelineCard';
+import ExecutionChainCard from './ExecutionChainCard';
+import PlanReviewReminder from './PlanReviewReminder';
 import { useDashboardLayout } from '../hooks/useDashboardLayout';
 import DashboardEditorToolbar from './DashboardEditorToolbar';
 
@@ -47,6 +49,8 @@ interface DashboardViewProps {
   toggleTaskStatus: (id: string) => void;
   toggleHabitForDate: (id: string, date: string) => void;
   onCreateQuickTask: (title: string, priority: 'low' | 'medium' | 'high' | 'critical', category: 'Trabalho' | 'Pessoal' | 'Saúde' | 'Finanças' | 'Estudos') => void;
+  /** FASE 1.1 — Permite alternar conclusão de prioridades sem tarefa vinculada. */
+  setPlanning: React.Dispatch<React.SetStateAction<DailyPlanning>>;
   /** Id do utilizador autenticado. Usado para isolar a cache de insights de IA entre contas
    *  (auditoria: cache em localStorage sem escopo por conta é vazamento de dados). Opcional
    *  para não quebrar quem ainda não passa esta prop; sem ela, a cache cai num balde partilhado. */
@@ -118,6 +122,7 @@ export default function DashboardView({
   plans,
   attachments,
   planning,
+  setPlanning,
   reviews = [],
   setActiveTab,
   toggleTaskStatus,
@@ -417,6 +422,18 @@ export default function DashboardView({
         </div>
       )}
 
+      {/* FASE 3.2 — Cadeia de Execução (Plano → Meta → Tarefa) */}
+      {show('executionChain') && (
+        <ExecutionChainCard tasks={tasks} goals={goals} plans={plans} planning={planning} />
+      )}
+
+      {/* FASE 3.4 — Lembretes de Revisão de Planos */}
+      <PlanReviewReminder
+        plans={plans}
+        staleDays={90}
+        onNavigateToPlans={() => setActiveTab('plans')}
+      />
+
       {/* Widget: overdue */}
       {show('overdue') && overdueTasks.length > 0 && (
         <div className="bg-red-50/60 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 rounded-lg p-4 shadow-sm">
@@ -496,18 +513,33 @@ export default function DashboardView({
                   planning.priorities.map((priority, index) => {
                     if (!priority.text.trim()) return null;
                     const linkedTask = priority.taskId ? tasks.find(t => t.id === priority.taskId) : undefined;
-                    const isDone = linkedTask?.status === 'completed';
+                    const isDoneByTask = linkedTask?.status === 'completed';
+                    const isDoneByCheck = !linkedTask && priority.completed === true;
+                    const isDone = isDoneByTask || isDoneByCheck;
+                    const handleToggle = () => {
+                      if (linkedTask) {
+                        toggleTaskStatus(linkedTask.id);
+                      } else {
+                        // FASE 1.1 — Toggle de prioridade sem tarefa vinculada
+                        setPlanning(prev => ({
+                          ...prev,
+                          priorities: prev.priorities.map((p, i) =>
+                            i === index ? { ...p, completed: !p.completed } : p
+                          ),
+                        }));
+                      }
+                    };
                     return (
                       <div key={index} className="flex gap-2.5 p-2 rounded-md bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-100 dark:border-zinc-800/80">
-                        {linkedTask ? (
-                          <button onClick={() => toggleTaskStatus(linkedTask.id)} title="Marcar tarefa vinculada como concluida" aria-pressed={isDone}
-                            className={`w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 border transition-colors ${isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-indigo-600 border-transparent text-white'}`}>
-                            {isDone ? '✓' : index + 1}
-                          </button>
-                        ) : (
-                          <div className="w-5 h-5 rounded bg-indigo-600 text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">{index + 1}</div>
-                        )}
-                        <p className={`text-xs font-medium leading-relaxed ${isDone ? 'text-zinc-400 line-through' : 'text-zinc-700 dark:text-zinc-300'}`}>{priority.text}</p>
+                        <button
+                          onClick={handleToggle}
+                          title={linkedTask ? 'Marcar tarefa vinculada como concluída' : 'Marcar prioridade como concluída'}
+                          aria-pressed={isDone}
+                          className={`w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 border transition-colors hover:scale-110 active:scale-95 ${isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-indigo-600 border-transparent text-white'}`}
+                        >
+                          {isDone ? '✓' : index + 1}
+                        </button>
+                        <p className={`text-xs font-medium leading-relaxed transition-all ${isDone ? 'text-zinc-400 dark:text-zinc-500 line-through' : 'text-zinc-700 dark:text-zinc-300'}`}>{priority.text}</p>
                       </div>
                     );
                   })
