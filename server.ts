@@ -3,15 +3,18 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-// CRÍTICO: dotenv.config() DEVE ser chamado ANTES de qualquer import
-// que use process.env (especialmente auth.service.ts via CalendarController)
-import dotenv from 'dotenv';
-dotenv.config();
+// CRÍTICO: dotenv/config DEVE ser o primeiro import
+// Isso garante que process.env seja populado antes de qualquer outro módulo ler
+import 'dotenv/config';
+
+// CRÍTICO: WebSocket deve ser definido ANTES de importar qualquer módulo que use Supabase
+// porque Supabase Realtime precisa dele no Node.js v20
+import WebSocket from 'ws';
+(globalThis as any).WebSocket = WebSocket;
 
 import express from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
-import WebSocket from 'ws';
 
 // Controllers modulares
 import * as AIController from './server/controllers/ai.controller';
@@ -23,9 +26,6 @@ import * as DigestController from './server/controllers/digest.controller';
 // Services & Config
 import { startNotificationScheduler } from './server/services/scheduler.service';
 import { aiLimiter, accountDeleteLimiter, calendarLimiter } from './server/config/rateLimits';
-
-// Define o WebSocket globalmente para o Node.js v20 onde ele não é nativo
-(globalThis as any).WebSocket = WebSocket;
 
 // ---------------------------------------------------------------------------
 // Express setup & Middlewares

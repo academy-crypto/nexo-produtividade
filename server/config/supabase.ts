@@ -14,6 +14,7 @@
  */
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import WebSocket from 'ws';
 import { env } from './env';
 
 let supabaseAdminInstance: SupabaseClient | null = null;
@@ -39,13 +40,18 @@ export function getSupabaseAdmin(): SupabaseClient | null {
       autoRefreshToken: false,
       persistSession: false,
     },
+    realtime: {
+      // @ts-ignore - WebSocket é compatível mas TypeScript reclama
+      transport: WebSocket,
+    },
   });
 
   return supabaseAdminInstance;
 }
 
 /**
- * Alias para uso direto (compatibilidade com código existente).
- * Usa ! porque assumimos que validateEnv() já foi chamado no startup.
+ * Cliente Supabase admin (inicializado tardiamente).
+ * Não use diretamente na fase de importação dos módulos.
+ * Use apenas dentro de funções que são chamadas após o servidor iniciar.
  */
 export const supabaseAdmin = getSupabaseAdmin();
