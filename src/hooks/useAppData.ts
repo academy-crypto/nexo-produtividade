@@ -10,7 +10,16 @@ import {
   TaskTemplate, Attachment, ActivityLogEntry, ActivityEntityType, ActivityAction,
   AutomationRule, NotificationPreferences,
 } from '../types';
-import { INITIAL_DAILY_PLANNING } from '../data/mockData';
+import { todayLocalStr } from '../data/dateUtils';
+
+const INITIAL_DAILY_PLANNING: DailyPlanning = {
+  date: todayLocalStr(),
+  mainFocus: '',
+  priorities: [],
+  quickNotes: '',
+  waterIntake: 0,
+  mood: 'balanced',
+};
 import {
   fetchUserData, initUserData, saveUserData, prefs,
   fetchAttachments, fetchActivityLog, logActivity,
@@ -36,17 +45,17 @@ export function useAppData({ session }: UseAppDataOptions) {
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
 
   // ── Dados de domínio ────────────────────────────────────────────────────────
-  const [tasks, setTasks]                 = useState<Task[]>([]);
-  const [goals, setGoals]                 = useState<Goal[]>([]);
-  const [habits, setHabits]               = useState<Habit[]>([]);
-  const [planning, setPlanning]           = useState<DailyPlanning>(INITIAL_DAILY_PLANNING);
-  const [reviews, setReviews]             = useState<WeeklyReview[]>([]);
-  const [plans, setPlans]                 = useState<Plan[]>([]);
-  const [notes, setNotes]                 = useState<Note[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [goals, setGoals] = useState<Goal[]>([]);
+  const [habits, setHabits] = useState<Habit[]>([]);
+  const [planning, setPlanning] = useState<DailyPlanning>(INITIAL_DAILY_PLANNING);
+  const [reviews, setReviews] = useState<WeeklyReview[]>([]);
+  const [plans, setPlans] = useState<Plan[]>([]);
+  const [notes, setNotes] = useState<Note[]>([]);
   const [taskTemplates, setTaskTemplates] = useState<TaskTemplate[]>([]);
-  const [attachments, setAttachments]     = useState<Attachment[]>([]);
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
   const [automationRules, setAutomationRules] = useState<AutomationRule[]>([]);
-  const [aiSettings, setAiSettings]       = useState<AISettings>(() => prefs.getAiSettings());
+  const [aiSettings, setAiSettings] = useState<AISettings>(() => prefs.getAiSettings());
   const [notificationPrefs, setNotificationPrefs] = useState<NotificationPreferences>({
     email: '', emailEnabled: false, dailyDigest: true, streakRiskAlert: true, weeklyReviewReminder: true,
   });
@@ -55,7 +64,7 @@ export function useAppData({ session }: UseAppDataOptions) {
   >([]);
 
   // ── Histórico de actividade ─────────────────────────────────────────────────
-  const [activityLog, setActivityLog]             = useState<ActivityLogEntry[]>([]);
+  const [activityLog, setActivityLog] = useState<ActivityLogEntry[]>([]);
   const [activityLogLoading, setActivityLogLoading] = useState(true);
   const [activityLogHasMore, setActivityLogHasMore] = useState(true);
   const [loadingMoreHistory, setLoadingMoreHistory] = useState(false);

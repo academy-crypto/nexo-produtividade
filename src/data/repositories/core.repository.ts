@@ -13,14 +13,6 @@
  */
 
 import { supabase } from '../../supabaseClient';
-import {
-  INITIAL_TASKS,
-  INITIAL_GOALS,
-  INITIAL_HABITS,
-  INITIAL_DAILY_PLANNING,
-  INITIAL_WEEKLY_REVIEWS,
-  INITIAL_PLANS,
-} from '../mockData';
 import type {
   Task,
   Goal,
@@ -34,6 +26,21 @@ import type {
 import { normalizePriorities } from '../priorityUtils';
 import { todayLocalStr, isoToLocalDateStr, toLocalDateStr } from '../dateUtils';
 import { lsGet, lsSet } from './preferences.repository';
+
+// Dados de exemplo inline (mockData.ts foi removido — dados reais vêm do Supabase)
+const INITIAL_TASKS: any[] = [];
+const INITIAL_GOALS: any[] = [];
+const INITIAL_HABITS: any[] = [];
+const INITIAL_WEEKLY_REVIEWS: any[] = [];
+const INITIAL_PLANS: any[] = [];
+const INITIAL_DAILY_PLANNING = {
+  date: todayLocalStr(),
+  mainFocus: '',
+  priorities: [],
+  quickNotes: '',
+  waterIntake: 0,
+  mood: 'balanced' as const,
+};
 
 // ---------------------------------------------------------------------------
 // Types

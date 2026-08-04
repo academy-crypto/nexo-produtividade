@@ -363,25 +363,27 @@ export default function DashboardView({
         </div>
       </div>
 
-      {/* Fase 6.3 — Briefing diário proativo: mesmo cálculo do digest do email,
-          mas com ações confirmáveis dentro do produto e "toque humano" opcional. */}
-      <DailyBriefingCard
-        aiSettings={aiSettings}
-        tasks={tasks}
-        habits={habits}
-        toggleTaskStatus={toggleTaskStatus}
-        toggleHabitForDate={toggleHabitForDate}
-        onRescheduleTask={onRescheduleTask}
-        onCreateQuickTask={onCreateQuickTask}
-        setActiveTab={setActiveTab}
-      />
+      {/* Widget: dailyBriefing */}
+      {show('dailyBriefing') && (
+        <DailyBriefingCard
+          aiSettings={aiSettings}
+          tasks={tasks}
+          habits={habits}
+          toggleTaskStatus={toggleTaskStatus}
+          toggleHabitForDate={toggleHabitForDate}
+          onRescheduleTask={onRescheduleTask}
+          onCreateQuickTask={onCreateQuickTask}
+          setActiveTab={setActiveTab}
+        />
+      )}
 
-      {/* Item 11 (Auditoria) — Timeline do dia com carga horária */}
-      <DailyTimelineCard tasks={tasks} todayStr={todayStr} />
+      {/* Widget: timeline */}
+      {show('timeline') && (
+        <DailyTimelineCard tasks={tasks} todayStr={todayStr} />
+      )}
 
-      {/* F8 — Bem-estar de hoje: hidratação e humor do planejamento diário.
-          Leva pro Dashboard o card de bem-estar que antes só existia na Revisão. */}
-      {planning.date === todayStr && (planning.waterIntake > 0 || planning.mood) && (
+      {/* Widget: wellbeing */}
+      {show('wellbeing') && planning.date === todayStr && (planning.waterIntake > 0 || planning.mood) && (
         <div className="bg-cyan-50/60 dark:bg-cyan-950/20 border border-cyan-200 dark:border-cyan-900/40 rounded-lg p-3 shadow-sm">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
@@ -415,10 +417,8 @@ export default function DashboardView({
         </div>
       )}
 
-      {/* FIX (auditoria — item 1 do curto prazo): bloco próprio de Atrasadas.
-          Antes, tarefas com dueDate < hoje não apareciam em lugar nenhum do
-          Dashboard, mesmo com o motor de automação (RN06/RN07) rodando sobre elas. */}
-      {overdueTasks.length > 0 && (
+      {/* Widget: overdue */}
+      {show('overdue') && overdueTasks.length > 0 && (
         <div className="bg-red-50/60 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 rounded-lg p-4 shadow-sm">
           <div className="flex items-center justify-between pb-2 border-b border-red-100 dark:border-red-900/30 mb-3">
             <div className="flex items-center gap-2">
@@ -471,85 +471,57 @@ export default function DashboardView({
       {/* 2. Bento Grid Area */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        {/* Box A: Today's Priorities list */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800/80 mb-3">
-              <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-md bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
-                  <Award className="w-4 h-4" />
+        {/* Widget: priorities */}
+        {show('priorities') && (
+          <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800/80 mb-3">
+                <div className="flex items-center gap-2">
+                  <div className="p-1.5 rounded-md bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
+                    <Award className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
+                    3 Prioridades{isPlanningStale ? '' : ' de Hoje'}
+                  </h3>
+                  {isPlanningStale && (
+                    <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300 px-1.5 py-0.5 rounded">plano antigo</span>
+                  )}
                 </div>
-                <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
-                  3 Prioridades{isPlanningStale ? '' : ' de Hoje'}
-                </h3>
-                {/* FIX (auditoria — "título honesto quando planning.date !== hoje"):
-                    RN11 carrega o último planejamento disponível quando não há um
-                    de hoje; o título dizia "de Hoje" mesmo mostrando outro dia. */}
-                {isPlanningStale && (
-                  <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300 px-1.5 py-0.5 rounded">
-                    plano antigo
-                  </span>
+                <button onClick={() => setActiveTab('planning')} className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors">
+                  Ajustar <ArrowUpRight className="w-3 h-3" />
+                </button>
+              </div>
+              <div className="space-y-2">
+                {planning.priorities && planning.priorities.some(p => p.text.trim()) ? (
+                  planning.priorities.map((priority, index) => {
+                    if (!priority.text.trim()) return null;
+                    const linkedTask = priority.taskId ? tasks.find(t => t.id === priority.taskId) : undefined;
+                    const isDone = linkedTask?.status === 'completed';
+                    return (
+                      <div key={index} className="flex gap-2.5 p-2 rounded-md bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-100 dark:border-zinc-800/80">
+                        {linkedTask ? (
+                          <button onClick={() => toggleTaskStatus(linkedTask.id)} title="Marcar tarefa vinculada como concluida" aria-pressed={isDone}
+                            className={`w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 border transition-colors ${isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-indigo-600 border-transparent text-white'}`}>
+                            {isDone ? '✓' : index + 1}
+                          </button>
+                        ) : (
+                          <div className="w-5 h-5 rounded bg-indigo-600 text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">{index + 1}</div>
+                        )}
+                        <p className={`text-xs font-medium leading-relaxed ${isDone ? 'text-zinc-400 line-through' : 'text-zinc-700 dark:text-zinc-300'}`}>{priority.text}</p>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="text-center py-6 text-zinc-400 dark:text-zinc-500 text-xs">Nenhuma prioridade listada para hoje. Defina-as na aba Planejamento.</div>
                 )}
               </div>
-              <button
-                onClick={() => setActiveTab('planning')}
-                className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
-              >
-                Ajustar <ArrowUpRight className="w-3 h-3" />
-              </button>
             </div>
-
-            <div className="space-y-2">
-              {planning.priorities && planning.priorities.some(p => p.text.trim()) ? (
-                planning.priorities.map((priority, index) => {
-                  if (!priority.text.trim()) return null;
-                  const linkedTask = priority.taskId ? tasks.find(t => t.id === priority.taskId) : undefined;
-                  const isDone = linkedTask?.status === 'completed';
-                  return (
-                    <div
-                      key={index}
-                      className="flex gap-2.5 p-2 rounded-md bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-100 dark:border-zinc-800/80"
-                    >
-                      {linkedTask ? (
-                        <button
-                          onClick={() => toggleTaskStatus(linkedTask.id)}
-                          title="Marcar tarefa vinculada como concluída"
-                          aria-pressed={isDone}
-                          className={`w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 border transition-colors ${isDone
-                            ? 'bg-emerald-500 border-emerald-500 text-white'
-                            : 'bg-indigo-600 border-transparent text-white'
-                            }`}
-                        >
-                          {isDone ? '✓' : index + 1}
-                        </button>
-                      ) : (
-                        <div className="w-5 h-5 rounded bg-indigo-600 text-white flex items-center justify-center font-mono text-[10px] font-bold shrink-0">
-                          {index + 1}
-                        </div>
-                      )}
-                      <p className={`text-xs font-medium leading-relaxed ${isDone ? 'text-zinc-400 line-through' : 'text-zinc-700 dark:text-zinc-300'}`}>
-                        {priority.text}
-                      </p>
-                    </div>
-                  );
-                })
-              ) : (
-                <div className="text-center py-6 text-zinc-400 dark:text-zinc-500 text-xs">
-                  Nenhuma prioridade listada para hoje. Defina-as na aba Planejamento.
-                </div>
-              )}
+            <div className={`mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-2 text-[10px] font-mono ${isPlanningStale ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-500'}`}>
+              <Clock className="w-3.5 h-3.5 shrink-0" />
+              <span>{planning.date ? `Planeamento de ${new Date(planning.date + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short' })}` : 'Sem planeamento para hoje'}</span>
             </div>
           </div>
-
-          <div className={`mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-2 text-[10px] font-mono ${isPlanningStale ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-500'}`}>
-            <Clock className="w-3.5 h-3.5 shrink-0" />
-            <span>
-              {planning.date
-                ? `Planeamento de ${new Date(planning.date + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short' })}`
-                : 'Sem planeamento para hoje'}
-            </span>
-          </div>
-        </div>
+        )}
 
         {/* Box B: Habit Progress Drawer */}
         <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm flex flex-col justify-between">
