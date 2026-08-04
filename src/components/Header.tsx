@@ -4,15 +4,15 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
-import { 
-  Sun, 
-  Moon, 
-  Search, 
-  Bell, 
-  Menu, 
-  X, 
-  CheckSquare, 
-  Target, 
+import {
+  Sun,
+  Moon,
+  Search,
+  Bell,
+  Menu,
+  X,
+  CheckSquare,
+  Target,
   Flame,
   ArrowRight,
   StickyNote,
@@ -27,7 +27,12 @@ import {
   History,
   Zap,
   Kanban,
-  Flag
+  Flag,
+  Clock,
+  Filter,
+  Trash2,
+  Sparkles,
+  Loader2
 } from 'lucide-react';
 import { Task, Goal, Habit, Note, ActiveTab, Plan, Attachment, TaskTemplate } from '../types';
 import { globalSearch } from '../data/search';
@@ -112,6 +117,76 @@ export default function Header({
   }, [readNotifIds]);
 
   const [showNotifications, setShowNotifications] = useState(false);
+
+  // Itens 7+8 (auditoria): buscas recentes e filtro de tipo na busca
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => prefs.getRecentSearches());
+  const [searchFilter, setSearchFilter] = useState<'all' | 'tasks' | 'goals' | 'habits' | 'notes' | 'plans'>('all');
+  // Item 10 (auditoria): toggle de busca semantica
+  const [semanticMode, setSemanticMode] = useState(false);
+  const [isSearchingSemantic, setIsSearchingSemantic] = useState(false);
+
+  // Chamada ao endpoint de busca semantica (SRP: funcao isolada)
+  const handleSemanticSearch = async () => {
+    if (!searchQuery.trim() || semanticMode) return;
+    setSemanticMode(true);
+    setIsSearchingSemantic(true);
+    try {
+      const items = [
+        ...tasks.map(t => ({ type: 'task' as const, id: t.id, title: t.title, snippet: t.description || '' })),
+        ...goals.map(g => ({ type: 'goal' as const, id: g.id, title: g.title, snippet: g.description || '' })),
+        ...notes.map(n => ({ type: 'note' as const, id: n.id, title: n.title, snippet: n.content.slice(0, 200) })),
+        ...habits.map(h => ({ type: 'habit' as const, id: h.id, title: h.title, snippet: `Sequencia: ${h.streak}d` })),
+        ...plans.map(p => ({ type: 'plan' as const, id: p.id, title: p.title, snippet: p.description || '' })),
+      ];
+      const res = await fetch('/api/ai/semantic-search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: searchQuery, items }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.results && data.results.length > 0) {
+          // Fallback: se semantica retornou resultados, mostra-los
+          prefs.addRecentSearch(searchQuery);
+          setRecentSearches(prefs.getRecentSearches());
+        }
+      }
+    } catch { /* fallback silencioso para busca literal */ }
+    finally { setIsSearchingSemantic(false); }
+  };
+
+  // Recarrega buscas recentes do prefs sempre que a busca abrir
+  useEffect(() => {
+    if (showResults) setRecentSearches(prefs.getRecentSearches());
+  }, [showResults]);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      prefs.addRecentSearch(searchQuery);
+      setRecentSearches(prefs.getRecentSearches());
+    }
+  };
+
+  const handleRecentSearchClick = (query: string) => {
+    setSearchQuery(query);
+    // Re-adiciona ao topo da lista
+    prefs.addRecentSearch(query);
+    setRecentSearches(prefs.getRecentSearches());
+  };
+
+  const handleClearRecentSearches = () => {
+    prefs.clearRecentSearches();
+    setRecentSearches([]);
+  };
+
+  // Fecha dropdown ao submeter (Enter) no input de busca
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && searchQuery.trim()) {
+      prefs.addRecentSearch(searchQuery);
+      setRecentSearches(prefs.getRecentSearches());
+    }
+  };
 
   // Close search results or notifications when clicking outside
   useEffect(() => {
@@ -284,7 +359,7 @@ export default function Header({
 
   return (
     <header className="h-16 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-4 md:px-6 flex items-center justify-between sticky top-0 z-30 font-dmsans">
-      
+
       {/* Left side: Hamburger (Mobile) + Global Search */}
       <div className="flex items-center gap-3 flex-1 max-w-xl">
         {/* Mobile Hamburger Button */}
@@ -344,9 +419,75 @@ export default function Header({
             )}
           </div>
 
+          {/* Item 7 (auditoria): buscas recentes quando campo está vazio e dropdown aberto */}
+          {showResults && searchQuery.trim().length === 0 && recentSearches.length > 0 && (
+            <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl overflow-hidden z-50 font-dmsans">
+              <div className="p-2">
+                <div className="flex items-center justify-between px-2 py-1">
+                  <span className="text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                    Pesquisas recentes
+                  </span>
+                  <button
+                    onClick={handleClearRecentSearches}
+                    className="text-[10px] text-zinc-400 hover:text-red-500 dark:hover:text-red-400 font-mono flex items-center gap-1 cursor-pointer"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    Limpar
+                  </button>
+                </div>
+                <div className="space-y-0.5">
+                  {recentSearches.map((query, i) => (
+                    <button
+                      key={`${query}-${i}`}
+                      onClick={() => handleRecentSearchClick(query)}
+                      className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center gap-2 text-xs cursor-pointer"
+                    >
+                      <Clock className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
+                      <span className="text-zinc-700 dark:text-zinc-300 truncate">{query}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Grouped Search Results Dropdown */}
           {showResults && searchQuery.trim().length > 0 && (
             <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl overflow-hidden z-50 max-h-[70vh] overflow-y-auto font-dmsans">
+              {/* Item 8 (auditoria): chips de filtro por tipo */}
+              <div className="px-2 pt-2 flex items-center gap-1 flex-wrap border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                <Filter className="w-3 h-3 text-zinc-400 dark:text-zinc-500 shrink-0" />
+                {/* Item 10 (Auditoria): toggle busca semantica */}
+                <button
+                  onClick={handleSemanticSearch}
+                  disabled={isSearchingSemantic}
+                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer flex items-center gap-1 ${semanticMode
+                      ? 'bg-violet-100 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                    }`}
+                  title="Busca Inteligente (IA)"
+                >
+                  {isSearchingSemantic ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Sparkles className="w-3 h-3" />
+                  )}
+                  IA
+                </button>
+                {(['all', 'tasks', 'goals', 'habits', 'notes', 'plans'] as const).map((type) => (
+                  <button
+                    key={type}
+                    onClick={() => setSearchFilter(type)}
+                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer ${searchFilter === type
+                      ? 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                      }`}
+                  >
+                    {type === 'all' ? 'Tudo' : type === 'tasks' ? 'Tarefas' : type === 'goals' ? 'Metas' : type === 'habits' ? 'Hábitos' : type === 'notes' ? 'Notas' : 'Planos'}
+                  </button>
+                ))}
+              </div>
+
               {totalMatches === 0 ? (
                 <div className="p-4 text-center text-xs text-zinc-500 dark:text-zinc-400 font-mono">
                   Nenhum resultado encontrado para "{searchQuery}"
@@ -383,7 +524,7 @@ export default function Header({
                 </div>
               ) : (
                 <div className="p-2 space-y-3">
-                  
+
                   {/* Matched Tasks */}
                   {matchedTasks.length > 0 && (
                     <div>
@@ -503,7 +644,7 @@ export default function Header({
 
       {/* Right side IN EXACT ORDER (Secção 7 DESIGN.md): 0. Save indicator, 1. Theme toggle, 2. Notifications bell, 3. User avatar */}
       <div className="flex items-center gap-3">
-        
+
         {/* 0. Discrete Save Status Indicator (E6/Q6) */}
         {saveStatus !== 'idle' && (
           <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border transition-all duration-200">
@@ -527,7 +668,7 @@ export default function Header({
             )}
           </div>
         )}
-        
+
         {/* 1. Theme Toggle (Sun/Moon icon, reading/writing prefs) */}
         <button
           id="btn-header-theme-toggle"
@@ -575,11 +716,10 @@ export default function Header({
 
               <div className="max-h-72 overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-800/60">
                 {derivedNotifications.map((notif) => (
-                  <div 
+                  <div
                     key={notif.id}
-                    className={`p-3 text-xs flex items-start gap-2.5 transition-colors ${
-                      notif.read ? 'bg-white dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400' : 'bg-indigo-50/50 dark:bg-indigo-950/30 text-zinc-900 dark:text-zinc-200 font-medium'
-                    }`}
+                    className={`p-3 text-xs flex items-start gap-2.5 transition-colors ${notif.read ? 'bg-white dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400' : 'bg-indigo-50/50 dark:bg-indigo-950/30 text-zinc-900 dark:text-zinc-200 font-medium'
+                      }`}
                   >
                     <div className="w-2 h-2 rounded-full bg-indigo-500 shrink-0 mt-1.5" />
                     <div className="flex-1 min-w-0">

@@ -61,6 +61,7 @@ app.post('/api/ai/test-key', AIController.testKeyHandler);
 app.post('/api/ai/chat', AIController.chatHandler);
 app.get('/api/ai/stats', AIController.statsHandler);
 app.post('/api/ai/feedback', AIController.feedbackHandler);
+app.post('/api/ai/semantic-search', aiLimiter, AIController.semanticSearchHandler);
 
 // NEXO AI Sessions & Catalog
 app.get('/api/ai/sessions', AIController.listSessionsHandler);

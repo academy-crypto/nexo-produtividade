@@ -22,6 +22,7 @@ import {
   getFeedback,
   SUMMARIZE_SYSTEM_PROMPT,
 } from '../services/ai';
+import { semanticSearch } from '../services/ai/semanticSearch.service';
 import {
   listSessionsService,
   createSessionService,
@@ -36,15 +37,15 @@ import type { ChatRequestBody } from '../types/requests';
 // ---------------------------------------------------------------------------
 
 export async function chatHandler(req: Request, res: Response) {
-  const { 
-    messages = [], 
-    context = {}, 
-    userApiKey, 
-    userProvider, 
-    userModel, 
-    summarizedContext, 
-    skillSystemPrompt, 
-    agent 
+  const {
+    messages = [],
+    context = {},
+    userApiKey,
+    userProvider,
+    userModel,
+    summarizedContext,
+    skillSystemPrompt,
+    agent
   } = req.body as ChatRequestBody;
 
   if (!messages || messages.length === 0) {
@@ -116,7 +117,7 @@ interface SummarizeRequestBody {
 export async function summarizeHandler(req: Request, res: Response) {
   try {
     const { messages, userApiKey, userProvider, userModel } = req.body as SummarizeRequestBody;
-    
+
     if (!messages || messages.length === 0) {
       return res.status(400).json({ error: 'Messages are required.' });
     }
@@ -145,7 +146,7 @@ interface TestKeyRequestBody {
 
 export async function testKeyHandler(req: Request, res: Response) {
   const { apiKey, provider } = req.body as TestKeyRequestBody || {};
-  
+
   if (provider === 'integrated') {
     return res.json({ ok: true, message: 'Provedor integrado ativo e pronto para uso.' });
   }
@@ -247,4 +248,23 @@ export async function deleteSessionHandler(req: Request, res: Response) {
 export function getCatalogHandler(_req: Request, res: Response) {
   const skills = getAICatalogService();
   res.json({ skills });
+}
+
+// ---------------------------------------------------------------------------
+// Item 10 (Auditoria) — POST /api/ai/semantic-search
+// ---------------------------------------------------------------------------
+
+export async function semanticSearchHandler(req: Request, res: Response) {
+  try {
+    const { query, items, userApiKey, userProvider, userModel } = req.body || {};
+    if (!query || !items || !Array.isArray(items)) {
+      return res.status(400).json({ error: 'Query and items array are required.' });
+    }
+    const results = await semanticSearch({ query, items, userApiKey, userProvider, userModel });
+    res.json({ results });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Internal Server Error';
+    console.error('[semantic-search] Error:', error);
+    res.status(500).json({ error: message });
+  }
 }

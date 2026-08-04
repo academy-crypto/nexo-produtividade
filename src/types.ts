@@ -219,10 +219,24 @@ export interface ChatMessage {
   sources?: ChatSource[] | null;
   /** Fase 6.2 — feedback do utilizador sobre esta resposta (👍/👎). */
   feedback?: 'up' | 'down' | null;
+  /** Item 9 (Auditoria) — entidades referenciadas pela IA, renderizadas como chips clicaveis. */
+  referencedEntities?: ReferencedEntity[] | null;
 }
 
 /** Fase 6.4 — fonte citada numa resposta da IA (ex.: conteúdo de uma nota). */
 export interface ChatSource {
+  title: string;
+}
+
+/**
+ * Item 9 (Auditoria) — Entidade referenciada pela IA na resposta.
+ * Permite chips clicaveis abaixo da resposta para navegar ate a entidade citada.
+ */
+export type ReferencedEntityType = 'task' | 'goal' | 'habit' | 'note' | 'plan';
+
+export interface ReferencedEntity {
+  type: ReferencedEntityType;
+  id: string;
   title: string;
 }
 

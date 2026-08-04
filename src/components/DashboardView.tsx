@@ -25,9 +25,12 @@ import {
   Star
 } from 'lucide-react';
 import { Task, Goal, Habit, DailyPlanning, ActiveTab, Note, Plan, Attachment, WeeklyReview, AISettings } from '../types';
-import { todayLocalStr } from '../data/dateUtils';
+import { todayLocalStr, toLocalDateStr } from '../data/dateUtils';
 import { prefs } from '../data/repository';
 import DailyBriefingCard from './DailyBriefingCard';
+import DailyTimelineCard from './DailyTimelineCard';
+import { useDashboardLayout } from '../hooks/useDashboardLayout';
+import DashboardEditorToolbar from './DashboardEditorToolbar';
 
 interface DashboardViewProps {
   tasks: Task[];
@@ -125,8 +128,28 @@ export default function DashboardView({
   onRescheduleTask,
 }: DashboardViewProps) {
 
-  const todayStr = todayLocalStr();
+  // Item 2 (Auditoria) — Data reativa: atualiza à meia-noite e ao retomar foco
+  const [now, setNow] = React.useState<Date>(new Date());
+  React.useEffect(() => {
+    const calcMsToMidnight = () => {
+      const n = new Date();
+      const midnight = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+      return midnight.getTime() - n.getTime();
+    };
+    let t: ReturnType<typeof setTimeout>;
+    const schedule = () => { t = setTimeout(() => { setNow(new Date()); schedule(); }, calcMsToMidnight()); };
+    schedule();
+    const onVisible = () => { if (document.visibilityState === 'visible') setNow(new Date()); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => { clearTimeout(t); document.removeEventListener('visibilitychange', onVisible); };
+  }, []);
+
+  const todayStr = toLocalDateStr(now);
   const effectiveUserId = userId ?? 'default';
+
+  // Item 12 (Auditoria) — Widgets personalizaveis
+  const layout = useDashboardLayout();
+  const show = (id: typeof layout.visible[number]) => layout.visible.includes(id);
 
   // 1. Cálculos -------------------------------------------------------------
   const todayTasks = tasks.filter(t => getDateOnly(t.dueDate) === todayStr);
@@ -278,6 +301,18 @@ export default function DashboardView({
   return (
     <div className="space-y-6">
 
+      {/* Item 12 (Auditoria) — Toolbar de edicao do Dashboard */}
+      <DashboardEditorToolbar
+        editing={layout.editing}
+        onToggleEdit={layout.toggleEdit}
+        hiddenWidgets={layout.hidden}
+        visibleWidgets={layout.visible}
+        onShowWidget={layout.show}
+        onHideWidget={layout.hide}
+        onApplyPreset={layout.applyPreset}
+        onReset={layout.reset}
+      />
+
       {/* 1. Header Hero / Welcome Panel */}
       <div className="bg-indigo-900 dark:bg-indigo-950 text-white rounded-lg p-5 shadow-sm">
         <div className="max-w-3xl">
@@ -340,6 +375,9 @@ export default function DashboardView({
         onCreateQuickTask={onCreateQuickTask}
         setActiveTab={setActiveTab}
       />
+
+      {/* Item 11 (Auditoria) — Timeline do dia com carga horária */}
+      <DailyTimelineCard tasks={tasks} todayStr={todayStr} />
 
       {/* F8 — Bem-estar de hoje: hidratação e humor do planejamento diário.
           Leva pro Dashboard o card de bem-estar que antes só existia na Revisão. */}
@@ -478,8 +516,8 @@ export default function DashboardView({
                           title="Marcar tarefa vinculada como concluída"
                           aria-pressed={isDone}
                           className={`w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 border transition-colors ${isDone
-                              ? 'bg-emerald-500 border-emerald-500 text-white'
-                              : 'bg-indigo-600 border-transparent text-white'
+                            ? 'bg-emerald-500 border-emerald-500 text-white'
+                            : 'bg-indigo-600 border-transparent text-white'
                             }`}
                         >
                           {isDone ? '✓' : index + 1}
@@ -549,8 +587,8 @@ export default function DashboardView({
                         aria-pressed={isCompletedToday}
                         aria-label={`Marcar hábito ${habit.title} como concluído hoje`}
                         className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${isCompletedToday
-                            ? 'bg-indigo-600 border-indigo-600 text-white'
-                            : 'border-zinc-300 dark:border-zinc-700 hover:border-indigo-500'
+                          ? 'bg-indigo-600 border-indigo-600 text-white'
+                          : 'border-zinc-300 dark:border-zinc-700 hover:border-indigo-500'
                           }`}
                       >
                         {isCompletedToday && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -564,8 +602,8 @@ export default function DashboardView({
                       const isMilestone = habit.streak > 0 && ([3, 7, 14, 21, 30, 45, 60, 90, 100, 365].includes(habit.streak) || (habit.streak > 30 && habit.streak % 30 === 0));
                       return (
                         <span className={`flex items-center gap-0.5 font-mono text-[9px] font-bold px-1.5 py-0.5 rounded ${isMilestone
-                            ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300'
-                            : 'text-orange-600 bg-orange-50 dark:bg-orange-950/40 dark:text-orange-400'
+                          ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300'
+                          : 'text-orange-600 bg-orange-50 dark:bg-orange-950/40 dark:text-orange-400'
                           }`}>
                           <Flame className="w-2.5 h-2.5 fill-orange-500 stroke-orange-500" />
                           <span className="tabular-nums">{habit.streak}d</span>
@@ -666,12 +704,17 @@ export default function DashboardView({
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-sm font-bold text-zinc-900 dark:text-white font-mono leading-none tabular-nums">
-                    {todayTaskPercent}%
-                  </span>
-                  <span className="text-[7px] text-zinc-400 dark:text-zinc-500 mt-0.5 font-mono uppercase tracking-wider">
-                    Foco
-                  </span>
+                  {totalTodayTasksCount === 0 ? (
+                    <>
+                      <span className="text-lg font-bold text-zinc-300 dark:text-zinc-600 font-mono">—</span>
+                      <span className="text-[7px] text-zinc-400 dark:text-zinc-500 mt-0.5 font-mono uppercase tracking-wider">Sem tarefas</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-sm font-bold text-zinc-900 dark:text-white font-mono leading-none tabular-nums">{todayTaskPercent}%</span>
+                      <span className="text-[7px] text-zinc-400 dark:text-zinc-500 mt-0.5 font-mono uppercase tracking-wider">Foco</span>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -934,8 +977,8 @@ export default function DashboardView({
                 </div>
 
                 <span className={`text-[9px] font-semibold font-mono px-2 py-0.5 rounded-full shrink-0 ${task.priority === 'high'
-                    ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300'
-                    : 'text-zinc-600 bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-400'
+                  ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300'
+                  : 'text-zinc-600 bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-400'
                   }`}>
                   {task.priority === 'high' ? 'Alta' : task.priority === 'medium' ? 'Média' : 'Baixa'}
                 </span>

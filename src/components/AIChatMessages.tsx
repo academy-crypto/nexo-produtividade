@@ -21,13 +21,14 @@ import {
   ThumbsUp,
   ThumbsDown,
 } from 'lucide-react';
-import { ChatMessage, CompositeReviewAction, Goal } from '../types';
+import { ChatMessage, CompositeReviewAction, Goal, ActiveTab, ReferencedEntity } from '../types';
 import { stripActionMarkers, stripMarkdownForPlainText } from '../data/cleanText';
 import ContextSnapshotChip, { ContextSnapshot } from './chat/ContextSnapshotChip';
 import SuggestedTaskEditorCard from './chat/SuggestedTaskEditorCard';
 import BatchActionCard from './chat/BatchActionCard';
 import ProposedAutomationCard from './chat/ProposedAutomationCard';
 import ChatActionCardWrapper from './chat/ChatActionCardWrapper';
+import ReferencedEntitiesChips from './chat/ReferencedEntitiesChips';
 
 function formatDatePtShort(dateStr: string): string {
   const d = new Date(dateStr + 'T12:00:00');
@@ -55,6 +56,10 @@ interface AIChatMessagesProps {
   undoableIds?: ReadonlySet<string>;
   messagesEndRef: React.RefObject<HTMLDivElement | null>;
   goals?: Goal[];
+  /** Item 9 (Auditoria) — navegação para entidades referenciadas pela IA */
+  setActiveTab?: (tab: ActiveTab) => void;
+  setSelectedTaskId?: (id: string | null) => void;
+  setPrefillGoalId?: (id: string | null) => void;
 }
 
 export default function AIChatMessages({
@@ -73,6 +78,9 @@ export default function AIChatMessages({
   undoableIds = new Set(),
   messagesEndRef,
   goals = [],
+  setActiveTab,
+  setSelectedTaskId,
+  setPrefillGoalId,
 }: AIChatMessagesProps) {
   const lastAssistantMsgId = messages.reduce<string | null>(
     (last, m) => (m.role === 'assistant' ? m.id : last),
@@ -89,11 +97,10 @@ export default function AIChatMessages({
             </div>
           )}
           <div
-            className={`group max-w-[78%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-              msg.role === 'user'
+            className={`group max-w-[78%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${msg.role === 'user'
                 ? 'bg-gradient-to-br from-violet-600 to-violet-700 text-white rounded-tr-sm ai-glow-strong'
                 : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800/80 rounded-tl-sm'
-            }`}
+              }`}
           >
             {msg.role === 'assistant' ? (
               <div className="prose prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-headings:my-2 prose-ul:my-1 prose-li:my-0.5">
@@ -116,6 +123,16 @@ export default function AIChatMessages({
               <p className="mt-1.5 text-[10px] font-mono uppercase tracking-wide text-zinc-400 dark:text-zinc-600">
                 via {msg.provider}
               </p>
+            )}
+
+            {/* Item 9 (Auditoria) — chips clicaveis para entidades referenciadas */}
+            {msg.role === 'assistant' && msg.referencedEntities && msg.referencedEntities.length > 0 && setActiveTab && (
+              <ReferencedEntitiesChips
+                entities={msg.referencedEntities}
+                setActiveTab={setActiveTab}
+                setSelectedTaskId={setSelectedTaskId}
+                setPrefillGoalId={setPrefillGoalId}
+              />
             )}
 
             {/* Fontes citadas */}
@@ -141,11 +158,10 @@ export default function AIChatMessages({
                   onClick={() => onRateMessage(msg.id, 'up')}
                   title="Resposta útil"
                   aria-pressed={msg.feedback === 'up'}
-                  className={`p-1 rounded transition-colors cursor-pointer ${
-                    msg.feedback === 'up'
+                  className={`p-1 rounded transition-colors cursor-pointer ${msg.feedback === 'up'
                       ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40'
                       : 'text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/20'
-                  }`}
+                    }`}
                 >
                   <ThumbsUp className="w-3 h-3" />
                 </button>
@@ -154,11 +170,10 @@ export default function AIChatMessages({
                   onClick={() => onRateMessage(msg.id, 'down')}
                   title="Resposta não foi útil"
                   aria-pressed={msg.feedback === 'down'}
-                  className={`p-1 rounded transition-colors cursor-pointer ${
-                    msg.feedback === 'down'
+                  className={`p-1 rounded transition-colors cursor-pointer ${msg.feedback === 'down'
                       ? 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40'
                       : 'text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20'
-                  }`}
+                    }`}
                 >
                   <ThumbsDown className="w-3 h-3" />
                 </button>

@@ -5,6 +5,7 @@
 
 import React, { useEffect } from 'react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import Tooltip from './Tooltip';
 import {
   Target,
   LayoutDashboard,
@@ -41,58 +42,79 @@ interface SidebarProps {
   onLogout: () => void | Promise<void>;
 }
 
-// Monday (local) of the current week, as YYYY-MM-DD — used only for the
-// "revisão pendente" badge heuristic (RN08 window: Mon–Sun).
 function mondayOfCurrentWeekStr(): string {
   const now = new Date();
-  const day = now.getDay(); // 0 = Sunday ... 6 = Saturday
+  const day = now.getDay();
   const diffToMonday = day === 0 ? 6 : day - 1;
   const monday = new Date(now);
   monday.setDate(now.getDate() - diffToMonday);
   return toLocalDateStr(monday);
 }
 
+// Item 1 (Auditoria) — Sub-componente NavButtonContent extraido do renderNavButton
+// SRP: renderizar apenas o conteudo do botao de navegacao
+function NavButtonContent({ item, isActive, isCollapsed, Icon, onClick, setActiveTab, setIsOpen }: {
+  item: { id: ActiveTab; label: string; icon: typeof LayoutDashboard; badge?: number | 'dot' };
+  isActive: boolean;
+  isCollapsed: boolean;
+  Icon: typeof LayoutDashboard;
+  onClick: () => void;
+  setActiveTab: (tab: ActiveTab) => void;
+  setIsOpen: (open: boolean) => void;
+}) {
+  return (
+    <button
+      id={`sidebar-tab-${item.id}`}
+      aria-current={isActive ? 'page' : undefined}
+      onClick={() => { setActiveTab(item.id); setIsOpen(false); }}
+      className={`relative w-full flex items-center py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer rounded-lg ${isCollapsed ? 'justify-center px-0' : 'gap-3 px-3'
+        } ${isActive
+          ? 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 font-semibold'
+          : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 hover:text-zinc-900 dark:hover:text-zinc-100'
+        }`}
+    >
+      <span className="relative shrink-0">
+        <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-zinc-400 dark:text-zinc-500'}`} />
+        {isCollapsed && item.badge !== undefined && (
+          <span className={`absolute -top-1 -right-1 rounded-full bg-red-500 ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[14px] h-[14px] px-[3px] text-[9px] leading-[14px] text-white font-bold text-center'}`}>
+            {item.badge !== 'dot' && (item.badge > 99 ? '99+' : item.badge)}
+          </span>
+        )}
+      </span>
+      {!isCollapsed && <span className="truncate flex-1 text-left">{item.label}</span>}
+      {!isCollapsed && item.badge !== undefined && (
+        <span className={`shrink-0 rounded-full bg-red-500 text-white font-bold text-center ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[18px] h-[18px] px-1.5 text-[10px] leading-[18px]'}`}>
+          {item.badge !== 'dot' && (item.badge > 99 ? '99+' : item.badge)}
+        </span>
+      )}
+    </button>
+  );
+}
+
 export default function Sidebar({
-  activeTab,
-  setActiveTab,
-  isOpen,
-  setIsOpen,
-  isCollapsed,
-  setIsCollapsed,
-  tasks,
-  reviews = [],
-  userName = 'Usuário',
-  onLogout,
+  activeTab, setActiveTab, isOpen, setIsOpen,
+  isCollapsed, setIsCollapsed, tasks, reviews = [],
+  userName = 'Usuario', onLogout,
 }: SidebarProps) {
 
-  // Fonte única de verdade: o estado de colapso vive só no App.tsx (isCollapsed),
-  // que já o persiste via prefs.setSidebarCollapsed em efeito próprio.
-  const handleToggleCollapse = () => {
-    setIsCollapsed(!isCollapsed);
-  };
+  const handleToggleCollapse = () => { setIsCollapsed(!isCollapsed); };
 
-  // Fecha com Esc no drawer mobile
   useEffect(() => {
     if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsOpen(false); };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
   }, [isOpen, setIsOpen]);
 
-  // Trap de foco só quando é de fato o drawer mobile (isOpen true); no
-  // desktop isOpen fica false e o <aside> é só a sidebar estática normal,
-  // sem restringir o Tab do resto da página.
   const asideRef = useFocusTrap(isOpen);
 
-  // --- Badges ---
+  // Badges
   const todayStr = toLocalDateStr(new Date());
   const pendingTodayOrOverdueCount = tasks.filter(
     t => t.status !== 'completed' && !!t.dueDate && t.dueDate <= todayStr
   ).length;
 
-  const dayOfWeek = new Date().getDay(); // 0 Dom, 5 Sex, 6 Sáb
+  const dayOfWeek = new Date().getDay();
   const isReviewWindow = dayOfWeek === 5 || dayOfWeek === 6 || dayOfWeek === 0;
   const monday = mondayOfCurrentWeekStr();
   const hasReviewThisWeek = reviews.some(
@@ -102,18 +124,11 @@ export default function Sidebar({
   );
   const reviewPending = isReviewWindow && !hasReviewThisWeek;
 
-  const initials = userName
-    ? userName.trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase()
-    : 'UP';
+  const initials = userName.trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase() || 'UP';
 
-  // Section 8 of DESIGN.md: Top isolated Dashboard item
   const topDashboardItem = { id: 'dashboard' as ActiveTab, label: 'Dashboard', icon: LayoutDashboard };
-  // Fase 19 — Hub de IA: isolado no topo junto do Dashboard, e não dentro de
-  // um dos 3 grupos, porque não é mais um módulo operacional/estratégico —
-  // é a porta de entrada pra quem não sabe por onde começar.
   const aiHubItem = { id: 'ai_hub' as ActiveTab, label: 'Assistente IA', icon: Sparkles };
 
-  // Section 8 of DESIGN.md: 3 Navigation Groups
   const menuGroups: { label: string; items: { id: ActiveTab; label: string; icon: typeof LayoutDashboard; badge?: number | 'dot' }[] }[] = [
     {
       label: 'Operacional',
@@ -121,100 +136,73 @@ export default function Sidebar({
         { id: 'tasks', label: 'Tarefas', icon: CheckSquare, badge: pendingTodayOrOverdueCount > 0 ? pendingTodayOrOverdueCount : undefined },
         { id: 'kanban', label: 'Kanban', icon: Kanban },
         { id: 'planning', label: 'Planejamento', icon: NotebookPen },
-        { id: 'calendar', label: 'Calendário', icon: CalendarDays },
+        { id: 'calendar', label: 'Calendario', icon: CalendarDays },
         { id: 'notes', label: 'Notas', icon: FileText },
       ],
     },
     {
-      label: 'Estratégico',
+      label: 'Estrategico',
       items: [
         { id: 'goals', label: 'Metas', icon: Flag },
-        { id: 'habits', label: 'Hábitos', icon: Flame },
-        { id: 'review', label: 'Revisão Semanal', icon: ClipboardCheck, badge: reviewPending ? 'dot' : undefined },
+        { id: 'habits', label: 'Habitos', icon: Flame },
+        { id: 'review', label: 'Revisao Semanal', icon: ClipboardCheck, badge: reviewPending ? 'dot' : undefined },
       ],
     },
     {
       label: 'Sistema',
       items: [
-        { id: 'history', label: 'Histórico', icon: History },
-        { id: 'automation', label: 'Automação', icon: Zap },
+        { id: 'history', label: 'Historico', icon: History },
+        { id: 'automation', label: 'Automacao', icon: Zap },
       ],
     },
   ];
 
-  // Section 8 of DESIGN.md: Active item styling (bg-indigo-50/indigo-950 + 3px left vertical indicator)
   const renderNavButton = (item: { id: ActiveTab; label: string; icon: typeof LayoutDashboard; badge?: number | 'dot' }) => {
     const Icon = item.icon;
     const isActive = activeTab === item.id;
+    const buttonEl = (
+      <NavButtonContent
+        item={item} isActive={isActive} isCollapsed={isCollapsed} Icon={Icon}
+        onClick={() => { }} setActiveTab={setActiveTab} setIsOpen={setIsOpen}
+      />
+    );
+
     return (
       <div key={item.id} className="relative my-1">
-        {/* 3px vertical indicator bar on left border */}
-        <span
-          className={`absolute left-0 top-1/2 -translate-y-1/2 h-6 w-[3px] rounded-r-md bg-indigo-600 dark:bg-indigo-500 transition-all duration-200 ${isActive ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-50'
-            }`}
-        />
-        <button
-          id={`sidebar-tab-${item.id}`}
-          title={isCollapsed ? item.label : undefined}
-          aria-current={isActive ? 'page' : undefined}
-          onClick={() => {
-            setActiveTab(item.id);
-            setIsOpen(false);
-          }}
-          className={`relative w-full flex items-center py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer rounded-lg ${isCollapsed ? 'justify-center px-0' : 'gap-3 px-3'
-            } ${isActive
-              ? 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 font-semibold'
-              : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 hover:text-zinc-900 dark:hover:text-zinc-100'
-            }`}
-        >
-          <span className="relative shrink-0">
-            <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-zinc-400 dark:text-zinc-500'
-              }`} />
-            {isCollapsed && item.badge !== undefined && (
-              <span
-                className={`absolute -top-1 -right-1 rounded-full bg-red-500 ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[14px] h-[14px] px-[3px] text-[9px] leading-[14px] text-white font-bold text-center'
-                  }`}
-              >
-                {item.badge !== 'dot' && (item.badge > 99 ? '99+' : item.badge)}
-              </span>
-            )}
-          </span>
-          {!isCollapsed && <span className="truncate flex-1 text-left">{item.label}</span>}
-          {!isCollapsed && item.badge !== undefined && (
-            <span
-              className={`shrink-0 rounded-full bg-red-500 text-white font-bold text-center ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[18px] h-[18px] px-1.5 text-[10px] leading-[18px]'
-                }`}
-            >
-              {item.badge !== 'dot' && (item.badge > 99 ? '99+' : item.badge)}
-            </span>
-          )}
-        </button>
+        <span className={`absolute left-0 top-1/2 -translate-y-1/2 h-6 w-[3px] rounded-r-md bg-indigo-600 dark:bg-indigo-500 transition-all duration-200 ${isActive ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-50'}`} />
+        {/* Item 1 (Auditoria): Tooltip customizado substitui title nativo no modo colapsado */}
+        {isCollapsed ? (
+          <Tooltip content={item.label} position="right">
+            <NavButtonContent
+              item={item} isActive={isActive} isCollapsed={true} Icon={Icon}
+              onClick={() => { }} setActiveTab={setActiveTab} setIsOpen={setIsOpen}
+            />
+          </Tooltip>
+        ) : (
+          <NavButtonContent
+            item={item} isActive={isActive} isCollapsed={false} Icon={Icon}
+            onClick={() => { }} setActiveTab={setActiveTab} setIsOpen={setIsOpen}
+          />
+        )}
       </div>
     );
   };
 
   return (
     <>
-      {/* Mobile Drawer Overlay Backdrop */}
       {isOpen && (
-        <div
-          id="sidebar-backdrop"
-          className="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 lg:hidden transition-opacity duration-200"
-          onClick={() => setIsOpen(false)}
-        />
+        <div id="sidebar-backdrop" className="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 lg:hidden transition-opacity duration-200" onClick={() => setIsOpen(false)} />
       )}
 
-      {/* Sidebar Container (Level 1: bg-white / dark:bg-zinc-900) */}
       <aside
         ref={asideRef}
         id="app-sidebar"
         role="navigation"
-        aria-label="Navegação principal"
-        {...(isOpen ? { role: 'dialog', 'aria-modal': true, 'aria-label': 'Menu de navegação' } : {})}
-        className={`fixed inset-y-0 left-0 bg-white dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 flex flex-col z-50 transition-all duration-300 ease-in-out lg:translate-x-0 lg:static lg:h-screen font-dmsans ${isOpen ? 'translate-x-0 w-[260px]' : '-translate-x-full lg:translate-x-0'
-          } ${isCollapsed ? 'lg:w-[64px]' : 'lg:w-[260px]'}`}
+        aria-label="Navegacao principal"
+        {...(isOpen ? { role: 'dialog', 'aria-modal': true, 'aria-label': 'Menu de navegacao' } : {})}
+        className={`fixed inset-y-0 left-0 bg-white dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 flex flex-col z-50 transition-all duration-300 ease-in-out lg:translate-x-0 lg:static lg:h-screen font-dmsans ${isOpen ? 'translate-x-0 w-[260px]' : '-translate-x-full lg:translate-x-0'} ${isCollapsed ? 'lg:w-[64px]' : 'lg:w-[260px]'}`}
       >
-        {/* Header / Logo (Section 8 of DESIGN.md: Target icon + Syne 700 logo + Inter subtitle) */}
+        {/* Header */}
         <div className={`h-16 flex items-center border-b border-zinc-200 dark:border-zinc-800 px-4 ${isCollapsed ? 'justify-center' : 'justify-between px-5'}`}>
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold shadow-sm shrink-0">
@@ -225,75 +213,42 @@ export default function Sidebar({
                 <h1 className="font-syne font-bold text-base tracking-tight text-zinc-900 dark:text-white leading-none">
                   Organiza <span className="text-indigo-600 dark:text-indigo-400">Hub</span>
                 </h1>
-                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-sans tracking-tight block mt-0.5">
-                  Personal Productivity
-                </span>
+                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-sans tracking-tight block mt-0.5">Personal Productivity</span>
               </div>
             )}
           </div>
-
           <div className="flex items-center gap-1">
-            {/* Desktop Collapse/Expand Toggle (top-right, always visible on desktop) */}
-            <button
-              onClick={handleToggleCollapse}
-              title={isCollapsed ? "Expandir menu" : "Recolher menu"}
-              className="hidden lg:flex p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-colors cursor-pointer"
-            >
+            <button onClick={handleToggleCollapse} title={isCollapsed ? "Expandir menu" : "Recolher menu"} className="hidden lg:flex p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-colors cursor-pointer">
               {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
             </button>
-
-            <button
-              id="close-sidebar-btn"
-              className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 lg:hidden cursor-pointer"
-              onClick={() => setIsOpen(false)}
-              aria-label="Fechar menu"
-            >
+            <button id="close-sidebar-btn" className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 lg:hidden cursor-pointer" onClick={() => setIsOpen(false)} aria-label="Fechar menu">
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Navigation Items */}
-        <nav className="flex-1 px-3 py-3 space-y-3 overflow-y-auto overflow-x-hidden" aria-label="Módulos">
-
-          {/* Dashboard e Assistente IA isolados no topo */}
+        {/* Navigation */}
+        <nav className="flex-1 px-3 py-3 space-y-3 overflow-y-auto overflow-x-hidden" aria-label="Modulos">
           <div className="space-y-1">
             {renderNavButton(topDashboardItem)}
             {renderNavButton(aiHubItem)}
           </div>
-
           <div className="border-t border-zinc-200 dark:border-zinc-800/80 my-2" />
-
-          {/* 3 Navigation Groups (Operacional, Estratégico, Sistema) */}
           {menuGroups.map((group, gIdx) => (
             <div key={group.label}>
-              {!isCollapsed && (
-                <p className="px-3 mb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-mono">
-                  {group.label}
-                </p>
-              )}
-              <div>
-                {group.items.map(renderNavButton)}
-              </div>
-              {gIdx < menuGroups.length - 1 && (
-                <div className="border-t border-zinc-200 dark:border-zinc-800/80 my-2" />
-              )}
+              {!isCollapsed && <p className="px-3 mb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-mono">{group.label}</p>}
+              <div>{group.items.map(renderNavButton)}</div>
+              {gIdx < menuGroups.length - 1 && <div className="border-t border-zinc-200 dark:border-zinc-800/80 my-2" />}
             </div>
           ))}
         </nav>
 
-        {/* DEV ONLY Shortcut to Public Landing Page */}
+        {/* DEV Only */}
         {import.meta.env.DEV && (
           <div className={`px-3 py-1.5 border-t border-zinc-200/60 dark:border-zinc-800/60 ${isCollapsed ? 'flex justify-center' : ''}`}>
-            <button
-              id="sidebar-link-landing"
-              title={isCollapsed ? 'Ver Landing Page (DEV)' : undefined}
-              onClick={() => {
-                window.history.pushState({}, '', '/landing');
-                setIsOpen(false);
-              }}
-              className={`w-full flex items-center py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/40 transition-all cursor-pointer ${isCollapsed ? 'justify-center px-0' : 'gap-2 px-2.5'
-                }`}
+            <button id="sidebar-link-landing" title={isCollapsed ? 'Ver Landing Page (DEV)' : undefined}
+              onClick={() => { window.history.pushState({}, '', '/landing'); setIsOpen(false); }}
+              className={`w-full flex items-center py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/40 transition-all cursor-pointer ${isCollapsed ? 'justify-center px-0' : 'gap-2 px-2.5'}`}
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0 text-indigo-400" />
               {!isCollapsed && <span className="truncate">Landing Page [DEV]</span>}
@@ -301,38 +256,31 @@ export default function Sidebar({
           </div>
         )}
 
-        {/* Fixed Footer (Section 8 of DESIGN.md): Conta + Configurações */}
+        {/* Footer */}
         <div className="border-t border-zinc-200 dark:border-zinc-800 p-2 space-y-1 bg-zinc-50/50 dark:bg-zinc-950/40">
-
-          {/* Bloco de conta: avatar + nome + logout */}
           <div className={`flex items-center rounded-lg px-1 py-1 ${isCollapsed ? 'flex-col gap-1.5' : 'gap-2'}`}>
-            <div
-              className="w-7 h-7 shrink-0 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-[11px] font-bold text-zinc-700 dark:text-zinc-300 uppercase"
-              title={isCollapsed ? userName : undefined}
-            >
-              {initials}
-            </div>
-            {!isCollapsed && (
-              <span className="flex-1 min-w-0 text-xs font-semibold text-zinc-700 dark:text-zinc-200 truncate">
-                {userName}
-              </span>
+            {isCollapsed ? (
+              <Tooltip content={userName} position="right">
+                <div className="w-7 h-7 shrink-0 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-[11px] font-bold text-zinc-700 dark:text-zinc-300 uppercase">{initials}</div>
+              </Tooltip>
+            ) : (
+              <div className="w-7 h-7 shrink-0 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-[11px] font-bold text-zinc-700 dark:text-zinc-300 uppercase">{initials}</div>
             )}
-            <button
-              id="sidebar-logout-btn"
-              title="Sair da conta"
-              aria-label="Sair da conta"
-              onClick={() => onLogout()}
-              className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors cursor-pointer shrink-0"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-            </button>
+            {!isCollapsed && <span className="flex-1 min-w-0 text-xs font-semibold text-zinc-700 dark:text-zinc-200 truncate">{userName}</span>}
+            {isCollapsed ? (
+              <Tooltip content="Sair da conta" position="right">
+                <button id="sidebar-logout-btn" aria-label="Sair da conta" onClick={() => onLogout()} className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors cursor-pointer shrink-0">
+                  <LogOut className="w-3.5 h-3.5" />
+                </button>
+              </Tooltip>
+            ) : (
+              <button id="sidebar-logout-btn" title="Sair da conta" aria-label="Sair da conta" onClick={() => onLogout()} className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors cursor-pointer shrink-0">
+                <LogOut className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
-
-          {/* Configurações Item */}
-          {renderNavButton({ id: 'settings', label: 'Configurações', icon: Settings })}
-
+          {renderNavButton({ id: 'settings', label: 'Configuracoes', icon: Settings })}
         </div>
-
       </aside>
     </>
   );

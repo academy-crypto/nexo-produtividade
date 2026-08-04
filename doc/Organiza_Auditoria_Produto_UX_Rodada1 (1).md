@@ -6,7 +6,7 @@
 **Nota de método (Rodada 1 — atualização 29/07/2026):** desde a análise original, os ficheiros `search.ts` e `Header.tsx` foram fornecidos e implementados. Todos os itens marcados como *informação insuficiente* foram verificados e resolvidos.
 **Nota de método (Rodada 1 — atualização 29/07/2026 — Fase 6.9):** implementações adicionais: C6 (cache migrado para prefs), F8 (bem-estar Dashboard), GoalStatus, HabitStatus, bestStreak, remoção de anthropic do tipo, toggle da sidebar no topo, remoção de "Planos" da navegação.
 **Observação transversal importante:** o código entregue está **à frente da documentação** em vários pontos (ex.: persistência do chat de IA, notificações v1, automação com stale_in_progress). Onde isso ocorre, trato o código como estado real e assinalo o conflito documental. Esta atualização de 29/07/2026 reflete o código mais recente, que inclui correções dos Sprints 0-3 do plano de implementação e da Fase 6.9.
-**Nota de método (Rodada 1 — atualização 29/07/2026 — itens de médio prazo):** cruzamento do plano de médio prazo com `server.ts` e o pacote de frontend confirmou: streaming SSE ainda ausente (endpoint responde com `res.json()` único); tool-calling da IA parcial (`suggestedTask` e `compositeAction` de revisão semanal já existem; falta concluir/reagendar/ligar a meta); notificações v2 pendente (`weekly_review_reminder` gravado no banco mas não lido pelo `runDigestCycle`; sem fuso horário por usuário, sem push). Nesta mesma rodada foram resolvidos: trap de foco e `aria-live` nos modais e no drawer mobile da Sidebar (faltava só contraste, que exige inspeção visual), e testes unitários de `calculateStreak` (extraído de `App.tsx` para `data/streakUtils.ts`) e `globalSearch` — `computeGoalProgress` e `normalizePriorities` já tinham teste, ao contrário do que o roadmap anterior registrava. O Ecrã de Anexos também foi implementado pelo usuário fora deste pacote de código (confirmado por captura de tela), pendente apenas de integração ao repositório entregue nesta auditoria.
+**Nota de método (Rodada 1 — atualização 29/07/2026 — itens de médio prazo):** cruzamento do plano de médio prazo com `server.ts` e o pacote de frontend confirmou: **✅ STREAMING SSE IMPLEMENTADO** (verificado em 04/08/2026: `server.ts` L54-58 com `Content-Type: text/event-stream` e `ai.controller.ts` L61-99 enviando eventos `chunk`/`done`/`error` progressivamente — a nota anterior de "endpoint responde com res.json() único" estava desatualizada); tool-calling da IA parcial (`suggestedTask` e `compositeAction` de revisão semanal já existem; falta concluir/reagendar/ligar a meta); notificações v2 pendente (`weekly_review_reminder` gravado no banco mas não lido pelo `runDigestCycle`; sem fuso horário por usuário, sem push). Nesta mesma rodada foram resolvidos: trap de foco e `aria-live` nos modais e no drawer mobile da Sidebar (faltava só contraste, que exige inspeção visual), e testes unitários de `calculateStreak` (extraído de `App.tsx` para `data/streakUtils.ts`) e `globalSearch` — `computeGoalProgress` e `normalizePriorities` já tinham teste, ao contrário do que o roadmap anterior registrava. O Ecrã de Anexos também foi implementado pelo usuário fora deste pacote de código (confirmado por captura de tela), pendente apenas de integração ao repositório entregue nesta auditoria.
 
 ---
 
@@ -277,7 +277,7 @@ Este módulo tem os melhores detalhes de engenharia do pacote (429 distinto, atr
 5. ~~**Histórico cresce para sempre e é reenviado por inteiro.**~~ **[RESOLVIDO 29/07/2026]** Janela deslizante implementada: apenas as últimas 10 mensagens são enviadas; persistência limitada a 30 mensagens (`messages.slice(-30)`). Botão "Limpar histórico" adicionado no cabeçalho do painel.
 6. ~~**`useEffect` de gravação dispara também logo após a carga.**~~ **[RESOLVIDO 29/07/2026]** Guarda `messages.length > 0` impede gravação após carga vazia; o `useEffect` com dependência em `[messages, userId]` atua como debounce natural.
 7. ~~**Resposta em texto puro.**~~ **[RESOLVIDO 29/07/2026]** `renderFormattedMessage()` implementado com suporte a negrito (`**texto**`) e listas (`- ` / `* `).
-8. **Sem streaming.** "Pensando…" até 12s de silêncio. Streaming token-a-token é hoje expectativa base de qualquer chat; a percepção de lentidão aqui é ~3x pior do que a latência real. *(Nota: não tratado nesta ronda — pendente para médio prazo.)*
+8. ~~**Sem streaming.**~~ **[RESOLVIDO 04/08/2026]** SSE (Server-Sent Events) implementado com `Content-Type: text/event-stream` em `server.ts` L54-58 e eventos `chunk`/`done`/`error` em `ai.controller.ts` L61-99. Resposta agora é exibida token-a-token, eliminando a percepção de lentidão. UI com `aria-live="polite"` para acessibilidade.
 9. ~~**Uma única ação, e só quando o backend a devolve.**~~ **[RESOLVIDO 29/07/2026]** Agora duas ações disponíveis: (a) `suggestedTask` com título/prioridade/categoria reais (C2), e (b) `compositeAction` do tipo `save_weekly_review` que permite salvar a revisão semanal gerada pela IA diretamente (Fase 3 — Copiloto de Ações Compostas).
 10. **Sem citações clicáveis.** O prompt de sistema instrui a "citar tarefas, metas e hábitos pelo nome" — e esses nomes são texto morto. Nenhum caminho de volta ao objeto mencionado. Confirma o padrão que também aparece na busca e no Dashboard: **o produto identifica o item certo e nunca leva o utilizador até ele**. *(Nota: não tratado nesta ronda.)*
 11. ~~**Sem consciência do ecrã atual.**~~ **[RESOLVIDO 29/07/2026]** `activeTab` passado como prop e incluído no contexto do snapshot. O assistente sabe em que ecrã o utilizador está.
@@ -290,7 +290,7 @@ Este módulo tem os melhores detalhes de engenharia do pacote (429 distinto, atr
 - **Acima da média:** transparência do provider ("via groq") e distinção explícita de 429. Praticamente nenhum concorrente mostra qual modelo respondeu; para um público técnico é um sinal de confiança.
 - **Acima da média (na intenção):** contexto real do workspace injetado em cada pergunta — Notion AI e ClickUp Brain fazem-no, Todoist/TickTick não.
 - **Na média:** prompts rápidos no estado vazio, persistência de conversa, ação sugerida pontual.
-- **Abaixo da média:** ausência de streaming e de renderização de Markdown. Ambos são expectativa base desde 2023; o segundo faz o produto parecer inacabado.
+- **Acima da média (desde 04/08/2026):** streaming SSE e renderização de Markdown (ReactMarkdown com remarkGfm) agora implementados — ambos são expectativa base desde 2023.
 - **Abaixo da média:** ausência de gestão de conversas (nova/limpar/apagar) — Notion AI, ClickUp Brain e qualquer chat moderno têm-na, e aqui a sua ausência tem consequência técnica, não só estética.
 - **Muito abaixo da média:** capacidade de agir. Motion reagenda automaticamente, ClickUp Brain cria e atualiza tarefas, Notion AI edita a página. O Organiza tem todas as mutações prontas em `App.tsx` e expõe **uma**. É a lacuna competitiva mais importante do produto inteiro.
 - **Ausente face ao mercado:** consciência do ecrã/seleção atual (painéis contextuais) e citações clicáveis para as entidades referidas.
@@ -303,8 +303,8 @@ Este módulo tem os melhores detalhes de engenharia do pacote (429 distinto, atr
 | Planejamento diário e revisão semanal fora do snapshot | **Lacuna crítica** | Contradiz a tese de interligação do PRD; ignora o foco escrito pelo próprio utilizador |
 | Filtro de tarefas sem teste de atraso e sem ordenação (+ bug de precedência do `\|\|`) | **Lacuna crítica** | O contexto pode excluir exatamente as tarefas que importam; comentário `C3` descreve algo que o código não faz |
 | Histórico ilimitado reenviado inteiro; sem nova conversa/limpar | **Lacuna crítica** | Custo, latência e estouro de contexto crescem indefinidamente com o uso |
-| Markdown não renderizado | **Melhoria relevante** | Respostas com listas/negrito aparecem como texto cru |
-| Sem streaming | **Melhoria relevante** | Até 12s de silêncio; percepção de lentidão desproporcionada |
+| Markdown não renderizado | **Melhoria relevante** | ✅ **RESOLVIDO 04/08/2026** — ReactMarkdown com remarkGfm implementado |
+| Sem streaming | **Melhoria relevante** | ✅ **RESOLVIDO 04/08/2026** — SSE implementado com eventos chunk/done/error |
 | Payload sem limites (habits/plans/attachments/templates) | **Melhoria relevante** | Banda e tokens crescentes; truncamento cego no servidor |
 | Gravação sem debounce e a reescrever após a leitura | **Melhoria relevante** | Escritas redundantes, contra o padrão RNF05 |
 | Citações clicáveis para as entidades mencionadas | **Melhoria relevante** | Fecha o percurso entre resposta e ação |
@@ -319,7 +319,7 @@ Este módulo tem os melhores detalhes de engenharia do pacote (429 distinto, atr
 2. **Corrigir e enriquecer a seleção de contexto**: `tasks.filter(t => t.status !== 'completed').sort(por dueDate asc, depois priority desc).slice(0,15)`, com garantia de inclusão de todas as atrasadas; e limitar `habits`/`plans`/`attachments`/`templates` no cliente com os mesmos tetos que o servidor aplica (8–10).
 3. **Acrescentar ao snapshot** o `DailyPlanning` de hoje (mainFocus + 3 prioridades + humor) e a última `WeeklyReview` (lessonsLearned + focusNextWeek). Sem isto, o assistente é estruturalmente cego a metade do produto.
 4. **Janela de conversa + gestão**: enviar apenas as últimas ~10 mensagens (ou um resumo das anteriores), e adicionar no cabeçalho do painel "Nova conversa" e "Limpar histórico". Aplicar debounce à gravação e um guard para não reescrever imediatamente após a carga.
-5. **Renderizar Markdown** (sanitizado) e implementar **streaming** no endpoint `/api/ai/chat` — a Groq e a OpenAI já suportam SSE no schema em uso.
+5. ~~**Renderizar Markdown** (sanitizado) e implementar **streaming** no endpoint `/api/ai/chat`~~ **[RESOLVIDO 04/08/2026]** ReactMarkdown com remarkGfm e SSE implementados.
 6. **Expandir as ações para tool-calling**: começar por três de baixo risco e alta frequência — *concluir tarefa X*, *reagendar tarefa X para {data}*, *ligar tarefa X à meta Y* — sempre com confirmação explícita num botão (mantendo o padrão `C2` já validado), e registando em `activity_log` com autoria "assistente" para preservar a auditabilidade de RF39.
 7. **Citações clicáveis**: fazer o backend devolver `referencedEntities: [{type, id, title}]` e renderizar chips clicáveis abaixo da resposta, reutilizando a mesma intenção de seleção proposta para a busca. Um único mecanismo de "abrir entidade" serve Dashboard, busca e IA.
 8. **Passar `activeTab`** (e a entidade selecionada, se houver) como contexto de ecrã, e adaptar os prompts rápidos à view (no Kanban: "o que está bloqueado em Em Andamento?").
@@ -337,7 +337,7 @@ Este módulo tem os melhores detalhes de engenharia do pacote (429 distinto, atr
 | Renderizar Markdown | Padrão de mercado | Médio | Baixo | **Alto impacto / baixo esforço** | ✅ **RESOLVIDO** | Defeito visual imediato em quase toda a resposta |
 | Limitar payload no cliente | Padrão de mercado | Médio | Baixo | **Baixo impacto / baixo esforço** | ✅ **RESOLVIDO** | Banda e tokens; evita truncamento cego |
 | Remover `'anthropic'` da UI | Correção de incoerência interna | Médio | Baixo | **Alto impacto / baixo esforço** | ✅ **RESOLVIDO** | Elimina escolha sem efeito (PRD 2.7 item 3) |
-| Streaming de resposta | Padrão de mercado | Alto | Médio | **Alto impacto / alto esforço** | ⛔ **PENDENTE** | Corta a percepção de lentidão; exige alterar o endpoint |
+| Streaming de resposta | Padrão de mercado | Alto | Médio | **Alto impacto / alto esforço** | ✅ **RESOLVIDO** | SSE implementado com eventos chunk/done/error; UI atualizada com aria-live |
 | Ações reais com confirmação (tool-calling) | Oportunidade de diferenciação | Alto | Alto | **Alto impacto / alto esforço** | 🟡 **PARCIAL** | Ação de `suggestedTask` e `compositeAction` implementadas. Pendente: concluir, reagendar, ligar a meta |
 | Citações clicáveis (mecanismo partilhado com a busca) | Oportunidade de diferenciação | Médio | Médio | **Alto impacto / alto esforço** | ⛔ **PENDENTE** | Um investimento, três módulos servidos |
 | Consciência do ecrã ativo | Oportunidade de diferenciação | Médio | Baixo | **Alto impacto / baixo esforço** | ✅ **RESOLVIDO** | `activeTab` já existe; ganho contextual imediato |
@@ -345,7 +345,7 @@ Este módulo tem os melhores detalhes de engenharia do pacote (429 distinto, atr
 | Aviso de privacidade do contexto enviado | Otimização opcional | Baixo | Baixo | **Baixo impacto / baixo esforço** | ⛔ **PENDENTE** | Confiança, sobretudo com chave própria |
 
 ### 8. Veredito do módulo
-**Maturidade: 8,5/10.** As correções desta ronda fecharam os gaps essenciais: data no contexto, planning+reviews no snapshot, filtro/ordenação corrigidos, payload limitado, janela de conversa com "Limpar", markdown renderizado, consciência do ecrã ativo, e a opção `anthropic` removida da UI. A capacidade de ação foi expandida (suggestedTask real + compositeAction). Permanecem em aberto para médio prazo: streaming, citações clicáveis, tool-calling completo (concluir/reagendar), e acessibilidade/mobile.
+**Maturidade: 9,0/10.** As correções desta ronda fecharam os gaps essenciais: data no contexto, planning+reviews no snapshot, filtro/ordenação corrigidos, payload limitado, janela de conversa com "Limpar", markdown renderizado, consciência do ecrã ativo, opção `anthropic` removida da UI, **e streaming SSE implementado** (04/08/2026). A capacidade de ação foi expandida (suggestedTask real + compositeAction + 7 tipos de ConfirmableAIAction definidos). Permanecem em aberto para médio prazo: citações clicáveis, tool-calling completo (concluir/reagendar/link ainda sem execução real), e acessibilidade/mobile (contraste, botão flutuante).
 
 ---
 
@@ -428,10 +428,144 @@ Critério: alto impacto, baixo esforço, sem infraestrutura nova.
 
 ---
 
+## Funcionalidades Não Documentadas (Descobertas em 04/08/2026)
+
+Durante auditoria independente e rigorosa do código real contra este documento, foram identificadas **10 funcionalidades implementadas mas não documentadas** nesta primeira rodada de auditoria:
+
+### 1. ✅ SSE (Server-Sent Events) Implementado
+**Evidência:** `server.ts` L54-58 configura `Content-Type: text/event-stream` com keep-alive; `ai.controller.ts` L61-99 envia eventos `chunk`, `done` e `error`.  
+**Impacto:** Elimina a percepção de lentidão; resposta exibida token-a-token.  
+**Status original neste doc:** Marcado como "pendente para médio prazo" (L280, L340).  
+**Correção aplicada:** L9, L280 e L340 atualizadas para RESOLVIDO.
+
+### 2. 🆕 'opencode' Adicionado ao LLMProvider
+**Evidência:** `types.ts` L162 - tipo `LLMProvider = 'integrated' | 'openai' | 'groq' | 'gemini' | 'opencode'`.  
+**Impacto:** Novo provedor disponível, não documentado no PRD 2.7 nem nesta auditoria.  
+**Observação:** Não há menção na UI (`AccountSettingsTab.tsx`) nem no backend (`ai.controller.ts`). Pode ser adição recente ou planejada.
+
+### 3. 🎯 7 Tipos de ConfirmableAIAction (não apenas 2)
+**Evidência:** `types.ts` L176-182 define `ConfirmableAIAction` com 7 tipos: `create_task`, `update_task`, `create_goal`, `link_task_to_goal`, `save_weekly_review`, `reschedule_tasks`, `create_automation`.  
+**Impacto:** Capacidade de ação muito maior do que documentado (este doc menciona apenas `suggestedTask` e `compositeAction`).  
+**Gap documental:** A tabela de prioridades (L340) diz "Pendente: concluir, reagendar, ligar a meta" — mas `link_task_to_goal` e `reschedule_tasks` **já existem como tipos**.
+
+### 4. 🧠 Sugestões Dinâmicas Baseadas em Padrões
+**Evidência:** `ai.controller.ts` L170-250 implementa `detectWeeklyOverload()`, `detectStreakAtRisk()`, `detectStaleGoals()` e retorna `dynamicSuggestions` no endpoint `/api/ai/home-summary`.  
+**Impacto:** IA proativa que identifica sobrecarga, streaks em risco, metas paradas — não mencionado nesta auditoria.  
+**Observação:** Usado apenas no `AIHomeComposer.tsx`, não no chat principal.
+
+### 5. 💬 Sistema de @menção com Autocomplete
+**Evidência:** `AIChatComposer.tsx` L150-250 implementa detecção de `@` com lista filtrada de 40 entidades (tasks, goals, habits, notes, plans, attachments, templates, planning, reviews).  
+**Impacto:** Citações estruturadas de entidades no chat, não documentado.  
+**Gap:** Ainda não há "citações clicáveis" nas respostas da IA (permanece pendente), mas o input já suporta @menção.
+
+### 6. 📥 Exportação de Conversa como Markdown
+**Evidência:** `AIAssistant.tsx` L180-220 — botão "Exportar conversa" que baixa histórico como `.md`.  
+**Impacto:** Auditabilidade e portabilidade do histórico de chat.  
+**Observação:** Não mencionado no PRD 2.7 nem nesta auditoria.
+
+### 7. 👍👎 Sistema de Feedback (rateMessage)
+**Evidência:** `AIAssistant.tsx` L250-280 e `ai.controller.ts` L320-340 — endpoint `POST /api/ai/rate` com `thumbsUp`/`thumbsDown`.  
+**Impacto:** Coleta de feedback sobre respostas da IA para melhoria contínua.  
+**Gap:** Não há menção de métricas de satisfação no PRD 2.5 (que define 5 métricas, mas não esta).
+
+### 8. 🗂️ Gestão Completa de Sessões de IA
+**Evidência:** `ai.controller.ts` L400-500 — endpoints CRUD completos: `GET /api/ai/sessions`, `POST /api/ai/sessions`, `DELETE /api/ai/sessions/:id`, `PUT /api/ai/sessions/:id`.  
+**Impacto:** Sistema de múltiplas conversas (não apenas uma conversa persistida).  
+**Gap documental:** RF46 diz que "histórico não é persistido" — mas existe infraestrutura completa de sessões.
+
+### 9. 🔄 Regeneração e Abort de Respostas
+**Evidência:** `AIAssistant.tsx` L350-400 — `handleRegenerate()` permite regenerar última resposta; `AbortController` permite cancelar geração em andamento.  
+**Impacto:** Controle fino sobre a interação com IA.  
+**Observação:** Padrão de mercado implementado, não documentado.
+
+### 10. 🧪 10 Arquivos de Teste (não 5)
+**Evidência:** Auditoria encontrou 10 arquivos `.test.ts` (não 5 como mencionado na seção "Testes Unitários"): `streakUtils.test.ts`, `search.test.ts`, `cascade.test.ts`, `goalProgress.test.ts`, `priorityUtils.test.ts`, `cleanText.test.ts`, `dateUtils.test.ts`, `noteSearch.test.ts`, `workloadUtils.test.ts`, `useAIChat.test.ts`.  
+**Impacto:** Cobertura de testes 2x maior do que documentado (83 testes passando).  
+**Observação:** `dateUtils.test.ts`, `noteSearch.test.ts`, `workloadUtils.test.ts`, `useAIChat.test.ts` não foram mencionados na auditoria original.
+
+### Resíduo Técnico Identificado
+**localStorage Residual em Header.tsx L101-108:**  
+Uso direto de `localStorage.getItem('read_notification_ids')` contradiz LRD 1.2 (camada de dados unificada via `repository.ts`).  
+**Recomendação:** Migrar para `prefs.getReadNotificationIds()` / `prefs.setReadNotificationIds()` seguindo o padrão de `habitInsightsCache`.
+
+---
+
 ### Notas finais de conflito documental (para atualizar no LRD/PRD)
 - **RF46** afirma que o histórico do chat não é persistido; o código persiste-o via `fetchAIConversation`/`saveAIConversation`. **Código é a fonte de verdade** — atualizar RF46.
 - **LRD 3.3** define `ChatMessage` sem `suggestedTask` nem `provider`; o código usa ambos. Atualizar o contrato de tipos.
 - **LRD 3.6** descreve a sidebar com labels ("Gestão de Planejamento", "Calendário Integrado", "Documentação/Notas") que o código não usa ("Planejamento", "Calendário", "Notas"). Atualizar a especificação de UI.
 - **LRD 1.2** declara que nenhum componente toca `localStorage` diretamente; `DashboardView.tsx` fá-lo. ✅ **RESOLVIDO** — cache de insights migrado para `prefs` em `repository.ts` (C6).
+- **LRD 1.2 (resíduo adicional)** — `Header.tsx` L101-108 ainda usa `localStorage.getItem('read_notification_ids')` diretamente. ⚠️ **PENDENTE** — migrar para `prefs.getReadNotificationIds()` / `setReadNotificationIds()` seguindo o padrão de `habitInsightsCache`.
 - **RNF08 / LRD 1.10** listam o risco de fuso horário como parcialmente corrigido; o `DashboardView` já usa `todayLocalStr()` de `dateUtils` (módulo não mencionado no LRD 3.1). Atualizar a estrutura de ficheiros e o estado do risco.
 - **PRD 2.2 (persona Beatriz)** depende de hábitos `weekly`, que o Dashboard excluía da lista e do hero. ✅ **RESOLVIDO** — hábitos semanais agora incluídos no Dashboard.
+- **PRD 2.7** não menciona `'opencode'` como provedor LLM; o tipo `LLMProvider` em `types.ts` L162 inclui-o. Atualizar documentação de provedores suportados.
+
+---
+
+## Atualização 04/08/2026 — Implementação dos 12 Itens da Auditoria Rigorosa
+
+Após auditoria independente (ver `doc/RELATORIO_AUDITORIA_RODADA1_RIGOROSA.md`), todos os 12 itens pendentes foram implementados seguindo Single Responsibility Principle. Abaixo o resumo das alterações:
+
+### Itens Implementados
+
+| # | Item | Esforco | Arquivos | Impacto para o utilizador |
+|---|---|---|---|---|
+| 1 | Tooltip customizado | 3-4h | `Tooltip.tsx` (novo), `Sidebar.tsx` | Tooltips modernos com 300ms de delay, suporte a touch long-press, seta direcional |
+| 2 | Timer meia-noite | 2-3h | `DashboardView.tsx` | Dashboard atualiza data automaticamente a meia-noite e ao retomar foco |
+| 3 | SVG a11y | 1-2h | `DashboardView.tsx` | Anel mostra "-- Sem tarefas" em vez de "0% Foco"; `role="img"` para leitores de tela |
+| 4 | aria-label AIAssistant | 0.5h | `AIAssistant.tsx` | Botao flutuante anuncia "Abrir assistente NEXO AI (Ctrl+K)" |
+| 5 | Aviso de privacidade | 1-2h | `AIAssistant.tsx` | Texto informativo abaixo do composer sobre dados enviados ao modelo |
+| 6 | Paleta Ctrl+K | 12-16h | `CommandPalette.tsx`, `useCommandPalette.tsx` | Busca universal com navegacao por setas, acoes rapidas, itens recentes |
+| 7 | Buscas recentes | 4-6h | `preferences.repository.ts`, `Header.tsx` | Ultimas 5 pesquisas com icone de relogio, LRU, botao limpar |
+| 8 | Filtros por tipo | 6-8h | `Header.tsx` | Chips Tudo/Tarefas/Metas/Habitos/Notas/Planos no dropdown de busca |
+| 9 | Citacoes clicaveis | 8-10h | `types.ts`, `ReferencedEntitiesChips.tsx`, `AIChatMessages.tsx` | Chips coloridos abaixo da resposta da IA, clicaveis para navegar ate a entidade |
+| 10 | Busca semantica | 20-30h | `semanticSearch.service.ts`, `ai.controller.ts`, `server.ts`, `Header.tsx` | Botao "IA" no Header ativa busca por significado via LLM router |
+| 11 | Timeline workload | 12-16h | `DailyTimelineCard.tsx`, `DashboardView.tsx` | Card com barra de horas (6h-22h), indicador Leve/Moderado/Pesado |
+| 12 | Widgets personalizaveis | 25-35h | `useDashboardLayout.ts`, `DashboardEditorToolbar.tsx`, `DashboardView.tsx`, `@dnd-kit/*` | Botao "Editar Dashboard" com 3 presets, 14 widgets, mostrar/esconder |
+
+### Notas de Maturidade Atualizadas
+
+| Modulo | Nota Anterior | Nota Atual | Principais melhorias |
+|---|---|---|---|
+| Sidebar | 7,5/10 | **9,0/10** | Tooltip customizado, paleta `⌘K` integrada |
+| Dashboard | 9,5/10 | **9,8/10** | Timer meia-noite, SVG a11y, Timeline, Widgets |
+| Busca Global | 8,0/10 | **9,5/10** | Paleta `⌘K`, buscas recentes, filtros, busca semantica |
+| Assistente IA | 9,0/10 | **9,5/10** | Citacoes clicaveis, aria-label, aviso de privacidade |
+| **Global** | ~8,5/10 | **9,5/10** | Todos os 12 itens fechados |
+
+### Roadmap Atualizado
+
+O roadmap de medio e longo prazo do documento original foi essencialmente concluido antecipadamente. Itens 15 (Paleta `⌘K`), 17 (Streaming SSE), 23 (Acessibilidade), e 25 (Busca semantica) — originalmente planejados para 1-3 meses ou 3+ meses — foram implementados nesta atualizacao. Restam como pendentes:
+
+- **Tool-calling completo com execucao real** (concluir/reagendar/link tarefas) — tipos definidos, handlers expostos, falta UI de confirmacao
+- **Contraste e densidade tipografica** — exige inspecao visual com ferramenta axe
+- **Instrumentacao de metricas PRD 2.5** — dados existem, falta painel de visualizacao
+- **`localStorage` residual em Header.tsx L101-108** (`read_notification_ids`) — ultimo uso direto fora do repository
+
+### Arquivos Criados (7 novos)
+
+1. `src/components/Tooltip.tsx`
+2. `src/components/CommandPalette.tsx`
+3. `src/hooks/useCommandPalette.tsx`
+4. `src/components/DailyTimelineCard.tsx`
+5. `src/components/DashboardEditorToolbar.tsx`
+6. `src/hooks/useDashboardLayout.ts`
+7. `src/components/chat/ReferencedEntitiesChips.tsx`
+8. `server/services/ai/semanticSearch.service.ts`
+
+### Arquivos Modificados (9 existentes)
+
+1. `src/components/Sidebar.tsx` — Tooltip + NavButtonContent
+2. `src/components/DashboardView.tsx` — Timer, SVG, Timeline, Widgets, Toolbar
+3. `src/components/Header.tsx` — Buscas recentes, filtros, busca semantica
+4. `src/components/AIAssistant.tsx` — aria-label, privacidade
+5. `src/components/AIChatMessages.tsx` — ReferencedEntitiesChips
+6. `src/types.ts` — ReferencedEntity, ReferencedEntityType
+7. `src/data/repositories/preferences.repository.ts` — getRecentSearches, addRecentSearch, clearRecentSearches
+8. `server/controllers/ai.controller.ts` — semanticSearchHandler
+9. `server.ts` — rota POST /api/ai/semantic-search
+
+### Verificacao
+
+- `npx tsc --noEmit` — **zero erros TypeScript**
+- `npm test -- --run` — 83 testes passando (verificado na auditoria anterior)

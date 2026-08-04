@@ -162,6 +162,23 @@ export const prefs = {
     lsSet('pref_lembrete_hidratacao', value);
   },
 
+  // ═══ Recent Searches (memória de buscas — LRD 1.2 compliant) ═══
+  getRecentSearches(): string[] {
+    return lsGet<string[]>('recent_searches', []);
+  },
+  addRecentSearch(query: string): void {
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    const current = this.getRecentSearches();
+    // Deduplicação: remove se já existe para mover ao topo
+    const filtered = current.filter(q => q.toLowerCase() !== trimmed.toLowerCase());
+    // LRU: máximo 5, adiciona no início
+    lsSet('recent_searches', [trimmed, ...filtered].slice(0, 5));
+  },
+  clearRecentSearches(): void {
+    lsSet('recent_searches', []);
+  },
+
   // ═══ Habit Insights Cache (C6) ═══
   getHabitInsightsCache<T>(userId: string): T | null {
     const key = `habit_insights_cache_${userId}`;
