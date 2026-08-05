@@ -120,7 +120,7 @@ export default function AIChatMessages({
             )}
 
             {msg.role === 'assistant' && msg.provider && (
-              <p className="mt-1.5 text-[10px] font-mono uppercase tracking-wide text-zinc-400 dark:text-zinc-600">
+              <p className="mt-1.5 text-xs font-mono uppercase tracking-wide text-zinc-400 dark:text-zinc-600">
                 via {msg.provider}
               </p>
             )}
@@ -141,7 +141,7 @@ export default function AIChatMessages({
                 {msg.sources.map((s, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/30 text-[9px] font-mono text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/30 text-[11px] font-mono text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40"
                   >
                     <StickyNote className="w-3 h-3 shrink-0" />
                     <span className="max-w-[180px] truncate">{s.title}</span>
@@ -181,7 +181,7 @@ export default function AIChatMessages({
             )}
 
             {/* Timestamp */}
-            <p className="mt-1 text-[9px] text-zinc-400 dark:text-zinc-600 opacity-0 group-hover:opacity-100 transition-opacity">
+            <p className="mt-1 text-[11px] text-zinc-400 dark:text-zinc-600 opacity-0 group-hover:opacity-100 transition-opacity">
               {formatTimestamp(msg.timestamp)}
             </p>
 
@@ -197,15 +197,15 @@ export default function AIChatMessages({
             {/* Revisão semanal */}
             {msg.role === 'assistant' && msg.compositeAction?.type === 'save_weekly_review' && onSaveReview && (
               <ChatActionCardWrapper>
-                <p className="text-[10px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide font-mono">
+                <p className="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide font-mono">
                   📊 Revisão Semanal Gerada
                 </p>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   <span className="font-semibold text-zinc-700 dark:text-zinc-300">Bem-estar:</span>{' '}
                   {'★'.repeat(msg.compositeAction.wellbeingScore)}{'☆'.repeat(5 - msg.compositeAction.wellbeingScore)}
                 </p>
                 {msg.compositeAction.focusNextWeek.length > 0 && (
-                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
                     <span className="font-semibold text-zinc-700 dark:text-zinc-300">Focos:</span>{' '}
                     {msg.compositeAction.focusNextWeek.map((f) => f.text).join(' · ')}
                   </p>

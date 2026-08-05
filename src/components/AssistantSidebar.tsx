@@ -29,6 +29,10 @@ interface AssistantSidebarProps {
   onDeleteSession: (sessionId: string, e: React.MouseEvent) => void;
   usageCount?: number;
   creditsLeft?: number;
+  /** Mobile: controla se o drawer está aberto */
+  isOpen?: boolean;
+  /** Mobile: callback para fechar o drawer */
+  onClose?: () => void;
 }
 
 export default function AssistantSidebar({
@@ -41,63 +45,105 @@ export default function AssistantSidebar({
   onDeleteSession,
   usageCount = 24,
   creditsLeft = 1500,
+  isOpen = false,
+  onClose,
 }: AssistantSidebarProps) {
   const isHome = activeSection === 'home' && !currentSessionId;
 
+  const handleNavClick = (section: string) => {
+    setActiveSection(section);
+    onClose?.();
+  };
+
   return (
-    <aside className="w-[260px] bg-[#16161a] border-r border-[#2a2a2a] h-full flex flex-col pt-5 pb-6 px-4 select-none flex-shrink-0">
+    <>
+      {/* Backdrop mobile — fecha ao clicar fora */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={[
+          'bg-[#16161a] border-r border-[#2a2a2a] h-full flex flex-col pt-5 pb-6 px-4 select-none flex-shrink-0',
+          // Desktop: largura fixa, sempre visível
+          'md:w-[260px] md:relative md:translate-x-0 md:z-auto md:shadow-none',
+          // Mobile: drawer slide-in overlay
+          'w-[260px] fixed top-0 left-0 bottom-0 z-50 shadow-2xl transition-transform duration-300',
+          isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
+        ].join(' ')}
+      >
       {/* Header — Fiel ao ClickUp reference: 'IA' baixado e com respiro + botão branco 'Criar' com lápis */}
       <div className="flex items-center justify-between mb-6 pl-1.5 pr-1 mt-2">
         <div className="text-xl font-bold text-[#e2e2e8] tracking-tight">IA</div>
-        <button
-          onClick={onNewChat}
-          className="bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
-          title="Nova Conversa"
-        >
-          <SquarePen className="w-3.5 h-3.5 text-zinc-900" />
-          Criar
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => { onNewChat(); onClose?.(); }}
+            className="bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-semibold px-3 py-2.5 rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer min-h-[44px]"
+            title="Nova Conversa"
+            aria-label="Nova conversa de IA"
+          >
+            <SquarePen className="w-3.5 h-3.5 text-zinc-900" />
+            Criar
+          </button>
+          {/* Fechar drawer — só visível em mobile */}
+          {onClose && (
+            <button
+              onClick={onClose}
+              className="md:hidden text-[#c2c6d7]/60 hover:text-[#e2e2e8] p-2 rounded-lg hover:bg-[#282a2e] transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+              aria-label="Fechar menu IA"
+            >
+              <span className="text-lg leading-none">✕</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Nav Content */}
       <nav className="flex-1 overflow-y-auto space-y-1 custom-scrollbar pr-1">
         {/* Main Group */}
         <button
-          onClick={() => setActiveSection('home')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
+          onClick={() => handleNavClick('home')}
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2.5 text-sm transition-colors cursor-pointer min-h-[44px] ${
             isHome
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
           }`}
+          aria-current={isHome ? 'page' : undefined}
         >
           <Sparkles className={`w-4 h-4 ${isHome ? 'text-[#afc6ff]' : 'text-purple-400'}`} />
           <span>Pergunte ou crie</span>
         </button>
 
         <button
-          onClick={() => setActiveSection('skills')}
-          className={`w-full rounded-md font-medium flex items-center justify-between px-3 py-2 text-sm transition-colors cursor-pointer ${
+          onClick={() => handleNavClick('skills')}
+          className={`w-full rounded-md font-medium flex items-center justify-between px-3 py-2.5 text-sm transition-colors cursor-pointer min-h-[44px] ${
             activeSection === 'skills'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
           }`}
+          aria-current={activeSection === 'skills' ? 'page' : undefined}
         >
           <div className="flex items-center gap-3 truncate">
             <Gem className="w-4 h-4 text-cyan-400 flex-shrink-0" />
             <span className="truncate">Skills</span>
           </div>
-          <span className="text-[10px] bg-[#5417be] text-[#c0a7ff] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider flex-shrink-0">
+          <span className="text-xs bg-[#5417be] text-[#c0a7ff] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider flex-shrink-0">
             Beta
           </span>
         </button>
 
         <button
-          onClick={() => setActiveSection('connections')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
+          onClick={() => handleNavClick('connections')}
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2.5 text-sm transition-colors cursor-pointer min-h-[44px] ${
             activeSection === 'connections'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
           }`}
+          aria-current={activeSection === 'connections' ? 'page' : undefined}
         >
           <Network className="w-4 h-4 text-amber-400" />
           <span>Conexões</span>
@@ -109,48 +155,52 @@ export default function AssistantSidebar({
         </div>
 
         <button
-          onClick={() => setActiveSection('create_agent')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
+          onClick={() => handleNavClick('create_agent')}
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2.5 text-sm transition-colors cursor-pointer min-h-[44px] ${
             activeSection === 'create_agent'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
           }`}
+          aria-current={activeSection === 'create_agent' ? 'page' : undefined}
         >
           <PlusCircle className="w-4 h-4 text-rose-400" />
           <span>Criar agente</span>
         </button>
 
         <button
-          onClick={() => setActiveSection('all_agents')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
+          onClick={() => handleNavClick('all_agents')}
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2.5 text-sm transition-colors cursor-pointer min-h-[44px] ${
             activeSection === 'all_agents'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
           }`}
+          aria-current={activeSection === 'all_agents' ? 'page' : undefined}
         >
           <Users className="w-4 h-4 text-indigo-400" />
           <span>Todos os agentes</span>
         </button>
 
         <button
-          onClick={() => setActiveSection('my_agents')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
+          onClick={() => handleNavClick('my_agents')}
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2.5 text-sm transition-colors cursor-pointer min-h-[44px] ${
             activeSection === 'my_agents'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
           }`}
+          aria-current={activeSection === 'my_agents' ? 'page' : undefined}
         >
           <User className="w-4 h-4 text-emerald-400" />
           <span>Meus agentes</span>
         </button>
 
         <button
-          onClick={() => setActiveSection('activity')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
+          onClick={() => handleNavClick('activity')}
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2.5 text-sm transition-colors cursor-pointer min-h-[44px] ${
             activeSection === 'activity'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
           }`}
+          aria-current={activeSection === 'activity' ? 'page' : undefined}
         >
           <History className="w-4 h-4 text-zinc-400" />
           <span>Atividade</span>
@@ -177,8 +227,8 @@ export default function AssistantSidebar({
               return (
                 <div
                   key={s.id}
-                  onClick={() => onSelectSession(s.id)}
-                  className={`group relative w-full rounded-md flex items-center gap-3 px-3 py-2 text-sm cursor-pointer transition-colors ${
+                  onClick={() => { onSelectSession(s.id); onClose?.(); }}
+                  className={`group relative w-full rounded-md flex items-center gap-3 px-3 py-2.5 text-sm cursor-pointer transition-colors min-h-[44px] ${
                     isSelected
                       ? 'bg-[#2a2a35] text-[#e2e2e8] font-medium'
                       : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
@@ -186,10 +236,12 @@ export default function AssistantSidebar({
                 >
                   <MessageSquare className={`w-4 h-4 flex-shrink-0 opacity-70 ${isSelected ? 'text-[#afc6ff]' : ''}`} />
                   <span className="truncate flex-1 text-sm">{s.title || 'Conversa sem título'}</span>
+                  {/* AI-009: sempre visível em touch, hover-only em desktop */}
                   <button
                     onClick={(e) => onDeleteSession(s.id, e)}
-                    className="opacity-0 group-hover:opacity-100 text-zinc-500 hover:text-red-400 p-0.5 rounded transition-opacity flex-shrink-0"
-                    title="Excluir"
+                    className="opacity-50 md:opacity-0 group-hover:opacity-100 text-zinc-500 hover:text-red-400 p-2 rounded transition-opacity flex-shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center"
+                    title="Excluir conversa"
+                    aria-label={`Excluir conversa ${s.title || 'sem título'}`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -207,7 +259,7 @@ export default function AssistantSidebar({
             <Circle className="w-2 h-2 fill-emerald-400 text-emerald-400" />
             <span>{usageCount}</span>
           </div>
-          <div className="text-[10px] text-[#c2c6d7]/60 mt-0.5 leading-tight">Usos da IA do Brain</div>
+          <div className="text-xs text-[#c2c6d7]/60 mt-0.5 leading-tight">Usos da IA do Brain</div>
         </div>
 
         <div>
@@ -215,9 +267,10 @@ export default function AssistantSidebar({
             <Circle className="w-2 h-2 fill-emerald-400 text-emerald-400" />
             <span>{creditsLeft >= 1000 ? `${(creditsLeft / 1000).toLocaleString('pt-BR')}k` : creditsLeft}</span>
           </div>
-          <div className="text-[10px] text-[#c2c6d7]/60 mt-0.5 leading-tight">Créditos restantes</div>
+          <div className="text-xs text-[#c2c6d7]/60 mt-0.5 leading-tight">Créditos restantes</div>
         </div>
       </div>
     </aside>
+    </>
   );
 }

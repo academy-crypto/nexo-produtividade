@@ -201,11 +201,12 @@ export default function AssistantHome({
                   type="button"
                   onClick={handleSubmit}
                   disabled={!prompt.trim()}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-all flex-shrink-0 ${
+                  className={`w-11 h-11 rounded-full flex items-center justify-center transition-all flex-shrink-0 ${
                     prompt.trim()
                       ? 'bg-[#528dff] hover:bg-[#6ba3ff] text-white shadow-lg shadow-blue-600/30'
                       : 'bg-[#282a2e] text-[#424754] cursor-not-allowed'
                   }`}
+                  aria-label="Enviar mensagem"
                 >
                   <ArrowUp className="w-4 h-4" />
                 </button>
@@ -215,12 +216,12 @@ export default function AssistantHome({
         </div>
 
         {/* Suggestion cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-full mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 w-full mt-6">
           {suggestionCards.map((card, idx) => (
             <button
               key={idx}
               onClick={() => onSendPrompt(card.promptText)}
-              className="bg-[#1a1c20] hover:bg-[#1e2024] border border-[#282a2e] hover:border-[#424754] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1"
+              className="bg-[#1a1c20] hover:bg-[#1e2024] border border-[#282a2e] hover:border-[#424754] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1 min-h-[60px]"
             >
               <span className={`${card.color} opacity-70 group-hover:opacity-100 transition-opacity`}>
                 {card.icon}
@@ -229,7 +230,7 @@ export default function AssistantHome({
                 <div className="text-xs font-semibold text-[#e2e2e8] truncate group-hover:text-[#afc6ff] transition-colors">
                   {card.title}
                 </div>
-                <div className="text-[10px] text-[#8c90a0]/60 truncate mt-0.5">
+                <div className="text-xs text-[#8c90a0]/70 truncate mt-0.5">
                   {card.subtitle}
                 </div>
               </div>

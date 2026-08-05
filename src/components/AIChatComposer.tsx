@@ -187,7 +187,7 @@ export default function AIChatComposer({
               className={`w-full text-left px-3 py-1.5 text-[11px] flex items-center gap-2 transition-colors cursor-pointer ${i === mentionIdx ? 'bg-violet-50 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300' : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800'
                 }`}
             >
-              <span className="text-[9px] font-mono uppercase text-zinc-400 w-8 shrink-0">
+              <span className="text-[11px] font-mono uppercase text-zinc-400 w-8 shrink-0">
                 {entity.type === 'task' ? '📋' : entity.type === 'goal' ? '🎯' : '📝'}
               </span>
               <span className="truncate">{entity.title}</span>
@@ -204,7 +204,7 @@ export default function AIChatComposer({
           onKeyDown={handleKeyDown}
           placeholder={placeholder || 'Mensagem para o NEXO AI...'}
           rows={1}
-          className="flex-1 bg-transparent text-sm text-zinc-900 dark:text-zinc-200 placeholder-zinc-400 dark:placeholder-zinc-600 resize-none focus:outline-none max-h-24"
+          className="flex-1 bg-transparent text-base md:text-sm text-zinc-900 dark:text-zinc-200 placeholder-zinc-400 dark:placeholder-zinc-600 resize-none focus:outline-none max-h-24"
           style={{ scrollbarWidth: 'none' }}
         />
         {isLoading && onStop ? (
@@ -225,7 +225,7 @@ export default function AIChatComposer({
           </button>
         )}
       </div>
-      <p className="text-[10px] text-zinc-500 text-center mt-2">
+      <p className="text-xs text-zinc-500 text-center mt-2">
         Enter para enviar · Shift+Enter para nova linha
         {onEditLastMessage && !isLoading && ' · ↑ para editar última mensagem'}
         {entities.length > 0 && ' · @ para mencionar'}

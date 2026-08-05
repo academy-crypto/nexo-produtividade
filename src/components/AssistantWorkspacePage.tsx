@@ -40,6 +40,7 @@ export default function AssistantWorkspacePage({
 }: AssistantWorkspacePageProps) {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [chatMode, setChatMode] = useState<ChatMode>('idle');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   
   // Ação pendente para o ActionReviewDrawer
   const [pendingReviewAction, setPendingReviewAction] = useState<ConfirmableAIAction | null>(null);
@@ -247,10 +248,28 @@ export default function AssistantWorkspacePage({
         onSelectSession={onSelectSessionClick}
         onNewChat={onNewChatClick}
         onDeleteSession={(id, e) => onDeleteSessionClick(id, e)}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
 
       {/* Área Central de Conteúdo */}
       <div className="flex-1 flex flex-col h-full overflow-hidden relative">
+        {/* Mobile toggle bar — visível apenas em telas pequenas */}
+        <div className="flex items-center gap-3 px-4 py-2 bg-[#16161a] border-b border-[#2a2a2a] md:hidden flex-shrink-0">
+          <button
+            onClick={() => setIsSidebarOpen(true)}
+            className="flex items-center gap-2 text-[#c2c6d7] hover:text-[#e2e2e8] transition-colors min-h-[44px] min-w-[44px] justify-center"
+            aria-label="Abrir menu IA"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <span className="text-sm font-semibold text-[#e2e2e8] tracking-tight">IA</span>
+          <span className="text-xs text-[#8c90a0] ml-auto capitalize">
+            {activeSection === 'home' ? 'Assistente' : activeSection.replace('_', ' ')}
+          </span>
+        </div>
         {renderMainView()}
       </div>
 

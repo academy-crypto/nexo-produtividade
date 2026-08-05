@@ -119,13 +119,21 @@ export default function AssistantChatView({
                 value={sessionTitle}
                 onChange={(e) => setSessionTitle(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSaveTitle()}
-                className="bg-zinc-800 text-zinc-100 text-sm font-semibold px-2 py-1 rounded border border-blue-500 focus:outline-none"
+                className="bg-zinc-800 text-zinc-100 text-base md:text-sm font-semibold px-2 py-1 rounded border border-blue-500 focus:outline-none"
                 autoFocus
               />
-              <button onClick={handleSaveTitle} className="p-1 text-emerald-400 hover:bg-zinc-800 rounded">
+              <button
+                onClick={handleSaveTitle}
+                className="p-2 text-emerald-400 hover:bg-zinc-800 rounded min-h-[44px] min-w-[44px] flex items-center justify-center"
+                aria-label="Confirmar nome"
+              >
                 <Check className="w-4 h-4" />
               </button>
-              <button onClick={() => setIsEditingTitle(false)} className="p-1 text-zinc-400 hover:bg-zinc-800 rounded">
+              <button
+                onClick={() => setIsEditingTitle(false)}
+                className="p-2 text-zinc-400 hover:bg-zinc-800 rounded min-h-[44px] min-w-[44px] flex items-center justify-center"
+                aria-label="Cancelar edição"
+              >
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -134,8 +142,9 @@ export default function AssistantChatView({
               <h2 className="text-sm font-semibold text-zinc-100 truncate">{session.title || 'Conversa'}</h2>
               <button
                 onClick={() => setIsEditingTitle(true)}
-                className="text-zinc-500 hover:text-zinc-300 p-1 rounded hover:bg-zinc-800 transition-colors"
+                className="text-zinc-500 hover:text-zinc-300 p-2 rounded hover:bg-zinc-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
                 title="Renomear sessão"
+                aria-label="Renomear conversa"
               >
                 <Edit2 className="w-3.5 h-3.5" />
               </button>
@@ -147,8 +156,9 @@ export default function AssistantChatView({
           <ModelSelector aiSettings={aiSettings} onChange={onUpdateAiSettings} />
           <button
             onClick={() => onDeleteSession(session.id)}
-            className="text-zinc-500 hover:text-rose-400 p-1.5 rounded-lg hover:bg-zinc-800 transition-colors"
+            className="text-zinc-500 hover:text-rose-400 p-2 rounded-lg hover:bg-zinc-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
             title="Excluir conversa"
+            aria-label="Excluir esta conversa"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -198,7 +208,7 @@ export default function AssistantChatView({
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="bg-transparent border-none text-sm text-zinc-100 placeholder:text-zinc-500 resize-none focus:ring-0 focus:outline-none w-full flex-1 mb-2 min-h-[44px]"
+                className="bg-transparent border-none text-base md:text-sm text-zinc-100 placeholder:text-zinc-500 resize-none focus:ring-0 focus:outline-none w-full flex-1 mb-2 min-h-[44px]"
                 placeholder={attachedSkills.length > 0 ? `Mensagem com skill "${attachedSkills[0].name}" ativa...` : 'Responda ou faça um novo pedido para a IA...'}
                 rows={2}
               />
@@ -234,11 +244,12 @@ export default function AssistantChatView({
                   type="button"
                   onClick={handleSubmit}
                   disabled={!input.trim() || isLoading}
-                  className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all ${
+                  className={`w-11 h-11 rounded-lg flex items-center justify-center transition-all flex-shrink-0 ${
                     input.trim() && !isLoading
                       ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-md'
                       : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
                   }`}
+                  aria-label="Enviar mensagem"
                 >
                   <ArrowUp className="w-4 h-4" />
                 </button>
