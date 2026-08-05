@@ -366,7 +366,7 @@ export default function Header({
         <button
           id="mobile-menu-toggle"
           onClick={onMenuToggle}
-          className="p-2 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 lg:hidden shrink-0 cursor-pointer"
+          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-200/60 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 lg:hidden shrink-0 cursor-pointer"
           aria-label="Abrir menu"
         >
           <Menu className="w-5 h-5" />
@@ -381,7 +381,7 @@ export default function Header({
                 setIsMobileSearchOpen(true);
                 setTimeout(() => searchInputRef.current?.focus(), 50);
               }}
-              className="md:hidden p-2 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer"
+              className="md:hidden p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-200/60 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer"
               aria-label="Abrir busca"
             >
               <Search className="w-5 h-5" />
@@ -403,7 +403,7 @@ export default function Header({
               }}
               onFocus={() => setShowResults(true)}
               placeholder="Buscar tarefas, metas ou documentos..."
-              className="w-full pl-9 pr-14 py-2 text-xs sm:text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+              className="w-full pl-9 pr-14 py-2 text-base md:text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
             />
             {isMobileSearchOpen ? (
               <button
@@ -673,7 +673,7 @@ export default function Header({
         <button
           id="btn-header-theme-toggle"
           onClick={handleToggleTheme}
-          className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
           title={currentDarkMode ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
           aria-label="Alternar tema"
         >
@@ -689,7 +689,7 @@ export default function Header({
           <button
             id="btn-header-notifications"
             onClick={() => setShowNotifications(!showNotifications)}
-            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer relative"
+            className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer relative"
             title="Notificações"
             aria-label="Notificações"
           >

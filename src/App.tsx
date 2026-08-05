@@ -69,7 +69,7 @@ export default function App() {
   } = useAppData({ session });
 
   // 3. App UI Local State
-  const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => (prefs.getActiveTab<ActiveTab>() || 'dashboard'));
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [prefillGoalId, setPrefillGoalId] = useState<string | null>(null);
 
@@ -81,6 +81,10 @@ export default function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => prefs.getDarkMode());
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => prefs.getSidebarCollapsed());
+
+  useEffect(() => {
+    prefs.setActiveTab(activeTab);
+  }, [activeTab]);
 
   useEffect(() => {
     if (darkMode) {
@@ -306,6 +310,7 @@ export default function App() {
                 taskTemplates={taskTemplates}
                 setTaskTemplates={setTaskTemplates}
                 attachments={attachments}
+                setAttachments={setAttachments}
                 activityLog={activityLog}
                 activityLogLoading={activityLogLoading}
                 automationRules={automationRules}

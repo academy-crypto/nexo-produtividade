@@ -854,7 +854,7 @@ export default function TasksView({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Ex: Revisar relatório trimestral..."
-                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-zinc-800 dark:focus:ring-zinc-300 text-zinc-950 dark:text-white"
+                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none focus:ring-1 focus:ring-zinc-800 dark:focus:ring-zinc-300 text-zinc-950 dark:text-white"
                 />
                 <div className="flex flex-col items-end gap-1 mt-1">
                   <button
@@ -885,7 +885,7 @@ export default function TasksView({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Detalhamento adicional da atividade..."
-                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-zinc-800 dark:focus:ring-zinc-300 text-zinc-950 dark:text-white"
+                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none focus:ring-1 focus:ring-zinc-800 dark:focus:ring-zinc-300 text-zinc-950 dark:text-white"
                 />
               </div>
 
@@ -901,7 +901,7 @@ export default function TasksView({
                     id="task-category-select"
                     value={category}
                     onChange={(e) => setCategory(e.target.value as Category)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none text-zinc-950 dark:text-white"
                   >
                     <option value="Trabalho">Trabalho</option>
                     <option value="Pessoal">Pessoal</option>
@@ -921,7 +921,7 @@ export default function TasksView({
                     type="date"
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none text-zinc-950 dark:text-white"
                   />
                 </div>
 
@@ -935,7 +935,7 @@ export default function TasksView({
                     type="time"
                     value={dueTime}
                     onChange={(e) => setDueTime(e.target.value)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none text-zinc-950 dark:text-white"
                   />
                 </div>
 

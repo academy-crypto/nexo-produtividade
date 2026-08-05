@@ -67,7 +67,7 @@ function NavButtonContent({ item, isActive, isCollapsed, Icon, onClick, setActiv
       id={`sidebar-tab-${item.id}`}
       aria-current={isActive ? 'page' : undefined}
       onClick={() => { setActiveTab(item.id); setIsOpen(false); }}
-      className={`relative w-full flex items-center py-2 text-xs sm:text-sm font-medium transition-all cursor-pointer rounded-lg ${isCollapsed ? 'justify-center px-0' : 'gap-3 px-3'
+      className={`relative w-full flex items-center py-2.5 min-h-[44px] text-xs sm:text-sm font-medium transition-all cursor-pointer rounded-lg ${isCollapsed ? 'justify-center px-0' : 'gap-3 px-3'
         } ${isActive
           ? 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 font-semibold'
           : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 hover:text-zinc-900 dark:hover:text-zinc-100'
@@ -218,10 +218,10 @@ export default function Sidebar({
             )}
           </div>
           <div className="flex items-center gap-1">
-            <button onClick={handleToggleCollapse} title={isCollapsed ? "Expandir menu" : "Recolher menu"} className="hidden lg:flex p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-colors cursor-pointer">
+            <button onClick={handleToggleCollapse} title={isCollapsed ? "Expandir menu" : "Recolher menu"} className="hidden lg:flex p-2 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-colors cursor-pointer" aria-label={isCollapsed ? "Expandir menu" : "Recolher menu"}>
               {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
             </button>
-            <button id="close-sidebar-btn" className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 lg:hidden cursor-pointer" onClick={() => setIsOpen(false)} aria-label="Fechar menu">
+            <button id="close-sidebar-btn" className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 lg:hidden cursor-pointer" onClick={() => setIsOpen(false)} aria-label="Fechar menu">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -248,7 +248,7 @@ export default function Sidebar({
           <div className={`px-3 py-1.5 border-t border-zinc-200/60 dark:border-zinc-800/60 ${isCollapsed ? 'flex justify-center' : ''}`}>
             <button id="sidebar-link-landing" title={isCollapsed ? 'Ver Landing Page (DEV)' : undefined}
               onClick={() => { window.history.pushState({}, '', '/landing'); setIsOpen(false); }}
-              className={`w-full flex items-center py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/40 transition-all cursor-pointer ${isCollapsed ? 'justify-center px-0' : 'gap-2 px-2.5'}`}
+              className={`w-full flex items-center min-h-[44px] py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/40 transition-all cursor-pointer ${isCollapsed ? 'justify-center px-0' : 'gap-2 px-2.5'}`}
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0 text-indigo-400" />
               {!isCollapsed && <span className="truncate">Landing Page [DEV]</span>}
@@ -269,13 +269,13 @@ export default function Sidebar({
             {!isCollapsed && <span className="flex-1 min-w-0 text-xs font-semibold text-zinc-700 dark:text-zinc-200 truncate">{userName}</span>}
             {isCollapsed ? (
               <Tooltip content="Sair da conta" position="right">
-                <button id="sidebar-logout-btn" aria-label="Sair da conta" onClick={() => onLogout()} className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors cursor-pointer shrink-0">
-                  <LogOut className="w-3.5 h-3.5" />
+                <button id="sidebar-logout-btn" aria-label="Sair da conta" onClick={() => onLogout()} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors cursor-pointer shrink-0">
+                  <LogOut className="w-4 h-4" />
                 </button>
               </Tooltip>
             ) : (
-              <button id="sidebar-logout-btn" title="Sair da conta" aria-label="Sair da conta" onClick={() => onLogout()} className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors cursor-pointer shrink-0">
-                <LogOut className="w-3.5 h-3.5" />
+              <button id="sidebar-logout-btn" title="Sair da conta" aria-label="Sair da conta" onClick={() => onLogout()} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors cursor-pointer shrink-0">
+                <LogOut className="w-4 h-4" />
               </button>
             )}
           </div>

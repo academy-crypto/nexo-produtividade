@@ -73,6 +73,12 @@ export const prefs = {
   setHasEnteredApp(): void {
     lsSet('has_entered_app', true);
   },
+  getActiveTab<T extends string = string>(): T | null {
+    return lsGet<T | null>('active_tab', null);
+  },
+  setActiveTab(tab: string): void {
+    lsSet('active_tab', tab);
+  },
 
   // ═══ UI & Debug ═══
   getShowDebug(): boolean {

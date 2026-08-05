@@ -23,6 +23,7 @@ import KanbanView from './KanbanView';
 import HistoryView from './HistoryView';
 import AutomationView from './AutomationView';
 import AIHubView from './AIHubView';
+import AttachmentsView from './AttachmentsView';
 
 interface AppRouterProps {
   activeTab: ActiveTab;
@@ -46,6 +47,7 @@ interface AppRouterProps {
   taskTemplates: TaskTemplate[];
   setTaskTemplates: React.Dispatch<React.SetStateAction<TaskTemplate[]>>;
   attachments: Attachment[];
+  setAttachments: React.Dispatch<React.SetStateAction<Attachment[]>>;
   activityLog: ActivityLogEntry[];
   activityLogLoading: boolean;
   automationRules: AutomationRule[];
@@ -123,6 +125,7 @@ export default function AppRouter({
   taskTemplates,
   setTaskTemplates,
   attachments,
+  setAttachments,
   activityLog,
   activityLogLoading,
   automationRules,
@@ -391,6 +394,14 @@ export default function AppRouter({
           notes={notes}
           setActiveTab={setActiveTab}
           onLogout={handleLogout}
+        />
+      );
+    case 'attachments':
+      return (
+        <AttachmentsView
+          attachments={attachments}
+          setAttachments={setAttachments}
+          setActiveTab={setActiveTab}
         />
       );
     default:

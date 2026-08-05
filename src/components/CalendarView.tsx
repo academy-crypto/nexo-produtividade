@@ -410,25 +410,25 @@ export default function CalendarView({
 
           {viewMode === 'week' ? (
             <>
-              <button onClick={goToPrevWeek} className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Semana Anterior">
+              <button onClick={goToPrevWeek} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Semana Anterior" aria-label="Semana Anterior">
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 font-mono min-w-24 text-center uppercase tracking-wider">
                 Sem. {weekOffset === 0 ? 'atual' : weekOffset > 0 ? `+${weekOffset}` : `${weekOffset}`}
               </span>
-              <button onClick={goToNextWeek} className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Próxima Semana">
+              <button onClick={goToNextWeek} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Próxima Semana" aria-label="Próxima Semana">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </>
           ) : (
             <>
-              <button onClick={handlePrevMonth} className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Mês Anterior">
+              <button onClick={handlePrevMonth} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Mês Anterior" aria-label="Mês Anterior">
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 font-mono min-w-32 text-center uppercase tracking-wider">
                 {monthNames[currentMonth.getMonth()]} {currentMonth.getFullYear()}
               </span>
-              <button onClick={handleNextMonth} className="p-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Próximo Mês">
+              <button onClick={handleNextMonth} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Próximo Mês" aria-label="Próximo Mês">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </>
