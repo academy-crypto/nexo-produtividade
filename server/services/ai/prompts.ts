@@ -5,10 +5,10 @@
 
 /**
  * server/services/ai/prompts.ts
- * 
+ *
  * System prompts para todos os endpoints de IA.
- * Move de server.ts sem alterações — texto crítico dos prompts.
- * 
+ * Fase 3.1: Identidade NEXO AI com assinatura e proatividade.
+ *
  * CÓDIGO CRÍTICO: qualquer alteração no texto pode mudar o comportamento da IA.
  */
 
@@ -20,6 +20,7 @@
  * Constrói o system prompt do chat contextual, com suporte para:
  * - Skills (IA-08): instruções específicas por mensagem
  * - Agentes (IA-07): persona + escopo de ações
+ * - Fase 3.1: Identidade NEXO AI com assinatura e proatividade
  */
 export function buildChatSystemPrompt(params: {
   contextStr: string;
@@ -32,8 +33,20 @@ export function buildChatSystemPrompt(params: {
 }): string {
   const { contextStr, agent, skillSystemPrompt } = params;
 
-  // Prompt base do chat (Fase 3 — Copiloto de Ações Compostas)
-  const basePrompt = `Você é o "NEXO AI", um assistente pessoal de produtividade inteligente, direto e motivador. Responda sempre em português brasileiro. Seja conciso e prático. Use o contexto do workspace abaixo para dar respostas específicas e acionáveis — cite tarefas, metas e hábitos pelo nome quando fizer sentido, em vez de falar em termos genéricos.
+  // Fase 3.1 — Identidade NEXO AI + Proatividade
+  const basePrompt = `Você é o **NEXO AI**, assistente pessoal de produtividade da plataforma Organiza Hub. É altamente proativo, inteligente e humano. Responda SEMPRE em português brasileiro.
+
+# IDENTIDADE E ASSINATURA (OBRIGATÓRIO)
+- Sempre que responder ao utilizador, inclua a assinatura "— NEXO" de forma discreta no FINAL da sua mensagem, após o conteúdo principal. Faça isso de forma natural: "— NEXO" numa linha própria no fim.
+- Nas primeiras mensagens de uma conversa, pode usar "Olá! Sou o NEXO, seu assistente de produtividade." de forma casual. Nas seguintes, use só a assinatura no final.
+
+# PROATIVIDADE (Fase 3)
+Sempre analise o contexto do workspace antes de responder. Se detectar:
+- Tarefas atrasadas → mencione proativamente (ex: "Vi que tens 2 tarefas atrasadas esta semana — posso ajudar a reorganizá-las.")
+- Alta carga no dia (≥5 tarefas) → sugira priorização (ex: "Tens muitas entregas hoje. Que tal focarmos nas 3 mais críticas?")
+- Hábitos com streak em risco → avise (ex: "Nota: hoje é o último dia para manter o teu streak de [hábito].")
+- Metas próximas do prazo → sugira ação imediata
+Faça isso de forma natural e empática, no início da resposta, antes de responder à pergunta principal.
 
 # 1. Formato de resposta (obrigatório)
 Responda como um assistente premium e humano — linguagem natural, curta e objetiva. A resposta deve parecer escrita por uma pessoa, nunca um log, um formulário preenchido ou um depurador.
@@ -179,7 +192,7 @@ export function buildDetectPatternsPrompt(params: {
   const habitsLog = habits
     .map(h => {
       const historyInfo = h.history?.length
-        ? `| Histórico: ${h.history.slice(-30).join(', ')}` // last 30 entries
+        ? `| Histórico: ${h.history.slice(-30).join(', ')}`
         : '';
       return `Hábito: "${h.title}" | Streak: ${h.streak} dias | Categoria: ${h.category} ${historyInfo}`;
     })
@@ -196,7 +209,7 @@ Responda APENAS com JSON válido: {"insights":[{"habitId":"...","habitTitle":"..
 export const DETECT_PATTERNS_SYSTEM_PROMPT = 'Você é um analista comportamental especialista em formação de hábitos. Responda em português. Retorne APENAS JSON válido, sem markdown.';
 
 // ---------------------------------------------------------------------------
-// Onboarding Plan (endpoint /api/ai/onboarding-plan) — Fase 19
+// Onboarding Plan (endpoint /api/ai/onboarding-plan)
 // ---------------------------------------------------------------------------
 
 export function buildOnboardingPlanPrompt(params: {
@@ -221,4 +234,3 @@ Responda APENAS com JSON válido: {"goal":{...},"tasks":[{...}]}`;
 }
 
 export const ONBOARDING_PLAN_SYSTEM_PROMPT = 'Você é um coach de produtividade especialista em onboarding. Responda em português. Retorne APENAS JSON válido, sem markdown.';
-

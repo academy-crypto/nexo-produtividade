@@ -114,12 +114,37 @@ export async function processChatStream(
   const contextStr = buildWorkspaceSnapshot(context as any, lastUserMessage);
   let effectiveSystemPrompt = buildChatSystemPrompt({ contextStr, agent, skillSystemPrompt });
 
-  const historyStr = messages
-    .slice(0, -1)
-    .map(m => `${m.role === 'user' ? 'Usuário' : 'Assistente'}: ${m.content}`)
-    .join('\n');
+  // Fase 2.2 — Janela Deslizante de Histórico (Sliding Window)
+  // Em conversas longas (> 8 mensagens), seleciona as 6 mensagens mais recentes
+  // e condensa as mensagens anteriores para economizar tokens sem perder o fio da meada.
+  const MAX_ACTIVE_MESSAGES = 6;
+  const previousMessages = messages.slice(0, -1);
+  
+  let historyStr = '';
+  let autoSummaryStr = summarizedContext || '';
 
-  const summaryPrefix = summarizedContext ? `[Resumo da conversa anterior: ${summarizedContext}]\n\n` : '';
+  if (previousMessages.length > MAX_ACTIVE_MESSAGES) {
+    const olderMessages = previousMessages.slice(0, previousMessages.length - MAX_ACTIVE_MESSAGES);
+    const recentMessages = previousMessages.slice(previousMessages.length - MAX_ACTIVE_MESSAGES);
+
+    const compressedOlderText = olderMessages
+      .map(m => `${m.role === 'user' ? 'Usuário' : 'Assistente'}: ${m.content.slice(0, 150)}...`)
+      .join(' | ');
+
+    autoSummaryStr = autoSummaryStr
+      ? `${autoSummaryStr} + [Tópicos anteriores: ${compressedOlderText}]`
+      : `[Tópicos da conversa anterior: ${compressedOlderText}]`;
+
+    historyStr = recentMessages
+      .map(m => `${m.role === 'user' ? 'Usuário' : 'Assistente'}: ${m.content}`)
+      .join('\n');
+  } else {
+    historyStr = previousMessages
+      .map(m => `${m.role === 'user' ? 'Usuário' : 'Assistente'}: ${m.content}`)
+      .join('\n');
+  }
+
+  const summaryPrefix = autoSummaryStr ? `[Contexto resumido da conversa anterior: ${autoSummaryStr}]\n\n` : '';
   const fullPrompt = summaryPrefix + (historyStr ? `${historyStr}\nUsuário: ${lastUserMessage}` : lastUserMessage);
 
   const emitSafeChunk = createMarkerSafeChunkFilter(onChunk);

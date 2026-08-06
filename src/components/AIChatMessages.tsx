@@ -7,7 +7,6 @@ import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
-  Bot,
   Loader2,
   ClipboardCheck,
   CheckCircle2,
@@ -20,6 +19,7 @@ import {
   Undo2,
   ThumbsUp,
   ThumbsDown,
+  Zap,
 } from 'lucide-react';
 import { ChatMessage, CompositeReviewAction, Goal, ActiveTab, ReferencedEntity } from '../types';
 import { stripActionMarkers, stripMarkdownForPlainText } from '../data/cleanText';
@@ -90,38 +90,43 @@ export default function AIChatMessages({
   return (
     <>
       {messages.map((msg) => (
-        <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+        <div key={msg.id} className={`flex items-end gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+          {/* NEXO AI Avatar */}
           {msg.role === 'assistant' && (
-            <div className="w-6 h-6 rounded-full bg-violet-600/20 border border-violet-500/30 flex items-center justify-center mr-2 mt-1 shrink-0 ai-glow">
-              <Bot className="w-3 h-3 text-violet-400" />
+            <div className="flex flex-col items-center gap-0.5 shrink-0 mb-0.5">
+              <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-blue-600 via-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-500/20 ring-1 ring-violet-500/30">
+                <Zap className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
+              </div>
+              <span className="text-[9px] font-bold tracking-widest text-violet-500 dark:text-violet-400 uppercase">NEXO</span>
             </div>
           )}
           <div
-            className={`group max-w-[78%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${msg.role === 'user'
-                ? 'bg-gradient-to-br from-violet-600 to-violet-700 text-white rounded-tr-sm ai-glow-strong'
-                : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800/80 rounded-tl-sm'
-              }`}
+            className={`group max-w-[78%] rounded-2xl text-sm leading-relaxed shadow-sm ${
+              msg.role === 'user'
+                ? 'bg-gradient-to-br from-violet-600 to-blue-600 text-white rounded-br-sm px-4 py-2.5 shadow-violet-500/20'
+                : 'bg-white dark:bg-[#1a1d23] text-zinc-800 dark:text-zinc-100 border border-zinc-200/80 dark:border-zinc-700/60 rounded-bl-sm px-4 py-3'
+            }`}
           >
             {msg.role === 'assistant' ? (
-              <div className="prose prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-headings:my-2 prose-ul:my-1 prose-li:my-0.5">
+              <div className="prose prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-headings:my-2 prose-headings:text-zinc-900 dark:prose-headings:text-zinc-100 prose-ul:my-1 prose-li:my-0.5 prose-strong:text-zinc-900 dark:prose-strong:text-zinc-100">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {stripActionMarkers(msg.content)}
                 </ReactMarkdown>
               </div>
             ) : (
-              msg.content
+              <span className="whitespace-pre-wrap">{msg.content}</span>
             )}
 
             {msg.role === 'assistant' && msg.id === streamingMessageId && (
               <>
-                <span className="inline-block w-1.5 h-3.5 bg-violet-500 ml-0.5 align-middle animate-pulse" aria-hidden="true" />
+                <span className="inline-block w-1.5 h-3.5 bg-violet-500 ml-0.5 align-middle animate-pulse rounded-sm" aria-hidden="true" />
                 <span aria-live="polite" className="sr-only">A resposta está a ser escrita</span>
               </>
             )}
 
             {msg.role === 'assistant' && msg.provider && (
-              <p className="mt-1.5 text-xs font-mono uppercase tracking-wide text-zinc-400 dark:text-zinc-600">
-                via {msg.provider}
+              <p className="mt-2 text-[10px] font-mono uppercase tracking-widest text-zinc-300 dark:text-zinc-600 flex items-center gap-1">
+                <Zap className="w-2.5 h-2.5" /> NEXO · via {msg.provider}
               </p>
             )}
 
