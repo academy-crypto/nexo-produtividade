@@ -76,7 +76,17 @@ export default function CreateAgentForm({ onCreateAgent, onCancel }: CreateAgent
     setValues(prev => ({ ...prev, [id]: value }));
   };
 
-
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!values.name.trim() || !values.goal.trim()) return;
+    onCreateAgent({
+      name: values.name.trim(),
+      description: values.description.trim() || 'Superagente de produtividade.',
+      goal: values.goal.trim(),
+      systemPrompt: values.systemPrompt.trim() || `Você é o agente ${values.name.trim()}. Objetivo: ${values.goal.trim()}`,
+      defaultModel: 'gemini-2.0-flash',
+    });
+  };
 
   return (
     <form onSubmit={handleSubmit} className="max-w-2xl mx-auto">
