@@ -89,11 +89,11 @@ export function useCalendarSync({ tasks, session, isDataLoaded }: UseCalendarSyn
       refreshCalendarStatus(uncheckedTaskIds);
     }
 
-    const timeoutId = setTimeout(() => {
+    const timeoutId = setTimeout(async () => {
       const currentIds = new Set(tasks.map(t => t.id));
 
-      // Tasks que sumiram → avisa backend para apagar o evento
-      prevTaskIdsRef.current.forEach(taskId => {
+      // Tasks que sumiram → avisa backend para apagar o evento (sequencial)
+      for (const taskId of prevTaskIdsRef.current) {
         if (!currentIds.has(taskId)) {
           deleteTaskFromGoogleCalendar(taskId);
           lastSeenDueDateRef.current.delete(taskId);
@@ -103,26 +103,29 @@ export function useCalendarSync({ tasks, session, isDataLoaded }: UseCalendarSyn
             const { [taskId]: _removed, ...rest } = prev;
             return rest;
           });
+          // Pequeno intervalo entre deletes consecutivos
+          await new Promise(r => setTimeout(r, 150));
         }
-      });
+      }
 
-      // Tasks novas ou com dueDate alterada → sincroniza
+      // Tasks novas ou com dueDate alterada → sincroniza (sequencial)
       const toSync = tasks.filter(task => {
         const needsSync = task.dueDate && lastSeenDueDateRef.current.get(task.id) !== task.dueDate;
         return needsSync && !syncingTaskIdsRef.current.has(task.id);
       });
 
-      toSync.forEach(task => {
+      for (const task of toSync) {
         syncingTaskIdsRef.current.add(task.id);
         // Marca a data como vista para evitar loop em caso de falha/429
         lastSeenDueDateRef.current.set(task.id, task.dueDate);
 
-        syncTaskToGoogleCalendar({
-          id: task.id,
-          title: task.title,
-          description: task.description,
-          dueDate: task.dueDate,
-        }).then(result => {
+        try {
+          const result = await syncTaskToGoogleCalendar({
+            id: task.id,
+            title: task.title,
+            description: task.description,
+            dueDate: task.dueDate,
+          });
           syncingTaskIdsRef.current.delete(task.id);
           if (result.success) {
             setCalendarSyncErrors(prev => {
@@ -136,8 +139,14 @@ export function useCalendarSync({ tasks, session, isDataLoaded }: UseCalendarSyn
               [task.id]: result.error || 'Falha ao sincronizar.',
             }));
           }
-        });
-      });
+        } catch (_err) {
+          syncingTaskIdsRef.current.delete(task.id);
+        }
+
+        // Intervalo entre chamadas consecutivas para não saturar o rate limiter
+        // 300ms → ~11 tarefas demoram ~3.3s, bem abaixo dos 600/h
+        await new Promise(r => setTimeout(r, 300));
+      }
 
       if (toSync.length > 0) {
         // Respiro para o backend terminar antes de reconsultar o estado

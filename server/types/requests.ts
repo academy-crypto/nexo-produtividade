@@ -20,6 +20,7 @@ export interface ChatMessage {
 }
 
 export interface ChatContext {
+  userName?: string;
   todayStr?: string;
   activeTab?: string;
   tasks?: Array<{
@@ -61,16 +62,23 @@ export interface ChatContext {
   planning?: Array<{
     date?: string;
     mainFocus?: string;
-    priorities?: Array<{ text: string }>;
+    priorities?: Array<{ id: string; text: string; completed?: boolean }>;
   }>;
   reviews?: Array<{
+    weekStartDate?: string;
     weekEndDate?: string;
     lessonsLearned?: string;
-    focusNextWeek?: Array<{ text: string }>;
+    wellbeingScore?: number;
+  }>;
+  recentActivity?: Array<{
+    entityType: string;
+    action: string;
+    entityTitle?: string;
+    timestamp?: string;
   }>;
 }
 
-export interface ChatRequestBody {
+export interface AIChatRequestBody {
   messages: ChatMessage[];
   context?: ChatContext;
   userApiKey?: string;
@@ -79,81 +87,71 @@ export interface ChatRequestBody {
   summarizedContext?: string;
   skillSystemPrompt?: string;
   agent?: {
-    id: string;
     name: string;
     systemPrompt?: string;
     allowedActions?: string[];
   };
 }
 
-export interface SummarizeRequestBody {
+export interface AISummarizeRequestBody {
   messages: ChatMessage[];
   userApiKey?: string;
   userProvider?: string;
   userModel?: string;
 }
 
+export interface AITestKeyRequestBody {
+  apiKey: string;
+  provider: string;
+}
+
+export interface AIFeedbackRequestBody {
+  messageId: string;
+  rating: 'up' | 'down';
+  conversationId?: string;
+}
+
+export interface AISemanticSearchRequestBody {
+  query: string;
+}
+
+export interface AIExtractTasksRequestBody {
+  text: string;
+}
+
+export interface AISummarizeNoteRequestBody {
+  text: string;
+}
+
 // ---------------------------------------------------------------------------
-// Legacy AI Endpoints (generate-review, suggest-task, detect-patterns, onboarding)
+// Sessions
 // ---------------------------------------------------------------------------
 
-export interface TaskItem {
-  title: string;
-  status: string;
-  priority: string;
-  category: string;
+export interface CreateSessionRequestBody {
+  title?: string;
+  mode?: string;
+  provider?: string;
+  model?: string;
+  systemPrompt?: string;
 }
 
-export interface GoalItem {
-  title: string;
-  category: string;
-  progress: number;
-  targetDate: string;
+export interface UpdateSessionRequestBody {
+  title?: string;
+  mode?: string;
+  provider?: string;
+  model?: string;
 }
 
-export interface HabitItem {
-  id: string;
-  title: string;
-  streak: number;
-  category: string;
-  history?: string[];
-}
+// ---------------------------------------------------------------------------
+// Agents
+// ---------------------------------------------------------------------------
 
-export interface ReviewRequestBody {
-  tasks?: TaskItem[];
-  goals?: GoalItem[];
-  habits?: HabitItem[];
-  userApiKey?: string;
-  userProvider?: string;
-  userModel?: string;
-}
-
-export interface RecentTaskSummary {
-  title: string;
-  category: string;
-  priority: string;
-}
-
-export interface SuggestTaskRequestBody {
-  title: string;
-  recentTasks?: RecentTaskSummary[];
-  userApiKey?: string;
-  userProvider?: string;
-  userModel?: string;
-}
-
-export interface DetectPatternsRequestBody {
-  habits?: HabitItem[];
-  userApiKey?: string;
-  userProvider?: string;
-  userModel?: string;
-}
-
-export interface OnboardingPlanRequestBody {
-  area: string;
-  horizonte: string;
-  todayStr?: string;
-  userApiKey?: string;
-  userProvider?: string;
-  userModel?: string;
+export interface CreateAgentRequestBody {
+  name: string;
+  description?: string;
+  goal?: string;
+  systemPrompt: string;
+  defaultModel?: string;
+  allowedActions?: string[];
+  avatarUrl?: string;
 }

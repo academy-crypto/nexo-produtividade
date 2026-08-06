@@ -15,17 +15,16 @@ interface AIChatProviderProps {
   activityLog?: ActivityLogEntry[];
   aiSettings: AISettings;
   userId?: string;
+  userName?: string;
   activeTab?: string;
   onCompleteTask?: (taskId: string) => void;
   onRescheduleTask?: (taskId: string, newDueDate: string) => void;
   onLinkTaskToGoal?: (taskId: string, goalId: string, goalTitle: string) => void;
   onCreateHabit?: (title: string, category: string, frequency: string, weeklyTarget?: number) => void;
   onCreateNote?: (title: string, content: string) => void;
-  /** Fase 4.1 — Handlers em lote */
   onRescheduleBatch?: (taskIds: string[], newDueDate: string) => void;
   onCompleteBatch?: (taskIds: string[]) => void;
   onRestoreTaskStatus?: (taskId: string, status: Task['status']) => void;
-  /** F6.1 — Cria uma regra de automação proposta pela IA */
   onCreateAutomationRule?: (rule: { name: string; triggerType: AutomationRule['triggerType']; triggerDays: number; actionType: AutomationActionType; actionValue?: Task['status'] }) => void;
   onUpdateAiSettings?: (settings: AISettings) => void;
   children: React.ReactNode;
@@ -44,7 +43,6 @@ export interface AIChatContextValue {
   handleClearHistory: () => void;
   handleUndo: (msgId: string) => void;
   handleRegenerate: () => Promise<void> | void;
-  /** F6.2 — regista feedback 👍/👎 numa resposta do assistente. */
   rateMessage: (messageId: string, rating: 'up' | 'down') => void;
   abort: () => void;
   tasks: Task[];
@@ -54,6 +52,7 @@ export interface AIChatContextValue {
   aiSettings: AISettings;
   onUpdateAiSettings?: (settings: AISettings) => void;
   userId?: string;
+  userName?: string;
   lastContextSnapshot: {
     tasksCount: number; goalsCount: number; habitsCount: number;
     notesCount: number; plansCount: number; messagesCount: number;
@@ -65,7 +64,7 @@ const AIChatContext = createContext<AIChatContextValue | null>(null);
 
 export function AIChatProvider({
   tasks, goals, habits, notes, plans, attachments, taskTemplates,
-  planning = [], reviews = [], activityLog = [], aiSettings, onUpdateAiSettings, userId, activeTab,
+  planning = [], reviews = [], activityLog = [], aiSettings, onUpdateAiSettings, userId, userName, activeTab,
   onCompleteTask, onRescheduleTask, onLinkTaskToGoal,
   onCreateHabit, onCreateNote,
   onRescheduleBatch, onCompleteBatch, onRestoreTaskStatus, onCreateAutomationRule,
@@ -73,7 +72,7 @@ export function AIChatProvider({
 }: AIChatProviderProps) {
   const chat = useAIChat({
     tasks, goals, habits, notes, plans, attachments, taskTemplates,
-    planning, reviews, activityLog, aiSettings, userId, activeTab,
+    planning, reviews, activityLog, aiSettings, userId, userName, activeTab,
     onCompleteTask, onRescheduleTask, onLinkTaskToGoal,
     onCreateHabit, onCreateNote,
     onRescheduleBatch, onCompleteBatch, onRestoreTaskStatus, onCreateAutomationRule,
@@ -82,7 +81,7 @@ export function AIChatProvider({
   return (
     <AIChatContext.Provider value={{
       ...chat,
-      tasks, goals, habits, notes, aiSettings, onUpdateAiSettings, userId,
+      tasks, goals, habits, notes, aiSettings, onUpdateAiSettings, userId, userName,
       undoableIds: new Set(chat.undoSnapshots.keys()),
     }}>
       {children}

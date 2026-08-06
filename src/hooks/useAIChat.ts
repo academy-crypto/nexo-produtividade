@@ -6,18 +6,9 @@
 /**
  * Fase 19 — extraído do `AIAssistant.tsx` (balão flutuante) pra ser
  * reaproveitado pelo Hub de IA (`AssistantWorkspacePage`), sem duplicar o
- * parsing de SSE em dois lugares — um bug corrigido num dos dois surfaces e
- * não no outro é exatamente o tipo de coisa que esse tipo de duplicação
- * costuma gerar.
+ * parsing de SSE em dois lugares.
  *
- * O hook cuida só de ESTADO e LÓGICA (mensagens, streaming, persistência,
- * confirmação de ações). Renderização fica inteiramente fora dele — quem usa
- * decide como desenhar a lista de mensagens e o composer.
- *
- * Fase 2.2 — a thread global (`messages` + `ai_conversations`) pertence ao
- * balão flutuante. O Hub de IA usa `historyOverride`/`persistToThread: false`
- * e marca suas mensagens com `origin: 'hub'`, para que elas nunca vazem para
- * o balão nem sejam persistidas na thread global.
+ * Fase 3.1 — suporte ao envio do nome do usuário logado (`userName`) no contexto do chat.
  */
 
 import { useState, useEffect, useRef, useCallback } from 'react';
@@ -25,6 +16,7 @@ import { ChatMessage, Task, Goal, Habit, Note, Plan, Attachment, TaskTemplate, D
 import { fetchAIConversation, saveAIConversation } from '../data/repository';
 import { todayLocalStr } from '../data/dateUtils';
 import { parseMentions } from '../data/mentionUtils';
+import { supabase } from '../supabaseClient';
 
 interface UndoEntry {
   taskId: string;
@@ -45,47 +37,27 @@ export interface UseAIChatParams {
   activityLog?: ActivityLogEntry[];
   aiSettings: AISettings;
   userId?: string;
+  userName?: string;
   activeTab?: string;
-  /** Fase 18 — Ações confirmáveis: só disparam depois do clique de confirmação, nunca automaticamente. */
+  /** Fase 18 — Ações confirmáveis */
   onCompleteTask?: (taskId: string) => void;
   onRescheduleTask?: (taskId: string, newDueDate: string) => void;
   onLinkTaskToGoal?: (taskId: string, goalId: string, goalTitle: string) => void;
-  /** Fase 3.3 — Ações sobre hábitos e notas */
   onCreateHabit?: (title: string, category: string, frequency: string, weeklyTarget?: number) => void;
   onCreateNote?: (title: string, content: string) => void;
-  /** Fase 4.1 — Ações em lote */
   onRescheduleBatch?: (taskIds: string[], newDueDate: string) => void;
   onCompleteBatch?: (taskIds: string[]) => void;
-  /** F4.1 — Restaura estado anterior (undo de complete_task) */
   onRestoreTaskStatus?: (taskId: string, status: Task['status']) => void;
-  /** F6.1 — Cria uma regra de automação proposta pela IA */
   onCreateAutomationRule?: (rule: { name: string; triggerType: AutomationRule['triggerType']; triggerDays: number; actionType: AutomationActionType; actionValue?: Task['status'] }) => void;
 }
 
-// ---------------------------------------------------------------------------
-// SSE client — /api/ai/chat responde em text/event-stream. Um bloco de
-// evento vem separado por linha em branco ("event: X\ndata: Y\n\n"); função
-// pura e isolada pra poder testar sem precisar simular um fetch de verdade.
-// ---------------------------------------------------------------------------
-
 /**
  * Fase 2.2 / IA-07 / IA-08 — opções de envio de mensagem.
- * Permitem ao Hub de IA isolar o histórico por sessão, não gravar na thread
- * global, aplicar skill como system prompt e restringir o escopo do agente.
  */
 export interface SendMessageOptions {
-  /** Histórico da sessão atual (Hub de IA). Quando presente, é ele que vai ao
-   * modelo — não a thread global — evitando vazar mensagens de outras sessões
-   * para o contexto do LLM. */
   historyOverride?: ChatMessage[];
-  /** Quando false, a mensagem não é gravada na thread global (ai_conversations)
-   * nem aparece no balão flutuante. O Hub usa isso porque as conversas vivem
-   * em `ai_session_messages` (produtos diferentes, ver Fase 2.2). */
   persistToThread?: boolean;
-  /** Instruções de skill aplicadas como system prompt no backend (IA-08), em
-   * vez de serem prefixadas na mensagem de usuário. */
   skillSystemPrompt?: string;
-  /** Agente ativo — o backend impõe `allowedActions` (IA-07). */
   agent?: { id: string; name: string; systemPrompt?: string; allowedActions?: string[] };
 }
 
@@ -124,6 +96,7 @@ export function useAIChat({
   activityLog = [],
   aiSettings,
   userId,
+  userName,
   activeTab,
   onCompleteTask,
   onRescheduleTask,
@@ -138,32 +111,19 @@ export function useAIChat({
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  // Id da mensagem do assistente sendo escrita em tempo real via streaming —
-  // só existe enquanto o "chunk" está chegando; controla o cursor piscando.
   const [streamingMessageId, setStreamingMessageId] = useState<string | null>(null);
-  // Fase 18: ids de mensagens cujo confirmableAction já foi confirmado —
-  // troca o botão por um "Feito" e impede clique duplo disparando a mutação
-  // duas vezes (ex.: reagendar a mesma tarefa duas vezes seguidas).
   const [confirmedActionIds, setConfirmedActionIds] = useState<Set<string>>(new Set());
-  // F4.1: undo snapshots — guarda estado anterior antes de aplicar cada ação
   const [undoSnapshots, setUndoSnapshots] = useState<Map<string, UndoEntry[]>>(new Map());
-  // F1: AbortController para cancelar requisição em andamento.
   const abortRef = useRef<AbortController | null>(null);
-  // F2.6: metadados do último snapshot enviado para transparência de contexto
   const [lastContextSnapshot, setLastContextSnapshot] = useState<{
     tasksCount: number; goalsCount: number; habitsCount: number;
     notesCount: number; plansCount: number; messagesCount: number;
   } | null>(null);
-  // F4.2: última mensagem do utilizador (para regenerar)
   const lastUserMessageRef = useRef<string>('');
-  // F5.1: sumarização de memória
   const summarizedContextRef = useRef<string | null>(null);
   const lastSummarizedCountRef = useRef<number>(0);
   const isSummarizingRef = useRef(false);
 
-  // C1: Carregar histórico de conversa do Supabase ao iniciar. Só o balão
-  // flutuante usa esta thread global; o Hub de IA carrega por sessão
-  // (`fetchAISessionMessages` em `AssistantWorkspacePage`). Fase 2.2.
   useEffect(() => {
     if (userId) {
       fetchAIConversation(userId).then(loadedMsgs => {
@@ -172,12 +132,8 @@ export function useAIChat({
         }
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
-  // C1: Salvar histórico de conversa após cada nova mensagem (com limite max de 50 msgs persistidas).
-  // Fase 2.2: mensagens originadas no Hub de IA (origin === 'hub') NÃO entram
-  // na thread global (`ai_conversations`) — elas vivem em `ai_session_messages`.
   useEffect(() => {
     if (userId && messages.length > 0) {
       const threadMessages = messages.filter(m => m.origin !== 'hub');
@@ -187,10 +143,8 @@ export function useAIChat({
     }
   }, [messages, userId]);
 
-  // F5.1: Sumarizar mensagens antigas quando ultrapassa o limiar
   const SUMMARIZE_THRESHOLD = 20;
   useEffect(() => {
-    // Fase 2.2: a sumarização cobre só a thread global (balão), sem sessões do Hub.
     const threadMessages = messages.filter(m => m.origin !== 'hub');
     if (!userId || threadMessages.length < SUMMARIZE_THRESHOLD || isSummarizingRef.current) return;
     const unsummarized = threadMessages.length - lastSummarizedCountRef.current;
@@ -227,9 +181,6 @@ export function useAIChat({
     }
   };
 
-  // Fase 18 — só chama a mutação real depois do clique no card; nunca a
-  // partir da resposta da IA sozinha, mesmo que o marcador já tenha chegado.
-  // F4.1 — também captura undo snapshot antes de aplicar.
   const handleConfirmAction = useCallback((msg: ChatMessage, filteredIds?: string[]) => {
     const action = msg.confirmableAction;
     if (!action || confirmedActionIds.has(msg.id)) return;
@@ -279,7 +230,6 @@ export function useAIChat({
     setConfirmedActionIds(prev => new Set(prev).add(msg.id));
   }, [tasks, confirmedActionIds, onCompleteTask, onRescheduleTask, onLinkTaskToGoal, onCreateHabit, onCreateNote, onRescheduleBatch, onCompleteBatch]);
 
-  // F4.1 — Desfaz a última ação confirmada
   const handleUndo = useCallback((msgId: string) => {
     const snapshot = undoSnapshots.get(msgId);
     if (!snapshot) return;
@@ -309,9 +259,6 @@ export function useAIChat({
     });
   }, [undoSnapshots, onRestoreTaskStatus, onRescheduleTask]);
 
-  // F6.1 — Confirma uma automação proposta pela IA: chama o handler real
-  // (createAutomationRule) e marca a mensagem como feita. Sem undo — a
-  // regra criada é gerida na vista de Automação (toggle/apagar).
   const handleConfirmAutomation = useCallback((msg: ChatMessage) => {
     const automation = msg.proposedAutomation;
     if (!automation || !onCreateAutomationRule || confirmedActionIds.has(msg.id)) return;
@@ -330,10 +277,7 @@ export function useAIChat({
 
     lastUserMessageRef.current = text.trim();
 
-    // Fase 2.2 — origem: mensagens do Hub de IA não entram na thread global.
     const origin: 'hub' | undefined = options?.persistToThread === false ? 'hub' : undefined;
-    // Fase 2.2 — base de histórico: a sessão atual (Hub) ou a thread do balão
-    // (sem mensagens de sessões do Hub, para não vazar contexto entre produtos).
     const threadMessages = options?.historyOverride ?? messages.filter(m => m.origin !== 'hub');
 
     const userMessage: ChatMessage = {
@@ -344,7 +288,6 @@ export function useAIChat({
       origin,
     };
 
-    // F4.2: se for substituir, remove o último par (user + assistant) primeiro
     if (replaceLast && threadMessages.length < 2) return;
     const baseMessages = replaceLast ? threadMessages.slice(0, -2) : threadMessages;
     if (replaceLast) setMessages(baseMessages);
@@ -358,11 +301,7 @@ export function useAIChat({
     let assistantStarted = false;
 
     try {
-      // C3: Snapshot otimizado por relevância e ordenação por prazo
       const todayStr = todayLocalStr();
-
-      // F5.3 — menções "@Título" ancoram entidades específicas no contexto,
-      // forçando-as a entrar mesmo fora do top-N por relevância.
       const { anchoredTasks, anchoredGoals, anchoredNotes } = parseMentions(text, tasks, goals, notes);
 
       const pendingTaskIds = new Set<string>();
@@ -383,9 +322,6 @@ export function useAIChat({
         .filter(g => { if (relevantGoalIds.has(g.id)) return false; relevantGoalIds.add(g.id); return true; })
         .slice(0, 10);
 
-      // F6.4 — Q&A sobre notas: o servidor recupera as notas mais relevantes
-      // para a pergunta, então o cliente envia um leque maior de notas (com
-      // conteúdo) em vez de só as 5 principais. As @menções continuam primeiro.
       const anchoredNoteIds = new Set<string>();
       const contextNotes = [
         ...anchoredNotes,
@@ -394,7 +330,6 @@ export function useAIChat({
         .filter(n => { if (anchoredNoteIds.has(n.id)) return false; anchoredNoteIds.add(n.id); return true; })
         .slice(0, 30);
 
-      // Envia janela deslizante de no máximo 10 mensagens
       const recentHistory = updatedMessages.slice(-10).map(m => ({ role: m.role, content: m.content }));
 
       setLastContextSnapshot({
@@ -409,13 +344,20 @@ export function useAIChat({
       const controller = new AbortController();
       abortRef.current = controller;
 
+      const { data: { session } } = await supabase.auth.getSession();
+      const accessToken = session?.access_token ?? '';
+
       const response = await fetch('/api/ai/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        },
         signal: controller.signal,
         body: JSON.stringify({
           messages: recentHistory,
           context: {
+            userName: userName || undefined,
             todayStr,
             activeTab,
             tasks: pendingTasks,
@@ -438,11 +380,6 @@ export function useAIChat({
         }),
       });
 
-      // Rate limit (429) e erro de validação (400) não passam pelo caminho de
-      // streaming — o servidor responde com JSON normal antes de sequer abrir
-      // o event-stream, então o content-type é o jeito confiável de distinguir
-      // os dois casos (status por si só não bastaria: um "error" também pode
-      // vir dentro da stream já aberta, tratado mais abaixo).
       const contentType = response.headers.get('content-type') || '';
       if (!contentType.includes('text/event-stream')) {
         const data = await response.json().catch(() => ({}));
@@ -466,9 +403,6 @@ export function useAIChat({
 
       if (!response.body) throw new Error('Resposta sem corpo de stream.');
 
-      // A mensagem do assistente só entra na lista quando o primeiro chunk
-      // chega — até lá o "Pensando..." continua visível, em vez de mostrar
-      // uma bolha vazia esperando o primeiro token.
       assistantId = crypto.randomUUID();
       assistantStarted = false;
       let sawTerminalEvent = false;
@@ -528,8 +462,6 @@ export function useAIChat({
               setIsLoading(false);
               setStreamingMessageId(null);
               if (assistantStarted) {
-                // Já tinha texto na tela quando o provider caiu no meio —
-                // mantém o que foi gerado e anexa o aviso, em vez de apagar.
                 setMessages(prev => prev.map(m => m.id === assistantId
                   ? { ...m, content: `${m.content}\n\n⚠️ ${errorPayload.error}` }
                   : m));
@@ -549,9 +481,6 @@ export function useAIChat({
         reader?.releaseLock();
       }
 
-      // A conexão fechou sem um evento "done"/"error" — queda de rede, aba
-      // fechada no meio, etc. Não deixa a mensagem parecer completa quando
-      // não foi.
       if (!sawTerminalEvent && assistantStarted) {
         setStreamingMessageId(null);
         setMessages(prev => prev.map(m => m.id === assistantId
@@ -560,7 +489,6 @@ export function useAIChat({
       }
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
-        // F1: abortamento silencioso — o utilizador clicou "Parar"
         if (assistantStarted) {
           setMessages(prev => prev.map(m => m.id === assistantId
             ? { ...m, content: m.content + '\n\n⚠️ Resposta interrompida.' }
@@ -587,23 +515,25 @@ export function useAIChat({
     abortRef.current = null;
   };
 
-  // F4.2 — Regenera a última resposta: remove o par anterior e reenvia
   const handleRegenerate = async () => {
     if (lastUserMessageRef.current && !isLoading) {
       await sendMessage(lastUserMessageRef.current, true);
     }
   };
 
-  // F6.2 — Feedback 👍/👎 por resposta. Persiste no histórico (o efeito de
-  // persistência observa `messages`) e manda fire-and-forget pro backend.
-  const rateMessage = useCallback((messageId: string, rating: 'up' | 'down') => {
+  const rateMessage = useCallback(async (messageId: string, rating: 'up' | 'down') => {
     const provider = messages.find(m => m.id === messageId)?.provider;
     setMessages(prev => prev.map(m => m.id === messageId && m.role === 'assistant'
       ? { ...m, feedback: rating }
       : m));
+    const { data: { session } } = await supabase.auth.getSession();
+    const accessToken = session?.access_token ?? '';
     fetch('/api/ai/feedback', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      },
       body: JSON.stringify({ provider, rating }),
     }).catch(() => {});
   }, [messages]);

@@ -38,11 +38,16 @@ export const accountDeleteLimiter = rateLimit({
 
 /**
  * Limiter para Google Calendar sync.
- * 120 requests por hora (permite sincronizações frequentes).
+ * 600 requests por hora (permite sincronizações frequentes).
+ *
+ * O frontend sincroniza 1 evento por task + verifica status + guarda o
+ * refresh_token no login — um reload é facilmente > 10 chamadas por IP.
+ * 120/h era atingido com poucos relogins num app single-user (localhost),
+ * gerando falsos 429. 600/h cobre holgadamente a rajada de arranque.
  */
 export const calendarLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
-  max: 120,
+  max: 600,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Muitas sincronizações com o Calendar. Aguarda um pouco.' },

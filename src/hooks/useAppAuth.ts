@@ -38,7 +38,9 @@ export function useAppAuth() {
         const providerRefreshToken = (session as unknown as { provider_refresh_token?: string })
           .provider_refresh_token;
         if (providerRefreshToken && session.access_token) {
-          saveGoogleRefreshToken(session.access_token, providerRefreshToken);
+          saveGoogleRefreshToken(session.access_token, providerRefreshToken).then(ok => {
+            if (!ok) console.warn('[useAppAuth] Falha ao guardar refresh_token do Google (rate limit atingido? Fazer login de novo mais tarde).');
+          });
         }
       }
     });

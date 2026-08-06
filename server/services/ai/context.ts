@@ -9,6 +9,7 @@
  * Construção do snapshot do workspace para prompts contextuais.
  * Fase 2.1: RAG Pessoal Expandido (Notas, Tarefas, Metas, Hábitos).
  * Fase 2.3: Injeção de Contexto Temporal Dinâmico e Ritmo Circadiano.
+ * Fase 3.1: Suporte a Nome do Usuário Logado.
  */
 
 import { retrieveRelevantNotes } from '../../../src/data/noteSearch';
@@ -91,9 +92,10 @@ export function buildWorkspaceSnapshot(context: ChatContext, query?: string): st
 
   const currentHour = now.getHours();
   const circadiano = getTimeOfDayPeriod(currentHour);
+  const userName = context.userName || 'Usuário';
 
-  // Fase 2.3: Contexto Temporal Dinâmico e Ritmo Circadiano
-  let header = `HOJE: ${todayStr} (${weekdayPt(todayStr)}) | PERÍODO: ${circadiano.emoji} ${circadiano.period} (${circadiano.advice})`;
+  // Fase 2.3 & Fase 3.1: Contexto Temporal, Circadiano e Nome do Usuário
+  let header = `USUÁRIO LOGADO: ${userName} | HOJE: ${todayStr} (${weekdayPt(todayStr)}) | PERÍODO: ${circadiano.emoji} ${circadiano.period} (${circadiano.advice})`;
   if (context.activeTab) {
     header += ` | TELA ATIVA NA UI: ${context.activeTab}`;
   }

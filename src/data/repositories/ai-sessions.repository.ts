@@ -13,14 +13,29 @@
 
 import type { AISession, AISessionMessage } from '../../types';
 import { lsGet, lsSet } from './preferences.repository';
+import { supabase } from '../../supabaseClient';
+
+// Busca o access_token da sessão Supabase atual (mesmo padrão usado por
+// calendar.repository.ts e account.repository.ts). Retorna null quando o
+// usuário não está logado, para o chamador cair no fallback local.
+async function getAuthToken(): Promise<string | null> {
+  const { data: { session } } = await supabase.auth.getSession();
+  return session?.access_token ?? null;
+}
+
 
 // ═══════════════════════════════════════════════════════════════════════
 // AI Sessions (API + LocalStorage Sync)
 // ═══════════════════════════════════════════════════════════════════════
 
 export async function fetchAISessions(userId: string): Promise<AISession[]> {
+  const token = await getAuthToken();
+  if (!token) return lsGet<AISession[]>(`ai_sessions_${userId}`, []);
+
   try {
-    const res = await fetch('/api/ai/sessions');
+    const res = await fetch('/api/ai/sessions', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data.sessions)) {
@@ -66,28 +81,32 @@ export async function createAISession(
     createdAt: new Date().toISOString(),
   };
 
-  try {
-    const res = await fetch('/api/ai/sessions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        title: localSession.title,
-        mode: localSession.mode,
-        provider: localSession.provider,
-        model: localSession.model,
-        skillId: localSession.skillId,
-        agentId: localSession.agentId,
-      }),
-    });
+  const token = await getAuthToken();
 
-    if (res.ok) {
-      const data = await res.json();
-      if (data.session) {
-        localSession.id = data.session.id;
+  if (token) {
+    try {
+      const res = await fetch('/api/ai/sessions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          title: localSession.title,
+          mode: localSession.mode,
+          provider: localSession.provider,
+          model: localSession.model,
+          skillId: localSession.skillId,
+          agentId: localSession.agentId,
+        }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.session) {
+          localSession.id = data.session.id;
+        }
       }
+    } catch (err) {
+      console.warn('[ai-sessions.repository] Falha ao criar sessão na API, salvando localmente:', err);
     }
-  } catch (err) {
-    console.warn('[ai-sessions.repository] Falha ao criar sessão na API, salvando localmente:', err);
   }
 
   const existing = lsGet<AISession[]>(`ai_sessions_${userId}`, []);
@@ -105,14 +124,18 @@ export async function updateAISession(
   const updated = existing.map(s => (s.id === sessionId ? { ...s, ...updates } : s));
   lsSet(`ai_sessions_${userId}`, updated);
 
-  try {
-    await fetch(`/api/ai/sessions/${sessionId}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(updates),
-    });
-  } catch (err) {
-    console.warn('[ai-sessions.repository] Falha ao atualizar sessão na API:', err);
+  const token = await getAuthToken();
+
+  if (token) {
+    try {
+      await fetch(`/api/ai/sessions/${sessionId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(updates),
+      });
+    } catch (err) {
+      console.warn('[ai-sessions.repository] Falha ao atualizar sessão na API:', err);
+    }
   }
 }
 
@@ -121,12 +144,17 @@ export async function deleteAISession(sessionId: string, userId: string): Promis
   lsSet(`ai_sessions_${userId}`, existing.filter(s => s.id !== sessionId));
   localStorage.removeItem(`ai_messages_${sessionId}`);
 
-  try {
-    await fetch(`/api/ai/sessions/${sessionId}`, {
-      method: 'DELETE',
-    });
-  } catch (err) {
-    console.warn('[ai-sessions.repository] Falha ao excluir sessão na API:', err);
+  const token = await getAuthToken();
+
+  if (token) {
+    try {
+      await fetch(`/api/ai/sessions/${sessionId}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch (err) {
+      console.warn('[ai-sessions.repository] Falha ao excluir sessão na API:', err);
+    }
   }
 }
 

@@ -98,6 +98,7 @@ export default function App() {
   useEffect(() => { prefs.setSidebarCollapsed(isSidebarCollapsed); }, [isSidebarCollapsed]);
 
   const [undoToast, setUndoToast] = useState<{ open: boolean; message: string; onUndo: () => void } | null>(null);
+
   const [attachmentConfirmState, setAttachmentConfirmState] = useState<{
     open: boolean;
     linked: Attachment[];
@@ -244,6 +245,7 @@ export default function App() {
       aiSettings={aiSettings}
       onUpdateAiSettings={setAiSettings}
       userId={session?.user?.id}
+      userName={userName}
       activeTab={activeTab}
       onCompleteTask={handleCompleteTaskFromAI}
       onRescheduleTask={handleRescheduleTaskFromAI}

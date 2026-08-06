@@ -11,35 +11,48 @@
 
 import { AIAgent } from '../../types';
 import { PRESET_AGENTS } from './ai-skills-constants';
+import { supabase } from '../../supabaseClient';
 
 const AGENTS_STORAGE_KEY = 'organiza_hub_ai_agents_v1';
 
+async function getAuthToken(): Promise<string | null> {
+  const { data: { session } } = await supabase.auth.getSession();
+  return session?.access_token ?? null;
+}
+
 export async function fetchAIAgents(): Promise<AIAgent[]> {
-  try {
-    const res = await fetch('/api/ai/agents');
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data.agents) && data.agents.length > 0) {
-        const dbAgents: AIAgent[] = data.agents.map((a: any) => ({
-          id: a.id,
-          name: a.name,
-          description: a.description || '',
-          goal: a.goal,
-          systemPrompt: a.system_prompt,
-          allowedActions: a.allowed_actions || [],
-          defaultModel: a.default_model || 'gemini-2.0-flash',
-          status: a.status || 'active',
-          icon: a.icon || 'smart_toy',
-          createdAt: a.created_at,
-        }));
-        const combined = [...dbAgents, ...PRESET_AGENTS];
-        saveAgents(combined);
-        return combined;
+  const token = await getAuthToken();
+
+  if (token) {
+    try {
+      const res = await fetch('/api/ai/agents', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.agents) && data.agents.length > 0) {
+          const dbAgents: AIAgent[] = data.agents.map((a: any) => ({
+            id: a.id,
+            name: a.name,
+            description: a.description || '',
+            goal: a.goal,
+            systemPrompt: a.system_prompt,
+            allowedActions: a.allowed_actions || [],
+            defaultModel: a.default_model || 'gemini-2.0-flash',
+            status: a.status || 'active',
+            icon: a.icon || 'smart_toy',
+            createdAt: a.created_at,
+          }));
+          const combined = [...dbAgents, ...PRESET_AGENTS];
+          saveAgents(combined);
+          return combined;
+        }
       }
+    } catch (err) {
+      console.warn('[ai-agents.repository] Erro ao buscar agentes da API, usando cache local:', err);
     }
-  } catch (err) {
-    console.warn('[ai-agents.repository] Erro ao buscar agentes da API, usando cache local:', err);
   }
+
   return getStoredAgents();
 }
 
@@ -71,29 +84,33 @@ export async function createAIAgent(agentData: Partial<AIAgent>): Promise<AIAgen
     createdAt: new Date().toISOString(),
   };
 
-  try {
-    const res = await fetch('/api/ai/agents', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: newAgent.name,
-        description: newAgent.description,
-        goal: newAgent.goal,
-        systemPrompt: newAgent.systemPrompt,
-        allowedActions: newAgent.allowedActions,
-        defaultModel: newAgent.defaultModel,
-        icon: newAgent.icon,
-      }),
-    });
+  const token = await getAuthToken();
 
-    if (res.ok) {
-      const data = await res.json();
-      if (data.agent) {
-        newAgent.id = data.agent.id;
+  if (token) {
+    try {
+      const res = await fetch('/api/ai/agents', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          name: newAgent.name,
+          description: newAgent.description,
+          goal: newAgent.goal,
+          systemPrompt: newAgent.systemPrompt,
+          allowedActions: newAgent.allowedActions,
+          defaultModel: newAgent.defaultModel,
+          icon: newAgent.icon,
+        }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.agent) {
+          newAgent.id = data.agent.id;
+        }
       }
+    } catch (err) {
+      console.warn('[ai-agents.repository] Erro ao criar agente na API:', err);
     }
-  } catch (err) {
-    console.warn('[ai-agents.repository] Erro ao criar agente na API:', err);
   }
 
   const current = getStoredAgents();
