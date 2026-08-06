@@ -63,6 +63,10 @@ app.get('/api/ai/stats', AIController.statsHandler);
 app.post('/api/ai/feedback', AIController.feedbackHandler);
 app.post('/api/ai/semantic-search', aiLimiter, AIController.semanticSearchHandler);
 
+// NEXO AI Notes Endpoints (Fase 0.2)
+app.post('/api/ai/extract-tasks', aiLimiter, AIController.extractTasksFromNoteHandler);
+app.post('/api/ai/summarize-note', aiLimiter, AIController.summarizeNoteHandler);
+
 // NEXO AI Sessions & Catalog
 app.get('/api/ai/sessions', AIController.listSessionsHandler);
 app.post('/api/ai/sessions', AIController.createSessionHandler);

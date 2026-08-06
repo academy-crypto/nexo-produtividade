@@ -3,19 +3,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/**
- * server/integrations/llm/providers/gemini.ts
- * 
- * Provider Gemini (usa SDK @google/genai, não fetch).
- * Diferente dos outros providers: não é OpenAI-compatible,
- * usa biblioteca oficial do Google.
- * 
- * Move de server.ts sem alterações — código testado em produção.
- */
-
 import { GoogleGenAI } from '@google/genai';
 import { ILLMProvider } from './base';
 
+/**
+ * server/integrations/llm/providers/gemini.ts
+ *
+ * Provider Gemini (usa SDK @google/genai, não fetch).
+ * Diferente dos outros providers: não é OpenAI-compatible.
+ * Usa gemini-2.0-flash como modelo padrão (Fase 0.3).
+ */
 export class GeminiProvider implements ILLMProvider {
   name = 'gemini';
 
@@ -31,7 +28,7 @@ export class GeminiProvider implements ILLMProvider {
     });
 
     const response = await ai.models.generateContent({
-      model: userModel || 'gemini-1.5-flash',
+      model: userModel || 'gemini-2.0-flash',
       contents: prompt,
       config: { systemInstruction: systemPrompt },
     });
@@ -52,7 +49,7 @@ export class GeminiProvider implements ILLMProvider {
     });
 
     const stream = await ai.models.generateContentStream({
-      model: userModel || 'gemini-1.5-flash',
+      model: userModel || 'gemini-2.0-flash',
       contents: prompt,
       config: { systemInstruction: systemPrompt },
     });

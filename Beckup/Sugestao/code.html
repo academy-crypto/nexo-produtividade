@@ -1,11 +1,16 @@
-<!DOCTYPE html><html class="dark" lang="en"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Brain² - AI Productivity Assistant</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<script id="tailwind-config">
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>NEXO AI - AI Productivity Assistant</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -98,13 +103,14 @@
             }
         }
     </script>
-<style>
+    <style>
         .gradient-border {
             position: relative;
             background: theme('colors.surface-container');
             border-radius: 1.5rem;
             z-index: 1;
         }
+
         .gradient-border::before {
             content: "";
             position: absolute;
@@ -115,6 +121,7 @@
             opacity: 0.6;
             filter: blur(2px);
         }
+
         .glow-bg {
             position: fixed;
             top: 0;
@@ -125,180 +132,254 @@
             z-index: -2;
             pointer-events: none;
         }
+
         .custom-scrollbar::-webkit-scrollbar {
             width: 4px;
         }
+
         .custom-scrollbar::-webkit-scrollbar-track {
             background: transparent;
         }
+
         .custom-scrollbar::-webkit-scrollbar-thumb {
             background: theme('colors.surface-container-high');
             border-radius: 4px;
         }
     </style>
 </head>
+
 <body class="bg-[#111111] text-on-surface font-body-sm antialiased overflow-hidden flex h-screen w-screen">
-<!-- Ambient Glow -->
-<div class="glow-bg hidden md:block"></div>
-<!-- SideNavBar (Shared Component) -->
-<aside class="bg-[#1a1a1a] border-r border-[#2a2a2a] fixed left-0 top-0 h-screen w-[260px] flex flex-col py-6 px-4 z-20 hidden md:flex">
-<!-- Header -->
-<div class="flex items-center justify-between mb-8 pl-2">
-<div class="font-headline-lg text-2xl font-bold text-on-surface">IA</div>
-<button class="bg-surface-container-highest text-on-surface font-label-md text-sm px-3 py-1.5 rounded-md flex items-center gap-1.5 hover:bg-surface-bright transition-colors duration-200">
-<span class="material-symbols-outlined text-[18px]">edit</span>
+    <!-- Ambient Glow -->
+    <div class="glow-bg hidden md:block"></div>
+    <!-- SideNavBar (Shared Component) -->
+    <aside
+        class="bg-[#1a1a1a] border-r border-[#2a2a2a] fixed left-0 top-0 h-screen w-[260px] flex flex-col py-6 px-4 z-20 hidden md:flex">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8 pl-2">
+            <div class="font-headline-lg text-2xl font-bold text-on-surface">IA</div>
+            <button
+                class="bg-surface-container-highest text-on-surface font-label-md text-sm px-3 py-1.5 rounded-md flex items-center gap-1.5 hover:bg-surface-bright transition-colors duration-200">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
                 Criar
             </button>
-</div>
-<!-- Navigation Tabs -->
-<nav class="flex-1 overflow-y-auto pr-1 custom-scrollbar">
-<ul class="space-y-0.5">
-<!-- Group 1 -->
-<li class="">
-<a class="bg-[#2a2a35] text-primary-fixed rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors" href="#">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">spa</span>
+        </div>
+        <!-- Navigation Tabs -->
+        <nav class="flex-1 overflow-y-auto pr-1 custom-scrollbar">
+            <ul class="space-y-0.5">
+                <!-- Group 1 -->
+                <li class="">
+                    <a class="bg-[#2a2a35] text-primary-fixed rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined text-[18px]"
+                            style="font-variation-settings: 'FILL' 1;">spa</span>
                         Pergunte ou crie
                     </a>
-</li>
-<li class="">
-<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm" href="#">
-<span class="material-symbols-outlined text-[18px]">diamond</span>
+                </li>
+                <li class="">
+                    <a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm"
+                        href="#">
+                        <span class="material-symbols-outlined text-[18px]">diamond</span>
                         Skills
-                        <span class="ml-auto text-[10px] bg-secondary-container text-on-secondary-container px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Beta</span>
-</a>
-</li>
-<li class="">
-<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm" href="#">
-<span class="material-symbols-outlined text-[18px]">hub</span>
+                        <span
+                            class="ml-auto text-[10px] bg-secondary-container text-on-secondary-container px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Beta</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm"
+                        href="#">
+                        <span class="material-symbols-outlined text-[18px]">hub</span>
                         Conexões
                     </a>
-</li>
-<li class="pt-6 pb-2 px-3 text-[10px] font-semibold text-on-surface-variant/40 uppercase tracking-wider">Superagentes</li>
-<li class="">
-<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm" href="#">
-<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                </li>
+                <li
+                    class="pt-6 pb-2 px-3 text-[10px] font-semibold text-on-surface-variant/40 uppercase tracking-wider">
+                    Superagentes</li>
+                <li class="">
+                    <a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm"
+                        href="#">
+                        <span class="material-symbols-outlined text-[18px]">add_circle</span>
                         Criar agente
                     </a>
-</li>
-<li class="">
-<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm" href="#">
-<span class="material-symbols-outlined text-[18px]">group</span>
+                </li>
+                <li class="">
+                    <a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm"
+                        href="#">
+                        <span class="material-symbols-outlined text-[18px]">group</span>
                         Todos os agentes
                     </a>
-</li>
-<li class="">
-<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm" href="#">
-<span class="material-symbols-outlined text-[18px]">face</span>
+                </li>
+                <li class="">
+                    <a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm"
+                        href="#">
+                        <span class="material-symbols-outlined text-[18px]">face</span>
                         Meus agentes
                     </a>
-</li>
-<li class="">
-<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm" href="#">
-<span class="material-symbols-outlined text-[18px]">history</span>
+                </li>
+                <li class="">
+                    <a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm"
+                        href="#">
+                        <span class="material-symbols-outlined text-[18px]">history</span>
                         Atividade
                     </a>
-</li>
-<li class="pt-6 pb-2 px-3 text-[10px] font-semibold text-on-surface-variant/40 uppercase tracking-wider">Chats recentes</li>
-<li class="">
-<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm truncate" href="#">
-<span class="material-symbols-outlined text-[16px] opacity-70">chat_bubble</span>
+                </li>
+                <li
+                    class="pt-6 pb-2 px-3 text-[10px] font-semibold text-on-surface-variant/40 uppercase tracking-wider">
+                    Chats recentes</li>
+                <li class="">
+                    <a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm truncate"
+                        href="#">
+                        <span class="material-symbols-outlined text-[16px] opacity-70">chat_bubble</span>
                         Como posso ajudar?
                     </a>
-</li>
-<li class="">
-<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm truncate" href="#">
-<span class="material-symbols-outlined text-[16px] opacity-70">chat_bubble</span>
-                        Meet Brain²!
+                </li>
+                <li class="">
+                    <a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 rounded-md flex items-center gap-3 px-3 py-2 text-sm truncate"
+                        href="#">
+                        <span class="material-symbols-outlined text-[16px] opacity-70">chat_bubble</span>
+                        Meet NEXO AI!
                     </a>
-</li>
-</ul>
-</nav>
-<!-- Footer Stats -->
-<div class="mt-auto pt-4 border-t grid grid-cols-2 gap-2 px-2 border-outline-variant/20">
-<div>
-<div class="flex items-center gap-1.5 text-emerald-400 font-semibold text-sm">
-<div class="w-2 h-2 rounded-full border border-current"></div>
+                </li>
+            </ul>
+        </nav>
+        <!-- Footer Stats -->
+        <div class="mt-auto pt-4 border-t grid grid-cols-2 gap-2 px-2 border-outline-variant/20">
+            <div>
+                <div class="flex items-center gap-1.5 text-emerald-400 font-semibold text-sm">
+                    <div class="w-2 h-2 rounded-full border border-current"></div>
                     24
                 </div>
-<div class="text-[10px] text-on-surface-variant/70 mt-0.5">Usos da IA do Brain</div>
-</div>
-<div>
-<div class="flex items-center gap-1.5 text-emerald-400 font-semibold text-sm">
-<div class="w-2 h-2 rounded-full border border-current"></div>
+                <div class="text-[10px] text-on-surface-variant/70 mt-0.5">Usos da IA do NEXO AI</div>
+            </div>
+            <div>
+                <div class="flex items-center gap-1.5 text-emerald-400 font-semibold text-sm">
+                    <div class="w-2 h-2 rounded-full border border-current"></div>
                     1,5k
                 </div>
-<div class="text-[10px] text-on-surface-variant/70 mt-0.5">Créditos restantes</div>
-</div>
-</div>
-</aside>
-<!-- Main Content Area -->
-<main class="flex-1 flex flex-col md:ml-[260px] h-full relative z-10">
-<!-- TopAppBar (Shared Component) -->
-<header class="bg-transparent flex justify-end items-center px-8 w-full pt-6 z-30">
-<nav class="flex items-center gap-6 mr-6">
-<a class="text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors text-sm font-medium flex items-center gap-2" href="#">
-<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+                <div class="text-[10px] text-on-surface-variant/70 mt-0.5">Créditos restantes</div>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col md:ml-[260px] h-full relative z-10">
+        <!-- TopAppBar (Shared Component) -->
+        <header class="bg-transparent flex justify-end items-center px-8 w-full pt-6 z-30">
+            <nav class="flex items-center gap-6 mr-6">
+                <a class="text-on-surface-variant hover:text-on-surface cursor-pointer transition-colors text-sm font-medium flex items-center gap-2"
+                    href="#">
+                    <span class="material-symbols-outlined text-[18px]">auto_stories</span>
                     Memória
                 </a>
-</nav>
-<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center text-sm font-medium cursor-pointer">
+            </nav>
+            <div
+                class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center text-sm font-medium cursor-pointer">
                 LA
             </div>
-</header>
-<!-- Canvas Center -->
-<div class="flex-1 flex flex-col items-center justify-center px-4 md:px-0 mt-[-120px]">
-<!-- Brand -->
-<div class="flex items-center justify-center gap-3 mb-10"><span class="material-symbols-outlined text-3xl text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">spa</span><h1 class="text-4xl font-bold text-on-surface">Brain²</h1></div>
-<!-- Prompt Area Container -->
-<div class="w-full max-w-4xl mx-auto flex flex-col items-center">
-<!-- Prompt Tabs -->
-<div class="flex gap-2 mb-0 z-10">
-<button class="bg-[#1e1e24] text-primary-fixed text-sm px-6 py-2.5 rounded-t-2xl flex items-center gap-2 font-medium border-b-2 border-primary transition-colors text-on-surface">
-<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">spa</span>
+        </header>
+        <!-- Canvas Center -->
+        <div class="flex-1 flex flex-col items-center justify-center px-4 md:px-0 mt-[-120px]">
+            <!-- Brand -->
+            <div class="flex items-center justify-center gap-3 mb-10"><span
+                    class="material-symbols-outlined text-3xl text-primary"
+                    style="font-variation-settings: &quot;FILL&quot; 1;">spa</span>
+                <h1 class="text-4xl font-bold text-on-surface">NEXO AI</h1>
+            </div>
+            <!-- Prompt Area Container -->
+            <div class="w-full max-w-4xl mx-auto flex flex-col items-center">
+                <!-- Prompt Tabs -->
+                <div class="flex gap-2 mb-0 z-10">
+                    <button
+                        class="bg-[#1e1e24] text-primary-fixed text-sm px-6 py-2.5 rounded-t-2xl flex items-center gap-2 font-medium border-b-2 border-primary transition-colors text-on-surface">
+                        <span class="material-symbols-outlined text-[16px]"
+                            style="font-variation-settings: 'FILL' 1;">spa</span>
                         Faça uma pergunta
                     </button>
-<button class="bg-[#16161a] text-on-surface-variant text-sm px-6 py-2.5 rounded-t-2xl flex items-center gap-2 hover:bg-[#1e1e24] hover:text-on-surface transition-colors">
-<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+                    <button
+                        class="bg-[#16161a] text-on-surface-variant text-sm px-6 py-2.5 rounded-t-2xl flex items-center gap-2 hover:bg-[#1e1e24] hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">smart_toy</span>
                         Agentes
                     </button>
-</div>
-<!-- Input Box -->
-<div class="w-full gradient-border p-[1px] shadow-2xl">
-<div class="bg-[#1e1e24] rounded-[1.45rem] p-4 flex flex-col min-h-[120px]">
-<textarea class="bg-transparent border-none text-base text-on-surface placeholder:text-on-surface-variant/50 resize-none focus:ring-0 w-full flex-1 mb-4" placeholder="Digite sua solicitação, e eu vou procurar, responder ou criar para você." rows="3"></textarea>
-<div class="flex items-center justify-between mt-auto">
-<div class="flex items-center gap-2">
-<button class="bg-surface-container-highest text-on-surface-variant hover:text-on-surface hover:bg-surface-bright rounded-full w-8 h-8 flex items-center justify-center transition-colors">
-<span class="material-symbols-outlined text-[20px]">add</span>
-</button>
-<button class="bg-surface-container-highest text-on-surface-variant hover:text-on-surface hover:bg-surface-bright rounded-full px-3 py-1.5 flex items-center gap-1.5 transition-colors text-xs font-medium">
-<span class="material-symbols-outlined text-[14px]">diamond</span>
+                </div>
+                <!-- Input Box -->
+                <div class="w-full gradient-border p-[1px] shadow-2xl">
+                    <div class="bg-[#1e1e24] rounded-[1.45rem] p-4 flex flex-col min-h-[120px]">
+                        <textarea
+                            class="bg-transparent border-none text-base text-on-surface placeholder:text-on-surface-variant/50 resize-none focus:ring-0 w-full flex-1 mb-4"
+                            placeholder="Digite sua solicitação, e eu vou procurar, responder ou criar para você."
+                            rows="3"></textarea>
+                        <div class="flex items-center justify-between mt-auto">
+                            <div class="flex items-center gap-2">
+                                <button
+                                    class="bg-surface-container-highest text-on-surface-variant hover:text-on-surface hover:bg-surface-bright rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]">add</span>
+                                </button>
+                                <button
+                                    class="bg-surface-container-highest text-on-surface-variant hover:text-on-surface hover:bg-surface-bright rounded-full px-3 py-1.5 flex items-center gap-1.5 transition-colors text-xs font-medium">
+                                    <span class="material-symbols-outlined text-[14px]">diamond</span>
                                     Skills
                                 </button>
-</div>
-<div class="flex items-center gap-2">
-<button class="text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 text-sm font-medium transition-colors px-2">
-<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">spa</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    class="text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 text-sm font-medium transition-colors px-2">
+                                    <span class="material-symbols-outlined text-[16px] text-primary"
+                                        style="font-variation-settings: 'FILL' 1;">spa</span>
                                     Max
                                     <span class="material-symbols-outlined text-[16px]">expand_more</span>
-</button>
-<button class="bg-surface-container-highest text-on-surface-variant hover:text-on-surface hover:bg-surface-bright rounded-full w-8 h-8 flex items-center justify-center transition-colors">
-<span class="material-symbols-outlined text-[18px]">mic</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<!-- Suggestion Cards -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 w-full mt-8">
-<button class="bg-[#16161a] hover:bg-[#1e1e24] border border-[#2a2a2a] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1"><span class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-primary transition-colors text-[16px]">summarize</span><div class="mt-0.5"><div class="text-[12px] font-semibold text-on-surface truncate w-full">Summarize Onboarding</div><div class="text-[10px] text-on-surface-variant/50 truncate w-full">Summarize getting started...</div></div></button>
-<button class="bg-[#16161a] hover:bg-[#1e1e24] border border-[#2a2a2a] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1"><span class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-primary transition-colors text-[16px]">draft</span><div class="mt-0.5"><div class="text-[12px] font-semibold text-on-surface truncate w-full">Draft Invite</div><div class="text-[10px] text-on-surface-variant/50 truncate w-full">Draft team invite email</div></div></button>
-<button class="bg-[#16161a] hover:bg-[#1e1e24] border border-[#2a2a2a] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1"><span class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-primary transition-colors text-[16px]">tips_and_updates</span><div class="mt-0.5"><div class="text-[12px] font-semibold text-on-surface truncate w-full">Brainstorm Tasks</div><div class="text-[10px] text-on-surface-variant/50 truncate w-full">Brainstorm project task list</div></div></button>
-<button class="bg-[#16161a] hover:bg-[#1e1e24] border border-[#2a2a2a] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1"><span class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-primary transition-colors text-[16px]">search</span><div class="mt-0.5"><div class="text-[12px] font-semibold text-on-surface truncate w-full">Find Pending</div><div class="text-[10px] text-on-surface-variant/50 truncate w-full">Find all pending tasks</div></div></button>
-</div>
-</div>
-</div>
-</main>
+                                </button>
+                                <button
+                                    class="bg-surface-container-highest text-on-surface-variant hover:text-on-surface hover:bg-surface-bright rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                                    <span class="material-symbols-outlined text-[18px]">mic</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Suggestion Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 w-full mt-8">
+                    <button
+                        class="bg-[#16161a] hover:bg-[#1e1e24] border border-[#2a2a2a] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1"><span
+                            class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-primary transition-colors text-[16px]">summarize</span>
+                        <div class="mt-0.5">
+                            <div class="text-[12px] font-semibold text-on-surface truncate w-full">Summarize Onboarding
+                            </div>
+                            <div class="text-[10px] text-on-surface-variant/50 truncate w-full">Summarize getting
+                                started...</div>
+                        </div>
+                    </button>
+                    <button
+                        class="bg-[#16161a] hover:bg-[#1e1e24] border border-[#2a2a2a] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1"><span
+                            class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-primary transition-colors text-[16px]">draft</span>
+                        <div class="mt-0.5">
+                            <div class="text-[12px] font-semibold text-on-surface truncate w-full">Draft Invite</div>
+                            <div class="text-[10px] text-on-surface-variant/50 truncate w-full">Draft team invite email
+                            </div>
+                        </div>
+                    </button>
+                    <button
+                        class="bg-[#16161a] hover:bg-[#1e1e24] border border-[#2a2a2a] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1"><span
+                            class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-primary transition-colors text-[16px]">tips_and_updates</span>
+                        <div class="mt-0.5">
+                            <div class="text-[12px] font-semibold text-on-surface truncate w-full">Brainstorm Tasks
+                            </div>
+                            <div class="text-[10px] text-on-surface-variant/50 truncate w-full">Brainstorm project task
+                                list</div>
+                        </div>
+                    </button>
+                    <button
+                        class="bg-[#16161a] hover:bg-[#1e1e24] border border-[#2a2a2a] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1"><span
+                            class="material-symbols-outlined text-on-surface-variant/60 group-hover:text-primary transition-colors text-[16px]">search</span>
+                        <div class="mt-0.5">
+                            <div class="text-[12px] font-semibold text-on-surface truncate w-full">Find Pending</div>
+                            <div class="text-[10px] text-on-surface-variant/50 truncate w-full">Find all pending tasks
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
 
 
-</body></html>
+</body>
+
+</html>

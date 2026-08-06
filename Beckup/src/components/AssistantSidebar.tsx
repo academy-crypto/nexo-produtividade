@@ -64,11 +64,10 @@ export default function AssistantSidebar({
         {/* Main Group */}
         <button
           onClick={() => setActiveSection('home')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
-            isHome
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${isHome
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
-          }`}
+            }`}
         >
           <Sparkles className={`w-4 h-4 ${isHome ? 'text-[#afc6ff]' : 'text-purple-400'}`} />
           <span>Pergunte ou crie</span>
@@ -76,11 +75,10 @@ export default function AssistantSidebar({
 
         <button
           onClick={() => setActiveSection('skills')}
-          className={`w-full rounded-md font-medium flex items-center justify-between px-3 py-2 text-sm transition-colors cursor-pointer ${
-            activeSection === 'skills'
+          className={`w-full rounded-md font-medium flex items-center justify-between px-3 py-2 text-sm transition-colors cursor-pointer ${activeSection === 'skills'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
-          }`}
+            }`}
         >
           <div className="flex items-center gap-3 truncate">
             <Gem className="w-4 h-4 text-cyan-400 flex-shrink-0" />
@@ -93,11 +91,10 @@ export default function AssistantSidebar({
 
         <button
           onClick={() => setActiveSection('connections')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
-            activeSection === 'connections'
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${activeSection === 'connections'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
-          }`}
+            }`}
         >
           <Network className="w-4 h-4 text-amber-400" />
           <span>Conexões</span>
@@ -110,11 +107,10 @@ export default function AssistantSidebar({
 
         <button
           onClick={() => setActiveSection('create_agent')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
-            activeSection === 'create_agent'
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${activeSection === 'create_agent'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
-          }`}
+            }`}
         >
           <PlusCircle className="w-4 h-4 text-rose-400" />
           <span>Criar agente</span>
@@ -122,11 +118,10 @@ export default function AssistantSidebar({
 
         <button
           onClick={() => setActiveSection('all_agents')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
-            activeSection === 'all_agents'
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${activeSection === 'all_agents'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
-          }`}
+            }`}
         >
           <Users className="w-4 h-4 text-indigo-400" />
           <span>Todos os agentes</span>
@@ -134,11 +129,10 @@ export default function AssistantSidebar({
 
         <button
           onClick={() => setActiveSection('my_agents')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
-            activeSection === 'my_agents'
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${activeSection === 'my_agents'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
-          }`}
+            }`}
         >
           <User className="w-4 h-4 text-emerald-400" />
           <span>Meus agentes</span>
@@ -146,11 +140,10 @@ export default function AssistantSidebar({
 
         <button
           onClick={() => setActiveSection('activity')}
-          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${
-            activeSection === 'activity'
+          className={`w-full rounded-md font-medium flex items-center gap-3 px-3 py-2 text-sm transition-colors cursor-pointer ${activeSection === 'activity'
               ? 'bg-[#2a2a35] text-[#afc6ff]'
               : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
-          }`}
+            }`}
         >
           <History className="w-4 h-4 text-zinc-400" />
           <span>Atividade</span>
@@ -178,11 +171,10 @@ export default function AssistantSidebar({
                 <div
                   key={s.id}
                   onClick={() => onSelectSession(s.id)}
-                  className={`group relative w-full rounded-md flex items-center gap-3 px-3 py-2 text-sm cursor-pointer transition-colors ${
-                    isSelected
+                  className={`group relative w-full rounded-md flex items-center gap-3 px-3 py-2 text-sm cursor-pointer transition-colors ${isSelected
                       ? 'bg-[#2a2a35] text-[#e2e2e8] font-medium'
                       : 'text-[#c2c6d7] hover:text-[#e2e2e8] hover:bg-[#282a2e]'
-                  }`}
+                    }`}
                 >
                   <MessageSquare className={`w-4 h-4 flex-shrink-0 opacity-70 ${isSelected ? 'text-[#afc6ff]' : ''}`} />
                   <span className="truncate flex-1 text-sm">{s.title || 'Conversa sem título'}</span>
@@ -207,7 +199,7 @@ export default function AssistantSidebar({
             <Circle className="w-2 h-2 fill-emerald-400 text-emerald-400" />
             <span>{usageCount}</span>
           </div>
-          <div className="text-[10px] text-[#c2c6d7]/60 mt-0.5 leading-tight">Usos da IA do Brain</div>
+          <div className="text-[10px] text-[#c2c6d7]/60 mt-0.5 leading-tight">Usos da IA do NEXO AI</div>
         </div>
 
         <div>

@@ -6,44 +6,50 @@
 /**
  * src/data/repositories/ai-agents.repository.ts
  *
- * AI Agents repository.
- * Handles CRUD operations for AI assistant agents (both preset and custom).
- * 
- * IMPORTANTE: Usa apenas localStorage (tabela ai_agents não existe no banco)
- * Retorna sempre PRESET_AGENTS + agents customizados do localStorage
+ * Repositório para gestão de Agentes da IA.
  */
 
-import type { AIAgent } from '../../types';
-import { lsGet, lsSet } from './preferences.repository';
+import { AIAgent } from '../../types';
 import { PRESET_AGENTS } from './ai-skills-constants';
 
-export async function fetchAIAgents(userId: string): Promise<AIAgent[]> {
-  const custom = lsGet<AIAgent[]>(`ai_custom_agents_${userId}`, []);
-  return [...PRESET_AGENTS, ...custom];
+const AGENTS_STORAGE_KEY = 'organiza_hub_ai_agents_v1';
+
+export function getStoredAgents(): AIAgent[] {
+  try {
+    const data = localStorage.getItem(AGENTS_STORAGE_KEY);
+    if (!data) return PRESET_AGENTS;
+    const parsed = JSON.parse(data);
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : PRESET_AGENTS;
+  } catch (e) {
+    console.warn('[ai-agents.repository] Erro ao ler agentes do localStorage:', e);
+    return PRESET_AGENTS;
+  }
 }
 
-export async function createAIAgent(userId: string, agentData: Partial<AIAgent>): Promise<AIAgent> {
+export function createCustomAgent(agentData: Partial<AIAgent>): AIAgent {
   const newAgent: AIAgent = {
-    id: 'agent_' + Math.random().toString(36).substring(2, 9),
-    userId,
-    name: agentData.name || 'Novo Superagente',
+    id: `agent_custom_${Date.now()}`,
+    name: agentData.name || 'Novo Agente',
     description: agentData.description || 'Superagente configurável de produtividade.',
     goal: agentData.goal || 'Auxiliar em rotinas automatizadas.',
     systemPrompt: agentData.systemPrompt || 'Você é um assistente especializado.',
     allowedActions: agentData.allowedActions || [],
-    defaultModel: agentData.defaultModel || 'gemini-1.5-flash',
+    defaultModel: agentData.defaultModel || 'gemini-2.0-flash',
     status: 'active',
     icon: agentData.icon || 'smart_toy',
     createdAt: new Date().toISOString(),
   };
 
-  const custom = lsGet<AIAgent[]>(`ai_custom_agents_${userId}`, []);
-  lsSet(`ai_custom_agents_${userId}`, [newAgent, ...custom]);
-
+  const current = getStoredAgents();
+  const updated = [newAgent, ...current];
+  saveAgents(updated);
   return newAgent;
 }
 
-export async function deleteAIAgent(agentId: string, userId: string): Promise<void> {
-  const custom = lsGet<AIAgent[]>(`ai_custom_agents_${userId}`, []);
-  lsSet(`ai_custom_agents_${userId}`, custom.filter(a => a.id !== agentId));
+export function saveAgents(agents: AIAgent[]): void {
+  try {
+    localStorage.setItem(AGENTS_STORAGE_KEY, JSON.stringify(agents));
+  } catch (e) {
+    console.warn('[ai-agents.repository] Erro ao salvar agentes no localStorage:', e);
+  }
 }

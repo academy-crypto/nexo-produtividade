@@ -21,6 +21,8 @@ import {
   getTelemetry,
   getFeedback,
   SUMMARIZE_SYSTEM_PROMPT,
+  extractTasksFromNote,
+  summarizeNote,
 } from '../services/ai';
 import { semanticSearch } from '../services/ai/semanticSearch.service';
 import {
@@ -37,6 +39,9 @@ import type { ChatRequestBody } from '../types/requests';
 // ---------------------------------------------------------------------------
 
 export async function chatHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+
   const {
     messages = [],
     context = {},
@@ -115,6 +120,9 @@ interface SummarizeRequestBody {
 }
 
 export async function summarizeHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+
   try {
     const { messages, userApiKey, userProvider, userModel } = req.body as SummarizeRequestBody;
 
@@ -145,6 +153,9 @@ interface TestKeyRequestBody {
 }
 
 export async function testKeyHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+
   const { apiKey, provider } = req.body as TestKeyRequestBody || {};
 
   if (provider === 'integrated') {
@@ -168,6 +179,9 @@ export async function testKeyHandler(req: Request, res: Response) {
 // ---------------------------------------------------------------------------
 
 export async function statsHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+
   const stats = getTelemetryStats();
   const telemetryRecords = getTelemetry();
   const feedbackRecords = getFeedback();
@@ -199,6 +213,9 @@ interface FeedbackRequestBody {
 }
 
 export async function feedbackHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+
   try {
     const { provider, rating } = req.body as FeedbackRequestBody;
 
@@ -221,18 +238,21 @@ export async function feedbackHandler(req: Request, res: Response) {
 
 export async function listSessionsHandler(req: Request, res: Response) {
   const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
   const sessions = await listSessionsService(userId);
   res.json({ sessions });
 }
 
 export async function createSessionHandler(req: Request, res: Response) {
   const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
   const session = await createSessionService(userId, req.body || {});
   res.json({ session });
 }
 
 export async function updateSessionHandler(req: Request, res: Response) {
   const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
   const sessionId = req.params.id;
   await updateSessionService(userId, sessionId, req.body || {});
   res.json({ ok: true });
@@ -240,12 +260,15 @@ export async function updateSessionHandler(req: Request, res: Response) {
 
 export async function deleteSessionHandler(req: Request, res: Response) {
   const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
   const sessionId = req.params.id;
   await deleteSessionService(userId, sessionId);
   res.json({ ok: true });
 }
 
-export function getCatalogHandler(_req: Request, res: Response) {
+export async function getCatalogHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
   const skills = getAICatalogService();
   res.json({ skills });
 }
@@ -255,6 +278,9 @@ export function getCatalogHandler(_req: Request, res: Response) {
 // ---------------------------------------------------------------------------
 
 export async function semanticSearchHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+
   try {
     const { query, items, userApiKey, userProvider, userModel } = req.body || {};
     if (!query || !items || !Array.isArray(items)) {
@@ -265,6 +291,36 @@ export async function semanticSearchHandler(req: Request, res: Response) {
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Internal Server Error';
     console.error('[semantic-search] Error:', error);
+    res.status(500).json({ error: message });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Note AI Handlers
+// ---------------------------------------------------------------------------
+
+export async function extractTasksFromNoteHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+  try {
+    const { content } = req.body;
+    const tasks = await extractTasksFromNote(content);
+    res.json({ tasks });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Internal Server Error';
+    res.status(500).json({ error: message });
+  }
+}
+
+export async function summarizeNoteHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+  try {
+    const { content } = req.body;
+    const summary = await summarizeNote(content);
+    res.json({ summary });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Internal Server Error';
     res.status(500).json({ error: message });
   }
 }

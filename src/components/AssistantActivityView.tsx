@@ -122,17 +122,17 @@ const typeConfig: Record<ActivityEntry['type'], { icon: React.ReactNode; color: 
 
 export default function AssistantActivityView() {
   return (
-    <div className="flex-1 p-6 md:p-8 bg-[#111317] text-[#e2e2e8] overflow-y-auto custom-scrollbar">
+    <div className="flex-1 p-6 md:p-8 bg-zinc-50 dark:bg-[#111317] text-zinc-900 dark:text-[#e2e2e8] overflow-y-auto custom-scrollbar">
       <div className="max-w-3xl mx-auto">
 
         {/* Header */}
         <div className="flex items-start gap-4 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-[#282a2e] border border-[#424754]/50 flex items-center justify-center flex-shrink-0">
-            <Activity className="w-5 h-5 text-[#afc6ff]" />
+          <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-[#282a2e] border border-zinc-200 dark:border-[#424754]/50 flex items-center justify-center flex-shrink-0">
+            <Activity className="w-5 h-5 text-blue-600 dark:text-[#afc6ff]" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-[#e2e2e8]">Atividade da IA</h2>
-            <p className="text-sm text-[#8c90a0] mt-0.5">
+            <h2 className="text-xl font-semibold text-zinc-900 dark:text-[#e2e2e8]">Atividade da IA</h2>
+            <p className="text-sm text-zinc-600 dark:text-[#8c90a0] mt-0.5">
               Histórico de respostas, ações confirmadas, automações e skills do NEXO AI.
             </p>
           </div>
@@ -141,7 +141,7 @@ export default function AssistantActivityView() {
         {/* Activity list */}
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-[19px] top-0 bottom-0 w-px bg-[#282a2e]" />
+          <div className="absolute left-[19px] top-0 bottom-0 w-px bg-zinc-200 dark:bg-[#282a2e]" />
 
           <div className="space-y-1">
             {mockActivities.map((entry, i) => {
@@ -156,24 +156,24 @@ export default function AssistantActivityView() {
                   </div>
 
                   {/* Content card */}
-                  <div className="flex-1 bg-[#1e2024] border border-[#282a2e] group-hover:border-[#424754] rounded-xl p-4 transition-all">
+                  <div className="flex-1 bg-white dark:bg-[#1e2024] border border-zinc-200 dark:border-[#282a2e] group-hover:border-zinc-300 dark:group-hover:border-[#424754] rounded-xl p-4 transition-all">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-[#e2e2e8] leading-snug">{entry.title}</p>
+                        <p className="text-sm font-medium text-zinc-900 dark:text-[#e2e2e8] leading-snug">{entry.title}</p>
                         {entry.detail && (
-                          <p className="text-xs text-[#8c90a0] mt-1 leading-relaxed">{entry.detail}</p>
+                          <p className="text-xs text-zinc-600 dark:text-[#8c90a0] mt-1 leading-relaxed">{entry.detail}</p>
                         )}
                       </div>
                       <div className="flex-shrink-0 text-right">
-                        <span className="flex items-center gap-1 text-[10px] text-[#8c90a0]/60">
+                        <span className="flex items-center gap-1 text-[10px] text-zinc-500 dark:text-[#8c90a0]/60">
                           <Clock className="w-3 h-3" />
                           {entry.time}
                         </span>
                       </div>
                     </div>
                     {entry.provider && (
-                      <div className="mt-2 pt-2 border-t border-[#282a2e]">
-                        <span className="text-[10px] text-[#8c90a0]/50 font-mono">{entry.provider}</span>
+                      <div className="mt-2 pt-2 border-t border-zinc-200 dark:border-[#282a2e]">
+                        <span className="text-[10px] text-zinc-500 dark:text-[#8c90a0]/50 font-mono">{entry.provider}</span>
                       </div>
                     )}
                   </div>
@@ -184,7 +184,7 @@ export default function AssistantActivityView() {
         </div>
 
         {/* End of log note */}
-        <div className="text-center py-6 text-xs text-[#8c90a0]/40">
+        <div className="text-center py-6 text-xs text-zinc-400 dark:text-[#8c90a0]/40">
           Fim do histórico recente — atividades são mantidas por 30 dias
         </div>
       </div>

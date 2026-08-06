@@ -107,10 +107,10 @@ export default function AssistantHome({
       {/* Brand */}
       <div className="flex items-center justify-center gap-3 mb-9 z-10">
         <Sparkles
-          className="w-8 h-8 text-[#afc6ff]"
-          style={{ fill: 'currentColor', filter: 'drop-shadow(0 0 8px rgba(175,198,255,0.4))' }}
+          className="w-8 h-8 text-blue-500 dark:text-[#afc6ff]"
+          style={{ fill: 'currentColor', filter: 'drop-shadow(0 0 8px rgba(59,130,246,0.4))' }}
         />
-        <h1 className="text-4xl font-bold text-[#e2e2e8] tracking-tight">NEXO AI</h1>
+        <h1 className="text-4xl font-bold text-zinc-900 dark:text-[#e2e2e8] tracking-tight">NEXO AI</h1>
       </div>
 
       {/* Prompt area */}
@@ -122,35 +122,35 @@ export default function AssistantHome({
             onClick={() => setActiveTab('ask')}
             className={`text-sm px-5 py-2.5 rounded-t-2xl flex items-center gap-2 font-medium transition-all ${
               activeTab === 'ask'
-                ? 'bg-[#1e2024] text-[#e2e2e8] border-b-2 border-[#528dff]'
-                : 'bg-[#1a1c20] text-[#8c90a0] hover:bg-[#1e2024] hover:text-[#e2e2e8]'
+                ? 'bg-white dark:bg-[#1e2024] text-zinc-900 dark:text-[#e2e2e8] border-b-2 border-blue-600 dark:border-[#528dff]'
+                : 'bg-zinc-100 dark:bg-[#1a1c20] text-zinc-600 dark:text-[#8c90a0] hover:bg-white dark:hover:bg-[#1e2024] hover:text-zinc-900 dark:hover:text-[#e2e2e8]'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#afc6ff]" style={{ fill: activeTab === 'ask' ? 'currentColor' : 'none' }} />
+            <Sparkles className="w-3.5 h-3.5 text-blue-500 dark:text-[#afc6ff]" style={{ fill: activeTab === 'ask' ? 'currentColor' : 'none' }} />
             Faça uma pergunta
           </button>
           <button
             onClick={() => { setActiveTab('agents'); onSelectAgentTab(); }}
             className={`text-sm px-5 py-2.5 rounded-t-2xl flex items-center gap-2 transition-all ${
               activeTab === 'agents'
-                ? 'bg-[#1e2024] text-[#e2e2e8] border-b-2 border-[#528dff] font-medium'
-                : 'bg-[#1a1c20] text-[#8c90a0] hover:bg-[#1e2024] hover:text-[#e2e2e8]'
+                ? 'bg-white dark:bg-[#1e2024] text-zinc-900 dark:text-[#e2e2e8] border-b-2 border-blue-600 dark:border-[#528dff] font-medium'
+                : 'bg-zinc-100 dark:bg-[#1a1c20] text-zinc-600 dark:text-[#8c90a0] hover:bg-white dark:hover:bg-[#1e2024] hover:text-zinc-900 dark:hover:text-[#e2e2e8]'
             }`}
           >
-            <Bot className="w-3.5 h-3.5 text-[#d0bcff]" />
+            <Bot className="w-3.5 h-3.5 text-purple-500 dark:text-[#d0bcff]" />
             Agentes
           </button>
         </div>
 
         {/* Gradient border input box */}
         <div className="w-full gradient-border-nexo shadow-2xl">
-          <div className="bg-[#1e2024] rounded-[1.4rem] p-4 flex flex-col" style={{ minHeight: 128 }}>
+          <div className="bg-white dark:bg-[#1e2024] rounded-[1.4rem] p-4 flex flex-col" style={{ minHeight: 128 }}>
             <textarea
               ref={textareaRef}
               value={prompt}
               onChange={e => setPrompt(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="bg-transparent border-none text-base text-[#e2e2e8] placeholder:text-[#8c90a0]/60 resize-none focus:ring-0 focus:outline-none w-full flex-1 mb-3 leading-relaxed"
+              className="bg-transparent border-none text-base text-zinc-900 dark:text-[#e2e2e8] placeholder:text-zinc-400 dark:placeholder:text-[#8c90a0]/60 resize-none focus:ring-0 focus:outline-none w-full flex-1 mb-3 leading-relaxed"
               placeholder="Digite sua solicitação, e eu vou procurar, responder ou criar para você."
               rows={3}
               style={{ minHeight: 72 }}
@@ -162,11 +162,11 @@ export default function AssistantHome({
                 {attachedSkills.map(s => (
                   <SkillChip key={s.id} skill={s} onRemove={() => removeSkill(s.id)} />
                 ))}
-                <span className="text-[11px] text-[#8c90a0]">· Skill ativa nesta mensagem</span>
+                <span className="text-[11px] text-zinc-500 dark:text-[#8c90a0]">· Skill ativa nesta mensagem</span>
               </div>
             )}
 
-            <div className="flex items-center justify-between pt-2 border-t border-[#282a2e]">
+            <div className="flex items-center justify-between pt-2 border-t border-zinc-200 dark:border-[#282a2e]">
               {/* Left */}
               <div className="flex items-center gap-2 relative">
                 <button
@@ -175,12 +175,12 @@ export default function AssistantHome({
                   onClick={togglePopover}
                   className={`rounded-full px-3 py-1.5 flex items-center gap-1.5 transition-colors text-xs font-medium border cursor-pointer ${
                     showSkillPopover || attachedSkills.length > 0
-                      ? 'bg-[#5417be]/20 text-[#d0bcff] border-[#5417be]/50'
-                      : 'bg-[#282a2e] hover:bg-[#333539] text-[#c2c6d7] hover:text-[#e2e2e8] border-[#424754]/60'
+                      ? 'bg-purple-100 dark:bg-[#5417be]/20 text-purple-700 dark:text-[#d0bcff] border-purple-300 dark:border-[#5417be]/50'
+                      : 'bg-zinc-100 dark:bg-[#282a2e] hover:bg-zinc-200 dark:hover:bg-[#333539] text-zinc-700 dark:text-[#c2c6d7] hover:text-zinc-900 dark:hover:text-[#e2e2e8] border-zinc-300 dark:border-[#424754]/60'
                   }`}
                   title="Anexar skill à conversa"
                 >
-                  <Gem className="w-3.5 h-3.5 text-cyan-400" />
+                  <Gem className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400" />
                   Skills
                 </button>
 
@@ -203,8 +203,8 @@ export default function AssistantHome({
                   disabled={!prompt.trim()}
                   className={`w-11 h-11 rounded-full flex items-center justify-center transition-all flex-shrink-0 ${
                     prompt.trim()
-                      ? 'bg-[#528dff] hover:bg-[#6ba3ff] text-white shadow-lg shadow-blue-600/30'
-                      : 'bg-[#282a2e] text-[#424754] cursor-not-allowed'
+                      ? 'bg-blue-600 dark:bg-[#528dff] hover:bg-blue-700 dark:hover:bg-[#6ba3ff] text-white shadow-lg shadow-blue-600/30'
+                      : 'bg-zinc-200 dark:bg-[#282a2e] text-zinc-400 dark:text-[#424754] cursor-not-allowed'
                   }`}
                   aria-label="Enviar mensagem"
                 >
@@ -221,16 +221,16 @@ export default function AssistantHome({
             <button
               key={idx}
               onClick={() => onSendPrompt(card.promptText)}
-              className="bg-[#1a1c20] hover:bg-[#1e2024] border border-[#282a2e] hover:border-[#424754] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1 min-h-[60px]"
+              className="bg-white dark:bg-[#1a1c20] hover:bg-zinc-50 dark:hover:bg-[#1e2024] border border-zinc-200 dark:border-[#282a2e] hover:border-zinc-300 dark:hover:border-[#424754] rounded-xl p-3 text-left transition-all group flex flex-col items-start gap-1 min-h-[60px]"
             >
               <span className={`${card.color} opacity-70 group-hover:opacity-100 transition-opacity`}>
                 {card.icon}
               </span>
               <div className="mt-0.5 w-full">
-                <div className="text-xs font-semibold text-[#e2e2e8] truncate group-hover:text-[#afc6ff] transition-colors">
+                <div className="text-xs font-semibold text-zinc-900 dark:text-[#e2e2e8] truncate group-hover:text-blue-600 dark:group-hover:text-[#afc6ff] transition-colors">
                   {card.title}
                 </div>
-                <div className="text-xs text-[#8c90a0]/70 truncate mt-0.5">
+                <div className="text-xs text-zinc-500 dark:text-[#8c90a0]/70 truncate mt-0.5">
                   {card.subtitle}
                 </div>
               </div>
