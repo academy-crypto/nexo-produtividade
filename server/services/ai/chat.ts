@@ -95,23 +95,6 @@ function extractSources(text: string): {
 // Core Chat Orchestration
 // ---------------------------------------------------------------------------
 
-/**
- * Processa uma conversa de chat com streaming, extrai ações estruturadas e
- * aplica scope enforcement do agente.
- * 
- * Fluxo:
- * 1. Constrói system prompt (base + agent + skill)
- * 2. Chama LLM com streaming filtrado (markers seguros)
- * 3. Extrai ações estruturadas em ordem de prioridade:
- *    - Revisão composta (CRIAR_REVISÃO)
- *    - Ação confirmável (CONCLUIR/REAGENDAR/LIGAR_META)
- *    - Automação proposta (PROPOR_AUTOMACAO)
- *    - Tarefa sugerida (SUGERIR_TAREFA)
- * 4. Extrai citações de fonte (FONTE)
- * 5. Limpa marcadores residuais
- * 6. Aplica scope enforcement (allowedActions do agente)
- * 7. Registra telemetria
- */
 export async function processChatStream(
   input: ChatServiceInput,
   onChunk: (text: string) => void
@@ -128,16 +111,9 @@ export async function processChatStream(
   } = input;
 
   const lastUserMessage = messages[messages.length - 1]?.content ?? '';
-  
-  // F6.4 — a pergunta atual vira query de recuperação das notas mais
-  // relevantes, cujo conteúdo entra no snapshot (NOTAS RELEVANTES).
   const contextStr = buildWorkspaceSnapshot(context as any, lastUserMessage);
-
-  // IA-08 / IA-07 — compõe o system prompt efetivo em camadas sobre o prompt
-  // base: persona+escopo do agente e a skill ativa da mensagem.
   let effectiveSystemPrompt = buildChatSystemPrompt({ contextStr, agent, skillSystemPrompt });
 
-  // Histórico de mensagens anteriores (exceto a última)
   const historyStr = messages
     .slice(0, -1)
     .map(m => `${m.role === 'user' ? 'Usuário' : 'Assistente'}: ${m.content}`)
@@ -146,11 +122,7 @@ export async function processChatStream(
   const summaryPrefix = summarizedContext ? `[Resumo da conversa anterior: ${summarizedContext}]\n\n` : '';
   const fullPrompt = summaryPrefix + (historyStr ? `${historyStr}\nUsuário: ${lastUserMessage}` : lastUserMessage);
 
-  // Filtro de segurança para marcadores: só libera chunks seguros durante streaming
   const emitSafeChunk = createMarkerSafeChunkFilter(onChunk);
-
-  // F6.2 — telemetria: mede a latência da chamada de LLM e regista o
-  // resultado (provider + ok) para o /api/ai/stats agregar.
   const llmStartedAt = Date.now();
   
   try {
@@ -165,12 +137,6 @@ export async function processChatStream(
     
     recordTelemetry(provider, Date.now() - llmStartedAt, true);
 
-    // Cadeia de extração de marcações, na ordem de prioridade: revisão
-    // composta primeiro (Fase 3), depois ação confirmável sobre tarefa
-    // existente (Fase 18), automação proposta (Fase 6.1), e só por último
-    // sugestão de tarefa NOVA (C2) — o systemPrompt já instrui o modelo a
-    // emitir no máximo uma marcação por resposta, então isto é uma cadeia de
-    // fallback, não uma combinação.
     const { cleanText, compositeAction } = extractCompositeReview(fullText);
 
     let reply = cleanText;
@@ -196,10 +162,6 @@ export async function processChatStream(
       }
     }
 
-    // IA-07 — impõe o escopo de ações do agente: ações fora do `allowedActions`
-    // são descartadas do payload estruturado (o texto continua limpo; a UI
-    // simplesmente não oferece o botão de confirmação). allowedActions vazio ou
-    // ausente = sem restrição (não existe UI para editá-lo ainda).
     const agentAllowed =
       agent?.allowedActions && agent.allowedActions.length > 0 ? new Set(agent.allowedActions) : null;
     const agentAllows = (kind: string) => !agentAllowed || agentAllowed.has(kind);
@@ -208,15 +170,8 @@ export async function processChatStream(
     if (suggestedTask && !agentAllows('suggest_task')) suggestedTask = null;
     if (proposedAutomation && !agentAllows('propose_automation')) proposedAutomation = null;
 
-    // F6.4 — citação de fonte: independente das ações, extrai [[FONTE ...]]
-    // da resposta final. A extração corre depois da cadeia de ações porque a
-    // citação pode coexistir com uma única ação (o systemPrompt já manda não
-    // combinar; isto é só defesa em profundidade).
     const sourceResult = extractSources(reply);
     reply = sourceResult.cleanText;
-
-    // Fase 7 — garante que nenhum marcador interno [[...]] residual chegue ao
-    // usuário, mesmo quando a extração estruturada acima não o capturou.
     reply = stripRawActionMarkers(reply);
 
     return {
@@ -229,9 +184,18 @@ export async function processChatStream(
       provider,
     };
 
-  } catch (error) {
+  } catch (error: any) {
     const latency = Date.now() - llmStartedAt;
     recordTelemetry(userProvider || 'unknown', latency, false);
-    throw error; // Propaga pro handler do endpoint
+    
+    const msg = error?.message || String(error);
+    if (msg.includes('429') || msg.includes('quota') || msg.includes('limit') || msg.includes('RESOURCE_EXHAUSTED')) {
+      throw new Error('Limite de uso do provedor de IA atingido (Rate Limit / Cota). Por favor, aguarde alguns instantes ou troque de modelo / chave de API nas configurações.');
+    }
+    if (msg.includes('503') || msg.includes('overloaded') || msg.includes('UNAVAILABLE')) {
+      throw new Error('O provedor de IA está temporariamente indisponível ou sobrecarregado. Tente novamente em alguns segundos.');
+    }
+    
+    throw error;
   }
 }

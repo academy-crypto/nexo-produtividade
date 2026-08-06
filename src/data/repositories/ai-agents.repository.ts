@@ -6,13 +6,42 @@
 /**
  * src/data/repositories/ai-agents.repository.ts
  *
- * Repositório para gestão de Agentes da IA.
+ * Repositório para gestão de Agentes da IA (Supabase API + local fallback).
  */
 
 import { AIAgent } from '../../types';
 import { PRESET_AGENTS } from './ai-skills-constants';
 
 const AGENTS_STORAGE_KEY = 'organiza_hub_ai_agents_v1';
+
+export async function fetchStoredAgents(): Promise<AIAgent[]> {
+  try {
+    const res = await fetch('/api/ai/agents');
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.agents) && data.agents.length > 0) {
+        const dbAgents: AIAgent[] = data.agents.map((a: any) => ({
+          id: a.id,
+          name: a.name,
+          description: a.description || '',
+          goal: a.goal,
+          systemPrompt: a.system_prompt,
+          allowedActions: a.allowed_actions || [],
+          defaultModel: a.default_model || 'gemini-2.0-flash',
+          status: a.status || 'active',
+          icon: a.icon || 'smart_toy',
+          createdAt: a.created_at,
+        }));
+        const combined = [...dbAgents, ...PRESET_AGENTS];
+        saveAgents(combined);
+        return combined;
+      }
+    }
+  } catch (err) {
+    console.warn('[ai-agents.repository] Erro ao buscar agentes da API, usando cache local:', err);
+  }
+  return getStoredAgents();
+}
 
 export function getStoredAgents(): AIAgent[] {
   try {
@@ -26,7 +55,7 @@ export function getStoredAgents(): AIAgent[] {
   }
 }
 
-export function createCustomAgent(agentData: Partial<AIAgent>): AIAgent {
+export async function createCustomAgent(agentData: Partial<AIAgent>): Promise<AIAgent> {
   const newAgent: AIAgent = {
     id: `agent_custom_${Date.now()}`,
     name: agentData.name || 'Novo Agente',
@@ -39,6 +68,31 @@ export function createCustomAgent(agentData: Partial<AIAgent>): AIAgent {
     icon: agentData.icon || 'smart_toy',
     createdAt: new Date().toISOString(),
   };
+
+  try {
+    const res = await fetch('/api/ai/agents', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: newAgent.name,
+        description: newAgent.description,
+        goal: newAgent.goal,
+        systemPrompt: newAgent.systemPrompt,
+        allowedActions: newAgent.allowedActions,
+        defaultModel: newAgent.defaultModel,
+        icon: newAgent.icon,
+      }),
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      if (data.agent) {
+        newAgent.id = data.agent.id;
+      }
+    }
+  } catch (err) {
+    console.warn('[ai-agents.repository] Erro ao criar agente na API:', err);
+  }
 
   const current = getStoredAgents();
   const updated = [newAgent, ...current];
