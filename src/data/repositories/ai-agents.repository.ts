@@ -14,7 +14,7 @@ import { PRESET_AGENTS } from './ai-skills-constants';
 
 const AGENTS_STORAGE_KEY = 'organiza_hub_ai_agents_v1';
 
-export async function fetchStoredAgents(): Promise<AIAgent[]> {
+export async function fetchAIAgents(): Promise<AIAgent[]> {
   try {
     const res = await fetch('/api/ai/agents');
     if (res.ok) {
@@ -43,6 +43,8 @@ export async function fetchStoredAgents(): Promise<AIAgent[]> {
   return getStoredAgents();
 }
 
+export const fetchStoredAgents = fetchAIAgents;
+
 export function getStoredAgents(): AIAgent[] {
   try {
     const data = localStorage.getItem(AGENTS_STORAGE_KEY);
@@ -55,7 +57,7 @@ export function getStoredAgents(): AIAgent[] {
   }
 }
 
-export async function createCustomAgent(agentData: Partial<AIAgent>): Promise<AIAgent> {
+export async function createAIAgent(agentData: Partial<AIAgent>): Promise<AIAgent> {
   const newAgent: AIAgent = {
     id: `agent_custom_${Date.now()}`,
     name: agentData.name || 'Novo Agente',
@@ -98,6 +100,14 @@ export async function createCustomAgent(agentData: Partial<AIAgent>): Promise<AI
   const updated = [newAgent, ...current];
   saveAgents(updated);
   return newAgent;
+}
+
+export const createCustomAgent = createAIAgent;
+
+export async function deleteAIAgent(agentId: string): Promise<void> {
+  const current = getStoredAgents();
+  const updated = current.filter(a => a.id !== agentId);
+  saveAgents(updated);
 }
 
 export function saveAgents(agents: AIAgent[]): void {
