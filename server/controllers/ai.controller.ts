@@ -31,7 +31,7 @@ import {
   getAICatalogService,
 } from '../services/session.service';
 import { listAgentsService, createAgentService } from '../services/agent.service';
-import type { ChatRequestBody } from '../types/requests';
+import type { AIChatRequestBody } from '../types/requests';
 
 // ---------------------------------------------------------------------------
 // POST /api/ai/chat — Streaming contextual chat
@@ -50,7 +50,7 @@ export async function chatHandler(req: Request, res: Response) {
     summarizedContext,
     skillSystemPrompt,
     agent
-  } = req.body as ChatRequestBody;
+  } = req.body as AIChatRequestBody;
 
   if (!messages || messages.length === 0) {
     return res.status(400).json({ error: 'Messages are required.' });

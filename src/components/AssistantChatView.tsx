@@ -103,6 +103,11 @@ export default function AssistantChatView({
     setIsEditingTitle(false);
   };
 
+  // Auto-scroll to bottom on new messages or streaming
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isLoading, streamingMessageId]);
+
   // Auto-resize textarea
   useEffect(() => {
     if (textareaRef.current) {

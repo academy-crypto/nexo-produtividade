@@ -20,6 +20,7 @@ import {
   ThumbsUp,
   ThumbsDown,
   Zap,
+  Bot,
 } from 'lucide-react';
 import { ChatMessage, CompositeReviewAction, Goal, ActiveTab, ReferencedEntity } from '../types';
 import { stripActionMarkers, stripMarkdownForPlainText } from '../data/cleanText';

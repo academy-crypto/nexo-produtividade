@@ -47,7 +47,7 @@ export function useAISessionManager(userId: string, aiSettings: AISettings) {
   // Carregar sessões e agentes do utilizador
   useEffect(() => {
     fetchAISessions(userId).then(setSessions);
-    fetchAIAgents(userId).then(setAgents);
+    fetchAIAgents().then(setAgents);
   }, [userId]);
 
   // Sincronizar histórico da sessão selecionada a partir do repositório
@@ -233,13 +233,13 @@ export function useAISessionManager(userId: string, aiSettings: AISettings) {
   };
 
   const handleCreateAgent = async (agentData: Partial<AIAgent>) => {
-    const newAgent = await createAIAgent(userId, agentData);
+    const newAgent = await createAIAgent(agentData);
     setAgents((prev) => [newAgent, ...prev]);
     return newAgent;
   };
 
   const handleDeleteAgent = async (agentId: string) => {
-    await deleteAIAgent(agentId, userId);
+    await deleteAIAgent(agentId);
     setAgents((prev) => prev.filter((a) => a.id !== agentId));
   };
 
