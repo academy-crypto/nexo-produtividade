@@ -67,12 +67,14 @@ app.post('/api/ai/semantic-search', aiLimiter, AIController.semanticSearchHandle
 app.post('/api/ai/extract-tasks', aiLimiter, AIController.extractTasksFromNoteHandler);
 app.post('/api/ai/summarize-note', aiLimiter, AIController.summarizeNoteHandler);
 
-// NEXO AI Sessions & Catalog
+// NEXO AI Sessions & Catalog & Agents (Fase 1.2)
 app.get('/api/ai/sessions', AIController.listSessionsHandler);
 app.post('/api/ai/sessions', AIController.createSessionHandler);
 app.patch('/api/ai/sessions/:id', AIController.updateSessionHandler);
 app.delete('/api/ai/sessions/:id', AIController.deleteSessionHandler);
 app.get('/api/ai/catalog', AIController.getCatalogHandler);
+app.get('/api/ai/agents', AIController.listAgentsHandler);
+app.post('/api/ai/agents', AIController.createAgentHandler);
 
 // Legacy AI Endpoints
 app.post('/api/gemini/generate-review', LegacyController.generateReviewHandler);

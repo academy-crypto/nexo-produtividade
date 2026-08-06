@@ -21,8 +21,6 @@ import {
   getTelemetry,
   getFeedback,
   SUMMARIZE_SYSTEM_PROMPT,
-  extractTasksFromNote,
-  summarizeNote,
 } from '../services/ai';
 import { semanticSearch } from '../services/ai/semanticSearch.service';
 import {
@@ -32,6 +30,7 @@ import {
   deleteSessionService,
   getAICatalogService,
 } from '../services/session.service';
+import { listAgentsService, createAgentService } from '../services/agent.service';
 import type { ChatRequestBody } from '../types/requests';
 
 // ---------------------------------------------------------------------------
@@ -154,7 +153,7 @@ interface TestKeyRequestBody {
 
 export async function testKeyHandler(req: Request, res: Response) {
   const userId = await getAuthenticatedUserId(req);
-  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+  if (!userId) return res.status(401).json({ ok: false, error: 'Unauthorized' });
 
   const { apiKey, provider } = req.body as TestKeyRequestBody || {};
 
@@ -233,7 +232,7 @@ export async function feedbackHandler(req: Request, res: Response) {
 }
 
 // ---------------------------------------------------------------------------
-// NEXO AI — Sessions & Catalog
+// NEXO AI — Sessions & Catalog & Custom Agents
 // ---------------------------------------------------------------------------
 
 export async function listSessionsHandler(req: Request, res: Response) {
@@ -273,6 +272,20 @@ export async function getCatalogHandler(req: Request, res: Response) {
   res.json({ skills });
 }
 
+export async function listAgentsHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+  const agents = await listAgentsService(userId);
+  res.json({ agents });
+}
+
+export async function createAgentHandler(req: Request, res: Response) {
+  const userId = await getAuthenticatedUserId(req);
+  if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+  const agent = await createAgentService(userId, req.body || {});
+  res.json({ agent });
+}
+
 // ---------------------------------------------------------------------------
 // Item 10 (Auditoria) — POST /api/ai/semantic-search
 // ---------------------------------------------------------------------------
@@ -296,15 +309,31 @@ export async function semanticSearchHandler(req: Request, res: Response) {
 }
 
 // ---------------------------------------------------------------------------
-// Note AI Handlers
+// Note AI Handlers (Fase 0.2)
 // ---------------------------------------------------------------------------
 
 export async function extractTasksFromNoteHandler(req: Request, res: Response) {
   const userId = await getAuthenticatedUserId(req);
   if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+
   try {
-    const { content } = req.body;
-    const tasks = await extractTasksFromNote(content);
+    const { text, provider, apiKey, userModel } = req.body || {};
+    if (!text || !text.trim()) {
+      return res.status(400).json({ error: 'O texto da nota é obrigatório.' });
+    }
+
+    const prompt = `Extraia as tarefas acionáveis do seguinte texto:\n\n${text.trim()}`;
+    const result = await callLLM(prompt, 'Você é um assistente de produtividade. Retorne tarefas em formato JSON.', apiKey, provider, userModel);
+
+    let tasks: any[] = [];
+    try {
+      const cleaned = result.text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      const parsed = JSON.parse(cleaned);
+      if (Array.isArray(parsed.tasks)) tasks = parsed.tasks;
+    } catch {
+      tasks = [];
+    }
+
     res.json({ tasks });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Internal Server Error';
@@ -315,10 +344,17 @@ export async function extractTasksFromNoteHandler(req: Request, res: Response) {
 export async function summarizeNoteHandler(req: Request, res: Response) {
   const userId = await getAuthenticatedUserId(req);
   if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+
   try {
-    const { content } = req.body;
-    const summary = await summarizeNote(content);
-    res.json({ summary });
+    const { text, provider, apiKey, userModel } = req.body || {};
+    if (!text || !text.trim()) {
+      return res.status(400).json({ error: 'O texto da nota é obrigatório.' });
+    }
+
+    const prompt = `Resuma a seguinte nota em linguagem clara:\n\n${text.trim()}`;
+    const result = await callLLM(prompt, 'Você é um assistente de síntese e resumos de texto.', apiKey, provider, userModel);
+
+    res.json({ summary: result.text });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Internal Server Error';
     res.status(500).json({ error: message });
