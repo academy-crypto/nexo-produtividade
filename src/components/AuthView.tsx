@@ -8,9 +8,13 @@ interface AuthViewProps {
 }
 
 export default function AuthView({ initialMode = 'login', onOfflineLogin }: AuthViewProps) {
+  // Check URL parameters for mode
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlMode = urlParams.get('mode') === 'register' ? 'register' : 'login';
+  
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isLogin, setIsLogin] = useState(initialMode !== 'register');
+  const [isLogin, setIsLogin] = useState(urlMode === 'login');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -18,8 +22,8 @@ export default function AuthView({ initialMode = 'login', onOfflineLogin }: Auth
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    setIsLogin(initialMode !== 'register');
-  }, [initialMode]);
+    setIsLogin(urlMode === 'login');
+  }, [urlMode]);
 
   const handleGoogleLogin = async () => {
     setError(null);

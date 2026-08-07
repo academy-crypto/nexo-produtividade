@@ -12,7 +12,6 @@ export function useAppAuth() {
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname);
   const [session, setSession] = useState<Session | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [hasEnteredApp, setHasEnteredApp] = useState(() => prefs.getHasEnteredApp());
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
 
   const [userName, setUserName] = useState<string>(() => prefs.getUserName());
@@ -67,10 +66,13 @@ export function useAppAuth() {
   }, []);
 
   const enterApp = useCallback((mode: 'login' | 'register' = 'login') => {
-    setAuthMode(mode);
-    prefs.setHasEnteredApp();
-    setHasEnteredApp(true);
-    window.history.pushState({}, '', '/');
+    // Navigate to login page with mode parameter
+    const params = new URLSearchParams();
+    if (mode === 'register') {
+      params.set('mode', 'register');
+    }
+    const query = params.toString();
+    window.location.href = `/entrar${query ? '?' + query : ''}`;
   }, []);
 
   useEffect(() => {
@@ -124,7 +126,6 @@ export function useAppAuth() {
     currentPath,
     session,
     authLoading,
-    hasEnteredApp,
     authMode,
     enterApp,
     userName,

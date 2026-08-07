@@ -36,7 +36,6 @@ export default function App() {
     currentPath,
     session,
     authLoading,
-    hasEnteredApp,
     authMode,
     enterApp,
     userName,
@@ -227,17 +226,43 @@ export default function App() {
     return <TermsOfServicePage />;
   }
 
-  // Renderização condicional de Páginas de Entrada / Auth
-  if (currentPath === '/landing' || (currentPath === '/' && !hasEnteredApp)) {
+  // Rota "/" sempre mostra a landing page pública
+  if (currentPath === '/') {
+    // Se o usuário já está autenticado, redireciona para o dashboard
+    if (!authLoading && session) {
+      window.history.replaceState({}, '', '/dashboard');
+      window.location.pathname = '/dashboard';
+      return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Redirecionando...</div>;
+    }
+    // Caso contrário, mostra a landing page
     return <LandingView onEnterApp={enterApp} />;
   }
 
+  // Rota "/entrar" ou "/login" mostra a tela de autenticação
+  if (currentPath === '/entrar' || currentPath === '/login') {
+    // Se já está autenticado, redireciona para o dashboard
+    if (!authLoading && session) {
+      window.history.replaceState({}, '', '/dashboard');
+      window.location.pathname = '/dashboard';
+      return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Redirecionando...</div>;
+    }
+    // Mostra a tela de login
+    if (authLoading) {
+      return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Carregando...</div>;
+    }
+    return <AuthView initialMode={authMode} onOfflineLogin={handleOfflineLogin} />;
+  }
+
+  // Todas as outras rotas requerem autenticação
   if (authLoading) {
     return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Carregando...</div>;
   }
 
   if (!session) {
-    return <AuthView initialMode={authMode} onOfflineLogin={handleOfflineLogin} />;
+    // Redireciona para a tela de login se não estiver autenticado
+    window.history.replaceState({}, '', '/entrar');
+    window.location.pathname = '/entrar';
+    return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Redirecionando...</div>;
   }
 
   return (

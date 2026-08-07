@@ -29,6 +29,16 @@ interface LandingViewProps {
   onEnterApp: (mode?: 'login' | 'register') => void;
 }
 
+// Helper function to navigate to login page
+const navigateToLogin = (mode: 'login' | 'register' = 'register') => {
+  const params = new URLSearchParams();
+  if (mode === 'register') {
+    params.set('mode', 'register');
+  }
+  const query = params.toString();
+  window.location.href = `/entrar${query ? '?' + query : ''}`;
+};
+
 export default function LandingView({ onEnterApp }: LandingViewProps) {
   // 1. Dark/Light Theme state — hydrated from & persisted to central prefs repository
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
@@ -132,7 +142,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
 
             {/* Separate Actions: Login vs Sign-up */}
             <button
-              onClick={() => onEnterApp('login')}
+              onClick={() => navigateToLogin('login')}
               className="hidden sm:inline-flex px-3.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors cursor-pointer"
             >
               Entrar
@@ -140,7 +150,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
 
             <button
               id="btn-landing-top-register"
-              onClick={() => onEnterApp('register')}
+              onClick={() => navigateToLogin('register')}
               className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-lg btn-primary-shine border border-indigo-500/30 hover:bg-indigo-500 transition-all cursor-pointer shadow-sm"
             >
               Começar Agora
@@ -180,7 +190,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
             <button
               id="btn-landing-hero-start"
-              onClick={() => onEnterApp('register')}
+              onClick={() => navigateToLogin('register')}
               className="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold rounded-lg btn-primary-shine text-white flex items-center justify-center gap-2 group cursor-pointer transition-all active:scale-[0.98] shadow-sm"
             >
               Começar Agora — É Grátis
@@ -188,7 +198,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
             </button>
 
             <button
-              onClick={() => onEnterApp('login')}
+              onClick={() => navigateToLogin('login')}
               className="px-6 py-3.5 bg-white dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-sm font-semibold rounded-lg text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
             >
               Ver Como Funciona
@@ -475,7 +485,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
             </div>
 
             <button
-              onClick={() => onEnterApp('register')}
+              onClick={() => navigateToLogin('register')}
               className="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white rounded-lg btn-primary-shine shrink-0 transition-all cursor-pointer shadow-sm"
             >
               Experimentar Revisão
@@ -704,13 +714,13 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <button
               id="btn-landing-cta-start"
-              onClick={() => onEnterApp('register')}
+              onClick={() => navigateToLogin('register')}
               className="px-8 py-3.5 text-sm font-semibold text-indigo-950 bg-zinc-50 hover:bg-white rounded-lg btn-primary-shine transition-all cursor-pointer w-full sm:w-auto shadow-md"
             >
               Começar Agora — É Grátis
             </button>
             <button
-              onClick={() => onEnterApp('login')}
+              onClick={() => navigateToLogin('login')}
               className="px-8 py-3.5 text-sm font-semibold text-white border border-white/20 hover:bg-indigo-700/50 rounded-lg transition-all cursor-pointer w-full sm:w-auto"
             >
               Já Tenho uma Conta
@@ -752,7 +762,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
           {/* Links */}
           <div className="flex items-center gap-6 text-zinc-600 dark:text-zinc-400 text-xs">
             <button 
-              onClick={() => onEnterApp('login')} 
+              onClick={() => navigateToLogin('login')} 
               className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer font-medium"
             >
               Acessar o App
