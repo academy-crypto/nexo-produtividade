@@ -116,7 +116,13 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
+    
+    // CRÍTICO: express.static deve vir ANTES do catch-all
+    // Isso permite que arquivos estáticos (incluindo googleaa50508c97d4ce85.html)
+    // sejam servidos diretamente sem passar pelo React Router
     app.use(express.static(distPath));
+    
+    // Catch-all para SPA: serve index.html apenas se nenhum arquivo estático foi encontrado
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
