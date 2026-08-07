@@ -97,7 +97,7 @@ export default function AuthView({ initialMode = 'login', onOfflineLogin }: Auth
           </h1>
         </div>
         <p className="mt-3 text-center text-sm text-zinc-400">
-          O seu centro de produtividade com inteligência integrada.
+          Organiza Hub é a sua aplicação pessoal para gerir tarefas, notas, hábitos e calendário, com sugestões geradas por inteligência artificial.
         </p>
       </div>
 
