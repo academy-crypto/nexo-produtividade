@@ -14,6 +14,8 @@ import AppRouter from './components/AppRouter';
 import ConfirmDialog from './components/ConfirmDialog';
 import ToastUndo from './components/ToastUndo';
 import QuickCaptureModal from './components/QuickCaptureModal';
+import PrivacyPolicyPage from './components/PrivacyPolicyPage';
+import TermsOfServicePage from './components/TermsOfServicePage';
 
 import { ActiveTab, Attachment } from './types';
 import { todayLocalStr } from './data/dateUtils';
@@ -216,6 +218,14 @@ export default function App() {
     recordActivity,
     toggleTaskStatus,
   });
+
+  // Páginas públicas (acessíveis sem autenticação)
+  if (currentPath === '/privacy-policy' || currentPath === '/politica-privacidade') {
+    return <PrivacyPolicyPage />;
+  }
+  if (currentPath === '/terms-of-service' || currentPath === '/termos-servico') {
+    return <TermsOfServicePage />;
+  }
 
   // Renderização condicional de Páginas de Entrada / Auth
   if (currentPath === '/landing' || (currentPath === '/' && !hasEnteredApp)) {

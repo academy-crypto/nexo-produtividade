@@ -267,16 +267,25 @@ export default function AuthView({ initialMode = 'login', onOfflineLogin }: Auth
               </button>
             )}
 
-            {/* Terms of Service Footer */}
-            <div className="pt-2 text-center text-xs text-zinc-500 leading-relaxed">
-              Ao continuar, você concorda com nossos{' '}
+            {/* Footer Links */}
+            <div className="pt-2 text-center text-xs text-zinc-500 leading-relaxed space-x-4">
               <a
-                href="#terms"
-                onClick={(e) => { e.preventDefault(); setMessage('Termos de Serviço: Este ambiente é dedicado à produtividade pessoal.'); }}
+                href="/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-400 hover:underline hover:text-indigo-300 transition-colors"
+              >
+                Política de Privacidade
+              </a>
+              <span className="text-zinc-700">|</span>
+              <a
+                href="/terms-of-service"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-indigo-400 hover:underline hover:text-indigo-300 transition-colors"
               >
                 Termos de Serviço
-              </a>.
+              </a>
             </div>
           </div>
         </div>
