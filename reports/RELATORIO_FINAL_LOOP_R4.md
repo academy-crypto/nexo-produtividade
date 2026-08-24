@@ -1,0 +1,118 @@
+# Relatório Final — Loop de Implementação e Verificação Rodada 4
+
+**Branch:** `fix/multi-tenant-isolation-feedback-contract` (a partir de `f5d1dfc`)
+**Commit:** `3b6865eeeb15c87cadea8c4506ceb0bbf9238dad`
+**Verificador independente:** PASS 9/9
+
+## 1. Resumo das correções
+
+### Lote 1 — Isolamento multi-tenant (R4-F1 e R4-F2)
+
+| Achado | Correção | Evidência |
+|---|---|---|
+| **R4-F1:** `automation.service.ts` muta tasks por `id` sem `.eq('user_id')` | Adicionado `.eq('user_id', userId)` no update de tasks (L100-104), no select de automation_runs (L58-64), e `user_id` no insert de automation_runs (L96). **Ciclo continua autônomo via scheduler — sem sessão HTTP.** | Teste inspeciona args mockados: 4/4 PASS. |
+| **R4-F1:** `automation_runs` sem coluna `user_id` | Migration nova `fase_14_automation_runs_user_id.sql` (ADD COLUMN IF NOT EXISTS — não-destrutiva). **NÃO aplicada.** | Arquivo criado; pendente de aplicação manual. |
+| **R4-F2:** `statsHandler` retornava telemetria agregada de todos os usuários | `telemetry.ts` adiciona `userId` aos registros; `recordTelemetry(userId, ...)`, `recordFeedback(userId, ...)`, `getTelemetryStats(userId?)` — filtro por userId. `statsHandler` escopa por userId do token. | Teste: usuário A não vê dados de B (2/2 PASS). |
+| **R4-F2:** `chat.ts` sem userId na telemetria | `ChatServiceInput.userId` propagado de `chatHandler` → `processChatStream` → `recordTelemetry`. | Fluido no teste de stats. |
+
+### Lote 2 — Contrato de feedback (R4-F3)
+
+| Achado | Correção | Evidência |
+|---|---|---|
+| **R4-F3:** Frontend envia `{ provider, rating }` mas `provider` pode ser `undefined` → 400 | `feedbackHandler` agora aceita `{messageId, rating, provider?}` — `provider` opcional (default 'unknown'). `AIFeedbackRequestBody` implementado (não mais órfão). | 6 testes: 200 para payload real/sem provider; 400 para malformado (nunca 500). |
+| **R4-F3:** `rateMessage` não enviava `messageId` | Frontend (`useAIChat.ts`) envia `{messageId, rating, provider}`. | Alinhado ao contrato. |
+
+## 2. Arquivos alterados
+
+| Arquivo | Tipo | Mudança |
+|---|---|---|
+| `server/services/automation.service.ts` | modificado | 3 correções de isolamento (`.eq('user_id')` + `user_id` no insert) |
+| `supabase_migrations/fase_14_automation_runs_user_id.sql` | **novo** | Migration não-destrutiva (ADD COLUMN user_id) |
+| `server/services/ai/telemetry.ts` | modificado | userId adicionado a todos os registros; getters com filtro opcional |
+| `server/services/ai/chat.ts` | modificado | ChatServiceInput.userId + recordTelemetry(userId, ...) |
+| `server/controllers/ai.controller.ts` | modificado | statsHandler filtrando por userId; feedbackHandler com messageId+provider?; chatHandler passando userId |
+| `server/types/requests.ts` | modificado | AIFeedbackRequestBody implementado (messageId, rating, provider?) |
+| `src/hooks/useAIChat.ts` | modificado | rateMessage envia {messageId, rating, provider} |
+| `src/__tests__/server/automation-isolation.test.ts` | **novo** | 4 testes de isolamento |
+| `src/__tests__/server/stats-isolation.test.ts` | **novo** | 2 testes de isolamento entre usuários |
+| `src/__tests__/server/feedback-contract.test.ts` | **novo** | 6 testes de contrato |
+| `reports/architecture-map-r4.md` | **novo** | Mapa de arquitetura |
+| `reports/implementation-plan-r4.md` | **novo** | Plano de implementação |
+| `reports/deploy-integration-check.md` | **novo** | Check de integração Vercel↔git |
+| `reports/independent-verification-r4.md` | **novo** | Verificação independente (PASS 9/9) |
+| `reports/test-evidence-r4.md` | **novo** | Evidências de testes |
+| `reports/implementation-loop-state.json` | modificado | Estado atualizado |
+
+## 3. Testes executados e resultados
+
+| Suíte | Resultado |
+|---|---|
+| Suíte completa | **119/119** (15 arquivos) |
+| Rodada 3 (R3) | 107/107 preservados |
+| Handler Vercel (vercel-handler.test.ts) | 6/6 |
+| Testes novos R4 | 12/12 (4 automação, 2 stats, 6 feedback) |
+| Typecheck (tsc --noEmit) | PASS (exit 0, zero erros) |
+
+## 4. Build
+
+```
+dist/index.html                      1.58 kB
+dist/assets/index-DOIPrp0B.js   1,287.50 kB (warning chunk >500kB — pré-existente)
+dist/server.cjs                   111.2kb (exports app, startServer)
+```
+
+## 5. Verificação independente
+
+**PASS 9/9** — relatório completo em `reports/independent-verification-r4.md`.
+
+## 6. Conclusão sobre integração Vercel ↔ git
+
+- **Remote configurado:** `https://github.com/academy-crypto/nexo-produtividade.git`
+- **Fetch:** **NÃO COMPLETADO** (timeout 120s — provavelmente repositório privado exige autenticação). Sem fetch, não foi possível inspecionar `origin/main` nem comparar com o estado local.
+- **Push da branch nova:** **NÃO REALIZADO** — o usuário exige fetch + comparação com `origin/main` antes de qualquer push. O commit local e a branch existem (`3b6865e` em `fix/multi-tenant-isolation-feedback-contract`), mas o push depende de decisão humana com autenticação configurada.
+- **Risco confirmado:** os históricos estão desconectados (f5d1dfc é raiz local; o GitHub tem histórico próprio de ~7 dias). Push sem fetch pode sobrescrever o histórico real. **Não fazer push em `main`.**
+
+## 7. Riscos residuais
+
+1. **🔴 CRÍTICO — Migration fase_14 NÃO aplicada:** `fase_14_automation_runs_user_id.sql` precisa ser executada no Supabase SQL Editor (ADD COLUMN user_id em automation_runs) **antes do deploy**. Sem ela, as queries de insert/select de automation_runs falharão (coluna user_id inexistente → supabase retorna erro → `continue` → automações param de funcionar).
+2. **🔴 CRÍTICO — Fetch não realizado:** o push da branch nova depende de fetch bem-sucedido (autenticação GitHub). Configurar PAT/SSH e rodar `git fetch origin` manualmente antes de qualquer push.
+3. **Médio — Telemetria por usuário só com dados novos:** registros de telemetria anteriores à correção não têm userId (`userId = null`) — statsHandler não os retorna para nenhum usuário. Perda de observabilidade histórica esperada.
+4. **Médio — FeedbackRecord sem `messageId` em registros antigos:** o novo contrato exige `messageId` no payload; frontend atualizado envia corretamente.
+5. **Baixo — Chunk size do Vite >500kB:** pré-existente, não bloqueia.
+
+## 8. Itens que exigem aprovação humana
+
+1. **Aplicar `fase_14_automation_runs_user_id.sql`** no Supabase SQL Editor (antes do deploy).
+2. **Configurar autenticação GitHub** (PAT ou SSH) e executar `git fetch origin`.
+3. **Após fetch:** inspecionar `git log origin/main --oneline` e comparar `git diff origin/main --` nos arquivos alterados (R3 + R4). Se as diferenças forem aceitáveis, considerar push da branch nova para preview Vercel:
+   `git push origin fix/multi-tenant-isolation-feedback-contract`
+4. **Nunca fazer push/merge em `main` ou branch de produção** — decisão reservada para revisão humana do preview.
+
+## 9. Instruções para validar localmente
+
+```bash
+npm install
+npm run lint          # tsc --noEmit → exit 0
+npm test              # vitest → 119/119
+npm run build         # vite + esbuild
+npm start             # modo local: [FULL-STACK] Express em :8080
+```
+
+## 10. Branch e hash
+
+- **Branch:** `fix/multi-tenant-isolation-feedback-contract` (a partir de `f5d1dfc`)
+- **Hash:** `3b6865eeeb15c87cadea8c4506ceb0bbf9238dad`
+- **Repo remoto:** `https://github.com/academy-crypto/nexo-produtividade.git` (configurado, fetch não realizado)
+
+## 11. Achados fora do escopo para Rodada 5 futura
+
+- `validateEnv` nunca chamado na inicialização
+- Rate limits por IP (sem escalabilidade)
+- 11+ campos type-only descartados no load (controller AI)
+- Regressão de `due_date` em timezone negativo (1 dia)
+- `automation.service` update sem `.eq('user_id')` — corrigido nesta rodada
+- `statsHandler` cross-tenant — corrigido
+- Contrato de feedback — corrigido
+- **chatHandler** já autentica (getAuthenticatedUserId em ai.controller.ts L41) — verificado nesta rodada; não é pendência.
+- Outros handlers de IA (`summarizeHandler`, `testKeyHandler`, `semanticSearchHandler`) — autenticação a verificar em rodada futura (fora do escopo R4).
+- `automation_runs` RLS com JOIN (não bloqueante, mas poderia ser simplificada com user_id direto)
