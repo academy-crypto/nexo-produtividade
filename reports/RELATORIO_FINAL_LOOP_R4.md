@@ -82,7 +82,12 @@ dist/server.cjs                   111.2kb (exports app, startServer)
 
 ## 8. Itens que exigem aprovação humana
 
-1. **Aplicar `fase_14_automation_runs_user_id.sql`** no Supabase SQL Editor (antes do deploy).
+1. **🔴 CRÍTICO — Aplicar a `fase_14_automation_runs_user_id.sql` REESCRITA** no Supabase SQL Editor (antes do deploy). **ATENÇÃO:** a primeira tentativa falhou com `42P01: relation "public.automation_runs" does not exist` — isso revelou que a migration `fase_12_1` (que cria a tabela) **NUNCA foi aplicada neste banco**, apesar de a fase_13 ter sido. Impacto atual: o motor de automação está **inativo em produção** (select/insert com erro → `continue` → mutações nunca aplicadas). A fase_14 foi reescrita como **autossuficiente e idempotente**: cria a tabela (schema da fase_12_1 + `user_id`) se não existir, e só adiciona a coluna se já existir. **Não é necessário (nem recomendado) rodar a fase_12_1 separadamente — rode apenas a fase_14 reescrita.** Ela pode ser executada quantas vezes for preciso; políticas RLS são criadas só se ausentes. Validação pós-aplicação:
+   ```sql
+   SELECT column_name FROM information_schema.columns
+   WHERE table_schema='public' AND table_name='automation_runs' ORDER BY ordinal_position;
+   -- deve incluir: id, rule_id, task_id, run_date, created_at, user_id
+   ```
 2. **Configurar autenticação GitHub** (PAT ou SSH) e executar `git fetch origin`.
 3. **Após fetch:** inspecionar `git log origin/main --oneline` e comparar `git diff origin/main --` nos arquivos alterados (R3 + R4). Se as diferenças forem aceitáveis, considerar push da branch nova para preview Vercel:
    `git push origin fix/multi-tenant-isolation-feedback-contract`
@@ -101,7 +106,7 @@ npm start             # modo local: [FULL-STACK] Express em :8080
 ## 10. Branch e hash
 
 - **Branch:** `fix/multi-tenant-isolation-feedback-contract` (a partir de `f5d1dfc`)
-- **Hash:** `3b6865eeeb15c87cadea8c4506ceb0bbf9238dad`
+- **Hash (fix R4):** `3b6865eeeb15c87cadea8c4506ceb0bbf9238dad` — commits seguintes: `80d4224` (relatório), `cc795b5` (fetch), `88e7d31` (state), **`5179d0f` (fase_14 reescrita — cria tabela se faltar)**
 - **Repo remoto:** `https://github.com/academy-crypto/nexo-produtividade.git` (configurado, fetch não realizado)
 
 ## 11. Achados fora do escopo para Rodada 5 futura
