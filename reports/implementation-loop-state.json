@@ -1,48 +1,52 @@
 ﻿{
-    "completed_tasks":  [
-                            "Lote1 deploy PASS (6 testes handler, 107/107)",
-                            "Lote2 parentTaskId PASS (3 testes, migration, repository)",
-                            "Lote3 dead code PASS (async.ts+src/h removidos, AIReviewFlow preservado)",
-                            "Lote4 verificacao PASS (tsc exit 0, 107/107 testes, build ok, modo local 404 real)"
-                        ],
-    "iteration":  0,
     "max_iterations":  5,
-    "fase":  "Fase 4 - Verificacao independente (proxima)",
+    "baseline_anterior":  {
+                              "desc":  "fix R3",
+                              "commit":  "f5d1dfcc3b61cecd54cb4992081ad6e5cd3380e0"
+                          },
+    "fase":  "Fase 6 - Commit, remoto e branch",
+    "last_verification":  {
+                              "criterios_pass":  9,
+                              "rodada":  1,
+                              "criterios_total":  9,
+                              "arquivo":  "reports/independent-verification-r4.md",
+                              "resultado":  "PASS"
+                          },
+    "rodada":  4,
     "findings":  [
                      {
                          "status":  "FIXED_LOTE1_PASS",
-                         "id":  "A1",
-                         "desc":  "Handler Vercel"
+                         "id":  "R4-F1",
+                         "desc":  "automation.service sem user_id nas mutacoes"
+                     },
+                     {
+                         "status":  "FIXED_LOTE1_PASS",
+                         "id":  "R4-F2",
+                         "desc":  "statsHandler telemetria cross-tenant"
                      },
                      {
                          "status":  "FIXED_LOTE2_PASS",
-                         "id":  "A2",
-                         "desc":  "parentTaskId"
+                         "id":  "R4-F3",
+                         "desc":  "Contrato feedback 400"
                      },
                      {
-                         "status":  "NOT_CONFIRMED",
-                         "id":  "A3",
-                         "desc":  "Kanban triplo-drop"
-                     },
-                     {
-                         "status":  "REMOVED_LOTE3",
-                         "id":  "A4",
-                         "desc":  "async.ts"
-                     },
-                     {
-                         "status":  "PRESERVADO",
-                         "id":  "A5",
-                         "desc":  "AIReviewFlow"
-                     },
-                     {
-                         "status":  "REMOVED_LOTE3",
-                         "id":  "A6",
-                         "desc":  "src/h"
+                         "status":  "DOCUMENTADO",
+                         "id":  "R4-F4",
+                         "desc":  "Integracao Vercel\u003c-\u003egit"
                      }
                  ],
     "blocked_tasks":  [
-
+                          "fase_14_automation_runs_user_id.sql NAO aplicada no banco (humano aplica antes do deploy)"
                       ],
-    "status":  "lotes_concluidos",
-    "last_verification":  null
+    "status":  "verificado",
+    "completed_tasks":  [
+                            "Fase0: git localizado, estado confirmado, deploy-integration-check.md",
+                            "Fase1: architecture-map-r4.md (3 achados CONFIRMADOS)",
+                            "Fase2: implementation-plan-r4.md",
+                            "Lote1: automation.service (3 correcoes) + fase_14 migration + telemetry/chat/controller escopados + 2 arquivos de teste",
+                            "Lote2: AIFeedbackRequestBody compartilhado + feedbackHandler 200/400 + rateMessage frontend + feedback-contract.test.ts",
+                            "Fase4: tsc limpo, 119/119 (15 files), build ok, vercel-handler 6/6",
+                            "Fase5: verificador independente PASS 9/9"
+                        ],
+    "iteration":  0
 }

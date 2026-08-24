@@ -41,6 +41,7 @@ interface AgentConfig {
 }
 
 interface ChatServiceInput {
+  userId?: string;
   messages: ChatMessage[];
   context: WorkspaceContext;
   userApiKey?: string;
@@ -100,6 +101,7 @@ export async function processChatStream(
   onChunk: (text: string) => void
 ): Promise<ChatServiceOutput> {
   const {
+    userId,
     messages,
     context,
     userApiKey,
@@ -160,7 +162,7 @@ export async function processChatStream(
       userModel
     );
     
-    recordTelemetry(provider, Date.now() - llmStartedAt, true);
+    recordTelemetry(userId ?? null, provider, Date.now() - llmStartedAt, true);
 
     const { cleanText, compositeAction } = extractCompositeReview(fullText);
 
@@ -211,7 +213,7 @@ export async function processChatStream(
 
   } catch (error: any) {
     const latency = Date.now() - llmStartedAt;
-    recordTelemetry(userProvider || 'unknown', latency, false);
+    recordTelemetry(userId ?? null, userProvider || 'unknown', latency, false);
     
     const msg = error?.message || String(error);
     if (msg.includes('429') || msg.includes('quota') || msg.includes('limit') || msg.includes('RESOURCE_EXHAUSTED')) {

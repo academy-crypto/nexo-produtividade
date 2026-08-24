@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -7,7 +7,7 @@
  * server/controllers/ai.controller.ts
  * 
  * Controllers para endpoints de IA.
- * Separa lógica HTTP (validação, SSE, error handling) dos services.
+ * Separa lÃ³gica HTTP (validaÃ§Ã£o, SSE, error handling) dos services.
  */
 
 import { Request, Response } from 'express';
@@ -31,10 +31,10 @@ import {
   getAICatalogService,
 } from '../services/session.service';
 import { listAgentsService, createAgentService, deleteAgentService } from '../services/agent.service';
-import type { AIChatRequestBody } from '../types/requests';
+import type { AIChatRequestBody, AIFeedbackRequestBody } from '../types/requests';
 
 // ---------------------------------------------------------------------------
-// POST /api/ai/chat — Streaming contextual chat
+// POST /api/ai/chat â€” Streaming contextual chat
 // ---------------------------------------------------------------------------
 
 export async function chatHandler(req: Request, res: Response) {
@@ -73,6 +73,7 @@ export async function chatHandler(req: Request, res: Response) {
   try {
     const result = await processChatStream(
       {
+        userId,
         messages,
         context: context as any,
         userApiKey,
@@ -108,7 +109,7 @@ export async function chatHandler(req: Request, res: Response) {
 }
 
 // ---------------------------------------------------------------------------
-// POST /api/ai/summarize — Summarize conversation
+// POST /api/ai/summarize â€” Summarize conversation
 // ---------------------------------------------------------------------------
 
 interface SummarizeRequestBody {
@@ -130,7 +131,7 @@ export async function summarizeHandler(req: Request, res: Response) {
     }
 
     const prompt = messages
-      .map(m => `${m.role === 'user' ? 'Usuário' : 'Assistente'}: ${m.content}`)
+      .map(m => `${m.role === 'user' ? 'UsuÃ¡rio' : 'Assistente'}: ${m.content}`)
       .join('\n');
 
     const result = await callLLM(prompt, SUMMARIZE_SYSTEM_PROMPT, userApiKey, userProvider, userModel);
@@ -143,7 +144,7 @@ export async function summarizeHandler(req: Request, res: Response) {
 }
 
 // ---------------------------------------------------------------------------
-// POST /api/ai/test-key — Test API key validity
+// POST /api/ai/test-key â€” Test API key validity
 // ---------------------------------------------------------------------------
 
 interface TestKeyRequestBody {
@@ -162,28 +163,31 @@ export async function testKeyHandler(req: Request, res: Response) {
   }
 
   if (!apiKey || !apiKey.trim()) {
-    return res.status(400).json({ ok: false, error: 'Chave API não informada.' });
+    return res.status(400).json({ ok: false, error: 'Chave API nÃ£o informada.' });
   }
 
   try {
-    const result = await callLLM('Teste de conexão', 'Responda apenas: OK', apiKey.trim(), provider);
-    return res.json({ ok: true, message: `Conexão bem-sucedida com ${provider} (${result.provider}).` });
+    const result = await callLLM('Teste de conexÃ£o', 'Responda apenas: OK', apiKey.trim(), provider);
+    return res.json({ ok: true, message: `ConexÃ£o bem-sucedida com ${provider} (${result.provider}).` });
   } catch (err: any) {
     return res.json({ ok: false, error: err.message || 'Falha ao validar a chave API.' });
   }
 }
 
 // ---------------------------------------------------------------------------
-// GET /api/ai/stats — Telemetry statistics
+// GET /api/ai/stats â€” Telemetry statistics
 // ---------------------------------------------------------------------------
 
 export async function statsHandler(req: Request, res: Response) {
   const userId = await getAuthenticatedUserId(req);
   if (!userId) return res.status(401).json({ error: 'Unauthorized' });
 
-  const stats = getTelemetryStats();
-  const telemetryRecords = getTelemetry();
-  const feedbackRecords = getFeedback();
+  // RODADA 4: escopo por usuÃ¡rio autenticado â€” nenhum dado agregado de outros
+  // usuÃ¡rios Ã© retornado. Agregado global (todos os usuÃ¡rios) permanece interno
+  // e sÃ³ seria exposto com feature de admin (futuro).
+  const stats = getTelemetryStats(userId);
+  const telemetryRecords = getTelemetry(userId);
+  const feedbackRecords = getFeedback(userId);
 
   const up = feedbackRecords.filter(f => f.rating === 'up').length;
   const down = feedbackRecords.filter(f => f.rating === 'down').length;
@@ -195,7 +199,7 @@ export async function statsHandler(req: Request, res: Response) {
     avgLatencyMs: data.avgLatency,
   })).sort((a, b) => b.calls - a.calls);
 
-  res.json({
+  res.status(200).json({
     providers,
     feedback: { up, down },
     totalCalls: telemetryRecords.length,
@@ -203,27 +207,25 @@ export async function statsHandler(req: Request, res: Response) {
 }
 
 // ---------------------------------------------------------------------------
-// POST /api/ai/feedback — Record user feedback
+// POST /api/ai/feedback â€” Record user feedback
 // ---------------------------------------------------------------------------
-
-interface FeedbackRequestBody {
-  provider?: string;
-  rating?: 'up' | 'down';
-}
 
 export async function feedbackHandler(req: Request, res: Response) {
   const userId = await getAuthenticatedUserId(req);
   if (!userId) return res.status(401).json({ error: 'Unauthorized' });
 
   try {
-    const { provider, rating } = req.body as FeedbackRequestBody;
+    const { messageId, provider, rating } = req.body as AIFeedbackRequestBody;
 
-    if (!provider || !rating || !['up', 'down'].includes(rating)) {
-      return res.status(400).json({ error: 'Provider and rating (up|down) are required.' });
+    if (typeof messageId !== 'string' || messageId.trim() === '') {
+      return res.status(400).json({ error: 'messageId is required.' });
+    }
+    if (!rating || !['up', 'down'].includes(rating)) {
+      return res.status(400).json({ error: 'Rating must be up or down.' });
     }
 
-    recordFeedback(provider, rating);
-    res.json({ ok: true });
+    recordFeedback(userId, messageId, provider || 'unknown', rating);
+    res.status(200).json({ ok: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Internal Server Error';
     console.error('[feedback] Error:', error);
@@ -232,7 +234,7 @@ export async function feedbackHandler(req: Request, res: Response) {
 }
 
 // ---------------------------------------------------------------------------
-// NEXO AI — Sessions & Catalog & Custom Agents
+// NEXO AI â€” Sessions & Catalog & Custom Agents
 // ---------------------------------------------------------------------------
 
 export async function listSessionsHandler(req: Request, res: Response) {
@@ -297,7 +299,7 @@ export async function deleteAgentHandler(req: Request, res: Response) {
 }
 
 // ---------------------------------------------------------------------------
-// Item 10 (Auditoria) — POST /api/ai/semantic-search
+// Item 10 (Auditoria) â€” POST /api/ai/semantic-search
 // ---------------------------------------------------------------------------
 
 export async function semanticSearchHandler(req: Request, res: Response) {
@@ -329,11 +331,11 @@ export async function extractTasksFromNoteHandler(req: Request, res: Response) {
   try {
     const { text, provider, apiKey, userModel } = req.body || {};
     if (!text || !text.trim()) {
-      return res.status(400).json({ error: 'O texto da nota é obrigatório.' });
+      return res.status(400).json({ error: 'O texto da nota Ã© obrigatÃ³rio.' });
     }
 
-    const prompt = `Extraia as tarefas acionáveis do seguinte texto:\n\n${text.trim()}`;
-    const result = await callLLM(prompt, 'Você é um assistente de produtividade. Retorne tarefas em formato JSON.', apiKey, provider, userModel);
+    const prompt = `Extraia as tarefas acionÃ¡veis do seguinte texto:\n\n${text.trim()}`;
+    const result = await callLLM(prompt, 'VocÃª Ã© um assistente de produtividade. Retorne tarefas em formato JSON.', apiKey, provider, userModel);
 
     let tasks: any[] = [];
     try {
@@ -358,11 +360,11 @@ export async function summarizeNoteHandler(req: Request, res: Response) {
   try {
     const { text, provider, apiKey, userModel } = req.body || {};
     if (!text || !text.trim()) {
-      return res.status(400).json({ error: 'O texto da nota é obrigatório.' });
+      return res.status(400).json({ error: 'O texto da nota Ã© obrigatÃ³rio.' });
     }
 
     const prompt = `Resuma a seguinte nota em linguagem clara:\n\n${text.trim()}`;
-    const result = await callLLM(prompt, 'Você é um assistente de síntese e resumos de texto.', apiKey, provider, userModel);
+    const result = await callLLM(prompt, 'VocÃª Ã© um assistente de sÃ­ntese e resumos de texto.', apiKey, provider, userModel);
 
     res.json({ summary: result.text });
   } catch (error) {
@@ -370,3 +372,6 @@ export async function summarizeNoteHandler(req: Request, res: Response) {
     res.status(500).json({ error: message });
   }
 }
+
+
+

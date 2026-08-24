@@ -534,7 +534,7 @@ export function useAIChat({
         'Content-Type': 'application/json',
         ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       },
-      body: JSON.stringify({ provider, rating }),
+      body: JSON.stringify({ messageId, rating, provider }),
     }).catch(() => {});
   }, [messages]);
 

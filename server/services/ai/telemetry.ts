@@ -6,8 +6,10 @@
 /**
  * server/services/ai/telemetry.ts
  * 
- * Observabilidade básica em memória (telemetria + feedback).
- * Move de server.ts sem alterações.
+ * Observabilidade em memória (telemetria + feedback).
+ * RODADA 4: adicionado userId para escopo por usuário. StatsHandler filtra
+ * por userId do token autenticado. Agregado global (userId null) permanece
+ * interno — exposto apenas com feature de admin (futuro).
  * 
  * LIMITAÇÃO ASSUMIDA: reiniciar o servidor zera os contadores.
  * Isso é intencional — é telemetria agregada para decisões de modelo/limites,
@@ -19,6 +21,7 @@
 // ---------------------------------------------------------------------------
 
 export interface TelemetryRecord {
+  userId: string | null;
   provider: string;
   latencyMs: number;
   ok: boolean;
@@ -26,6 +29,8 @@ export interface TelemetryRecord {
 }
 
 export interface FeedbackRecord {
+  userId: string | null;
+  messageId: string;
   provider: string;
   rating: 'up' | 'down';
   ts: number;
@@ -44,37 +49,49 @@ const feedback: FeedbackRecord[] = [];
 // ---------------------------------------------------------------------------
 
 /**
- * Fase 6.2 — observabilidade básica (em memória, por processo). Sem tabela de
- * banco: é telemetria agregada pra tomar decisão de modelo/limites, não dado
- * de auditoria por utilizador — o `activity_log` (client) já cobre isso.
- * Limitação assumida: reiniciar o servidor zera os contadores. Feedback de
- * resposta (👍/👎) fica retido com o mesmo ciclo de vida.
+ * Fase 6.2 — observabilidade básica (em memória, por processo).
+ * Rodada 4: userId opcional (null para chamadas sem contexto de usuário,
+ * ex.: internas que não passam pelo chatHandler).
  */
-export function recordTelemetry(provider: string, latencyMs: number, ok: boolean): void {
-  telemetry.push({ provider: provider || 'unknown', latencyMs, ok, ts: Date.now() });
+export function recordTelemetry(userId: string | null, provider: string, latencyMs: number, ok: boolean): void {
+  telemetry.push({ userId, provider: provider || 'unknown', latencyMs, ok, ts: Date.now() });
   if (telemetry.length > MAX_TELEMETRY) telemetry.shift();
 }
 
-export function recordFeedback(provider: string, rating: 'up' | 'down'): void {
-  feedback.push({ provider, rating, ts: Date.now() });
+/**
+ * Registra feedback de uma mensagem de IA.
+ * Rodada 4: userId (do token) + messageId (obrigatórios).
+ */
+export function recordFeedback(userId: string, messageId: string, provider: string, rating: 'up' | 'down'): void {
+  feedback.push({ userId, messageId, provider, rating, ts: Date.now() });
   // Sem limit para feedback — assume volume baixo
 }
 
-export function getTelemetry(): readonly TelemetryRecord[] {
+/**
+ * Retorna registros de telemetria, filtrados por userId se fornecido.
+ */
+export function getTelemetry(userId?: string): readonly TelemetryRecord[] {
+  if (userId) return telemetry.filter(r => r.userId === userId);
   return telemetry;
 }
 
-export function getFeedback(): readonly FeedbackRecord[] {
+/**
+ * Retorna registros de feedback, filtrados por userId se fornecido.
+ */
+export function getFeedback(userId?: string): readonly FeedbackRecord[] {
+  if (userId) return feedback.filter(r => r.userId === userId);
   return feedback;
 }
 
 /**
  * Estatísticas agregadas (útil para endpoints de health/metrics).
+ * Se userId for fornecido, agrega apenas os registros daquele usuário.
  */
-export function getTelemetryStats() {
+export function getTelemetryStats(userId?: string) {
+  const source = userId ? telemetry.filter(r => r.userId === userId) : telemetry;
   const byProvider = new Map<string, { count: number; totalLatency: number; successes: number }>();
 
-  for (const record of telemetry) {
+  for (const record of source) {
     const key = record.provider;
     const existing = byProvider.get(key) || { count: 0, totalLatency: 0, successes: 0 };
     existing.count++;
@@ -94,4 +111,3 @@ export function getTelemetryStats() {
 
   return stats;
 }
-

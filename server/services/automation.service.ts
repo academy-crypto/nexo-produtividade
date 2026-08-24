@@ -58,6 +58,7 @@ export async function runAutomationForUser(userId: string, todayStr: string): Pr
       const { data: existingRun } = await supabaseAdmin
         .from('automation_runs')
         .select('id')
+        .eq('user_id', userId)
         .eq('rule_id', rule.id)
         .eq('task_id', task.id)
         .eq('run_date', todayStr)
@@ -92,14 +93,15 @@ export async function runAutomationForUser(userId: string, todayStr: string): Pr
 
       const { error: runError } = await supabaseAdmin
         .from('automation_runs')
-        .insert({ rule_id: rule.id, task_id: task.id, run_date: todayStr });
+        .insert({ user_id: userId, rule_id: rule.id, task_id: task.id, run_date: todayStr });
 
       if (runError) continue;
 
       const { error: updateError } = await supabaseAdmin
         .from('tasks')
         .update(mutation)
-        .eq('id', task.id);
+        .eq('id', task.id)
+        .eq('user_id', userId);
 
       if (updateError) {
         console.error(`[automation] Falha ao aplicar regra "${rule.name}" na tarefa "${task.title}":`, updateError);

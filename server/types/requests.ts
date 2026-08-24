@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -7,7 +7,7 @@
  * server/types/requests.ts
  * 
  * Tipos TypeScript para bodies de request dos endpoints.
- * Move de inline em server.ts para reutilização e documentação.
+ * Move de inline em server.ts para reutilizaÃ§Ã£o e documentaÃ§Ã£o.
  */
 
 // ---------------------------------------------------------------------------
@@ -106,9 +106,11 @@ export interface AITestKeyRequestBody {
 }
 
 export interface AIFeedbackRequestBody {
+  /** Id da mensagem do assistente que recebeu o feedback (gerado no frontend). */
   messageId: string;
   rating: 'up' | 'down';
-  conversationId?: string;
+  /** Provider que respondeu (opcional — nem toda mensagem tem provider persistido). */
+  provider?: string;
 }
 
 export interface AISemanticSearchRequestBody {
@@ -155,3 +157,4 @@ export interface CreateAgentRequestBody {
   allowedActions?: string[];
   avatarUrl?: string;
 }
+
