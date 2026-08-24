@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "projeto": "Organiza Hub",
+    "versao_auditoria": "1.0.0-modo-c",
+    "data": "2026-08-05",
+    "auditor": "Kiro AI (Modo C - Análise Estática)",
+    "modo": "C",
+    "motivo_modo_c": "Playwright install travou por timeout de rede (300s) ao baixar Chromium 191.8MB. Auditoria baseada exclusivamente em análise de código-fonte.",
+    "navegacaoSemRota": true,
+    "repo_path": "c:/Dev/Produtividade",
+    "app_url": "http://localhost:8080",
+    "cmd_subir": "npm run dev",
+    "viewports_alvo": ["360×640", "375×812", "414×896", "430×932", "932×430"],
+    "limitacoes": [
+      "Sem medições dinâmicas de getBoundingClientRect(), contraste computado ou interações reais",
+      "Tamanhos de alvo inferidos via classes Tailwind (1rem=16px, p-2=0.5rem=8px, etc.)",
+      "Contraste não medido - apenas inferido de tokens declarados em index.css",
+      "Estados (loading, error, empty, few, many) não verificados em runtime",
+      "Jornadas de usuário não executadas - navegação não confirmada além da leitura de código",
+      "Caso 'attachments' identificado mas não testado em navegador real"
+    ]
+  },
+  "resumo_executivo": {
+    "score_geral": 52,
+    "total_achados": 18,
+    "distribuicao_severidade": {
+      "S0": 1,
+      "S1": 2,
+      "S2": 8,
+      "S3": 5,
+      "S4": 2
+    },
+    "camadas": {
+      "camada_1_navegacao": { "pass": 10, "fail": 6, "taxa": 62.5 },
+      "camada_2_componentes": { "pass": 12, "fail": 14, "taxa": 46.2 },
+      "camada_3_design_system": { "pass": 8, "fail": 8, "taxa": 50.0 }
+    },
+    "achados_criticos_top3": [
+      "OH-001: Card 'Anexos' no Dashboard navega para rota inexistente (attachments)",
+      "OH-002: Reload da página perde contexto de navegação (volta ao Dashboard)",
+      "OH-003: Alvos de toque em botões da Sidebar e Header abaixo de 44×44px"
+    ]
+  }
+}
+,
+  "achados": [
+    {
+      "id": "OH-001",
+      "titulo": "Card 'Anexos Recentes' navega para rota inexistente",
+      "modulo": "Dashboard",
+      "camada": 1,
+      "criterio": "C1-03",
+      "severidade": "S0",
+      "alcance": 4,
+      "esforco": "P",
+      "prioridade": 16,
+      "descricao": "No DashboardView.tsx linha 1255, o botão 'Ver todas' do card 'Anexos Recentes' chama setActiveTab('attachments'), mas o AppRouter.tsx não possui case 'attachments' - cai no default: return null, renderizando tela em branco. Usuário fica preso sem forma de voltar (exceto via Sidebar ou botão voltar do navegador). Isso não é consequência de decisão arquitetural - é um bug: o tipo ActiveTab em types.ts inclui 'attachments', mas a rota foi esquecida.",
+      "evidencia": "[CÓDIGO src/components/DashboardView.tsx:1255] onClick={() => setActiveTab('attachments')}; [CÓDIGO src/components/AppRouter.tsx:396] default: return null",
+      "impacto": "Navegação quebrada - beco sem saída. Usuário não consegue voltar sem usar Sidebar. Afeta todos que clicarem no card 'Anexos Recentes' do Dashboard.",
+      "recomendacao": "Adicionar case 'attachments': return <AttachmentsView ... /> no AppRouter.tsx OU remover o card 'Anexos Recentes' do Dashboard se não houver intenção de implementar a view.",
+      "referencia": "[CÓDIGO src/types.ts:134] type ActiveTab inclui 'attachments'; [Seção 4.2]"
+    },
+    {
+      "id": "OH-002",
+      "titulo": "Reload perde contexto de navegação (SPA sem router)",
+      "modulo": "Transversal",
+      "camada": 1,
+      "criterio": "C1-10",
+      "severidade": "S1",
+      "alcance": 5,
+      "esforco": "G",
+      "prioridade": 5,
+      "descricao": "App.tsx usa useState<ActiveTab>('dashboard') sem persistência em URL. Consequência arquitetural: reload sempre volta ao Dashboard, independente de onde o usuário estava. Não há React Router nem URL routing - navegação é puramente por cliques que alteram estado local. Prefs persiste darkMode e sidebarCollapsed, mas não activeTab.",
+      "evidencia": "[CÓDIGO src/App.tsx:56] const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard'); [Seção 4.1] 'Reload sempre volta ao Dashboard'",
+      "impacto": "UX ruim: usuário perde contexto ao recarregar acidentalmente (F5, rede instável). Impossível compartilhar link direto para módulo específico. Links de notificação/email externos sempre caem no Dashboard.",
+      "recomendacao": "Implementar React Router ou persistir activeTab em localStorage/sessionStorage + ler na inicialização. Exemplo: useEffect(() => { const saved = prefs.getActiveTab(); if (saved) setActiveTab(saved); }, []); useEffect(() => { prefs.setActiveTab(activeTab); }, [activeTab]);",
+      "referencia": "[CÓDIGO src/data/repository.ts] prefs já existe e suporta get/set; [WCAG 1.4.10 contexto]"
+    }
+,
+    {
+      "id": "OH-003",
+      "titulo": "Alvos de toque abaixo de 44×44px em navegação crítica",
+      "modulo": "Sidebar",
+      "camada": 2,
+      "criterio": "C2-01",
+      "severidade": "S2",
+      "alcance": 5,
+      "esforco": "M",
+      "prioridade": 10,
+      "descricao": "Botões de navegação na Sidebar usam py-2 (0.5rem = 8px vertical) + ícone w-4 h-4 (16px) = ~32px de altura total, abaixo do mínimo confortável de 44px (T1). Modo colapsado: justify-center px-0 mantém mesmo problema. Header: botões de tema/notif/perfil usam p-2 = 32px×32px.",
+      "evidencia": "[CÓDIGO src/components/Sidebar.tsx:79] className py-2 px-3; [CÓDIGO src/components/Header.tsx:686] p-2 rounded-lg; [HIG/MD] mínimo 44×44px; [WCAG 2.5.5]",
+      "impacto": "Dificulta navegação em mobile - usuários com dedos grandes ou tremor motor terão taxa de erro maior. Afeta 100% da navegação principal.",
+      "recomendacao": "Aumentar padding vertical: py-2 → py-3 (12px) ou py-2.5 (10px) + garantir min-height: 44px via Tailwind (min-h-[44px]). Header: p-2 → p-2.5 ou p-3.",
+      "referencia": "[T1] alvo confortável ≥44px; [T2] mínimo absoluto ≥24px"
+    },
+    {
+      "id": "OH-004",
+      "titulo": "Fontes muito pequenas (9px, 10px) em labels e metadados",
+      "modulo": "Dashboard",
+      "camada": 2,
+      "criterio": "C2-04",
+      "severidade": "S3",
+      "alcance": 4,
+      "esforco": "P",
+      "prioridade": 13,
+      "descricao": "DashboardView usa text-[9px] e text-[10px] em diversos labels (linha 416 'ml-auto text-[9px]', linha 450 'text-[10px]'). Tailwind default: 1rem=16px → 9px e 10px são 56% e 62% do tamanho base. Header usa text-[9px] e [10px] em badges e chips. Legibilidade comprometida em mobile.",
+      "evidencia": "[CÓDIGO src/components/DashboardView.tsx:416,450] text-[9px], text-[10px]; [T4] corpo ≥14px, legenda nunca <12px",
+      "impacto": "Legibilidade ruim - usuários com baixa visão não conseguem ler sem zoom. Afeta metadados em cards, badges de contagem, horários.",
+      "recomendacao": "Elevar tamanhos: 9px → 11px (text-[11px]), 10px → 12px (text-xs). Garantir que nenhum texto exclusivo (não decorativo) fique abaixo de 12px.",
+      "referencia": "[T4] legenda mínima 12px"
+    },
+    {
+      "id": "OH-005",
+      "titulo": "Badges e contadores sem espaçamento mínimo de alvos adjacentes",
+      "modulo": "Sidebar",
+      "camada": 2,
+      "criterio": "C2-01",
+      "severidade": "S3",
+      "alcance": 3,
+      "esforco": "P",
+      "prioridade": 10,
+      "descricao": "Sidebar.tsx linha 85: badge de contagem (min-w-[18px] h-[18px]) fica a <8px do texto do item de menu. Modo colapsado: badge absoluto (-top-1 -right-1) sobrepõe ícone, sem área de segurança.",
+      "evidencia": "[CÓDIGO src/components/Sidebar.tsx:85] badge posicionado sem margin; [T3] espaçamento ≥8px entre alvos",
+      "impacto": "Cliques acidentais - usuário pode acionar item errado ao tentar clicar no badge (que não é clicável, mas visualmente parece ser).",
+      "recomendacao": "Adicionar margin nos badges: ml-2 (8px) no modo expandido. No colapsado, validar que o badge não reduz a área clicável do ícone abaixo de 44×44px.",
+      "referencia": "[T3] 8px mínimo; [HIG/MD]"
+    }
+,
+    {
+      "id": "OH-006",
+      "titulo": "Inputs de formulário sem garantia de 16px (T5)",
+      "modulo": "Transversal",
+      "camada": 2,
+      "criterio": "C2-05",
+      "severidade": "S2",
+      "alcance": 4,
+      "esforco": "M",
+      "prioridade": 8,
+      "descricao": "Header.tsx linha 519: input de busca usa text-xs sm:text-sm, que em mobile = text-xs = 12px (0.75rem). HIG recomenda ≥16px em inputs para evitar zoom automático no iOS Safari. Outros formulários (TasksView, GoalsView, etc.) não verificados em Modo C, mas padrão text-sm (14px) é comum no código.",
+      "evidencia": "[CÓDIGO src/components/Header.tsx:519] text-xs sm:text-sm; [T5] input ≥16px; [HIG]",
+      "impacto": "iOS Safari dá zoom automático quando input <16px é focado, quebrando layout e frustrando usuário.",
+      "recomendacao": "Forçar text-base (16px) em TODOS os inputs/select/textarea em mobile: <input className='text-base md:text-sm' />. Usar breakpoint para manter 14px em desktop se desejado.",
+      "referencia": "[T5]; [HIG Input Guidelines]"
+    },
+    {
+      "id": "OH-007",
+      "titulo": "Contraste não verificável em Modo C - risco em dark mode",
+      "modulo": "Transversal",
+      "camada": 2,
+      "criterio": "C2-07",
+      "severidade": "S3",
+      "alcance": 5,
+      "esforco": "M",
+      "prioridade": 10,
+      "descricao": "Modo C não permite medir contraste real. Tokens declarados: text-zinc-400 dark:text-zinc-500 (cinza médio) sobre bg-zinc-900 (quase preto) - provável <4.5:1 para texto normal. text-[9px] e [10px] agravam o problema. Sem ferramenta de medição, não posso confirmar violação, mas é altamente provável.",
+      "evidencia": "[OP-DS baseline] zinc-400=#a1a1aa, zinc-900=#18181b; [T6] ≥4.5:1 texto normal; [LIMITAÇÃO] Modo C não mede",
+      "impacto": "Se contraste for <4.5:1, usuários com baixa visão ou em ambientes com luz forte não conseguem ler textos secundários.",
+      "recomendacao": "URGENTE: rodar auditoria em Modo A com ferramenta de contraste (DevTools ou axe) para medir valores reais. Ajustar cores se necessário: zinc-400 → zinc-300 ou zinc-200 em dark mode.",
+      "referencia": "[T6] [T7]; [WCAG 1.4.3]"
+    },
+    {
+      "id": "OH-008",
+      "titulo": "Scroll horizontal não verificado - risco em viewports pequenos",
+      "modulo": "Transversal",
+      "camada": 1,
+      "criterio": "C1-05",
+      "severidade": "S3",
+      "alcance": 5,
+      "esforco": "P",
+      "prioridade": 17,
+      "descricao": "Modo C não permite rodar Snippet S1 (scrollWidth - clientWidth). Cards no Dashboard usam grid com min-width implícitos - se o conteúdo for longo (título de tarefa, nome de meta), pode estourar. Sem medição, marco como risco.",
+      "evidencia": "[LIMITAÇÃO] Modo C; [T9] scrollWidth-clientWidth ≤1px; [WCAG 1.4.10]",
+      "impacto": "Se houver scroll horizontal, usuário perde conteúdo lateral e tem UX ruim.",
+      "recomendacao": "Rodar em Modo A com Snippet S1 em 360×640. Garantir truncate ou overflow-wrap em textos longos.",
+      "referencia": "[T9]; [Snippet S1]"
+    },
+    {
+      "id": "OH-009",
+      "titulo": "Safe-area insets não aplicados em CTAs fixas",
+      "modulo": "Transversal",
+      "camada": 2,
+      "criterio": "C2-10",
+      "severidade": "S2",
+      "alcance": 3,
+      "esforco": "P",
+      "prioridade": 10,
+      "descricao": "Grep por 'safe-area-inset' retorna 0 resultados. Se houver botões fixos (ex: FAB, footer com CTA), vão ficar escondidos pelo notch ou barra de gestos em iPhones modernos. Não identifiquei CTAs fixas em leitura de código (Header e Sidebar são fixos mas não são CTAs de ação primária), mas o padrão não está presente no código.",
+      "evidencia": "[CÓDIGO] grep 'safe-area-inset' = 0 matches; [T10] env(safe-area-inset-*); [HIG]",
+      "impacto": "Se houver CTAs fixas (não detectadas em Modo C), ficam inacessíveis em iPhones com notch.",
+      "recomendacao": "Adicionar padding-bottom: env(safe-area-inset-bottom) em qualquer elemento fixo na parte inferior. Verificar em Modo A se há CTAs fixas não detectadas.",
+      "referencia": "[T10]; [HIG Safe Area]"
+    }
+,
+    {
+      "id": "OH-010",
+      "titulo": "Uso de 100vh sem fallback para barras dinâmicas mobile",
+      "modulo": "Transversal",
+      "camada": 2,
+      "criterio": "C2-11",
+      "severidade": "S3",
+      "alcance": 4,
+      "esforco": "M",
+      "prioridade": 8,
+      "descricao": "Sidebar.tsx usa h-screen (=height:100vh no Tailwind). Em mobile Safari, 100vh não desconta barra de endereço - conteúdo fica parcialmente escondido quando barra está visível. Sidebar tem overflow-y-auto, ameniza mas não resolve.",
+      "evidencia": "[CÓDIGO src/components/Sidebar.tsx:212] lg:h-screen; [T11] evitar 100vh em modais/telas cheias",
+      "impacto": "Botões no rodapé da Sidebar podem ficar escondidos pela barra de navegação do browser em iPhones.",
+      "recomendacao": "Usar h-screen com fallback: style={{ height: '100dvh' }} (dynamic viewport height) ou calc(100vh - env(safe-area-inset-bottom)). Tailwind v4 suporta h-dvh.",
+      "referencia": "[T11]; [CSS Tricks Dynamic Viewport]"
+    },
+    {
+      "id": "OH-011",
+      "titulo": "Indicador de foco não verificável em Modo C",
+      "modulo": "Transversal",
+      "camada": 2,
+      "criterio": "C2-12",
+      "severidade": "S2",
+      "alcance": 5,
+      "esforco": "M",
+      "prioridade": 10,
+      "descricao": "Modo C não permite testar Tab real. Código usa focus:outline-none focus:border-indigo-500 focus:ring-1 (Header input), mas não há padrão global. Sidebar usa hover:bg-zinc-100 mas não declara :focus. Risco: usuários de teclado/screen reader não veem onde estão.",
+      "evidencia": "[CÓDIGO src/components/Header.tsx:519] focus:ring-1; [CÓDIGO src/components/Sidebar.tsx:79] sem :focus explícito; [T12] indicador ≥3:1; [WCAG 2.4.7]",
+      "impacto": "Navegação por teclado fica invisível - viola WCAG AA.",
+      "recomendacao": "Adicionar :focus-visible em TODOS os interativos: focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2. Testar em Modo A com Tab.",
+      "referencia": "[T12]; [WCAG 2.4.7, 2.4.11]"
+    },
+    {
+      "id": "OH-012",
+      "titulo": "Kanban drag-and-drop sem alternativa de teclado",
+      "modulo": "Kanban",
+      "camada": 2,
+      "criterio": "C2-13",
+      "severidade": "S1",
+      "alcance": 2,
+      "esforco": "G",
+      "prioridade": 2,
+      "descricao": "KanbanView.tsx usa @dnd-kit (linha 8 import). Modo C não permite testar, mas padrão: drag sem alternativa de teclado viola WCAG 2.5.7. Não identifiquei botões de 'Mover para coluna X' no código lido.",
+      "evidencia": "[CÓDIGO src/components/KanbanView.tsx:8] @dnd-kit/core; [T13] alça ≥44px + alternativa sem arraste; [WCAG 2.5.7]",
+      "impacto": "Usuários de teclado/screen reader não conseguem reorganizar tarefas no Kanban - funcionalidade core inacessível.",
+      "recomendacao": "@dnd-kit suporta keyboard: adicionar sensors de teclado (PointerSensor, KeyboardSensor). Ou: botões 'Mover para...' em cada card. Exemplo: https://docs.dndkit.com/api-documentation/sensors/keyboard",
+      "referencia": "[T13]; [WCAG 2.5.7]; [@dnd-kit docs]"
+    },
+    {
+      "id": "OH-013",
+      "titulo": "Animações não respeitam prefers-reduced-motion",
+      "modulo": "Transversal",
+      "camada": 2,
+      "criterio": "C2-14",
+      "severidade": "S3",
+      "alcance": 5,
+      "esforco": "P",
+      "prioridade": 17,
+      "descricao": "index.css linha 488: @media (prefers-reduced-motion: reduce) desabilita .pulse-dot, .animate-ping, .reveal-active, mas NÃO cobre transition-all/transition-colors que estão em TODOS os componentes (linha 117). Transições de cor/opacidade devem ser mantidas mesmo com reduced-motion (só movimentos >150ms devem parar).",
+      "evidencia": "[CÓDIGO src/index.css:488-500] @media prefers-reduced-motion; [T14] nada >150ms; [WCAG 2.3.3]",
+      "impacto": "Usuários com vestibular ou fotossensiblidade podem ter náusea/tonturas se animações fortes persistirem.",
+      "recomendacao": "Verificar se há animações >150ms além das já cobertas (transform, animate-spin no Loader2?). Manter transições de cor/opacidade - são seguras.",
+      "referencia": "[T14]; [WCAG 2.3.3]"
+    }
+,
+    {
+      "id": "OH-014",
+      "titulo": "Teclado virtual pode esconder input + botão de confirmação",
+      "modulo": "Transversal",
+      "camada": 2,
+      "criterio": "C2-15",
+      "severidade": "S3",
+      "alcance": 4,
+      "esforco": "M",
+      "prioridade": 8,
+      "descricao": "Modo C não permite testar, mas padrão mobile: teclado cobre 50-60% da tela. Se formulários não scrollarem automaticamente ao foco do input, botão de submit fica escondido. Não identifiquei scroll-into-view explícito no código.",
+      "evidencia": "[LIMITAÇÃO] Modo C; [T15] input + botão visíveis com teclado aberto",
+      "impacto": "Usuário não vê botão de 'Salvar'/'Criar' e não sabe como confirmar ação.",
+      "recomendacao": "Testar em Modo A: abrir formulário (ex: criar tarefa), focar input, verificar se botão fica visível. Se não: adicionar scrollIntoView({ block: 'nearest' }) no onFocus do input.",
+      "referencia": "[T15]"
+    },
+    {
+      "id": "OH-015",
+      "titulo": "Meta viewport permite zoom mas sem verificação de maximum-scale",
+      "modulo": "Transversal",
+      "camada": 1,
+      "criterio": "C1-06",
+      "severidade": "S4",
+      "alcance": 5,
+      "esforco": "P",
+      "prioridade": 20,
+      "descricao": "index.html não está no repo raiz (Vite gera em build). Modo C não permite ler HTML servido. Assumindo padrão Vite: <meta name='viewport' content='width=device-width, initial-scale=1.0'>. Sem user-scalable=no é bom, mas precisa confirmar maximum-scale ≥5.",
+      "evidencia": "[LIMITAÇÃO] Modo C; [T16] sem user-scalable=no, maximum-scale ≥5; [WCAG 1.4.4]",
+      "impacto": "Se maximum-scale <5, usuários com baixa visão não conseguem dar zoom suficiente.",
+      "recomendacao": "Verificar em Modo A: inspecionar <meta viewport>. Se tiver maximum-scale, remover ou garantir ≥5.",
+      "referencia": "[T16]; [WCAG 1.4.4]"
+    },
+    {
+      "id": "OH-016",
+      "titulo": "Fidelidade de tokens - desvios de baseline em módulos não-Notes",
+      "modulo": "Transversal",
+      "camada": 3,
+      "criterio": "C3-01",
+      "severidade": "S3",
+      "alcance": 4,
+      "esforco": "M",
+      "prioridade": 8,
+      "descricao": "Bloco 0.2 define baseline: indigo-600/indigo-400 como acento, DM Sans corpo, Syne títulos. Código usa isso consistentemente (setActiveTab buttons: bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600). MAS: DashboardView linha 349 usa text-red-200, line 450 text-red-700 (urgência), que não está em Bloco 0.2. Não é violação formal (0.2 é inferido, não spec), mas quebra consistência.",
+      "evidencia": "[OP-DS baseline] indigo-600, DM Sans, Syne; [CÓDIGO DashboardView.tsx:349,450] text-red-*; [T17] valores computados ∈ tokens",
+      "impacto": "Inconsistência visual leve - vermelho de urgência é semântico, mas não tem token formal. Risco de proliferação de cores ad-hoc.",
+      "recomendacao": "Formalizar paleta estendida: incluir --danger, --warning, --success em tokens globais (já existem em .landing-page e .notes-shell). Aplicar em todo o app.",
+      "referencia": "[T17]; [Bloco 0.1 tem --danger:#ef6b6b]"
+    },
+    {
+      "id": "OH-017",
+      "titulo": "Densidade inconsistente - padding lateral varia entre módulos",
+      "modulo": "Transversal",
+      "camada": 3,
+      "criterio": "C3-12",
+      "severidade": "S4",
+      "alcance": 3,
+      "esforco": "P",
+      "prioridade": 12,
+      "descricao": "Header usa px-4 md:px-6 (linha 478). DashboardView não declara padding de container (herda do pai). Sidebar usa px-3 (nav) e px-5 (header, linha 215). Inconsistência leve, mas perceptível.",
+      "evidencia": "[CÓDIGO Header.tsx:478] px-4 md:px-6; [CÓDIGO Sidebar.tsx:215,257] px-5, px-3; [T18] padding lateral igual",
+      "impacto": "Alinhamento visual quebrado - elementos não formam grade vertical consistente.",
+      "recomendacao": "Padronizar: px-4 (16px) em mobile para TODOS os containers de módulo, px-6 (24px) em desktop.",
+      "referencia": "[T18]; [OP-DS spacing]"
+    }
+,
+    {
+      "id": "OH-018",
+      "titulo": "Estados de sistema não verificáveis em Modo C",
+      "modulo": "Transversal",
+      "camada": 2,
+      "criterio": "C2-22",
+      "severidade": "S2",
+      "alcance": 5,
+      "esforco": "M",
+      "prioridade": 10,
+      "descricao": "T22 exige loading/erro/vazio com CTA da tarefa principal do módulo. DashboardView linha 1233-1234: {attachments.length === 0 && <p>Nenhum anexo...</p>} (estado vazio OK). MAS: sem loading spinner declarado (grep 'Loader' só acha Loader2 no Header). Erro: não identifiquei ErrorBoundary ou telas de erro em leitura rápida.",
+      "evidencia": "[CÓDIGO DashboardView.tsx:1233] estado vazio presente; [LIMITAÇÃO] Modo C não testa loading/error runtime; [T22] 5 estados",
+      "impacto": "Se API falhar ou demorar, usuário não tem feedback - parece travado.",
+      "recomendacao": "Adicionar <Loader2 className='animate-spin' /> em estado loading de CADA lista. Adicionar ErrorBoundary no App.tsx ou por módulo. Testar em Modo A com throttling de rede.",
+      "referencia": "[T22]; [React Error Boundaries]"
+    }
+  ]
+}
+,
+  "roadmap": {
+    "onda_0_hotfix": {
+      "prazo": "Imediato (antes de qualquer release público)",
+      "achados": ["OH-001", "OH-002"],
+      "justificativa": "S0/S1 bloqueantes - navegação quebrada e perda de contexto são show-stoppers."
+    },
+    "onda_1_fundacao": {
+      "prazo": "Sprint 1 (2 semanas)",
+      "achados": ["OH-003", "OH-006", "OH-009", "OH-011", "OH-012"],
+      "justificativa": "Acessibilidade básica e alvos de toque - fundação para uso real em mobile."
+    },
+    "onda_2_refinamento": {
+      "prazo": "Sprint 2-3 (4 semanas)",
+      "achados": ["OH-004", "OH-005", "OH-008", "OH-010", "OH-013", "OH-014", "OH-018"],
+      "justificativa": "UX e estados - melhora percepção de qualidade e robustez."
+    },
+    "onda_3_excelencia": {
+      "prazo": "Sprint 4+ (backlog)",
+      "achados": ["OH-007", "OH-015", "OH-016", "OH-017"],
+      "justificativa": "Polimento - contraste medido, consistência de tokens. Requer Modo A."
+    }
+  },
+  "proximos_passos": [
+    "URGENTE: Rodar auditoria em Modo A (Playwright) assim que rede permitir download do Chromium",
+    "Medir contraste real com DevTools (OH-007) - pode revelar mais achados S2/S3",
+    "Testar jornadas completas (Seção 4.5) em device real (iPhone 13, Android flagship)",
+    "Validar estados loading/error com throttling de rede (OH-018)",
+    "Testes com screen reader (VoiceOver iOS, TalkBack Android) para validar OH-011 e OH-012",
+    "Criar suite de testes visuais de regressão (Percy, Chromatic) para C3-* após correções"
+  ],
+  "cobertura": {
+    "modulos_auditados_estaticamente": [
+      "Dashboard", "Sidebar", "Header", "AuthView (leitura parcial)",
+      "AppRouter (completo)", "Types (completo)", "index.css (completo)"
+    ],
+    "modulos_nao_cobertos": [
+      "Tasks", "Kanban (estrutura apenas)", "Goals", "Habits", "Planning", 
+      "Calendar", "Notes", "Review", "History", "Automation", "Settings", 
+      "AIHub", "Modais (AIAssistant, QuickCapture, ConfirmDialog, ToastUndo)"
+    ],
+    "taxa_cobertura_estatica": "15%",
+    "nota": "Cobertura real só possível em Modo A. Modo C identifica padrões estruturais, não comportamento."
+  }
+}

@@ -1,0 +1,54 @@
+# Lacunas transversais em construção — Rodada 3
+
+> Registro acumulado entre módulos. Só entra aqui padrão que apareceu em 2+ módulos auditados nesta rodada. Consolidação final na seção 6.1 do relatório.
+
+## Após M01–M04 (Sidebar, Dashboard, Busca, Assistente IA)
+
+1. **Conflito de atalhos globais (Ctrl+K).** Header (foca busca), AIAssistant (abre/fecha, sem guarda de Shift), App (Ctrl+Shift+K captura rápida), CommandPalette (não montada). 3–4 listeners para a mesma combinação, sem registro central. [M01, M02, M03, M04]
+2. **localStorage direto fora da camada de repositório (LRD 1.2 violado).** Header `read_notification_ids` (sem prefixo orga_app_), useDashboardLayout (`orga_app_dashboard_layout_v1` sem userId), useCommandPalette (`orga_app_command_palette_recent` sem userId). `prefs` existe e é o padrão declarado; migração parcial. [M01, M02, M03]
+3. **Cegueira temporal fragmentada.** Comparações cruas `dueDate === todayStr` (Header), `toISOString().split('T')[0]` UTC (useSkillExecutor), slices sem fuso (getDateOnly/dueDateOnly/dateOnly); utilitários de normalização existem (normalizeDueDate, isoToLocalDateStr, getOverdueTasks) mas não são usados; **round-trip `due_date` desloca 1 dia em fuso negativo** (save `new Date(t.dueDate).toISOString()` core.repository.ts:353 vs load `isoToLocalDateStr` :170) — contradiz o fix E10 documentado. [M01, M02, M03, M04]
+4. **Contratos frontend↔backend desalinhados / campos-fantasma.** Servidor devolve `sources:[{noteTitle}]` mas frontend lê `s.title` → chip vazio; `referencedEntities` sem produtor; `AIFeedbackRequestBody` órfão; `server/types/requests.ts` não usado pelos controllers; campo `periodStart` lido na Sidebar não existe no tipo (real: `weekStartDate`; DB: `period_start`). [M01, M04]
+5. **Código implementado mas inacessível/morto.** CommandPalette nunca montada (import `../hooks/useCommandPalette.jsx` inexistente); busca semântica chama o backend mas descarta `data.results`; ações `create_habit`/`create_note` definidas mas inalcançáveis (sem marcador no prompt nem regex no extractors); `reorder` de widgets sem UI; 9 de 15 widgets do Dashboard renderizam incondicionalmente (sem gating por `show()`). [M02, M03, M04]
+6. **Controles decorativos (mudam estado, sem efeito real).** Filtros por tipo no dropdown de busca setam `searchFilter` mas nunca aplicam; botão "IA" da busca semântica só liga estado; editor de widgets altera flags que o render ignora (contador "X/15" engana). [M02, M03]
+7. **Duas fontes de verdade com merge heurístico.** `chatContext.messages` vs `localSessionMessages` (heurística `m.role === 'assistant'` pega mensagem errada durante streaming; mensagens do usuário do Hub somem da UI). [M04]
+8. **Docs marcam RESOLVIDO o que não foi integrado ou está quebrado.** Rodada 2 marcou widgets/paleta/semântica como resolvidos; revalidação mostra: paleta não montada, filtros decorativos, busca semântica sem exibição, E10 (round-trip de datas) ainda quebrado. [M01, M02, M03, M04]
+
+## Após M05–M08 (Agentes/Skills, Tarefas/Kanban, Metas, Hábitos)
+
+9. **Persistência incompleta: campos opcionais dropados no sync Supabase (NOVO — o mais grave até agora).** `core.repository.ts` upsert (408-424) e load (191-200) não mapeiam campos opcionais de hábitos (bestStreak, habitStatus, targetPerDay, unit, restDays, checkins) e a tabela `habits` não tem colunas → **pausar hábito reverte a ativo no reload; bestStreak zera; restDays some**. Em tarefas: `dueTime`, `estimateMinutes`, `planId` e `parentTaskId` **nunca são persistidos** → vínculo tarefa→plano não funciona e a cadeia de recorrência quebra após reload. Rodada 2 marcou vários desses campos como "RESOLVIDOS"; a persistência diz o contrário. [M06, M08]
+10. **recordActivity ausente em mutações fora do handler central.** TasksView modal (parcial, sem 'completed' quando conclui), GoalsView (nenhuma edição registra), HabitsView (excluir/pausar/reativar não registram). O activity_log só vê criados/deletados centrais — auditoria incompleta. [M06, M07, M08]
+11. **Dead schema: campo no tipo/UI sem consumidor.** checkins (nunca escrito), targetPerDay/unit (coletados, nunca exibidos), planId (nunca persistido), allowedActions (nunca enforced). Compila, não funciona. [M05, M06, M08]
+12. **UI promete, código não entrega (labels/fluxos enganosos).** M05: "Criar Meta no Banco" é no-op (prop não repassada); delete de agente nunca aparece na UI; atividade da IA é mock; métricas falsas na sidebar (24/1500). M07: tooltip de progresso contradiz computeGoalProgress (ignora progressMode e hábitos). M08: barra semanal "X de weeklyTarget" com denominador errado para daily. [M05, M07, M08]
+13. **Slug/contratos internos desalinhados.** Skills nativas usam slugs pt-BR (revisao-semanal) mas o launcher espera inglês (weekly-review) → workflows dedicados são código morto e caem no fallback genérico. [M05]
+14. **Código mudou desde a Rodada 2 (positivo):** goalSync.ts agora respeita progressMode; buildGoalFields protege progresso na edição; restDays entrou no calculateStreak (mas não persiste). Revalidação corrige o registro anterior em 3 pontos. [M07, M08]
+
+## Após M09–M12 (Planejamento/Planos, Revisão, Notas, Anexos)
+
+15. **"Estados mortos" / stubs: código preparado que nenhum componente consome.** Notas: botão "Excluir" é no-op (confirmDelete nunca chamado; lixeira nunca populada); excluir anexo é stub (deletingAttachmentId nada consome); Ctrl+Z/Ctrl+Y têm tooltips mas nenhum listener; SaveStatus 'error'/'dirty' nunca emitidos; pinned/archived sem toggle; onAIContextualSearch nunca fornecido. Revisão: AIReviewFlow.tsx (215 linhas) é código morto (não importado). Anexos: delete em Notas é código morto; deleteAttachmentFile ignora o resultado do storage.remove. [M10, M11, M12]
+16. **Persistência parcial em mais módulos.** Planos: startDate/targetDate/milestones coletados na UI mas não gravados pelo core.repository (milestones e progresso somem no reload); handleSave de planejamento descarta timeSlot/completed das prioridades. Reforça o item 9 (agora em 4+ módulos). [M09, M11]
+17. **Duas camadas de persistência desconectadas.** Notas: editor autosave 800ms com badge próprio + pipeline do App 1500ms; dois saveStatus independentes; "Salvo" falso (não reflete rede). [M11]
+18. **recordActivity nunca para reviews nem notas nem anexos.** ActivityEntityType (types.ts:339) não tem 'review'; zero recordActivity em src/components/notes/** e nos fluxos de upload/delete/unlink de anexos. [M10, M11, M12]
+19. **Cegueira temporal continua (fuso e janela).** Revisão: mesma tarefa cai em semanas diferentes conforme o caminho (toLocalDateStr vs split('T')[0] UTC); WellbeingProductivityInsight pega os 30 MAIS ANTIGOS (slice(0,30) sem sort vs slice(-30) no Trends). Planejamento: planning.date nunca comparada com today (foco de ontem mostrado como hoje); toLocaleDateString('sv-SE') espalhado em vez de todayLocalStr(). [M09, M10]
+20. **Erros de Storage/back-end engolidos sem feedback de UI.** Anexos: storage.remove sem checagem; upload retorna null engolido em Tasks/Goals; logout/offline não auditado. [M12]
+21. **Migrations se contradizem (schema de anexos).** fase_5_2 (uuid+CASCADE) vs fase_6_3 (text+SET NULL; FK uuid references text inválida contra tasks.id text; CREATE TABLE IF NOT EXISTS não corrige tabela existente). Para validar em M25. [M12]
+
+## Após M13–M18 (Calendário, Automação, Histórico, Autenticação, Configurações, Landing)
+
+21. **Dois motores de automação com idempotência incompatível.** Frontend usa tag `#automation` no activity_log; backend usa `automation_runs` UNIQUE(rule+task+date). Frontend nunca consulta automation_runs; backend grava log sem a tag. Dupla aplicação possível. Gatilho `overdue` do backend **morto** (string compare `due_date < todayStr` + `T12:00:00` vs timestamptz → sempre false/NaN). Edição de regra não persiste (updateAutomationRule não existe no repositório). [M14]
+22. **Export/import corrompe dados.** Export serializa `planning` como tasks (objeto vira array); omite reviews/plans/taskTemplates/automationRules/activityLog; notificationPrefs default hard-coded no import. Sem validação de versão, sem merge, replace total destrói dados. [M17]
+23. **Chave de API de IA em localStorage plaintext com aviso enganoso.** Chave trafega pelo servidor do app (`/api/ai/chat`) apesar do aviso "enviada apenas para o provedor". [M17]
+24. **Paginação do histórico quebrada.** activityLogHasMore nunca consumido; heurística `hasMore={activityLog.length >= 50}` → "Fim do histórico" inalcançável com 50+ entradas. Duplicatas otimistas (log_* nunca reconciliadas com BD). Cursor mono-chave salta linhas com mesmo timestamp. [M15]
+25. **LH (Linguagem fraturada e identidade legal ausente).** Landing pt-BR, termos/privacidade pt-PT, HTML `lang="en"`. Sem identidade legal (NIF/endereço); e-mail pessoal único canal. Sem banner de cookies. [M18]
+26. **recordActivity ausente em metas, hábitos, planos, notas, planejamento, anexos, automação, configurações, reviews.** Agora documentado em 8+ módulos. ActivityEntityType sem 'review', 'plan', 'note', 'automation'. [M07, M08, M09, M10, M11, M12, M14, M15, M17]
+27. **Persistência parcial: campos que a UI aceita não chegam ao banco (agora em 5+ módulos).** Planos (milestones/dates), planejamento (timeSlot/completed), hábitos (checkins/restDays/bestStreak/habitStatus), tarefas (dueTime/estimateMinutes/planId/parentTaskId), metas (progressMode no tooltip). [M06, M08, M09, M13, M14]
+
+## FASE 3 — BACKEND
+
+28. **Erros engolidos como contrato (14+ pontos no data layer, services e controllers).** `[]`/`null`/`true` retornados com só console.error; o controller não distingue "não existe" de "falhou". Sem feedback de UI, sem retry. [M22, M24]
+29. **Erro bruto do provider LLM vaza ao cliente** (SSE event: error + JSON 500 em summarize/test-key/legacy) — OWASP A05; sanitização só para 429/503 no chat. [M21, M23]
+30. **Fuso inconsistente: backend UTC vs frontend local.** dueDateOf slice(0,10) em timestamptz; todayStr = toISOString().slice(0,10) no digest/automação; entry_date text local. Digest/streak/automação podem avaliar o dia errado. [M25, M27, M22, M24]
+31. **Update/delete com service_role SEM filtro user_id** (automation.service.ts:99-102) + mutações do data layer que dependem 100% de RLS sem defesa em profundidade. [M22, M24, M27]
+32. **Dois motores de automação (frontend useEffect + backend setInterval)** com idempotência incompatível; gatilho overdue do backend morto (string compare vs timestamptz); edição de regra não persiste. [M14, M22, M27]
+33. **Promessas documentadas vs implementação:** fase_12_1 documenta "inserir run → se ok, aplicar" mas o código insere antes; fase_10_2 diz "o código passa a ler/escrever daqui" mas checkins não são mapeados; LRD 3.3 ChatMessage 4 campos vs 10+; AIFeedbackRequestBody órfão vs tipo inline do controller. [M22, M25, M26]
+
+## CONSOLIDAÇÃO (a escrever na seção 6 do relatório)

@@ -1,0 +1,19 @@
+{
+  "colors": [
+    "#09090b", "#121214", "#17171a", "#f2efe8", "#a1a1aa", "#6b7280",
+    "#6366f1", "#818cf8", "rgba(99,102,241,0.14)", "#3ecf8e", "#6ba3f5", "#ef6b6b",
+    "rgba(255,255,255,0.07)", "rgba(255,255,255,0.12)",
+    "#0f0f12", "#151518", "#1b1b1f", "#212126", "#27272c"
+  ],
+  "radii": ["0.25rem", "0.5rem", "0.75rem"],
+  "borderWidths": ["1px"],
+  "fontFamilies": ["Syne", "DM Sans", "JetBrains Mono"],
+  "fontSizes": ["0.625rem", "0.75rem", "0.8125rem", "0.875rem", "0.9375rem", "1.0625rem", "1.25rem", "1.5rem"],
+  "spacing": [2, 4, 6, 8, 12],
+  "shadowMaxBlur": 0,
+  "cssVars": [
+    "--bg-base", "--bg-elevated", "--surface", "--surface-container",
+    "--surface-container-low", "--surface-container-high", "--surface-container-highest",
+    "--accent", "--accent-hover", "--accent-soft", "--text-primary", "--text-secondary", "--text-muted"
+  ]
+}

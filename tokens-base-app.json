@@ -1,0 +1,8 @@
+{
+  "colors": [
+    "#F8F9FA", "#18181b", "#27272a", "#3f3f46", "#71717a", "#a1a1aa", "#e4e4e7", "#fafafa",
+    "#4f46e5", "#6366f1", "#818cf8", "#3ecf8e", "#f59e0b", "#ef4444", "#f2efe8"
+  ],
+  "fontFamilies": ["DM Sans", "Inter", "Syne", "JetBrains Mono"],
+  "cssVars": ["--font-sans", "--font-mono", "--font-syne", "--font-dmsans", "--color-warm-white"]
+}

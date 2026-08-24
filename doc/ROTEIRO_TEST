@@ -1,0 +1,276 @@
+# Roteiro de Testes — Módulo: Planejamentos e Planos
+
+> **Produto:** Organiza Hub  
+> **Data:** 04/08/2026  
+> **Objetivo:** Validar todas as 14 funcionalidades implementadas no módulo Planejamentos e Planos.
+
+---
+
+## 📋 Dados de Teste Recomendados
+
+Antes de iniciar os testes, crie os seguintes dados no sistema para garantir que todos os cenários sejam cobertos:
+
+### Tarefas
+| Título | Prioridade | Categoria | Prazo | Status |
+|---|---|---|---|---|
+| "Finalizar relatório mensal" | critical | Trabalho | Hoje | todo |
+| "Revisar pull request #42" | high | Trabalho | Hoje | in_progress |
+| "Enviar proposta comercial" | critical | Trabalho | Ontem | todo |
+| "Pagar fatura cartão" | high | Finanças | Ontem | todo |
+| "Marcar exame médico anual" | medium | Saúde | Amanhã | todo |
+| "Estudar capítulo 3 da certificação" | medium | Estudos | Hoje | completed |
+| "Ligar para o Pedro" | low | Pessoal | Amanhã | todo |
+| "Organizar documentos fiscais" | medium | Finanças | Hoje | completed |
+
+### Metas
+| Título | Categoria | Prazo | Progresso | Milestones | Status |
+|---|---|---|---|---|---|
+| "Certificação AWS Solutions Architect" | Estudos | 2026-12-31 | 30% | "Estudar domínio 1", "Simulado 1", "Simulado 2", "Exame" | active |
+| "Reserva de emergência 5.000€" | Finanças | 2026-06-30 | 45% | "Abrir conta poupança", "Depósito 1.000€", "Depósito 2.000€" | active |
+| "Ler 12 livros em 2026" | Pessoal | 2026-12-31 | 25% | "" | active |
+
+### Planos (criar com datas para testar milestones + time blocking)
+| Título | Categoria | Prazo | Data Início | Data Alvo | Milestones |
+|---|---|---|---|---|---|
+| "Certificação AWS 2026" | Profissional | Médio Prazo | 2026-01-01 | 2026-12-31 | "Estudo Domínio 1", "Estudo Domínio 2", "Simulado", "Agendar exame" |
+| "Leitura Anual 2026" | Pessoal | Longo Prazo | 2026-01-01 | 2026-12-31 | "Jan: 1 livro", "Fev: 1 livro", "Mar: 1 livro" |
+| "Reforma da Cozinha" | Familiar | Curto Prazo | 2026-06-01 | 2026-09-30 | "Orçamento", "Contratar empreiteiro", "Comprar materiais" |
+
+### Hábitos Diários
+| Título | Frequência | Categoria |
+|---|---|---|
+| "Beber 2L de água" | daily | Saúde |
+| "Exercício 30 min" | daily | Saúde |
+| "Ler 20 páginas" | daily | Estudos |
+| "Meditar 10 min" | daily | Saúde |
+
+### Revisão Semanal (criar uma para esta semana)
+| Data Início | Data Fim | Wellbeing | Focos Próxima Semana |
+|---|---|---|---|
+| Segunda desta semana | Domingo desta semana | 4 | "Avançar na certificação", "Resolver tarefas atrasadas", "Manter hábito de leitura" |
+
+---
+
+## 🧪 Testes por Funcionalidade
+
+### F1.1 — Checkbox de prioridade fecha o loop
+
+**Cenário 1: Prioridade vinculada a tarefa**
+1. Acesse **Planejamento Diário** → defina foco e prioridades
+2. Vincule a Prioridade 1 à tarefa "Finalizar relatório mensal" (use o seletor 🔗)
+3. Salve o planejamento
+4. Vá ao **Dashboard**
+5. Clique no checkbox da Prioridade 1
+6. ✅ **Esperado:** Confirmação → tarefa "Finalizar relatório mensal" aparece como concluída, checkbox fica verde com ✓
+
+**Cenário 2: Prioridade sem tarefa vinculada**
+1. No Dashboard, clique no checkbox de uma prioridade que NÃO tem tarefa vinculada
+2. ✅ **Esperado:** A prioridade fica riscada com linha (line-through) e checkbox verde
+
+---
+
+### F1.2 — Datas nos Planos
+
+1. Acesse **Planejamento → aba Planos**
+2. Clique "Novo Plano" → preencha título, categoria, datas de início e alvo
+3. Salve
+4. ✅ **Esperado:** Card do plano mostra "01 jan 2026 → 31 dez 2026"
+5. Edite o plano e altere as datas
+6. ✅ **Esperado:** Datas atualizadas no card após salvar
+
+---
+
+### F2.1 — Milestones nos Planos
+
+1. Acesse **Planejamento → aba Planos**
+2. Crie um novo plano com milestones: "Etapa A", "Etapa B", "Etapa C"
+3. Salve
+4. ✅ **Esperado:** Card mostra "0/3 etapas" e barra de progresso 0%
+5. Edite o plano → marque "Etapa A" como concluída
+6. ✅ **Esperado:** Card mostra "1/3 etapas" e barra de progresso 33%
+7. Marque todas as etapas
+8. ✅ **Esperado:** Card mostra "3/3 etapas" e barra 100%
+
+---
+
+### F2.2 — Pré-preenchimento IA no planejamento diário
+
+**Pré-requisito:** Ter tarefas atrasadas e planos ativos (use os dados de teste acima)
+
+1. Acesse **Planejamento → aba Diário** (sem planejamento preenchido hoje)
+2. Clique em **"Gerar sugestão com IA"**
+3. ✅ **Esperado:** Após ~1s, formulário abre pré-preenchido com:
+   - Foco contextual (ex: "Resolver 2 tarefas atrasadas e retomar o controle do dia")
+   - Prioridades 1, 2 sugeridas com base nas tarefas atrasadas
+4. Ajuste se quiser e clique **Salvar Planejamento**
+5. ✅ **Esperado:** Planejamento salvo com feedback "Planejamento Salvo!"
+
+---
+
+### F2.3 — Templates de Planejamento Diário
+
+1. Acesse **Planejamento → aba Diário**
+2. Preencha foco: "Dia de deep work", prioridades: "Task A", "Task B", "Task C"
+3. Clique **"+ Template"** → dê o nome "Deep Work"
+4. ✅ **Esperado:** Template salvo, botão "Usar Template ▾" aparece
+5. Amanhã, abra o planejamento vazio → clique "Usar Template ▾" → selecione "Deep Work"
+6. ✅ **Esperado:** Formulário preenchido com foco e prioridades do template
+
+---
+
+### F2.4 — Tendências de Bem-estar
+
+**Pré-requisito:** Registrar hidratação e humor em 3+ dias no Planejamento Diário
+
+1. Acesse **Planejamento → aba Tendências**
+2. ✅ **Esperado:** Cards mostrando:
+   - 💧 Média de água/dia
+   - 😊 Humor mais frequente
+   - 📊 Dias registrados
+3. ✅ **Esperado:** Gráfico de barras de hidratação (últimos 30 dias)
+4. ✅ **Esperado:** Heatmap de humor com cores (🟢 produtivo, 🔵 focado, etc.)
+5. ✅ **Esperado:** Seção "Insights Automáticos" com recomendações
+
+---
+
+### F2.5 — Vincular Tarefas a Planos
+
+1. Acesse **Tarefas** → clique **"Nova Tarefa"**
+2. Preencha título "Estudar domínio 1 da AWS"
+3. No campo "📋 Plano (opcional)", selecione "Certificação AWS 2026"
+4. Salve
+5. ✅ **Esperado:** Mensagem "📋 Esta tarefa está vinculada ao plano 'Certificação AWS 2026'"
+6. Edite a tarefa → o plano deve aparecer pré-selecionado
+
+---
+
+### F3.1 — Focos da Semana (WeeklyFocusBanner)
+
+**Pré-requisito:** Ter uma revisão semanal com `focusNextWeek` preenchido (use os dados de teste)
+
+1. Acesse **Planejamento → aba Diário**
+2. ✅ **Esperado:** Banner âmbar "🎯 FOCOS DA SEMANA" aparece acima do conteúdo
+3. ✅ **Esperado:** Focos exibidos como chips numerados: "① Avançar na certificação", "② Resolver tarefas atrasadas"
+4. ✅ **Esperado:** Data da revisão exibida: "Definidos na revisão de 04/08"
+
+---
+
+### F3.2 — ExecutionChain no Dashboard
+
+**Pré-requisito:** Ter tarefas concluídas HOJE com planId ou goalId (use dados de teste + vincule a tarefa "Estudar capítulo 3" ao plano "Certificação AWS 2026")
+
+1. Acesse o **Dashboard**
+2. ✅ **Esperado:** Widget "Cadeia de Execução Hoje" mostra:
+   ```
+   📋 Certificação AWS 2026 → 🎯 Certificação AWS Solutions Architect → ✅ Estudar capítulo 3
+   ```
+3. Se nenhuma tarefa rastreada foi concluída hoje, o widget **não aparece** (não ocupa espaço)
+
+---
+
+### F3.3 — Time Blocking (Timeline do Dia)
+
+**Pré-requisito:** Ter planejamento diário preenchido com prioridades
+
+1. Acesse **Planejamento → aba Diário** → preencha foco e 3 prioridades
+2. Salve o planejamento
+3. ✅ **Esperado:** Abaixo do formulário/dashboard, aparece "Timeline do Dia"
+4. Na seção "Ainda não alocadas", clique no select "+ horário" da Prioridade 1 → escolha "09:00"
+5. ✅ **Esperado:** Prioridade 1 aparece na timeline às 09:00 como bloco azul
+6. Atribua horários às outras prioridades
+7. ✅ **Esperado:** Timeline mostra cada prioridade no slot correto, com bolinha azul na linha
+8. Clique "×" para remover um time block
+9. ✅ **Esperado:** Prioridade volta para "Ainda não alocadas"
+
+---
+
+### F3.4 — Lembretes de Revisão de Planos
+
+**Pré-requisito:** Ter planos criados há 90+ dias (simulado — o sistema detecta `createdAt`)
+
+1. Acesse o **Dashboard**
+2. ✅ **Esperado:** Se houver planos ativos com 90+ dias, aparece banner âmbar:
+   ```
+   🔔 PLANOS PARA REVISAR
+   Certificação AWS 2026 — Criado há 120 dias • Profissional [Revisar]
+   ```
+3. Clique "Ir para Planos"
+4. ✅ **Esperado:** Navega para a aba Planos
+5. Se não houver planos com 90+ dias, o banner **não aparece**
+
+---
+
+### F3.5 — Correlação IA: Bem-estar × Produtividade
+
+**Pré-requisito:** Ter 7+ dias de dados de hidratação/humor E 2+ revisões semanais
+
+1. Acesse **Planejamento → aba Tendências**
+2. Role até o final da página
+3. ✅ **Esperado:** Card "✨ CORRELAÇÕES IA: BEM-ESTAR × PRODUTIVIDADE" com grids de insights
+4. ✅ **Esperado:** Pelo menos 1 insight visível (ex: "💧 Hidratação alta → Foco: 72%")
+5. ✅ **Esperado:** Rodapé "Análise local • sem envio externo"
+
+---
+
+### F3.6 — Heatmap de Consistência de Planejamento
+
+**Pré-requisito:** Ter 3+ dias de planejamento preenchido nos últimos 30 dias
+
+1. Acesse **Planejamento → aba Tendências**
+2. ✅ **Esperado:** Grid de 18 semanas com:
+   - Células verdes = dias com planejamento
+   - Células cinzas = dias sem planejamento
+   - Anel roxo = hoje
+3. ✅ **Esperado:** Contador "X/Y dias", "%", e "N dias seguidos 🔥"
+4. ✅ **Esperado:** Mensagem de motivação no rodapé (ex: "📈 Bom progresso!")
+
+---
+
+## 🧪 Testes de Integração (Cross-Module)
+
+### TI-1: Plano → Meta → Tarefa → Planejamento → Revisão
+
+1. Crie um **Plano** "Certificação AWS" com milestones
+2. Crie uma **Meta** "Certificação AWS Solutions Architect" vinculada ao plano
+3. Crie uma **Tarefa** "Estudar domínio 1" vinculada ao plano E à meta
+4. No **Planejamento Diário**, vincule esta tarefa como Prioridade 1
+5. Conclua a tarefa (checkbox no Dashboard)
+6. Crie uma **Revisão Semanal** com focos para próxima semana
+7. ✅ **Esperado:** No Dashboard, a "Cadeia de Execução" mostra: Plano → Meta → Tarefa concluída
+8. ✅ **Esperado:** No Planejamento, o banner "Focos da Semana" mostra os focos da revisão
+
+### TI-2: Time Blocking + Calendário
+
+1. Atribua horários (timeSlot) às 3 prioridades do planejamento diário
+2. Verifique a Timeline do Dia — deve mostrar cada prioridade no slot correto
+3. Crie uma tarefa com `dueTime` definido (via formulário de Tarefas)
+4. ✅ **Esperado:** A tarefa aparece na Timeline no slot de hora correspondente
+
+### TI-3: Bem-estar + Produtividade
+
+1. Registre hidratação (8 copos) e humor "Focado" por 5 dias consecutivos
+2. Registre hidratação (2 copos) e humor "Cansado" por 3 dias
+3. Crie 2 revisões semanais com wellbeing ≥ 4
+4. ✅ **Esperado:** Aba Tendências mostra correlação positiva entre hidratação e foco
+5. ✅ **Esperado:** Aba Tendências mostra correlação entre bem-estar semanal e produtividade
+
+---
+
+## 📊 Critérios de Aceitação Gerais
+
+- [ ] Nenhum erro de TypeScript (`npx tsc --noEmit` limpo)
+- [ ] Navegação entre abas Diário / Planos / Tendências funciona
+- [ ] Dados persistidos após refresh da página
+- [ ] Modo escuro (dark mode) consistente em todos os novos componentes
+- [ ] Responsivo (mobile-first) — testar em viewport 375px
+- [ ] Sem regressões nas funcionalidades existentes (Tarefas, Metas, Hábitos, Calendário)
+
+---
+
+## 🐛 Reportar Problemas
+
+Se encontrar algum comportamento inesperado, anote:
+1. Passos para reproduzir
+2. Resultado esperado vs. obtido
+3. Screenshot (se aplicável)
+4. Dados de teste usados
