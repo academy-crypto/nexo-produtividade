@@ -4,7 +4,12 @@
                               "desc":  "fix R3",
                               "commit":  "f5d1dfcc3b61cecd54cb4992081ad6e5cd3380e0"
                           },
-    "fase":  "COMPLETE",
+    "remote":  {
+                   "main":  "INTOCADO",
+                   "url":  "https://github.com/academy-crypto/nexo-produtividade",
+                   "fetch":  "OK",
+                   "push_branch":  "fix/multi-tenant-isolation-feedback-contract"
+               },
     "last_verification":  {
                               "criterios_pass":  9,
                               "rodada":  4,
@@ -12,6 +17,7 @@
                               "arquivo":  "reports/independent-verification-r4.md",
                               "resultado":  "PASS"
                           },
+    "fase":  "COMPLETE",
     "rodada":  4,
     "findings":  [
                      {
@@ -30,12 +36,12 @@
                          "desc":  "Contrato feedback 400"
                      },
                      {
-                         "status":  "DOCUMENTADO",
+                         "status":  "COMPLETE_FASE6",
                          "id":  "R4-F4",
                          "desc":  "Integracao Vercel\u003c-\u003egit"
                      }
                  ],
-    "commit_final":  "cc795b57b5a3f0e482724a4f992a6e83a2f1e7bc",
+    "commit_final":  "3a268b6f6647170aa3ba60ffdee482c18490035a",
     "status":  "COMPLETE",
     "completed_tasks":  [
                             "Fase0: git localizado, estado confirmado, deploy-integration-check.md",
@@ -45,7 +51,8 @@
                             "Lote2: AIFeedbackRequestBody compartilhado + feedbackHandler 200/400 + rateMessage frontend + feedback-contract.test.ts",
                             "Fase4: tsc limpo, 119/119 (15 files), build ok, vercel-handler 6/6",
                             "Fase5: verificador independente PASS 9/9",
-                            "Fase6: branch fix/multi-tenant-isolation-feedback-contract (3 commits, HEAD cc795b5), remoto configurado, fetch: repository not found, push NAO realizado"
+                            "Fase6: fetch OK (27 commits origin/main, sem merge-base), comparacao file-by-file, push branch fix/multi-tenant-isolation-feedback-contract OK (3a268b6), main intocado",
+                            "Descoberta fase_12_1 nunca aplicada: fase_14 reescrita autossuficiente + usuario aplicou com sucesso"
                         ],
     "iteration":  1
 }
