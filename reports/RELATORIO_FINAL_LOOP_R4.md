@@ -67,15 +67,17 @@ dist/server.cjs                   111.2kb (exports app, startServer)
 
 ## 6. Conclusão sobre integração Vercel ↔ git
 
-- **Remote configurado:** `https://github.com/academy-crypto/nexo-produtividade.git`
-- **Fetch:** **NÃO COMPLETADO** — 1ª tentativa: timeout 120s; 2ª tentativa (GIT_TERMINAL_PROMPT=0): `fatal: repository 'https://github.com/academy-crypto/nexo-produtividade.git/' not found`. Conclusão conservadora: a URL documentada (doc/COMANDOS_RAPIDOS.md) não resolve sem autenticação — o repositório é privado (exige PAT/SSH) ou a URL está desatualizada. Sem fetch, não foi possível inspecionar `origin/main` nem comparar com o estado local.
-- **Push da branch nova:** **NÃO REALIZADO** — o usuário exige fetch + comparação com `origin/main` antes de qualquer push. O commit local e a branch existem (`3b6865e` em `fix/multi-tenant-isolation-feedback-contract`), mas o push depende de decisão humana com autenticação configurada.
-- **Risco confirmado:** os históricos estão desconectados (f5d1dfc é raiz local; o GitHub tem histórico próprio de ~7 dias). Push sem fetch pode sobrescrever o histórico real. **Não fazer push em `main`.**
+- **Remote configurado:** `https://github.com/academy-crypto/nexo-produtividade` (sem `.git` — URL correta confirmada pelo usuário; a documentada anteriormente tinha `.git`).
+- **Autenticação resolvida:** o GCM tinha a credencial da conta `academy-crypto` associada à URL completa do repo (a conta `Lucianosolu` do secure-hotel estava em cache para host genérico e causava o 404). Com a URL corrigida, o fetch passou a usar a conta certa.
+- **Fetch: COMPLETO** — `origin/main` tem 27 commits (02–07/08/2026, snapshot anterior ao trabalho local de 24/08/2026). **Sem merge-base** com o histórico local (raiz `f5d1dfc`) — histórios totalmente desconectados, como documentado.
+- **Comparação file-by-file (HEAD ↔ origin/main):** todos os arquivos alterados por R3/R4 diferem — `origin/main` está na versão **anterior** às correções R2/R3/R4 (ex.: `server.ts` sem `export app`/`startServer`/`asyncRoute`; sem `api/server.js` ESM; sem `fase_13`; sem `parentTaskId`; sem `.eq('user_id')` no update/select/insert de automation_runs; sem `userId` na telemetria; sem contrato `messageId` no feedback). **A nossa branch contém TUDO isso e está à frente.**
+- **Push da branch nova: REALIZADO** — `fix/multi-tenant-isolation-feedback-contract` → `origin` (HEAD `ba8aa37` sincronizado, branch remota criada). **Nenhum push/merge em `main`.** Vercel (integrado ao repo) deve disparar preview deployment automático desta branch; o link do preview aparece no dashboard Vercel / checks da branch.
+- **Risco confirmado:** histórios desconectados — `origin/main` é um snapshot antigo; qualquer push/merge em `main` exigiria reconciliação manual cuidadosa (decisão humana, fora do escopo desta rodada). **Não fazer push em `main` sem revisão explícita.**
 
 ## 7. Riscos residuais
 
 1. **🔴 CRÍTICO — Migration fase_14 NÃO aplicada:** `fase_14_automation_runs_user_id.sql` precisa ser executada no Supabase SQL Editor (ADD COLUMN user_id em automation_runs) **antes do deploy**. Sem ela, as queries de insert/select de automation_runs falharão (coluna user_id inexistente → supabase retorna erro → `continue` → automações param de funcionar).
-2. **🔴 CRÍTICO — Fetch não realizado:** o push da branch nova depende de fetch bem-sucedido (autenticação GitHub). Confirmar URL correta / configurar PAT ou SSH, depois rodar `git fetch origin` manualmente antes de qualquer push.
+2. **✅ RESOLVIDO — Fetch e push da branch nova:** fetch completo (27 commits em origin/main, sem merge-base), comparação file-by-file registrada, branch `fix/multi-tenant-isolation-feedback-contract` enviada para `origin` (preview Vercel automático). **Pendente (decisão humana):** reconciliar `origin/main` com o trabalho local (R2+R3+R4) quando quiser consolidar — exige revisão manual cuidadosa, fora do escopo desta rodada.
 3. **Médio — Telemetria por usuário só com dados novos:** registros de telemetria anteriores à correção não têm userId (`userId = null`) — statsHandler não os retorna para nenhum usuário. Perda de observabilidade histórica esperada.
 4. **Médio — FeedbackRecord sem `messageId` em registros antigos:** o novo contrato exige `messageId` no payload; frontend atualizado envia corretamente.
 5. **Baixo — Chunk size do Vite >500kB:** pré-existente, não bloqueia.
@@ -107,7 +109,7 @@ npm start             # modo local: [FULL-STACK] Express em :8080
 
 - **Branch:** `fix/multi-tenant-isolation-feedback-contract` (a partir de `f5d1dfc`)
 - **Hash (fix R4):** `3b6865eeeb15c87cadea8c4506ceb0bbf9238dad` — commits seguintes: `80d4224` (relatório), `cc795b5` (fetch), `88e7d31` (state), **`5179d0f` (fase_14 reescrita — cria tabela se faltar)**
-- **Repo remoto:** `https://github.com/academy-crypto/nexo-produtividade.git` (configurado, fetch não realizado)
+- **Repo remoto:** `https://github.com/academy-crypto/nexo-produtividade` (fetch OK, push da branch `fix/multi-tenant-isolation-feedback-contract` OK; main NÃO tocado)
 
 ## 11. Achados fora do escopo para Rodada 5 futura
 
