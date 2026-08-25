@@ -56,6 +56,10 @@ export async function saveGoogleRefreshToken(
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
       body: JSON.stringify({ refreshToken }),
     });
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      console.warn(`[calendar] saveGoogleRefreshToken falhou: HTTP ${res.status} ${body.slice(0, 200)}`);
+    }
     return res.ok;
   } catch (error) {
     console.error('[calendar] saveGoogleRefreshToken error:', error);

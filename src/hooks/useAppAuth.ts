@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '../supabaseClient';
 import type { Session } from '@supabase/supabase-js';
 import { prefs, saveGoogleRefreshToken } from '../data/repository';
@@ -16,6 +16,13 @@ export function useAppAuth() {
 
   const [userName, setUserName] = useState<string>(() => prefs.getUserName());
   const [userEmail, setUserEmail] = useState<string>(() => prefs.getUserEmail());
+
+  // Só tenta guardar o refresh_token do Google quando ele MUDAR. O supabase-js
+  // re-dispara SIGNED_IN a cada renovação de sessão (ex.: quando a aba volta a
+  // ficar visível — _recoverAndRefresh/_onVisibilityChanged), e sem este guard
+  // cada renovação reenvia o mesmo token ao backend, gerando spam de warns
+  // quando o endpoint está indisponível no deploy.
+  const lastStoredRefreshToken = useRef<string | null>(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -36,9 +43,19 @@ export function useAppAuth() {
 
         const providerRefreshToken = (session as unknown as { provider_refresh_token?: string })
           .provider_refresh_token;
-        if (providerRefreshToken && session.access_token) {
+        if (
+          providerRefreshToken &&
+          session.access_token &&
+          providerRefreshToken !== lastStoredRefreshToken.current
+        ) {
+          lastStoredRefreshToken.current = providerRefreshToken;
           saveGoogleRefreshToken(session.access_token, providerRefreshToken).then(ok => {
-            if (!ok) console.warn('[useAppAuth] Falha ao guardar refresh_token do Google (rate limit atingido? Fazer login de novo mais tarde).');
+            if (!ok) {
+              console.warn(
+                '[useAppAuth] Não foi possível guardar o refresh_token do Google no servidor ' +
+                '(verifique se SUPABASE_SERVICE_ROLE_KEY está configurada no deploy).'
+              );
+            }
           });
         }
       }
