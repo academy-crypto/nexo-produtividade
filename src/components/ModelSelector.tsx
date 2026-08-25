@@ -38,13 +38,13 @@ export default function ModelSelector({ aiSettings, onChange }: ModelSelectorPro
 
   return (
     <div className="flex items-center gap-2">
-      <label className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 shrink-0">
+      <label className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 shrink-0">
         Modelo
       </label>
       <select
         value={aiSettings.model || ''}
         onChange={e => onChange({ ...aiSettings, model: e.target.value || undefined })}
-        className="text-[10px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-1 text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        className="text-[11px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-1 text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-1 focus:ring-indigo-500"
       >
         {models.map(m => (
           <option key={m.value} value={m.value}>

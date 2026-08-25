@@ -232,7 +232,7 @@ export default function AuthView({ initialMode = 'login', onOfflineLogin }: Auth
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-zinc-800/80" />
               </div>
-              <div className="relative flex justify-center text-[10px] uppercase tracking-widest font-semibold">
+              <div className="relative flex justify-center text-[11px] uppercase tracking-widest font-semibold">
                 <span className="px-3 bg-[#11111a] text-zinc-500">
                   OU CONTINUAR COM
                 </span>

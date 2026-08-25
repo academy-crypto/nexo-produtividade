@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -87,6 +87,9 @@ export interface AIChatRequestBody {
   summarizedContext?: string;
   skillSystemPrompt?: string;
   agent?: {
+    /** Id do agente persistido (quando houver) — R5 [AGT-01]: se presente e
+     * encontrado no banco do usuário, a definição do banco prevalece. */
+    id?: string;
     name: string;
     systemPrompt?: string;
     allowedActions?: string[];

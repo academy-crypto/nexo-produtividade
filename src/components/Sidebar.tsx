@@ -76,14 +76,14 @@ function NavButtonContent({ item, isActive, isCollapsed, Icon, onClick, setActiv
       <span className="relative shrink-0">
         <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-zinc-400 dark:text-zinc-500'}`} />
         {isCollapsed && item.badge !== undefined && (
-          <span className={`absolute -top-1 -right-1 rounded-full bg-red-500 ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[14px] h-[14px] px-[3px] text-[9px] leading-[14px] text-white font-bold text-center'}`}>
+          <span className={`absolute -top-1 -right-1 rounded-full bg-red-500 ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[14px] h-[14px] px-[3px] text-[11px] leading-[14px] text-white font-bold text-center'}`}>
             {item.badge !== 'dot' && (item.badge > 99 ? '99+' : item.badge)}
           </span>
         )}
       </span>
       {!isCollapsed && <span className="truncate flex-1 text-left">{item.label}</span>}
       {!isCollapsed && item.badge !== undefined && (
-        <span className={`shrink-0 rounded-full bg-red-500 text-white font-bold text-center ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[18px] h-[18px] px-1.5 text-[10px] leading-[18px]'}`}>
+        <span className={`shrink-0 rounded-full bg-red-500 text-white font-bold text-center ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[18px] h-[18px] px-1.5 text-[11px] leading-[18px]'}`}>
           {item.badge !== 'dot' && (item.badge > 99 ? '99+' : item.badge)}
         </span>
       )}
@@ -138,23 +138,23 @@ export default function Sidebar({
         { id: 'tasks', label: 'Tarefas', icon: CheckSquare, badge: pendingTodayOrOverdueCount > 0 ? pendingTodayOrOverdueCount : undefined },
         { id: 'kanban', label: 'Kanban', icon: Kanban },
         { id: 'planning', label: 'Planejamento', icon: NotebookPen },
-        { id: 'calendar', label: 'Calendario', icon: CalendarDays },
+        { id: 'calendar', label: 'Calendário', icon: CalendarDays },
         { id: 'notes', label: 'Notas', icon: FileText },
       ],
     },
     {
-      label: 'Estrategico',
+      label: 'Estratégico',
       items: [
         { id: 'goals', label: 'Metas', icon: Flag },
-        { id: 'habits', label: 'Habitos', icon: Flame },
-        { id: 'review', label: 'Revisao Semanal', icon: ClipboardCheck, badge: reviewPending ? 'dot' : undefined },
+        { id: 'habits', label: 'Hábitos', icon: Flame },
+        { id: 'review', label: 'Revisão Semanal', icon: ClipboardCheck, badge: reviewPending ? 'dot' : undefined },
       ],
     },
     {
       label: 'Sistema',
       items: [
-        { id: 'history', label: 'Historico', icon: History },
-        { id: 'automation', label: 'Automacao', icon: Zap },
+        { id: 'history', label: 'Histórico', icon: History },
+        { id: 'automation', label: 'Automação', icon: Zap },
       ],
     },
   ];
@@ -215,7 +215,7 @@ export default function Sidebar({
                 <h1 className="font-syne font-bold text-base tracking-tight text-zinc-900 dark:text-white leading-none">
                   Organiza <span className="text-indigo-600 dark:text-indigo-400">Hub</span>
                 </h1>
-                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-sans tracking-tight block mt-0.5">Personal Productivity</span>
+                <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-sans tracking-tight block mt-0.5">Personal Productivity</span>
               </div>
             )}
           </div>
@@ -238,7 +238,7 @@ export default function Sidebar({
           <div className="border-t border-zinc-200 dark:border-zinc-800/80 my-2" />
           {menuGroups.map((group, gIdx) => (
             <div key={group.label}>
-              {!isCollapsed && <p className="px-3 mb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-mono">{group.label}</p>}
+              {!isCollapsed && <p className="px-3 mb-1 text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-mono">{group.label}</p>}
               <div>{group.items.map(renderNavButton)}</div>
               {gIdx < menuGroups.length - 1 && <div className="border-t border-zinc-200 dark:border-zinc-800/80 my-2" />}
             </div>
@@ -281,7 +281,7 @@ export default function Sidebar({
               </button>
             )}
           </div>
-          {renderNavButton({ id: 'settings', label: 'Configuracoes', icon: Settings })}
+          {renderNavButton({ id: 'settings', label: 'Configurações', icon: Settings })}
         </div>
       </aside>
     </>

@@ -62,3 +62,8 @@ Desktop.ini
 /src/h
 /tsc-errors.txt
 *.tsbuildinfo
+
+# Audit sessions (local only)
+/Sessao anterior/
+/anti-slop-audit/screenshots/
+

@@ -32,7 +32,7 @@ export default function NoteAttachmentsCard({
     return (
         <div className="space-y-2 pt-2 border-t notes-divider">
             <h4
-                className="font-syne text-[10px] font-semibold uppercase tracking-wider"
+                className="font-syne text-[11px] font-semibold uppercase tracking-wider"
                 style={{ color: 'var(--text-muted)' }}
             >
                 Anexos ({attachments.length})
@@ -43,7 +43,7 @@ export default function NoteAttachmentsCard({
                 {attachments.map(a => (
                     <div
                         key={a.id}
-                        className="flex items-center justify-between gap-2 px-2 py-1 rounded text-[10px]"
+                        className="flex items-center justify-between gap-2 px-2 py-1 rounded text-[11px]"
                         style={{
                             backgroundColor: 'var(--bg-elevated)',
                             border: '1px solid var(--border-subtle)',
@@ -57,7 +57,7 @@ export default function NoteAttachmentsCard({
                                 {a.fileName}
                             </p>
                             {a.fileSize !== undefined && (
-                                <p className="text-[9px]" style={{ color: 'var(--text-muted)' }}>
+                                <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                                     {formatFileSize(a.fileSize)}
                                 </p>
                             )}
@@ -85,7 +85,7 @@ export default function NoteAttachmentsCard({
                 ))}
                 {attachments.length === 0 && (
                     <p
-                        className="text-[10px] italic py-1"
+                        className="text-[11px] italic py-1"
                         style={{ color: 'var(--text-muted)' }}
                     >
                         Nenhum anexo.
@@ -95,7 +95,7 @@ export default function NoteAttachmentsCard({
 
             {/* Upload */}
             <label
-                className="block w-full text-center px-3 py-1.5 rounded-lg text-[10px] font-semibold cursor-pointer transition-colors"
+                className="block w-full text-center px-3 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors"
                 style={{
                     backgroundColor: 'var(--accent-soft)',
                     color: 'var(--accent)',
@@ -113,7 +113,7 @@ export default function NoteAttachmentsCard({
 
             {uploadFeedback && (
                 <p
-                    className="text-[10px]"
+                    className="text-[11px]"
                     style={{
                         color: uploadFeedback.includes('sucesso') ? 'var(--success)' : 'var(--danger)',
                     }}

@@ -33,14 +33,25 @@ export interface SemanticSearchParams {
 
 const MAX_ITEMS = 30;
 const MAX_RESULTS = 5;
+// R5 (auditoria complementar): sem caps de tamanho, uma query/snippets
+// gigantes queimariam tokens da chave integrada do servidor. Truncamento
+// apenas reduz o payload — não altera resultados para entradas normais.
+const MAX_QUERY_CHARS = 500;
+const MAX_TITLE_CHARS = 200;
+const MAX_SNIPPET_CHARS = 1000;
+
+function cap(value: string, max: number): string {
+    return value.length > max ? value.slice(0, max) : value;
+}
 
 export async function semanticSearch(params: SemanticSearchParams): Promise<SemanticSearchResult[]> {
-    const { query, items, userApiKey, userProvider, userModel } = params;
-    if (!query.trim() || items.length === 0) return [];
+    const { query: rawQuery, items, userApiKey, userProvider, userModel } = params;
+    const query = cap(rawQuery.trim(), MAX_QUERY_CHARS);
+    if (!query || items.length === 0) return [];
     const truncated = items.slice(0, MAX_ITEMS);
 
     const itemsList = truncated.map((item, i) =>
-        `[${i}] {tipo:"${item.type}", id:"${item.id}", titulo:"${item.title}", descricao:"${item.snippet}"}`
+        `[${i}] {tipo:"${cap(item.type, 20)}", id:"${cap(item.id, 100)}", titulo:"${cap(item.title, MAX_TITLE_CHARS)}", descricao:"${cap(item.snippet, MAX_SNIPPET_CHARS)}"}`
     ).join('\n');
 
     const systemPrompt = `Voce e um motor de busca semantica. Recebe uma query em portugues e uma lista de itens do workspace. Sua tarefa: avaliar quais itens sao semanticamente relevantes para a query. Retorne APENAS JSON: [{"index":0,"score":85,"explanation":"..."}]. Regras: index=numero do item, score=0-100, max 5 itens, score minimo 40. Array vazio se nada relevante.`;

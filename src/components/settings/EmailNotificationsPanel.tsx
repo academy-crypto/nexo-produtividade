@@ -46,7 +46,7 @@ export default function EmailNotificationsPanel({
 
       <div className="space-y-3">
         <div>
-          <label className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wide mb-1 block">
+          <label className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wide mb-1 block">
             Email para envio
           </label>
           <input
@@ -61,7 +61,7 @@ export default function EmailNotificationsPanel({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="font-semibold text-xs text-zinc-800 dark:text-zinc-200">Ativar envio por email</p>
-            <p className="text-[10px] text-zinc-500">Precisa de um email válido acima. Sem isto, nenhum email é enviado.</p>
+            <p className="text-[11px] text-zinc-500">Precisa de um email válido acima. Sem isto, nenhum email é enviado.</p>
           </div>
           <input
             type="checkbox"
@@ -74,7 +74,7 @@ export default function EmailNotificationsPanel({
         <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
           <div>
             <p className="font-semibold text-xs text-zinc-800 dark:text-zinc-200">Resumo diário</p>
-            <p className="text-[10px] text-zinc-500">Tarefas de hoje, atrasadas e sequências de hábito em risco.</p>
+            <p className="text-[11px] text-zinc-500">Tarefas de hoje, atrasadas e sequências de hábito em risco.</p>
           </div>
           <input
             type="checkbox"
@@ -87,7 +87,7 @@ export default function EmailNotificationsPanel({
         <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
           <div>
             <p className="font-semibold text-xs text-zinc-800 dark:text-zinc-200">Alerta de sequência em risco</p>
-            <p className="text-[10px] text-zinc-500">Avisa quando um hábito diário com sequência ativa ainda não foi feito hoje.</p>
+            <p className="text-[11px] text-zinc-500">Avisa quando um hábito diário com sequência ativa ainda não foi feito hoje.</p>
           </div>
           <input
             type="checkbox"
@@ -100,7 +100,7 @@ export default function EmailNotificationsPanel({
         <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
           <div>
             <p className="font-semibold text-xs text-zinc-800 dark:text-zinc-200">Lembrete de revisão semanal</p>
-            <p className="text-[10px] text-zinc-500">Um empurrãozinho pra não esquecer a revisão da semana.</p>
+            <p className="text-[11px] text-zinc-500">Um empurrãozinho pra não esquecer a revisão da semana.</p>
           </div>
           <input
             type="checkbox"

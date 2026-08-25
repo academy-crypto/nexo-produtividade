@@ -25,17 +25,17 @@ interface DashboardEditorToolbarProps {
 }
 
 const WIDGET_LABELS: Record<WidgetId, string> = {
-    dailyBriefing: 'Briefing Diario',
+    dailyBriefing: 'Briefing Diário',
     timeline: 'Timeline',
     wellbeing: 'Bem-estar',
     overdue: 'Atrasadas',
     priorities: 'Prioridades',
-    habits: 'Habitos Diarios',
+    habits: 'Hábitos Diários',
     tasksToday: 'Tarefas de Hoje',
-    aiHabits: 'Analise IA de Habitos',
-    criticalNext: 'Proximos Passos',
+    aiHabits: 'Análise IA de Hábitos',
+    criticalNext: 'Próximos Passos',
     goalsInProgress: 'Metas em Progresso',
-    weekNumbers: 'Sua Semana em Numeros',
+    weekNumbers: 'Sua Semana em Números',
     recentNotes: 'Notas Recentes',
     activePlans: 'Planos Ativos',
     recentAttachments: 'Anexos Recentes',
@@ -65,24 +65,24 @@ export default function DashboardEditorToolbar({
                             }`}
                     >
                         <Settings2 className="w-3.5 h-3.5" />
-                        {editing ? 'Concluir edicao' : 'Editar Dashboard'}
+                        {editing ? 'Concluir edição' : 'Editar Dashboard'}
                     </button>
 
                     {editing && (
                         <>
-                            <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500">Presets:</span>
+                            <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">Presets:</span>
                             {(Object.keys(PRESET_LABELS) as Array<keyof typeof PRESETS>).map(k => (
                                 <button
                                     key={k}
                                     onClick={() => onApplyPreset(k)}
-                                    className="text-[10px] font-mono font-bold px-2 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+                                    className="text-[11px] font-mono font-bold px-2 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
                                 >
                                     {PRESET_LABELS[k]}
                                 </button>
                             ))}
                             <button
                                 onClick={onReset}
-                                className="text-[10px] font-mono text-zinc-400 hover:text-red-500 dark:hover:text-red-400 transition-colors cursor-pointer ml-1"
+                                className="text-[11px] font-mono text-zinc-400 hover:text-red-500 dark:hover:text-red-400 transition-colors cursor-pointer ml-1"
                             >
                                 Reset
                             </button>
@@ -91,7 +91,7 @@ export default function DashboardEditorToolbar({
                 </div>
 
                 {editing && (
-                    <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500">
+                    <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
                         {visibleWidgets.length} / {ALL_WIDGETS.length} widgets
                     </span>
                 )}
@@ -105,7 +105,7 @@ export default function DashboardEditorToolbar({
                         <button
                             key={id}
                             onClick={() => onShowWidget(id)}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer flex items-center gap-1"
+                            className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer flex items-center gap-1"
                             title={`Adicionar widget: ${WIDGET_LABELS[id]}`}
                         >
                             <Eye className="w-3 h-3" />
@@ -123,7 +123,7 @@ export default function DashboardEditorToolbar({
                         <button
                             key={id}
                             onClick={() => onHideWidget(id)}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-500 dark:hover:text-red-400 transition-colors cursor-pointer flex items-center gap-1"
+                            className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-500 dark:hover:text-red-400 transition-colors cursor-pointer flex items-center gap-1"
                             title={`Esconder widget: ${WIDGET_LABELS[id]}`}
                         >
                             <EyeOff className="w-3 h-3" />

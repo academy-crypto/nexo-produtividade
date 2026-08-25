@@ -32,7 +32,7 @@ function AgentCard({ agent, onRun, onDelete }: { agent: AIAgent; onRun: (a: AIAg
               <h3 className="text-sm font-semibold text-zinc-900 dark:text-[#e2e2e8] group-hover:text-blue-600 dark:group-hover:text-[#afc6ff] transition-colors">
                 {agent.name}
               </h3>
-              <span className={`text-[10px] font-semibold uppercase tracking-wider ${isOwned ? 'text-emerald-500 dark:text-emerald-400' : 'text-zinc-500 dark:text-[#8c90a0]/60'}`}>
+              <span className={`text-[11px] font-semibold uppercase tracking-wider ${isOwned ? 'text-emerald-500 dark:text-emerald-400' : 'text-zinc-500 dark:text-[#8c90a0]/60'}`}>
                 {isOwned ? 'Criado por você' : 'Agente nativo'}
               </span>
             </div>

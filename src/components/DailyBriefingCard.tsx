@@ -148,7 +148,7 @@ export default function DailyBriefingCard({
             <h3 className="text-[11px] uppercase font-bold text-zinc-600 dark:text-zinc-300 tracking-wider font-sans">
               Briefing de Hoje
             </h3>
-            <p className="text-[9px] text-zinc-400 dark:text-zinc-500 font-mono">
+            <p className="text-[11px] text-zinc-400 dark:text-zinc-500 font-mono">
               {new Date(todayStr + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}
             </p>
           </div>
@@ -158,7 +158,7 @@ export default function DailyBriefingCard({
             type="button"
             onClick={handleAITouch}
             disabled={aiLoading}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-[10px] font-bold rounded-md transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-[11px] font-bold rounded-md transition-colors cursor-pointer"
           >
             <Sparkles className={`w-3 h-3 ${aiLoading ? 'animate-spin' : ''}`} />
             {aiLoading ? 'A pensar...' : 'Resumo do NEXO'}
@@ -178,14 +178,14 @@ export default function DailyBriefingCard({
         <div className="space-y-2">
           {briefing.dueToday.length > 0 && (
             <div>
-              <p className="text-[9px] uppercase font-bold text-indigo-500 dark:text-indigo-400 tracking-wider font-mono mb-1">
+              <p className="text-[11px] uppercase font-bold text-indigo-500 dark:text-indigo-400 tracking-wider font-mono mb-1">
                 Tarefas para hoje ({briefing.dueToday.length})
               </p>
               <div className="space-y-1">
                 {briefing.dueToday.map(t => (
                   <div key={t.id} className="flex items-center justify-between gap-2 p-1.5 rounded-md bg-zinc-50 dark:bg-zinc-950/50">
                     <span className="text-[11px] text-zinc-700 dark:text-zinc-300 truncate flex-1">{t.title}</span>
-                    <span className={`text-[9px] font-mono font-bold shrink-0 ${t.priority === 'critical' ? 'text-red-600 dark:text-red-400' : t.priority === 'high' ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-400'}`}>
+                    <span className={`text-[11px] font-mono font-bold shrink-0 ${t.priority === 'critical' ? 'text-red-600 dark:text-red-400' : t.priority === 'high' ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-400'}`}>
                       {PRIORITY_LABEL[t.priority] || t.priority}
                     </span>
                     <button
@@ -204,7 +204,7 @@ export default function DailyBriefingCard({
 
           {briefing.overdue.length > 0 && (
             <div>
-              <p className="text-[9px] uppercase font-bold text-red-500 dark:text-red-400 tracking-wider font-mono mb-1">
+              <p className="text-[11px] uppercase font-bold text-red-500 dark:text-red-400 tracking-wider font-mono mb-1">
                 Atrasadas ({briefing.overdue.length})
               </p>
               <div className="space-y-1">
@@ -214,7 +214,7 @@ export default function DailyBriefingCard({
                     <button
                       type="button"
                       onClick={() => onRescheduleTask ? onRescheduleTask(t.id, todayStr) : setActiveTab('tasks')}
-                      className="text-[9px] font-semibold text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 rounded px-1.5 py-0.5 hover:bg-red-100 dark:hover:bg-red-950/40 transition-colors shrink-0 cursor-pointer"
+                      className="text-[11px] font-semibold text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 rounded px-1.5 py-0.5 hover:bg-red-100 dark:hover:bg-red-950/40 transition-colors shrink-0 cursor-pointer"
                     >
                       {onRescheduleTask ? 'Adiar para hoje' : 'Ver'}
                     </button>
@@ -224,7 +224,7 @@ export default function DailyBriefingCard({
                   <button
                     type="button"
                     onClick={() => setActiveTab('tasks')}
-                    className="text-[9px] text-red-500 dark:text-red-400 font-mono hover:underline"
+                    className="text-[11px] text-red-500 dark:text-red-400 font-mono hover:underline"
                   >
                     +{briefing.overdue.length - 4} mais...
                   </button>
@@ -237,7 +237,7 @@ export default function DailyBriefingCard({
 
       {briefing && briefing.habitsAtRisk.length > 0 && (
         <div>
-          <p className="text-[9px] uppercase font-bold text-orange-500 dark:text-orange-400 tracking-wider font-mono mb-1">
+          <p className="text-[11px] uppercase font-bold text-orange-500 dark:text-orange-400 tracking-wider font-mono mb-1">
             Hábitos em risco ({briefing.habitsAtRisk.length})
           </p>
           <div className="space-y-1">
@@ -283,7 +283,7 @@ export default function DailyBriefingCard({
               Criar tarefa sugerida
             </button>
           )}
-          <p className="text-[8px] text-zinc-400 font-mono uppercase tracking-wide text-right">
+          <p className="text-[11px] text-zinc-400 font-mono uppercase tracking-wide text-right">
             NEXO AI
           </p>
         </div>

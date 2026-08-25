@@ -50,7 +50,7 @@ export default function AIHomeComposer({ onSend }: AIHomeComposerProps) {
       {/* Badge "NEXO AI POWERED" flutuante */}
       <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-white dark:bg-zinc-900 px-4 py-1.5 rounded-full border border-violet-400/40 dark:border-violet-500/30 flex items-center gap-2 z-10 ai-glow">
         <Sparkles className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
-        <span className="text-[10px] font-bold text-violet-700 dark:text-violet-300 tracking-widest uppercase">
+        <span className="text-[11px] font-bold text-violet-700 dark:text-violet-300 tracking-widest uppercase">
           NEXO AI Powered
         </span>
       </div>
@@ -69,12 +69,12 @@ export default function AIHomeComposer({ onSend }: AIHomeComposerProps) {
               style={{ scrollbarWidth: 'none' }}
             />
             <div className="flex items-center gap-4 mt-1.5">
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400/60 flex items-center gap-1">
-                <kbd className="px-1 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 font-mono text-[9px]">⏎</kbd>
+              <span className="text-[11px] text-zinc-500 dark:text-zinc-400/60 flex items-center gap-1">
+                <kbd className="px-1 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 font-mono text-[11px]">⏎</kbd>
                 Enter para enviar
               </span>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400/60 flex items-center gap-1">
-                <kbd className="px-1 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 font-mono text-[9px]">⇧⏎</kbd>
+              <span className="text-[11px] text-zinc-500 dark:text-zinc-400/60 flex items-center gap-1">
+                <kbd className="px-1 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 font-mono text-[11px]">⇧⏎</kbd>
                 Shift+Enter para nova linha
               </span>
             </div>

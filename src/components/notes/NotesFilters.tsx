@@ -35,7 +35,7 @@ export default function NotesFilters({
                     <button
                         key={cat}
                         onClick={() => onCategoryChange(cat)}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono font-medium transition-colors"
+                        className="px-2 py-0.5 rounded text-[11px] font-mono font-medium transition-colors"
                         style={{
                             backgroundColor: categoryFilter === cat ? 'var(--accent-soft)' : 'transparent',
                             color: categoryFilter === cat ? 'var(--accent)' : 'var(--text-muted)',
@@ -52,7 +52,7 @@ export default function NotesFilters({
                 <select
                     value={sortBy}
                     onChange={(e) => onSortByChange(e.target.value as SortBy)}
-                    className="notes-input text-[10px] py-1 px-2 flex-1"
+                    className="notes-input text-[11px] py-1 px-2 flex-1"
                     style={{ fontSize: '10px' }}
                 >
                     <option value="updatedAt">Mais recentes</option>
@@ -63,7 +63,7 @@ export default function NotesFilters({
                 <select
                     value={filterLinked}
                     onChange={(e) => onFilterLinkedChange(e.target.value as FilterLinked)}
-                    className="notes-input text-[10px] py-1 px-2 flex-1"
+                    className="notes-input text-[11px] py-1 px-2 flex-1"
                     style={{ fontSize: '10px' }}
                 >
                     <option value="All">Todos vínculos</option>

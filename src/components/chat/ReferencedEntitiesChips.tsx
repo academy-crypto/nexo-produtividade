@@ -45,7 +45,7 @@ export default function ReferencedEntitiesChips({ entities, setActiveTab, setSel
                             if (e.type === 'task') setSelectedTaskId?.(e.id);
                             if (e.type === 'goal') setPrefillGoalId?.(e.id);
                         }}
-                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold border transition-colors hover:opacity-80 cursor-pointer ${cfg.cls}`}
+                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold border transition-colors hover:opacity-80 cursor-pointer ${cfg.cls}`}
                         title={`Ir para ${e.title}`}
                     >
                         <Icon className="w-3 h-3" />

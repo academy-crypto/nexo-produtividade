@@ -49,7 +49,7 @@ export default function DailyTimeBlockView({ planning, tasks, onAddTimeSlot, onR
                         Timeline do Dia
                     </h3>
                 </div>
-                <div className="flex items-center gap-3 text-[10px] font-mono text-zinc-500">
+                <div className="flex items-center gap-3 text-[11px] font-mono text-zinc-500">
                     <span>{blockedPriorities.length} blocos alocados</span>
                     <span className="text-indigo-500">{unblockedPriorities.length} pendentes</span>
                 </div>
@@ -90,12 +90,12 @@ export default function DailyTimeBlockView({ planning, tasks, onAddTimeSlot, onR
                                         const linkedTask = p.taskId ? tasks.find(t => t.id === p.taskId) : null;
                                         return (
                                             <div key={pi} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-indigo-100 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/20 rounded-lg text-xs">
-                                                <span className="w-4 h-4 rounded bg-indigo-500 text-white flex items-center justify-center text-[8px] font-bold shrink-0">
+                                                <span className="w-4 h-4 rounded bg-indigo-500 text-white flex items-center justify-center text-[11px] font-bold shrink-0">
                                                     {pi + 1}
                                                 </span>
                                                 <span className="font-bold text-indigo-700 dark:text-indigo-300">{p.text}</span>
-                                                {linkedTask && <span className="text-[9px] text-indigo-400 font-mono">🔗</span>}
-                                                <span className="text-[9px] font-mono text-indigo-400">{p.timeSlot}</span>
+                                                {linkedTask && <span className="text-[11px] text-indigo-400 font-mono">🔗</span>}
+                                                <span className="text-[11px] font-mono text-indigo-400">{p.timeSlot}</span>
                                                 {onRemoveTimeSlot && (
                                                     <button onClick={() => onRemoveTimeSlot(pi)} className="text-zinc-400 hover:text-red-500 ml-1" title="Remover time block">×</button>
                                                 )}
@@ -106,7 +106,7 @@ export default function DailyTimeBlockView({ planning, tasks, onAddTimeSlot, onR
                                         <div key={t.id} className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs">
                                             <Briefcase className="w-3 h-3 text-zinc-400" />
                                             <span className="text-zinc-600 dark:text-zinc-400">{t.title}</span>
-                                            <span className="text-[9px] font-mono text-zinc-400">{t.dueTime}</span>
+                                            <span className="text-[11px] font-mono text-zinc-400">{t.dueTime}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -118,7 +118,7 @@ export default function DailyTimeBlockView({ planning, tasks, onAddTimeSlot, onR
 
             {unblockedPriorities.length > 0 && (
                 <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800">
-                    <p className="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider font-mono mb-2">
+                    <p className="text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider font-mono mb-2">
                         Ainda não alocadas ({unblockedPriorities.length})
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -127,7 +127,7 @@ export default function DailyTimeBlockView({ planning, tasks, onAddTimeSlot, onR
                             return (
                                 <div key={pi} className="flex items-center gap-1.5">
                                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 rounded-lg text-xs">
-                                        <span className="w-4 h-4 rounded bg-amber-400 text-white flex items-center justify-center text-[8px] font-bold shrink-0">
+                                        <span className="w-4 h-4 rounded bg-amber-400 text-white flex items-center justify-center text-[11px] font-bold shrink-0">
                                             {originalIndex + 1}
                                         </span>
                                         <span className="text-amber-700 dark:text-amber-300 font-medium">{p.text}</span>
@@ -135,7 +135,7 @@ export default function DailyTimeBlockView({ planning, tasks, onAddTimeSlot, onR
                                             <select
                                                 value=""
                                                 onChange={(e) => { if (e.target.value) onAddTimeSlot(originalIndex, e.target.value); }}
-                                                className="text-[9px] bg-amber-100 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded px-1 py-0.5 text-amber-700 dark:text-amber-300 cursor-pointer"
+                                                className="text-[11px] bg-amber-100 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded px-1 py-0.5 text-amber-700 dark:text-amber-300 cursor-pointer"
                                             >
                                                 <option value="">+ horário</option>
                                                 {HOUR_SLOTS.map(h => <option key={h} value={formatHour(h)}>{formatHour(h)}</option>)}
@@ -149,7 +149,7 @@ export default function DailyTimeBlockView({ planning, tasks, onAddTimeSlot, onR
                 </div>
             )}
 
-            <div className="flex items-center gap-4 text-[9px] text-zinc-400 font-mono pt-2 border-t border-zinc-100 dark:border-zinc-800">
+            <div className="flex items-center gap-4 text-[11px] text-zinc-400 font-mono pt-2 border-t border-zinc-100 dark:border-zinc-800">
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-indigo-500 inline-block" /> Prioridades</span>
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-zinc-400 inline-block" /> Tarefas com hora</span>
                 <span className="flex items-center gap-1 ml-auto"><span className="w-2 h-2 rounded-full bg-amber-400 inline-block" /> Hora atual</span>

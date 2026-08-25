@@ -124,7 +124,7 @@ export default function QuickCaptureModal({ open, onClose, onSubmit }: QuickCapt
         </div>
 
         <div className="flex items-center justify-between pt-1">
-          <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500">
+          <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 hidden md:inline">
             Esc pra fechar · Enter pra criar
           </span>
           <div className="flex gap-2">

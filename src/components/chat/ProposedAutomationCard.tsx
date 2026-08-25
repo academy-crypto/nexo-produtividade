@@ -35,10 +35,10 @@ export default function ProposedAutomationCard({
 
   return (
     <ChatActionCardWrapper>
-      <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide font-mono">
+      <p className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide font-mono">
         ⚡ Automação proposta
       </p>
-      <p className="text-[10px] text-zinc-500 dark:text-zinc-400 italic">Prévia — nada foi criado ainda</p>
+      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 italic">Prévia — nada foi criado ainda</p>
       <p className="text-[11px] font-medium text-zinc-800 dark:text-zinc-200">"{automation.name}"</p>
       <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
         Se a {triggerLabel} → {actionLabel}
@@ -50,7 +50,7 @@ export default function ProposedAutomationCard({
       >
         ⚡ Criar regra de automação
       </button>
-      <p className="text-[9px] text-zinc-400 dark:text-zinc-600">
+      <p className="text-[11px] text-zinc-400 dark:text-zinc-600">
         A regra fica gerida na vista Automação — podes desativar ou apagar quando quiseres.
       </p>
     </ChatActionCardWrapper>

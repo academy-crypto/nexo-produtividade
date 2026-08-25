@@ -26,7 +26,7 @@ export default function SaveStatusBadge({ status }: SaveStatusBadgeProps) {
 
     return (
         <span
-            className="inline-flex items-center gap-1.5 text-[10px] font-mono select-none"
+            className="inline-flex items-center gap-1.5 text-[11px] font-mono select-none"
             style={{ color: 'var(--text-muted)' }}
             title={config.label}
         >

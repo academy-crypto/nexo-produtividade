@@ -88,7 +88,7 @@ export default function ProfileSettingsPanel({
               <option value="Europe/London">Europe/London (GMT/BST)</option>
               <option value="Europe/Paris">Europe/Paris (CET/CEST)</option>
             </select>
-            <p className="text-[9px] text-zinc-400">Usado pelo envio agendado de emails.</p>
+            <p className="text-[11px] text-zinc-400">Usado pelo envio agendado de emails.</p>
           </div>
           <div className="space-y-1">
             <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Início da Semana</label>
@@ -104,7 +104,7 @@ export default function ProfileSettingsPanel({
               <option value={1}>Segunda-feira (ISO)</option>
               <option value={0}>Domingo</option>
             </select>
-            <p className="text-[9px] text-zinc-400">Define a semana no Calendário e Revisão.</p>
+            <p className="text-[11px] text-zinc-400">Define a semana no Calendário e Revisão.</p>
           </div>
         </div>
 

@@ -62,7 +62,8 @@ export async function getGoogleAccessToken(userId: string): Promise<string | nul
     }
 
     if (!data?.refresh_token) {
-      console.warn(`[calendar-service] Nenhum refresh_token encontrado em google_tokens para userId=${userId}. O usuário fez login com Google?`);
+      // S6/R5: nunca logar userId completo.
+      console.warn(`[calendar-service] Nenhum refresh_token encontrado em google_tokens (usuário ${userId.slice(0, 8)}...). O usuário fez login com Google?`);
       return null;
     }
 
@@ -117,7 +118,8 @@ export async function storeGoogleRefreshToken(
       return false;
     }
 
-    console.log(`[calendar-service] refresh_token guardado com sucesso para userId=${userId}.`);
+    // S6 (auditoria R2) + R5 [API-02]: nunca logar o userId completo.
+    console.log(`[calendar-service] refresh_token guardado com sucesso (usuário ${userId.slice(0, 8)}...).`);
     return true;
   } catch (e) {
     console.warn('[calendar-service] Erro ao guardar refresh_token:', e);

@@ -148,7 +148,7 @@ export async function runAutomationCycle(): Promise<void> {
       const { applied } = await runAutomationForUser(userId, todayStr);
       totalApplied += applied;
     } catch (e) {
-      console.error(`[automation] Falha ao processar regras do utilizador ${userId}:`, e);
+      console.error(`[automation] Falha ao processar regras do utilizador ${userId.slice(0, 8)}...:`, e);
     }
   }
 

@@ -107,11 +107,17 @@ export default function App() {
   }>({ open: false, linked: [] });
 
   const [showQuickCapture, setShowQuickCapture] = useState(false);
+  // Painel flutuante NEXO controlado pelo App (para fechar quando outro modal abre)
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const openQuickCapture = () => {
+    setAssistantOpen(false);
+    setShowQuickCapture(true);
+  };
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setShowQuickCapture(true);
+        openQuickCapture();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -322,7 +328,7 @@ export default function App() {
             setActiveTab={setActiveTab}
             setSelectedTaskId={setSelectedTaskId}
             saveStatus={saveStatus}
-            onOpenQuickCapture={() => setShowQuickCapture(true)}
+            onOpenQuickCapture={openQuickCapture}
           />
 
           <main id="view-scroller" className={`flex-1 ${activeTab === 'ai_hub' ? 'overflow-hidden p-0' : 'overflow-y-auto px-4 py-6 md:px-8 md:py-8'}`}>
@@ -403,6 +409,8 @@ export default function App() {
         {/* AIAssistant Modal Flutuante */}
         {activeTab !== 'ai_hub' && (
           <AIAssistant
+            open={assistantOpen}
+            onOpenChange={setAssistantOpen}
             onNavigateTab={setActiveTab}
             onQuickCreateTask={handleQuickCreateTaskFromAI}
             onSaveReview={handleSaveReviewDraft}

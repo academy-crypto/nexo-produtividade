@@ -30,6 +30,9 @@ export async function refreshAccessToken(
     const response = await fetch(GOOGLE_OAUTH_TOKEN_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      // R5: timeout em todas as chamadas ao Google — uma pendência não pode
+      // prender a rota/função serverless (mesmo padrão dos providers LLM).
+      signal: AbortSignal.timeout(10000),
       body: new URLSearchParams({
         client_id: clientId,
         client_secret: clientSecret,
@@ -74,6 +77,7 @@ export async function createEvent(
         Authorization: `Bearer ${accessToken}`,
         'Content-Type': 'application/json',
       },
+      signal: AbortSignal.timeout(10000),
       body: JSON.stringify(eventData),
     });
 
@@ -110,13 +114,16 @@ export async function updateEvent(
 ): Promise<{ success: boolean; notFound?: boolean }> {
   try {
     const response = await fetch(
-      `${GOOGLE_CALENDAR_API_BASE}/calendars/primary/events/${eventId}`,
+      // R5: eventId codificado — defesa em profundidade contra path traversal
+      // caso um valor contaminado algum dia chegue ao banco de vínculos.
+      `${GOOGLE_CALENDAR_API_BASE}/calendars/primary/events/${encodeURIComponent(eventId)}`,
       {
         method: 'PATCH',
         headers: {
           Authorization: `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
         },
+        signal: AbortSignal.timeout(10000),
         body: JSON.stringify(eventData),
       }
     );
@@ -149,12 +156,14 @@ export async function deleteEvent(
 ): Promise<boolean> {
   try {
     const response = await fetch(
-      `${GOOGLE_CALENDAR_API_BASE}/calendars/primary/events/${eventId}`,
+      // R5: eventId codificado (mesma defesa do updateEvent).
+      `${GOOGLE_CALENDAR_API_BASE}/calendars/primary/events/${encodeURIComponent(eventId)}`,
       {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
+        signal: AbortSignal.timeout(10000),
       }
     );
 
@@ -208,6 +217,7 @@ export async function listEvents(
 
     const response = await fetch(url, {
       headers: { Authorization: `Bearer ${accessToken}` },
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {

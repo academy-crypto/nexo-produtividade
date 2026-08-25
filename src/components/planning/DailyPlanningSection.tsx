@@ -209,7 +209,7 @@ export default function DailyPlanningSection({
                     </button>
                 </div>
                 {(tasks.filter(t => t.status !== 'completed' && (t.dueDate || '').split('T')[0] < new Date().toLocaleDateString('sv-SE')).length > 0 || plans.filter(p => p.status === 'active').length > 0) && (
-                    <div className="flex flex-wrap items-center justify-center gap-2 text-[10px] text-zinc-400 font-mono pt-1">
+                    <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-zinc-400 font-mono pt-1">
                         <span>{tasks.filter(t => t.status !== 'completed').length} tarefas pendentes</span>
                         <span>•</span>
                         <span>{plans.filter(p => p.status === 'active').length} planos ativos</span>
@@ -229,7 +229,7 @@ export default function DailyPlanningSection({
                     <div className="space-y-1 max-w-2xl">
                         <div className="flex items-center gap-2">
                             <Sparkles className="w-4 h-4 text-amber-400" />
-                            <span className="text-[10px] font-bold text-indigo-300 uppercase tracking-wider font-mono">
+                            <span className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider font-mono">
                                 Intenção Executiva do Dia
                             </span>
                         </div>
@@ -273,7 +273,7 @@ export default function DailyPlanningSection({
                                             </span>
                                         </div>
                                         {linkedTask && (
-                                            <span className={`text-[9px] font-mono font-semibold px-2 py-0.5 rounded-full ${isCompleted ? 'bg-emerald-500/20 text-emerald-400' : 'bg-indigo-500/20 text-indigo-300'}`}>
+                                            <span className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full ${isCompleted ? 'bg-emerald-500/20 text-emerald-400' : 'bg-indigo-500/20 text-indigo-300'}`}>
                                                 {isCompleted ? 'Concluída' : 'Em andamento'}
                                             </span>
                                         )}
@@ -283,7 +283,7 @@ export default function DailyPlanningSection({
                         </div>
                         {planning.quickNotes && (
                             <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-1.5">
-                                <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider font-mono">
+                                <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider font-mono">
                                     Anotações Rápidas do Dia:
                                 </span>
                                 <p className="text-xs text-zinc-600 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-950/60 p-3 rounded-lg border border-zinc-200 dark:border-zinc-800 italic">
@@ -331,7 +331,7 @@ export default function DailyPlanningSection({
                                             {isFilled && (
                                                 <div className="w-full bg-indigo-600 h-2/3 animate-pulse shrink-0 relative" />
                                             )}
-                                            <div className="absolute inset-0 flex items-center justify-center text-[8px] font-bold text-zinc-400 select-none">
+                                            <div className="absolute inset-0 flex items-center justify-center text-[11px] font-bold text-zinc-400 select-none">
                                                 {idx + 1}
                                             </div>
                                         </button>
@@ -389,7 +389,7 @@ export default function DailyPlanningSection({
                                 if (name) renameTemplate(tpl.id, name);
                                 setShowTemplateDropdown(false);
                             }}
-                            className="px-2 py-1 text-[10px] font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-md transition-colors"
+                            className="px-2 py-1 text-[11px] font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-md transition-colors"
                             title="Salvar planejamento atual como template"
                         >
                             + Template
@@ -400,7 +400,7 @@ export default function DailyPlanningSection({
                             <button
                                 type="button"
                                 onClick={() => setShowTemplateDropdown(!showTemplateDropdown)}
-                                className="px-2 py-1 text-[10px] font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-md transition-colors"
+                                className="px-2 py-1 text-[11px] font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-md transition-colors"
                             >
                                 Usar Template ▾
                             </button>
@@ -471,7 +471,7 @@ export default function DailyPlanningSection({
                                 <h3 className="text-xs font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider font-sans">
                                     As 3 Prioridades Inegociáveis
                                 </h3>
-                                <span className="text-[10px] text-zinc-400 mt-0.5 block font-medium">
+                                <span className="text-[11px] text-zinc-400 mt-0.5 block font-medium">
                                     Bloqueie tempo na sua agenda para focar exclusivamente nestes 3 itens de alto impacto hoje.
                                 </span>
                             </div>
@@ -499,7 +499,7 @@ export default function DailyPlanningSection({
                                             value={value.taskId || ''}
                                             onChange={(e) => handleLinkTask(setter, e.target.value)}
                                             title="Vincular a uma tarefa"
-                                            className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                                            className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-[11px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                                         >
                                             <option value="">🔗</option>
                                             {pendingTasks.map(t => <option key={t.id} value={t.id}>{t.title}</option>)}
@@ -577,7 +577,7 @@ export default function DailyPlanningSection({
                                 {planning.waterIntake} / 8 Copos
                             </span>
                         </div>
-                        <p className="text-[10px] text-zinc-500 leading-normal">
+                        <p className="text-[11px] text-zinc-500 leading-normal">
                             Beba pelo menos 2 litros (8 copos) de água diariamente para manter o cérebro afiado e o corpo saudável.
                         </p>
                         <div className="flex flex-wrap gap-2 justify-center py-1">
@@ -599,7 +599,7 @@ export default function DailyPlanningSection({
                                                 <div className="absolute inset-0 bg-indigo-450/50 mix-blend-overlay" />
                                             </div>
                                         )}
-                                        <div className="absolute inset-0 flex items-center justify-center text-[8px] font-bold text-zinc-400 select-none">
+                                        <div className="absolute inset-0 flex items-center justify-center text-[11px] font-bold text-zinc-400 select-none">
                                             {idx + 1}
                                         </div>
                                     </button>
@@ -608,12 +608,12 @@ export default function DailyPlanningSection({
                         </div>
                         <div className="flex justify-between items-center gap-2 pt-1">
                             <button id="btn-sub-water" type="button" onClick={() => handleWaterChange(planning.waterIntake - 1)}
-                                className="px-2.5 py-1 text-[10px] font-bold border border-zinc-200 dark:border-zinc-800 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 dark:text-zinc-300 transition-colors"
+                                className="px-2.5 py-1 text-[11px] font-bold border border-zinc-200 dark:border-zinc-800 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 dark:text-zinc-300 transition-colors"
                             >
                                 - Copo
                             </button>
                             <button id="btn-add-water" type="button" onClick={() => handleWaterChange(planning.waterIntake + 1)}
-                                className="px-2.5 py-1 text-[10px] font-bold bg-indigo-600 text-white dark:bg-indigo-600 rounded-md hover:bg-indigo-750 transition-colors"
+                                className="px-2.5 py-1 text-[11px] font-bold bg-indigo-600 text-white dark:bg-indigo-600 rounded-md hover:bg-indigo-750 transition-colors"
                             >
                                 + Copo
                             </button>
@@ -623,7 +623,7 @@ export default function DailyPlanningSection({
                     {!showSavedFeedback && (
                         <div className="bg-[#F8F9FA] rounded-lg p-3 border border-gray-200 dark:border-zinc-800/80 flex items-start gap-2.5">
                             <AlertCircle className="w-4 h-4 text-zinc-550 shrink-0 mt-0.5" />
-                            <p className="text-[10px] text-zinc-500 leading-normal">
+                            <p className="text-[11px] text-zinc-500 leading-normal">
                                 <strong>Dica de Produtividade:</strong> Lembre-se de clicar em <strong>Salvar Planejamento</strong> no topo para persistir suas prioridades e notas. Seus copos de água e estado de humor são salvos instantaneamente.
                             </p>
                         </div>

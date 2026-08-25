@@ -64,7 +64,7 @@ export default function ProviderApiKeyModal({
               {modalProvider.models.map((m) => (
                 <span
                   key={m}
-                  className="text-[10px] font-mono bg-[#282a2e] text-[#c2c6d7] border border-[#424754]/50 px-2 py-1 rounded-lg"
+                  className="text-[11px] font-mono bg-[#282a2e] text-[#c2c6d7] border border-[#424754]/50 px-2 py-1 rounded-lg"
                 >
                   {m}
                 </span>

@@ -168,7 +168,7 @@ export default function HabitsView({
           </div>
           <div>
             <h3 className="text-xs font-bold text-zinc-900 dark:text-white">Semana de Monitoramento</h3>
-            <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+            <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
               {currentWeekDays[0]?.dateStr.split('-').reverse().join('/')} a {currentWeekDays[6]?.dateStr.split('-').reverse().join('/')}
             </p>
           </div>
@@ -191,7 +191,7 @@ export default function HabitsView({
             <button
               key={s}
               onClick={() => setHabitStatusFilter(s)}
-              className={`px-2.5 py-1 rounded text-[10px] font-bold transition-all ${habitStatusFilter === s
+              className={`px-2.5 py-1 rounded text-[11px] font-bold transition-all ${habitStatusFilter === s
                 ? 'bg-indigo-600 text-white shadow-xs'
                 : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
@@ -213,7 +213,7 @@ export default function HabitsView({
 
       {/* 3. Habit Grid Cards */}
       {habitStatusFilter !== 'all' && (
-        <div className="flex items-center gap-2 text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">
+        <div className="flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
           <span className="font-bold">Filtrando:</span>
           <span>{habitStatusFilter === 'active' ? 'Ativos' : habitStatusFilter === 'paused' ? 'Pausados' : 'Arquivados'}</span>
           <span className="text-zinc-300 dark:text-zinc-600">•</span>
@@ -237,10 +237,10 @@ export default function HabitsView({
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                     {/* Col 1: Title and Category (span 4) */}
                     <div className="lg:col-span-4 min-w-0">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider">
                         <span>{habit.category} • {habit.frequency === 'daily' ? 'Diário' : 'Semanal'}</span>
                         {habit.habitStatus && habit.habitStatus !== 'active' && (
-                          <span className={`px-1 py-0.5 rounded text-[9px] font-bold ${habit.habitStatus === 'paused'
+                          <span className={`px-1 py-0.5 rounded text-[11px] font-bold ${habit.habitStatus === 'paused'
                             ? 'bg-amber-50 text-amber-600 dark:bg-amber-950/30 dark:text-amber-300'
                             : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'
                             }`}>
@@ -257,7 +257,7 @@ export default function HabitsView({
                         {(() => {
                           const isMilestone = habit.streak > 0 && ([3, 7, 14, 21, 30, 45, 60, 90, 100, 365].includes(habit.streak) || (habit.streak > 30 && habit.streak % 30 === 0));
                           return (
-                            <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-orange-600 bg-orange-50 dark:bg-orange-950/40 dark:text-orange-400 px-1.5 py-0.5 rounded relative overflow-visible">
+                            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-orange-600 bg-orange-50 dark:bg-orange-950/40 dark:text-orange-400 px-1.5 py-0.5 rounded relative overflow-visible">
                               <Flame className="w-3.5 h-3.5 fill-orange-500 stroke-orange-500" />
                               <span className="tabular-nums">{habit.streak} dias de sequência</span>
                               {isMilestone && (
@@ -269,7 +269,7 @@ export default function HabitsView({
                             </span>
                           );
                         })()}
-                        <span className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono font-bold">
+                        <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-mono font-bold">
                           Meta: <span className="tabular-nums">{habit.weeklyTarget}</span>x/sem
                         </span>
                       </div>
@@ -290,7 +290,7 @@ export default function HabitsView({
                               : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'
                               }`}
                           >
-                            <span className="text-[9px] text-zinc-500 dark:text-zinc-400 font-bold mb-1 uppercase font-mono leading-none">
+                            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-bold mb-1 uppercase font-mono leading-none">
                               {day.name}
                             </span>
 
@@ -310,7 +310,7 @@ export default function HabitsView({
 
                       {/* Consistency Progress Gauge */}
                       <div className="flex flex-col items-end flex-1 lg:flex-initial">
-                        <div className="flex items-center gap-1 text-[10px] text-zinc-400 dark:text-zinc-500 font-mono mb-1 leading-none font-bold">
+                        <div className="flex items-center gap-1 text-[11px] text-zinc-400 dark:text-zinc-500 font-mono mb-1 leading-none font-bold">
                           <BarChart4 className="w-3.5 h-3.5" />
                           <span>
                             <span className="tabular-nums">{completionsThisWeek}</span> de <span className="tabular-nums">{habit.weeklyTarget}</span> (<span className="tabular-nums">{consistency}%</span>)
@@ -497,7 +497,7 @@ export default function HabitsView({
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-zinc-500">Meta/Dia</label>
+                    <label className="text-[11px] font-semibold text-zinc-500">Meta/Dia</label>
                     <input
                       type="number"
                       min={0}
@@ -508,7 +508,7 @@ export default function HabitsView({
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-zinc-500">Unidade</label>
+                    <label className="text-[11px] font-semibold text-zinc-500">Unidade</label>
                     <input
                       type="text"
                       value={unit}
@@ -518,7 +518,7 @@ export default function HabitsView({
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-zinc-500">Descanso</label>
+                    <label className="text-[11px] font-semibold text-zinc-500">Descanso</label>
                     <div className="flex flex-wrap gap-0.5">
                       {[
                         { day: 6, label: 'S' },
@@ -530,7 +530,7 @@ export default function HabitsView({
                             key={day}
                             type="button"
                             onClick={() => setRestDays(active ? restDays.filter(d => d !== day) : [...restDays, day])}
-                            className={`w-7 h-6 rounded text-[10px] font-bold transition-all ${active
+                            className={`w-7 h-6 rounded text-[11px] font-bold transition-all ${active
                               ? 'bg-amber-500 text-white'
                               : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                               }`}
@@ -543,7 +543,7 @@ export default function HabitsView({
                     </div>
                   </div>
                 </div>
-                <p className="text-[9px] text-zinc-400">
+                <p className="text-[11px] text-zinc-400">
                   {targetPerDay > 0 && unit ? `${targetPerDay} ${unit}/dia` : 'Deixa 0 para hábito binário (feito/não).'} • Dias de descanso não contam como falha.
                 </p>
               </div>

@@ -282,7 +282,7 @@ export default function ReviewView({
 
             {/* Automatic Stats column */}
             <div className="space-y-4 bg-[#F8F9FA] dark:bg-zinc-950/40 p-4 rounded-lg border border-gray-200 dark:border-zinc-800/60">
-              <h4 className="text-[10px] font-bold text-zinc-500 font-mono uppercase tracking-wider mb-2">
+              <h4 className="text-[11px] font-bold text-zinc-500 font-mono uppercase tracking-wider mb-2">
                 Estatísticas Automatizadas da Semana
               </h4>
 
@@ -296,7 +296,7 @@ export default function ReviewView({
                     </span>
                   </div>
                   {/* A3: Comparação com a semana anterior */}
-                  <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${taskCountDiff >= 0
+                  <span className={`text-[11px] font-mono font-bold px-1.5 py-0.5 rounded ${taskCountDiff >= 0
                     ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
                     : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
                     }`}>
@@ -317,7 +317,7 @@ export default function ReviewView({
 
               {/* A3: série histórica de 8 semanas */}
               <div className="space-y-1.5 pt-3 border-t border-gray-200 dark:border-zinc-800/80">
-                <span className="text-[10px] font-bold text-zinc-500 font-mono uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-zinc-500 font-mono uppercase tracking-wider">
                   Últimas 8 semanas (tarefas concluídas)
                 </span>
                 <div className="flex items-end gap-1.5 h-16 pt-1">
@@ -327,7 +327,7 @@ export default function ReviewView({
                         className={`w-full rounded-t ${i === 7 ? 'bg-indigo-600' : 'bg-indigo-200 dark:bg-indigo-900/60'}`}
                         style={{ height: `${Math.max(4, (w.count / eightWeekMax) * 48)}px` }}
                       />
-                      <span className="text-[8px] text-zinc-400 dark:text-zinc-600 font-mono">{w.count}</span>
+                      <span className="text-[11px] text-zinc-400 dark:text-zinc-600 font-mono">{w.count}</span>
                     </div>
                   ))}
                 </div>
@@ -336,7 +336,7 @@ export default function ReviewView({
               {/* F8: bem-estar semanal (waterIntake/mood) */}
               {(avgWaterIntake !== null || dominantMood) && (
                 <div className="flex items-center gap-4 pt-3 border-t border-gray-200 dark:border-zinc-800/80">
-                  <span className="text-[10px] font-bold text-zinc-500 font-mono uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-zinc-500 font-mono uppercase tracking-wider">
                     Bem-estar da semana
                   </span>
                   {avgWaterIntake !== null && (
@@ -404,7 +404,7 @@ export default function ReviewView({
                       <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-500 animate-pulse" />
                       Rascunho Inteligente IA
                     </h4>
-                    <p className="text-[10px] text-zinc-550 dark:text-zinc-400 font-mono">
+                    <p className="text-[11px] text-zinc-550 dark:text-zinc-400 font-mono">
                       Gere aprendizados e sugestões de focos com base em tarefas, metas e hábitos reais.
                     </p>
                   </div>
@@ -412,7 +412,7 @@ export default function ReviewView({
                     type="button"
                     onClick={handleGenerateAIDraft}
                     disabled={isGeneratingDraft}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-650 hover:bg-indigo-700 disabled:opacity-50 text-white text-[10px] font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer self-start sm:self-auto shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-650 hover:bg-indigo-700 disabled:opacity-50 text-white text-[11px] font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer self-start sm:self-auto shrink-0"
                   >
                     {isGeneratingDraft ? (
                       <>
@@ -428,7 +428,7 @@ export default function ReviewView({
                   </button>
                 </div>
                 {draftError && (
-                  <p className="text-[10px] font-mono font-bold text-red-600 dark:text-red-400">
+                  <p className="text-[11px] font-mono font-bold text-red-600 dark:text-red-400">
                     ⚠️ {draftError}
                   </p>
                 )}
@@ -471,7 +471,7 @@ export default function ReviewView({
                     </button>
                   ))}
                 </div>
-                <span className="text-[10px] text-zinc-400 font-mono mt-1 block">
+                <span className="text-[11px] text-zinc-400 font-mono mt-1 block">
                   {wellbeingScore === 1 ? '⚡ Extremamente esgotado' : wellbeingScore === 2 ? '⚡ Cansado e desfocado' : wellbeingScore === 3 ? '⚡ Estável e produtivo' : wellbeingScore === 4 ? '⚡ Altamente focado e equilibrado' : '⚡ Máxima performance e saúde'}
                 </span>
               </div>
@@ -496,7 +496,7 @@ export default function ReviewView({
                       value={p1.taskId || ''}
                       onChange={(e) => handleLinkFocusTask(setP1, e.target.value)}
                       title="Vincular a uma tarefa"
-                      className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-[11px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                     >
                       <option value="">🔗</option>
                       {pendingTasksForFocus.map(t => (
@@ -517,7 +517,7 @@ export default function ReviewView({
                       value={p2.taskId || ''}
                       onChange={(e) => handleLinkFocusTask(setP2, e.target.value)}
                       title="Vincular a uma tarefa"
-                      className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-[11px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                     >
                       <option value="">🔗</option>
                       {pendingTasksForFocus.map(t => (
@@ -538,7 +538,7 @@ export default function ReviewView({
                       value={p3.taskId || ''}
                       onChange={(e) => handleLinkFocusTask(setP3, e.target.value)}
                       title="Vincular a uma tarefa"
-                      className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-[11px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                     >
                       <option value="">🔗</option>
                       {pendingTasksForFocus.map(t => (
@@ -598,7 +598,7 @@ export default function ReviewView({
                       <Calendar className="w-3.5 h-3.5 shrink-0" />
                       <span className="truncate">Semana {r.weekStartDate.split('-')[2]}/{r.weekStartDate.split('-')[1]} a {r.weekEndDate.split('-')[2]}/{r.weekEndDate.split('-')[1]}</span>
                     </div>
-                    <span className={`text-[9px] font-semibold font-mono px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'}`}>
+                    <span className={`text-[11px] font-semibold font-mono px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'}`}>
                       Score: {r.wellbeingScore}/5
                     </span>
                   </button>
@@ -622,7 +622,7 @@ export default function ReviewView({
                     <h3 className="text-sm font-bold text-zinc-950 dark:text-white leading-tight">
                       Relatório de Planejamento e Revisão Semanal
                     </h3>
-                    <p className="text-[10px] text-zinc-500 font-mono mt-1">
+                    <p className="text-[11px] text-zinc-500 font-mono mt-1">
                       Período de {activeReview.weekStartDate} até {activeReview.weekEndDate}
                     </p>
                   </div>
@@ -694,7 +694,7 @@ export default function ReviewView({
                             return t;
                           }));
                         }}
-                        className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
+                        className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
                         title="Move todas as tarefas pendentes desta revisão para a próxima semana"
                       >
                         <RefreshCw className="w-3 h-3" /> Mover pendentes para próxima semana
@@ -732,11 +732,11 @@ export default function ReviewView({
                             }`}
                         >
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className="text-[9px] text-zinc-400 font-mono font-bold uppercase">
+                            <span className="text-[11px] text-zinc-400 font-mono font-bold uppercase">
                               FOCO {idx + 1}{focus.taskId ? ' 🔗' : ''}
                             </span>
                             {linkedTask && (
-                              <span className={`text-[9px] font-mono font-bold px-1 rounded ${isCompleted
+                              <span className={`text-[11px] font-mono font-bold px-1 rounded ${isCompleted
                                 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'
                                 : 'bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
                                 }`}>
@@ -761,7 +761,7 @@ export default function ReviewView({
                                   createdAt: new Date().toISOString(),
                                 }]);
                               }}
-                              className="mt-2 inline-flex items-center gap-1 text-[9px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                              className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                               title="Cria uma tarefa com este foco para a próxima semana"
                             >
                               <Plus className="w-3 h-3" /> Criar tarefa

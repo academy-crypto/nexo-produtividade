@@ -128,7 +128,7 @@ export default function AssistantChatView({
             </div>
             <div className="hidden sm:flex flex-col">
               <span className="text-[11px] font-black tracking-widest text-transparent bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text uppercase leading-none">NEXO</span>
-              <span className="text-[9px] text-zinc-400 dark:text-zinc-500 leading-none mt-0.5">AI Copilot</span>
+              <span className="text-[11px] text-zinc-400 dark:text-zinc-500 leading-none mt-0.5">AI Copilot</span>
             </div>
           </div>
 
@@ -281,7 +281,7 @@ export default function AssistantChatView({
           </div>
 
           {/* Footer hint */}
-          <p className="text-center text-[10px] text-zinc-300 dark:text-zinc-600 mt-2 tracking-wide">
+          <p className="text-center text-[11px] text-zinc-300 dark:text-zinc-600 mt-2 tracking-wide">
             NEXO AI · Organiza Hub · <span className="font-medium">Sempre em português</span>
           </p>
         </div>

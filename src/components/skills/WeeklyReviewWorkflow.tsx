@@ -34,15 +34,15 @@ export default function WeeklyReviewWorkflow({
       <div className="grid grid-cols-3 gap-3 text-center">
         <div className="bg-[#111317] p-3 rounded-xl border border-[#282a2e]">
           <div className="text-lg font-bold text-emerald-400">{completedTasks.length}</div>
-          <div className="text-[10px] text-[#8c90a0]">Tarefas Concluídas</div>
+          <div className="text-[11px] text-[#8c90a0]">Tarefas Concluídas</div>
         </div>
         <div className="bg-[#111317] p-3 rounded-xl border border-[#282a2e]">
           <div className="text-lg font-bold text-[#afc6ff]">{pendingTasks.length}</div>
-          <div className="text-[10px] text-[#8c90a0]">Tarefas Pendentes</div>
+          <div className="text-[11px] text-[#8c90a0]">Tarefas Pendentes</div>
         </div>
         <div className="bg-[#111317] p-3 rounded-xl border border-[#282a2e]">
           <div className="text-lg font-bold text-amber-400">{goals.length}</div>
-          <div className="text-[10px] text-[#8c90a0]">Metas Ativas</div>
+          <div className="text-[11px] text-[#8c90a0]">Metas Ativas</div>
         </div>
       </div>
 

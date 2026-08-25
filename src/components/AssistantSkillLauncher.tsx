@@ -99,7 +99,7 @@ export default function AssistantSkillLauncher({
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
                   <h2 className="text-xl font-bold text-zinc-900 dark:text-[#e2e2e8]">{selectedSkill.name}</h2>
-                  <span className="text-[10px] font-bold bg-purple-100 dark:bg-[#5417be]/40 text-purple-700 dark:text-[#d0bcff] border border-purple-200 dark:border-[#5417be]/40 px-2 py-0.5 rounded uppercase">
+                  <span className="text-[11px] font-bold bg-purple-100 dark:bg-[#5417be]/40 text-purple-700 dark:text-[#d0bcff] border border-purple-200 dark:border-[#5417be]/40 px-2 py-0.5 rounded uppercase">
                     Funcionalidade Ativa
                   </span>
                 </div>
@@ -174,7 +174,7 @@ export default function AssistantSkillLauncher({
                 <div>
                   <div className="flex items-center gap-2 mb-0.5">
                     <h2 className="text-xl font-bold text-zinc-900 dark:text-[#e2e2e8]">Galeria de Skills da IA</h2>
-                    <span className="text-[10px] font-bold bg-purple-100 dark:bg-[#5417be]/40 text-purple-700 dark:text-[#d0bcff] border border-purple-200 dark:border-[#5417be]/40 px-2 py-0.5 rounded uppercase">
+                    <span className="text-[11px] font-bold bg-purple-100 dark:bg-[#5417be]/40 text-purple-700 dark:text-[#d0bcff] border border-purple-200 dark:border-[#5417be]/40 px-2 py-0.5 rounded uppercase">
                       Padrão TDD
                     </span>
                   </div>
@@ -224,7 +224,7 @@ export default function AssistantSkillLauncher({
                     <span className="text-[11px] font-medium text-blue-600 dark:text-[#afc6ff] group-hover:underline">
                       Abrir Skill →
                     </span>
-                    <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-400/10 border border-emerald-200 dark:border-emerald-400/20 px-2 py-0.5 rounded-full">
+                    <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-400/10 border border-emerald-200 dark:border-emerald-400/20 px-2 py-0.5 rounded-full">
                       {skill.id.startsWith('custom_') ? 'Personalizada' : 'Nativa'}
                     </span>
                   </div>

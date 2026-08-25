@@ -77,7 +77,7 @@ export default function PlanningHeatmap({ plannedDates }: PlanningHeatmapProps) 
                         Consistencia de Planejamento
                     </h3>
                 </div>
-                <div className="flex items-center gap-3 text-[10px] font-mono text-zinc-500">
+                <div className="flex items-center gap-3 text-[11px] font-mono text-zinc-500">
                     <span>{filledDays}/{totalDays} dias</span>
                     <span className="font-bold text-emerald-600 dark:text-emerald-400">{pct}%</span>
                     <span className="text-indigo-500">{streak} dias seguidos 🔥</span>
@@ -88,7 +88,7 @@ export default function PlanningHeatmap({ plannedDates }: PlanningHeatmapProps) 
                 <div className="flex gap-0.5 min-w-[576px]">
                     <div className="flex flex-col gap-0.5 mr-1 shrink-0">
                         {DAY_LABELS.map(label => (
-                            <div key={label} className="w-6 h-3 flex items-center text-[7px] text-zinc-400 font-mono leading-none">
+                            <div key={label} className="w-6 h-3 flex items-center text-[11px] text-zinc-400 font-mono leading-none">
                                 {label}
                             </div>
                         ))}
@@ -113,7 +113,7 @@ export default function PlanningHeatmap({ plannedDates }: PlanningHeatmapProps) 
                 </div>
             </div>
 
-            <div className="flex items-center gap-4 text-[9px] text-zinc-400 font-mono">
+            <div className="flex items-center gap-4 text-[11px] text-zinc-400 font-mono">
                 <span className="flex items-center gap-1">
                     <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block" /> Planejado
                 </span>

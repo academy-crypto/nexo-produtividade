@@ -43,6 +43,27 @@ import { asyncRoute, errorHandler } from './server/middleware';
 export const app = express();
 const PORT = env.PORT;
 
+// R5 [API-04] (auditoria): headers de segurança de linha de base.
+// Registrado no top-level para o `app` exportado (serverless Vercel) também
+// incluí-los. Sem CSP restritiva por enquanto: o index.html tem <script>
+// inline e a Vite injeta scripts no dev; CSP com hashes fica para rodada
+// dedicada. Estes três não afetam funcionalidade alguma do SPA/SSE.
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+// R5 [API] (auditoria): respostas de API nunca devem ser cacheáveis — dados
+// autenticados por Bearer não têm negócio em cache compartilhado. O SSE do
+// chat sobrescreve com o próprio Cache-Control no writeHead (comportamento
+// preservado).
+app.use('/api', (_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
+
 app.use(express.json({ limit: '2mb' }));
 
 app.use('/api/gemini/', aiLimiter);

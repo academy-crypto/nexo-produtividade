@@ -115,8 +115,8 @@ export default function KanbanView({ tasks, goals, onMoveTask, onOpenTask, onDel
     <div className="space-y-5" id="kanban-view">
       <div>
         <h2 className="text-xl font-syne font-bold text-zinc-900 dark:text-white">Kanban</h2>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
-          Arraste os cartões entre colunas pra mudar o status. Use <kbd className="px-1 py-0.5 text-[10px] bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded">Space</kbd> + <kbd className="px-1 py-0.5 text-[10px] bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded">←→</kbd> para navegar por teclado.
+        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5 hidden md:block">
+          Arraste os cartões entre colunas pra mudar o status. Use <kbd className="px-1 py-0.5 text-[11px] bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded">Space</kbd> + <kbd className="px-1 py-0.5 text-[11px] bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded">←→</kbd> para navegar por teclado.
         </p>
       </div>
 
@@ -209,17 +209,17 @@ export default function KanbanView({ tasks, goals, onMoveTask, onOpenTask, onDel
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5 mt-2 pl-5">
-                        <span className={`text-[9px] font-bold font-mono px-1.5 py-0.5 rounded-full flex items-center gap-0.5 ${getPriorityStyle(task.priority)}`}>
+                        <span className={`text-[11px] font-bold font-mono px-1.5 py-0.5 rounded-full flex items-center gap-0.5 ${getPriorityStyle(task.priority)}`}>
                           <Flag className="w-2.5 h-2.5" />
                           {getPriorityLabel(task.priority)}
                         </span>
-                        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400 font-medium">
+                        <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400 font-medium">
                           {task.category}
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between mt-2 pl-5">
-                        <span className={`text-[10px] font-mono flex items-center gap-1 ${overdue ? 'text-red-500 font-bold' : 'text-zinc-400 dark:text-zinc-500'}`}>
+                        <span className={`text-[11px] font-mono flex items-center gap-1 ${overdue ? 'text-red-500 font-bold' : 'text-zinc-400 dark:text-zinc-500'}`}>
                           <Calendar className="w-3 h-3" />
                           {task.dueDate.split('-').reverse().join('/')}
                         </span>
@@ -227,7 +227,7 @@ export default function KanbanView({ tasks, goals, onMoveTask, onOpenTask, onDel
                         <select
                           value={task.status}
                           onChange={(e) => onMoveTask(task.id, e.target.value as TaskStatus)}
-                          className="sm:hidden text-[9px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded px-1 py-0.5 border border-zinc-200 dark:border-zinc-700 focus:outline-none"
+                          className="sm:hidden text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded px-1 py-0.5 border border-zinc-200 dark:border-zinc-700 focus:outline-none"
                           title="Mover status"
                         >
                           <option value="todo">A Fazer</option>
@@ -240,7 +240,7 @@ export default function KanbanView({ tasks, goals, onMoveTask, onOpenTask, onDel
                       {linkedGoalTitle && (
                         <div className="flex items-center gap-1 mt-1.5 pl-5">
                           <Target className="w-3 h-3 text-indigo-400 shrink-0" />
-                          <span className="text-[10px] text-indigo-500 dark:text-indigo-400 truncate">
+                          <span className="text-[11px] text-indigo-500 dark:text-indigo-400 truncate">
                             {linkedGoalTitle}
                           </span>
                         </div>

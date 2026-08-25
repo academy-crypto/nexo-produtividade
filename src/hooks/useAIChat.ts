@@ -156,10 +156,21 @@ export function useAIChat({
     isSummarizingRef.current = true;
     const msgsForApi = toSummarize.map(m => ({ role: m.role, content: m.content }));
 
-    fetch('/api/ai/summarize', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: msgsForApi, userId }),
+    // R5 [AUTH-04]: o handler /api/ai/summarize exige sessão válida — a
+    // chamada original não enviava Authorization e sempre recebia 401
+    // silencioso, tornando a sumarização automática inoperante.
+    // (Correção pós-verificação: getSession via .then() — este useEffect não
+    // é async e `await` aqui quebraria a compilação do bundle.)
+    supabase.auth.getSession().then(({ data: { session: summarySession } }) => {
+      const summaryToken = summarySession?.access_token ?? '';
+      return fetch('/api/ai/summarize', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(summaryToken ? { Authorization: `Bearer ${summaryToken}` } : {}),
+        },
+        body: JSON.stringify({ messages: msgsForApi }),
+      });
     })
       .then(r => r.ok ? r.json() : null)
       .then(data => {

@@ -59,7 +59,7 @@ export default function NoteEditorHeader({
                     {viewMode === 'edit' && (
                         <button
                             onClick={onTogglePreview}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-semibold transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-semibold transition-colors"
                             style={{
                                 backgroundColor: 'var(--bg-elevated)',
                                 color: 'var(--text-secondary)',
@@ -112,7 +112,7 @@ export default function NoteEditorHeader({
                     {/* Botão Excluir */}
                     <button
                         onClick={onDelete}
-                        className="px-2 py-0.5 rounded text-[10px] font-semibold transition-colors hover:opacity-80"
+                        className="px-2 py-0.5 rounded text-[11px] font-semibold transition-colors hover:opacity-80"
                         style={{ color: 'var(--danger)', backgroundColor: 'rgba(239,107,107,0.1)', border: '1px solid rgba(239,107,107,0.2)' }}
                         title="Mover para lixeira"
                     >

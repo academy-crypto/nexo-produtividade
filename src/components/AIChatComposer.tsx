@@ -164,7 +164,7 @@ export default function AIChatComposer({
               key={i}
               type="button"
               onClick={() => onSend(s)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-700/50 text-[10px] text-zinc-500 dark:text-zinc-400 hover:border-violet-400 dark:hover:border-violet-500 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-700/50 text-[11px] text-zinc-500 dark:text-zinc-400 hover:border-violet-400 dark:hover:border-violet-500 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40 transition-all cursor-pointer"
             >
               <Sparkles className="w-2.5 h-2.5" />
               {s}

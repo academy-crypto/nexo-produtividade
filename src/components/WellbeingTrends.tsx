@@ -67,17 +67,17 @@ export default function WellbeingTrends({ entries }: WellbeingTrendsProps) {
                 <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-center">
                     <Droplet className="w-4 h-4 text-blue-500 mx-auto mb-1" />
                     <p className="text-lg font-bold text-zinc-900 dark:text-white tabular-nums">{avgWater}</p>
-                    <p className="text-[9px] text-zinc-400 font-mono uppercase">Média água/dia</p>
+                    <p className="text-[11px] text-zinc-400 font-mono uppercase">Média água/dia</p>
                 </div>
                 <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-center">
                     <Smile className="w-4 h-4 text-amber-500 mx-auto mb-1" />
                     <p className="text-lg font-bold text-zinc-900 dark:text-white">{topMood ? MOOD_EMOJI[topMood[0] as DailyPlanning['mood']] || '' : '—'}</p>
-                    <p className="text-[9px] text-zinc-400 font-mono uppercase">Humor mais frequente</p>
+                    <p className="text-[11px] text-zinc-400 font-mono uppercase">Humor mais frequente</p>
                 </div>
                 <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-center">
                     <TrendingUp className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
                     <p className="text-lg font-bold text-zinc-900 dark:text-white tabular-nums">{daysWithWater}</p>
-                    <p className="text-[9px] text-zinc-400 font-mono uppercase">Dias registrados</p>
+                    <p className="text-[11px] text-zinc-400 font-mono uppercase">Dias registrados</p>
                 </div>
             </div>
 
@@ -98,7 +98,7 @@ export default function WellbeingTrends({ entries }: WellbeingTrendsProps) {
                                     style={{ height: `${Math.max(pct, 2)}%` }}
                                 />
                                 {i % 7 === 0 && (
-                                    <span className="text-[7px] text-zinc-400 font-mono mt-0.5">
+                                    <span className="text-[11px] text-zinc-400 font-mono mt-0.5">
                                         {new Date(entry.date + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}
                                     </span>
                                 )}
@@ -120,7 +120,7 @@ export default function WellbeingTrends({ entries }: WellbeingTrendsProps) {
                         return (
                             <div
                                 key={i}
-                                className={`w-6 h-6 rounded-sm ${MOOD_COLOR[mood] || 'bg-zinc-300'} opacity-80 hover:opacity-100 transition-opacity flex items-center justify-center text-[10px]`}
+                                className={`w-6 h-6 rounded-sm ${MOOD_COLOR[mood] || 'bg-zinc-300'} opacity-80 hover:opacity-100 transition-opacity flex items-center justify-center text-[11px]`}
                                 title={`${entry.date}: ${mood}`}
                             >
                                 {MOOD_EMOJI[mood] || '•'}
@@ -128,7 +128,7 @@ export default function WellbeingTrends({ entries }: WellbeingTrendsProps) {
                         );
                     })}
                 </div>
-                <div className="flex flex-wrap gap-3 mt-3 text-[9px] text-zinc-400 font-mono">
+                <div className="flex flex-wrap gap-3 mt-3 text-[11px] text-zinc-400 font-mono">
                     {Object.entries(MOOD_EMOJI).map(([key, emoji]) => (
                         <span key={key} className="flex items-center gap-1">
                             <span className={`w-2.5 h-2.5 rounded-sm ${MOOD_COLOR[key as DailyPlanning['mood']]}`} />
@@ -141,7 +141,7 @@ export default function WellbeingTrends({ entries }: WellbeingTrendsProps) {
             {/* Insights */}
             {insights.length > 0 && (
                 <div className="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 rounded-lg p-4">
-                    <h4 className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider font-sans mb-2">
+                    <h4 className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider font-sans mb-2">
                         Insights Automáticos
                     </h4>
                     <div className="space-y-1.5">

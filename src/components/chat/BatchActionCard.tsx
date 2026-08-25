@@ -45,10 +45,10 @@ export default function BatchActionCard({ action, onConfirm }: BatchActionCardPr
 
   return (
     <ChatActionCardWrapper>
-      <p className="text-[10px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide font-mono">
+      <p className="text-[11px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide font-mono">
         {isReschedule ? '📅 Reagendar em lote' : '✅ Concluir em lote'}
       </p>
-      <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
         {isReschedule ? `Nova data: ${formatDatePtShort(action.newDueDate)}` : `${ids.length} tarefa(s)`}
       </p>
       <div className="space-y-1 max-h-32 overflow-y-auto">

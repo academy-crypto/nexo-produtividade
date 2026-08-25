@@ -85,7 +85,7 @@ export default function BackupDataPanel({
       </div>
 
       <div className="space-y-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-        <label className="text-[10px] font-bold text-zinc-500 font-mono uppercase block">
+        <label className="text-[11px] font-bold text-zinc-500 font-mono uppercase block">
           Restaurar / Importar Dados via JSON
         </label>
 
@@ -133,7 +133,7 @@ export default function BackupDataPanel({
         </div>
 
         {importJson && !showImportConfirm && (
-          <div className="text-[10px] text-zinc-400 dark:text-zinc-500 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg p-2 max-h-24 overflow-y-auto font-mono whitespace-pre-wrap">
+          <div className="text-[11px] text-zinc-400 dark:text-zinc-500 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg p-2 max-h-24 overflow-y-auto font-mono whitespace-pre-wrap">
             {importJson.length > 400 ? importJson.slice(0, 400) + '…' : importJson}
           </div>
         )}

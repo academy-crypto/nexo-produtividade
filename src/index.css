@@ -203,7 +203,36 @@
    ========================================================================== */
 
 .notes-shell {
-  /* Base da Landing (Restrição 1) */
+  /* Base do TEMA CLARO (padrão) — o módulo Notas respeita o toggle de tema */
+  --bg-base: #fafafa;
+  --bg-elevated: #ffffff;
+  --surface: #f4f4f5;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --success: #059669;
+  --info: #3b82f6;
+  --danger: #dc2626;
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  /* Camadas tonais (claro) */
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f4f4f5;
+  --surface-container: #ececee;
+  --surface-container-high: #e4e4e7;
+  --surface-container-highest: #dcdce0;
+
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* TEMA ESCURO do módulo Notas (quando o toggle está em dark) */
+.dark .notes-shell {
   --bg-base: #09090b;
   --bg-elevated: #121214;
   --surface: #17171a;
@@ -219,16 +248,12 @@
   --border-subtle: rgba(255, 255, 255, 0.07);
   --border-strong: rgba(255, 255, 255, 0.12);
 
-  /* Camadas tonais adaptadas do Obsidian Prime (referência estrutural) */
+  /* Camadas tonais (escuro) */
   --surface-container-lowest: #0f0f12;
   --surface-container-low: #151518;
   --surface-container: #1b1b1f;
   --surface-container-high: #212126;
   --surface-container-highest: #27272c;
-
-  background-color: var(--bg-base);
-  color: var(--text-primary);
-  font-family: 'DM Sans', sans-serif;
 }
 
 /* Tipografia editorial do módulo */

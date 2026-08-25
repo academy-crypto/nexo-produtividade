@@ -37,7 +37,7 @@ export default function NoteLinksCard({
     return (
         <div className="space-y-2">
             <h4
-                className="font-syne text-[10px] font-semibold uppercase tracking-wider"
+                className="font-syne text-[11px] font-semibold uppercase tracking-wider"
                 style={{ color: 'var(--text-muted)' }}
             >
                 Vínculos
@@ -46,7 +46,7 @@ export default function NoteLinksCard({
             {/* Link para Tarefa */}
             <div>
                 <label
-                    className="text-[9px] font-mono"
+                    className="text-[11px] font-mono"
                     style={{ color: 'var(--text-muted)' }}
                 >
                     Tarefa
@@ -59,7 +59,7 @@ export default function NoteLinksCard({
                     <select
                         value={linkedTaskId}
                         onChange={(e) => onLinkedTaskChange?.(e.target.value)}
-                        className="notes-input w-full text-[10px] py-1 mt-0.5"
+                        className="notes-input w-full text-[11px] py-1 mt-0.5"
                         style={{ fontSize: '10px' }}
                     >
                         <option value="">Nenhuma</option>
@@ -75,7 +75,7 @@ export default function NoteLinksCard({
             {/* Link para Meta */}
             <div>
                 <label
-                    className="text-[9px] font-mono"
+                    className="text-[11px] font-mono"
                     style={{ color: 'var(--text-muted)' }}
                 >
                     Meta
@@ -88,7 +88,7 @@ export default function NoteLinksCard({
                     <select
                         value={linkedGoalId}
                         onChange={(e) => onLinkedGoalChange?.(e.target.value)}
-                        className="notes-input w-full text-[10px] py-1 mt-0.5"
+                        className="notes-input w-full text-[11px] py-1 mt-0.5"
                         style={{ fontSize: '10px' }}
                     >
                         <option value="">Nenhuma</option>
@@ -105,7 +105,7 @@ export default function NoteLinksCard({
             {relatedNotes.length > 0 && (
                 <div className="pt-1">
                     <p
-                        className="text-[9px] font-mono mb-1"
+                        className="text-[11px] font-mono mb-1"
                         style={{ color: 'var(--text-muted)' }}
                     >
                         Notas relacionadas ({relatedNotes.length})
@@ -115,7 +115,7 @@ export default function NoteLinksCard({
                             <button
                                 key={rn.id}
                                 onClick={() => onSelectNote(rn)}
-                                className="w-full text-left px-2 py-1 rounded text-[10px] hover:bg-white/5 transition-colors truncate"
+                                className="w-full text-left px-2 py-1 rounded text-[11px] hover:bg-white/5 transition-colors truncate"
                                 style={{ color: 'var(--text-secondary)' }}
                                 title={rn.title}
                             >

@@ -4,6 +4,7 @@
  */
 
 import { supabaseAdmin } from '../config/supabase';
+import { randomUUID } from 'node:crypto';
 
 export interface AISession {
   id: string;
@@ -42,7 +43,10 @@ export async function createSessionService(
   userId: string | null,
   body: { title?: string; mode?: string; provider?: string; model?: string; skillId?: string; agentId?: string }
 ): Promise<AISession> {
-  const id = 'sess_' + Math.random().toString(36).substring(2, 9);
+  // R5 [RLS-03]: id de sessão gerado com RNG criptográfico em vez de
+  // Math.random (previsível). Sessões já são sempre consultadas com
+  // .eq('user_id'), então isto é defesa em profundidade, não correção de bypass.
+  const id = 'sess_' + randomUUID();
   const newSession: AISession = {
     id,
     user_id: userId || 'anonymous',

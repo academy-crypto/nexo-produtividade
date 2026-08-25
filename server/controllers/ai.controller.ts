@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -52,6 +52,32 @@ export async function chatHandler(req: Request, res: Response) {
     agent
   } = req.body as AIChatRequestBody;
 
+  // R5 [AGT-01] (auditoria): quando o chat roda com um agente customizado
+  // PERSISTIDO, a definição autoritativa vem do banco do próprio usuário —
+  // não do objeto enviado pelo cliente (que podia ampliar allowedActions ou
+  // trocar o systemPrompt livremente). Presets não persistidos (sem linha em
+  // ai_agents) preservam o comportamento anterior. Impacto cross-tenant:
+  // nenhum (a execução já era confirmada pelo usuário sob RLS); aqui fecha-se
+  // a quebra da promessa de contenção do agente.
+  let effectiveAgent = agent;
+  if (agent && typeof agent.id === 'string' && agent.id.trim() !== '') {
+    try {
+      const storedAgents = await listAgentsService(userId);
+      const match = (storedAgents || []).find(a => a.id === agent!.id);
+      if (match) {
+        effectiveAgent = {
+          id: match.id,
+          name: match.name,
+          systemPrompt: match.system_prompt,
+          allowedActions: Array.isArray(match.allowed_actions) ? match.allowed_actions : [],
+        };
+      }
+    } catch {
+      // Falha ao carregar definições persistidas: mantém o agente do cliente
+      // (comportamento pré-R5) em vez de bloquear o chat inteiro.
+    }
+  }
+
   if (!messages || messages.length === 0) {
     return res.status(400).json({ error: 'Messages are required.' });
   }
@@ -81,7 +107,7 @@ export async function chatHandler(req: Request, res: Response) {
         userModel,
         summarizedContext,
         skillSystemPrompt,
-        agent,
+        agent: effectiveAgent,
       },
       (text) => {
         if (!clientDisconnected) sendEvent('chunk', { text });

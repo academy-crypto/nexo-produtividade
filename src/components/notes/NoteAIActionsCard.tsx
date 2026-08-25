@@ -47,7 +47,7 @@ export default function NoteAIActionsCard({
     return (
         <div className="space-y-2 pt-2 border-t notes-divider">
             <h4
-                className="font-syne text-[10px] font-semibold uppercase tracking-wider"
+                className="font-syne text-[11px] font-semibold uppercase tracking-wider"
                 style={{ color: 'var(--text-muted)' }}
             >
                 Assistente IA
@@ -58,7 +58,7 @@ export default function NoteAIActionsCard({
                 <button
                     onClick={onExtractTasks}
                     disabled={aiLoading || !hasContent || !canExtractTasks}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg text-[10px] font-semibold disabled:opacity-40 transition-colors"
+                    className="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold disabled:opacity-40 transition-colors"
                     style={{
                         backgroundColor: 'var(--accent-soft)',
                         color: 'var(--accent)',
@@ -72,7 +72,7 @@ export default function NoteAIActionsCard({
                 <button
                     onClick={onSummarize}
                     disabled={aiLoading || !hasContent}
-                    className="w-full text-left px-2.5 py-1.5 rounded-lg text-[10px] font-semibold disabled:opacity-40 transition-colors"
+                    className="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold disabled:opacity-40 transition-colors"
                     style={{
                         backgroundColor: 'var(--accent-soft)',
                         color: 'var(--accent)',
@@ -86,7 +86,7 @@ export default function NoteAIActionsCard({
 
             {/* Feedback IA */}
             {aiFeedback && (
-                <p className="text-[10px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                     {aiFeedback}
                 </p>
             )}
@@ -109,13 +109,13 @@ export default function NoteAIActionsCard({
                                 }
                             }}
                             placeholder="Perguntar sobre esta nota..."
-                            className="notes-input flex-1 text-[10px] py-1"
+                            className="notes-input flex-1 text-[11px] py-1"
                             style={{ fontSize: '10px' }}
                         />
                         <button
                             onClick={onContextualSearch}
                             disabled={contextualLoading || !contextualQuery.trim()}
-                            className="px-2 py-1 text-[10px] font-semibold text-white rounded disabled:opacity-40"
+                            className="px-2 py-1 text-[11px] font-semibold text-white rounded disabled:opacity-40"
                             style={{ backgroundColor: 'var(--accent)' }}
                             title="Buscar informação contextual com IA"
                         >
@@ -128,7 +128,7 @@ export default function NoteAIActionsCard({
                             style={{ backgroundColor: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)' }}
                         >
                             <p
-                                className="text-[10px] whitespace-pre-wrap leading-relaxed"
+                                className="text-[11px] whitespace-pre-wrap leading-relaxed"
                                 style={{ color: 'var(--text-secondary)' }}
                             >
                                 {contextualAnswer}

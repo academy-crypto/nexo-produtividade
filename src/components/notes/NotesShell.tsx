@@ -144,7 +144,7 @@ export default function NotesShell(props: NotesShellProps) {
             <div className="flex md:hidden items-center border-b notes-divider px-3 py-2 gap-2">
                 <button
                     onClick={() => { setShowCollectionMobile(!showCollectionMobile); if (!showCollectionMobile) setShowContextMobile(false); }}
-                    className="flex-1 px-3 py-1.5 rounded text-[10px] font-semibold transition-colors"
+                    className="flex-1 px-3 py-1.5 rounded text-[11px] font-semibold transition-colors"
                     style={{
                         backgroundColor: showCollectionMobile ? 'var(--accent-soft)' : 'var(--bg-elevated)',
                         color: showCollectionMobile ? 'var(--accent)' : 'var(--text-muted)',
@@ -155,7 +155,7 @@ export default function NotesShell(props: NotesShellProps) {
                 </button>
                 <button
                     onClick={() => { setShowContextMobile(!showContextMobile); if (!showContextMobile) setShowCollectionMobile(false); }}
-                    className="flex-1 px-3 py-1.5 rounded text-[10px] font-semibold transition-colors"
+                    className="flex-1 px-3 py-1.5 rounded text-[11px] font-semibold transition-colors"
                     style={{
                         backgroundColor: showContextMobile ? 'var(--accent-soft)' : 'var(--bg-elevated)',
                         color: showContextMobile ? 'var(--accent)' : 'var(--text-muted)',

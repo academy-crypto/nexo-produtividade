@@ -32,7 +32,7 @@ export default function SuggestedTaskEditorCard({
         "{task.title}"
       </p>
       <div className="flex flex-wrap items-center gap-1.5">
-        <label className="text-[10px] text-zinc-500 dark:text-zinc-400">Data:</label>
+        <label className="text-[11px] text-zinc-500 dark:text-zinc-400">Data:</label>
         <input
           type="date"
           value={dueDate}
@@ -41,14 +41,14 @@ export default function SuggestedTaskEditorCard({
         />
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
-        <label className="text-[10px] text-zinc-500 dark:text-zinc-400">Categoria:</label>
+        <label className="text-[11px] text-zinc-500 dark:text-zinc-400">Categoria:</label>
         <div className="flex flex-wrap gap-1">
           {CATEGORY_OPTIONS.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setCategory(c)}
-              className={`px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors cursor-pointer ${
+              className={`px-1.5 py-0.5 rounded text-[11px] font-medium border transition-colors cursor-pointer ${
                 category === c
                   ? 'bg-violet-600 border-violet-600 text-white'
                   : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:border-violet-300'
@@ -61,7 +61,7 @@ export default function SuggestedTaskEditorCard({
       </div>
       {activeGoals.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <label className="text-[10px] text-zinc-500 dark:text-zinc-400">Meta:</label>
+          <label className="text-[11px] text-zinc-500 dark:text-zinc-400">Meta:</label>
           <select
             value={goalId}
             onChange={(e) => setGoalId(e.target.value)}

@@ -132,12 +132,12 @@ export default function AssistantConnectionsView({
                       {p.name}
                     </span>
                     {isActive && (
-                      <span className="text-[10px] font-bold bg-blue-100 dark:bg-[#528dff]/20 text-blue-700 dark:text-[#afc6ff] border border-blue-200 dark:border-[#528dff]/40 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="text-[11px] font-bold bg-blue-100 dark:bg-[#528dff]/20 text-blue-700 dark:text-[#afc6ff] border border-blue-200 dark:border-[#528dff]/40 px-2 py-0.5 rounded-full uppercase tracking-wider">
                         Ativo
                       </span>
                     )}
                     {!isActive && configured && p.id !== 'integrated' && (
-                      <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-400/10 border border-emerald-200 dark:border-emerald-400/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-400/10 border border-emerald-200 dark:border-emerald-400/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
                         Configurado
                       </span>
                     )}
@@ -178,7 +178,7 @@ export default function AssistantConnectionsView({
                   <p className="text-sm font-semibold text-zinc-900 dark:text-[#e2e2e8]">{item.name}</p>
                   <p className="text-xs text-zinc-600 dark:text-[#8c90a0] mt-0.5">{item.desc}</p>
                 </div>
-                <span className="text-[10px] font-bold bg-purple-100 dark:bg-[#5417be]/30 text-purple-700 dark:text-[#d0bcff] border border-purple-200 dark:border-[#5417be]/40 px-2 py-1 rounded-full uppercase flex-shrink-0">
+                <span className="text-[11px] font-bold bg-purple-100 dark:bg-[#5417be]/30 text-purple-700 dark:text-[#d0bcff] border border-purple-200 dark:border-[#5417be]/40 px-2 py-1 rounded-full uppercase flex-shrink-0">
                   Sem conexão
                 </span>
               </div>

@@ -236,8 +236,8 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                 <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                 <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
               </div>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono font-bold tracking-wider">ORGANIZA HUB WORKSPACE</span>
-              <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/40">RLS SECURE</span>
+              <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono font-bold tracking-wider">ORGANIZA HUB WORKSPACE</span>
+              <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/40">RLS SECURE</span>
             </div>
 
             {/* Interactive Tab Header */}
@@ -274,15 +274,15 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
               {/* User Header Snippet (JetBrains Mono accent) */}
               <div className="flex items-center justify-between p-2.5 bg-white dark:bg-zinc-950/60 rounded-lg border border-zinc-200 dark:border-zinc-800/60">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-[10px] font-bold text-white font-mono">
+                  <div className="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-[11px] font-bold text-white font-mono">
                     OH
                   </div>
                   <div>
                     <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Alexandre Rivera</h4>
-                    <span className="text-[9px] text-zinc-500 dark:text-zinc-400 font-mono">WORKSPACE ATIVO</span>
+                    <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">WORKSPACE ATIVO</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 text-[10px] font-mono text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-800/40">
+                <div className="flex items-center gap-1 text-[11px] font-mono text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-800/40">
                   <Flame className="w-3 h-3 text-amber-500 dark:text-amber-400" />
                   <span>14d Streak</span>
                 </div>
@@ -302,7 +302,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" />
                       <span className="text-xs text-zinc-500 dark:text-zinc-400 line-through">Revisar metas trimestrais de produto</span>
                     </div>
-                    <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.5 rounded">DONE</span>
+                    <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.5 rounded">DONE</span>
                   </div>
 
                   {/* Task Card 2 */}
@@ -313,7 +313,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                       </div>
                       <span className="text-xs text-zinc-900 dark:text-zinc-100 font-medium">Executar sprint no Kanban do Organiza</span>
                     </div>
-                    <span className="text-[9px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-1.5 py-0.5 rounded">IN FOCUS</span>
+                    <span className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-1.5 py-0.5 rounded">IN FOCUS</span>
                   </div>
 
                   {/* Task Card 3 */}
@@ -322,7 +322,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                       <div className="w-3.5 h-3.5 rounded-full border border-zinc-300 dark:border-zinc-600" />
                       <span className="text-xs text-zinc-700 dark:text-zinc-300">Consolidar notas da Revisão Semanal</span>
                     </div>
-                    <span className="text-[9px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 rounded">TODO</span>
+                    <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 rounded">TODO</span>
                   </div>
                 </div>
               )}
@@ -339,13 +339,13 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                       <div key={habit} className="p-2 bg-white dark:bg-zinc-950/40 rounded-lg border border-zinc-200 dark:border-zinc-800/60 space-y-1">
                         <div className="flex justify-between items-center text-xs text-zinc-800 dark:text-zinc-200 font-medium">
                           <span>{habit}</span>
-                          <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">Ativo</span>
+                          <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">Ativo</span>
                         </div>
                         <div className="flex gap-1">
                           {[true, true, true, true, idx !== 1, true, true].map((done, dIdx) => (
                             <div 
                               key={dIdx}
-                              className={`h-5 flex-1 rounded text-[8px] font-mono flex items-center justify-center font-bold ${
+                              className={`h-5 flex-1 rounded text-[11px] font-mono flex items-center justify-center font-bold ${
                                 done ? 'bg-emerald-500 text-white dark:text-zinc-950' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-500'
                               }`}
                             >
@@ -371,7 +371,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>RELATÓRIO DE DESEMPENHO</span>
                     </div>
-                    <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-[10px]">
+                    <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-[11px]">
                       "Alexandre, seu Mapa de Consistência atingiu 92% de adesão nos hábitos operacionais. No Kanban, 18 de 20 tarefas com alta prioridade foram entregues."
                     </p>
                   </div>
@@ -379,7 +379,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
               )}
 
               {/* Bottom Status Terminal (JetBrains Mono) */}
-              <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+              <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
                 <span>STATUS: KAIZEN_SYNC</span>
                 <span>LATÊNCIA: 12ms</span>
               </div>
@@ -429,7 +429,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
 
               {/* Integrated Visual Snippet inside Block 1 */}
               <div className="p-4 bg-zinc-50 dark:bg-zinc-950/80 rounded-lg border border-zinc-200 dark:border-zinc-800 space-y-2.5 font-mono text-xs">
-                <div className="flex justify-between items-center text-zinc-500 dark:text-zinc-400 text-[10px]">
+                <div className="flex justify-between items-center text-zinc-500 dark:text-zinc-400 text-[11px]">
                   <span>VÍNCULO ESTRATÉGICO</span>
                   <span className="text-emerald-600 dark:text-emerald-400 font-bold">100% ALINHADO</span>
                 </div>
@@ -455,7 +455,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
               </div>
 
               <div className="p-4 bg-zinc-50 dark:bg-zinc-950/80 rounded-lg border border-zinc-200 dark:border-zinc-800 space-y-2 font-mono text-xs">
-                <div className="flex justify-between text-zinc-500 dark:text-zinc-400 text-[10px]">
+                <div className="flex justify-between text-zinc-500 dark:text-zinc-400 text-[11px]">
                   <span>SEQUÊNCIA ATUAL</span>
                   <span className="text-amber-600 dark:text-amber-400 font-bold">14 DIAS SEGUIDOS</span>
                 </div>
@@ -562,7 +562,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                 Organize seu dia definindo focos prioritários. Arraste e execute tarefas com clareza visual absoluta.
               </p>
             </div>
-            <div className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">MÓDULO OPERACIONAL</div>
+            <div className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">MÓDULO OPERACIONAL</div>
           </div>
 
           {/* Card 2: Metas Estratégicas (Uses Flag icon - Preserves Target logo) */}
@@ -576,7 +576,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                 Mapeie seus grandes objetivos e veja barras de progresso avançarem matematicamente conforme executa suas tarefas.
               </p>
             </div>
-            <div className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">VISÃO ESTRATÉGICA</div>
+            <div className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">VISÃO ESTRATÉGICA</div>
           </div>
 
           {/* Card 3: Mapa de Consistência */}
@@ -590,7 +590,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                 Construa hábitos sustentáveis com o visual de mapa de calor de contribuições ativas.
               </p>
             </div>
-            <div className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">COMPORTAMENTO</div>
+            <div className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">COMPORTAMENTO</div>
           </div>
 
           {/* Card 4: Revisão Semanal Gemini (Col Span 2 on Desktop) */}
@@ -604,7 +604,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                 Nosso motor inteligente alimentado pelo Gemini lê as métricas reais da sua semana no Supabase para entregar conselhos personalizados sem expor seus arquivos.
               </p>
             </div>
-            <div className="flex justify-between items-center text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">
+            <div className="flex justify-between items-center text-[11px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">
               <span>IA INTEGRADA</span>
               <span className="text-indigo-600 dark:text-indigo-400">RETROSPECTIVA AUTOMÁTICA</span>
             </div>
@@ -621,7 +621,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
                 Consulte registros passados e automatize rotinas recorrentes de planejamento com um clique.
               </p>
             </div>
-            <div className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">SISTEMA</div>
+            <div className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">SISTEMA</div>
           </div>
 
         </div>

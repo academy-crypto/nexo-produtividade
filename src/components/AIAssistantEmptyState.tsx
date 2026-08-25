@@ -32,7 +32,7 @@ export default function AIAssistantEmptyState({ onSendMessage }: AIAssistantEmpt
             >
               <div className="flex items-center gap-1.5">
                 <Icon className="w-3.5 h-3.5 text-violet-500 dark:text-violet-400" />
-                <span className="text-[9px] font-bold text-violet-500 dark:text-violet-400 tracking-wider">{p.label}</span>
+                <span className="text-[11px] font-bold text-violet-500 dark:text-violet-400 tracking-wider">{p.label}</span>
               </div>
               <p className="text-[11px] text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-300 leading-tight line-clamp-2">
                 {p.text}

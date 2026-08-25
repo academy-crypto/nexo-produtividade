@@ -44,7 +44,7 @@ export default function NotesToolbar({
                     {/* Botão Lixeira */}
                     <button
                         onClick={onToggleTrash}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-semibold transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold transition-colors"
                         style={{
                             backgroundColor: showTrash ? 'rgba(239,107,107,0.15)' : 'var(--bg-elevated)',
                             color: showTrash ? 'var(--danger)' : 'var(--text-muted)',

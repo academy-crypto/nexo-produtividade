@@ -46,7 +46,7 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             if (lang) {
                 children.push(React.createElement('div', {
                     key: nextKey(),
-                    className: 'text-[10px] font-mono mb-2 px-1 py-0.5 inline-block rounded',
+                    className: 'text-[11px] font-mono mb-2 px-1 py-0.5 inline-block rounded',
                     style: { color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' },
                 }, lang));
             }
@@ -178,7 +178,7 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             ));
 
             elements.push(React.createElement('div', { key: nextKey(), className: 'overflow-x-auto my-2' },
-                React.createElement('table', { className: 'w-full text-[10px] border-collapse' }, ...tableChildren),
+                React.createElement('table', { className: 'w-full text-[11px] border-collapse' }, ...tableChildren),
             ));
             continue;
         }

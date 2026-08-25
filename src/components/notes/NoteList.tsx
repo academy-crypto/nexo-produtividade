@@ -69,7 +69,7 @@ export default function NoteList({
                     {/* Título da seção */}
                     {sections.length > 1 && (
                         <div className="px-3 pt-2 pb-1">
-                            <p className="text-[9px] font-mono font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                            <p className="text-[11px] font-mono font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                                 {section.title} ({section.items.length})
                             </p>
                         </div>

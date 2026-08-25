@@ -98,7 +98,7 @@ export default function AIChatMessages({
               <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-blue-600 via-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-500/20 ring-1 ring-violet-500/30">
                 <Zap className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
               </div>
-              <span className="text-[9px] font-bold tracking-widest text-violet-500 dark:text-violet-400 uppercase">NEXO</span>
+              <span className="text-[11px] font-bold tracking-widest text-violet-500 dark:text-violet-400 uppercase">NEXO</span>
             </div>
           )}
           <div
@@ -126,7 +126,7 @@ export default function AIChatMessages({
             )}
 
             {msg.role === 'assistant' && msg.provider && (
-              <p className="mt-2 text-[10px] font-mono uppercase tracking-widest text-zinc-300 dark:text-zinc-600 flex items-center gap-1">
+              <p className="mt-2 text-[11px] font-mono uppercase tracking-widest text-zinc-300 dark:text-zinc-600 flex items-center gap-1">
                 <Zap className="w-2.5 h-2.5" /> NEXO · via {msg.provider}
               </p>
             )}
@@ -240,7 +240,7 @@ export default function AIChatMessages({
                       <button
                         type="button"
                         onClick={() => onUndo(msg.id)}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 border border-zinc-200 dark:border-zinc-700 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 border border-zinc-200 dark:border-zinc-700 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                       >
                         <Undo2 className="w-3 h-3" />
                         Desfazer

@@ -398,13 +398,13 @@ export default function CalendarView({
           <div className="flex bg-[#F8F9FA] dark:bg-zinc-950 p-0.5 rounded-md border border-zinc-200 dark:border-zinc-800 gap-0.5 mr-1">
             <button
               onClick={() => setViewMode('month')}
-              className={`px-2 py-1 rounded text-[10px] font-bold transition-all ${viewMode === 'month' ? 'bg-indigo-600 text-white shadow-xs' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
+              className={`px-2 py-1 rounded text-[11px] font-bold transition-all ${viewMode === 'month' ? 'bg-indigo-600 text-white shadow-xs' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
             >
               Mês
             </button>
             <button
               onClick={() => setViewMode('week')}
-              className={`px-2 py-1 rounded text-[10px] font-bold transition-all ${viewMode === 'week' ? 'bg-indigo-600 text-white shadow-xs' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
+              className={`px-2 py-1 rounded text-[11px] font-bold transition-all ${viewMode === 'week' ? 'bg-indigo-600 text-white shadow-xs' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
             >
               Semana
             </button>
@@ -457,7 +457,7 @@ export default function CalendarView({
               onChange={(e) => setWorkloadLimit(Math.max(1, parseInt(e.target.value, 10) || 1))}
               className="w-12 px-1.5 py-1 text-xs font-mono text-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-1 focus:ring-indigo-400"
             />
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono">/dia</span>
+            <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-mono">/dia</span>
           </div>
         </div>
       </div>
@@ -473,7 +473,7 @@ export default function CalendarView({
             {weekDayLabels.map((lbl, idx) => (
               <div
                 key={idx}
-                className="text-center font-mono text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest py-1"
+                className="text-center font-mono text-[11px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest py-1"
               >
                 {lbl}
               </div>
@@ -525,7 +525,7 @@ export default function CalendarView({
                 >
                   {/* Top Day Bar */}
                   <div className="flex items-center justify-between w-full">
-                    <span className={`text-[10px] font-bold font-mono px-1 py-0.5 rounded flex items-center gap-1 relative ${isCellToday
+                    <span className={`text-[11px] font-bold font-mono px-1 py-0.5 rounded flex items-center gap-1 relative ${isCellToday
                       ? 'bg-indigo-600 text-white dark:bg-indigo-500'
                       : isCellSelected
                         ? 'text-indigo-600 dark:text-indigo-400'
@@ -543,7 +543,7 @@ export default function CalendarView({
                     <div className="flex items-center gap-1">
                       {/* Overload indicator — mostra minutos se houver estimativa, senão contagem */}
                       {isOverloaded && (
-                        <span className="flex items-center gap-0.5 text-[8px] font-bold font-mono px-1 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-400" title={workloadLabel}>
+                        <span className="flex items-center gap-0.5 text-[11px] font-bold font-mono px-1 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-400" title={workloadLabel}>
                           <Gauge className="w-2.5 h-2.5" />
                           {workloadMin !== null ? `${Math.floor(workloadMin / 60)}h${workloadMin % 60 > 0 ? `${workloadMin % 60}m` : ''}` : openCount}
                         </span>
@@ -552,7 +552,7 @@ export default function CalendarView({
                       {/* Planning indicator icon */}
                       {dayPlanning && (
                         <span
-                          className="text-[10px]"
+                          className="text-[11px]"
                           title={`Foco principal: ${dayPlanning.mainFocus}`}
                         >
                           {dayPlanning.mood ? moodConfig[dayPlanning.mood]?.emoji : '🎯'}
@@ -565,7 +565,7 @@ export default function CalendarView({
                   {googleEvents.filter(ev => ev.startDate === cell.dateStr || ev.endDate === cell.dateStr).slice(0, 2).map(ev => (
                     <div
                       key={`gcal-${ev.id}`}
-                      className="text-[7px] px-1 py-0.2 rounded truncate leading-tight font-sans flex items-center gap-0.5 bg-zinc-200 dark:bg-zinc-700/50 text-zinc-500 dark:text-zinc-400 opacity-70"
+                      className="text-[11px] px-1 py-0.2 rounded truncate leading-tight font-sans flex items-center gap-0.5 bg-zinc-200 dark:bg-zinc-700/50 text-zinc-500 dark:text-zinc-400 opacity-70"
                       title={`${ev.title}${ev.startDateTime ? ` (${ev.startDateTime.slice(11, 16)})` : ''}`}
                     >
                       <span className="w-1 h-1 rounded-full bg-zinc-400 shrink-0" />
@@ -578,7 +578,7 @@ export default function CalendarView({
                     {dayTasks.slice(0, 2).map(task => (
                       <div
                         key={task.id}
-                        className={`text-[8px] px-1 py-0.2 rounded truncate leading-tight font-sans flex items-center gap-0.5 ${task.status === 'completed'
+                        className={`text-[11px] px-1 py-0.2 rounded truncate leading-tight font-sans flex items-center gap-0.5 ${task.status === 'completed'
                           ? 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-400 dark:text-zinc-500 line-through'
                           : task.priority === 'critical'
                             ? 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 font-semibold'
@@ -655,7 +655,7 @@ export default function CalendarView({
               <button
                 id="save-calendar-planning-btn"
                 onClick={handleSavePlanning}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold rounded-md transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold rounded-md transition-colors cursor-pointer"
               >
                 {showSavedFeedback ? (
                   <>
@@ -673,7 +673,7 @@ export default function CalendarView({
 
             {/* Main Focus */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
+              <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
                 Foco Principal do Dia
               </label>
               <textarea
@@ -687,13 +687,13 @@ export default function CalendarView({
 
             {/* Top 3 Priorities */}
             <div className="space-y-2">
-              <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono block">
+              <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono block">
                 Top 3 Prioridades
               </label>
 
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold font-mono text-indigo-600 dark:text-indigo-400 w-3 shrink-0">1.</span>
+                  <span className="text-[11px] font-bold font-mono text-indigo-600 dark:text-indigo-400 w-3 shrink-0">1.</span>
                   <input
                     type="text"
                     value={p1.text}
@@ -705,7 +705,7 @@ export default function CalendarView({
                     value={p1.taskId || ''}
                     onChange={(e) => handleLinkPlanningTask(setP1, e.target.value)}
                     title="Vincular a uma tarefa"
-                    className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[11px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                   >
                     <option value="">🔗</option>
                     {pendingTasksForPlanning.map(t => (
@@ -714,7 +714,7 @@ export default function CalendarView({
                   </select>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold font-mono text-indigo-600 dark:text-indigo-400 w-3 shrink-0">2.</span>
+                  <span className="text-[11px] font-bold font-mono text-indigo-600 dark:text-indigo-400 w-3 shrink-0">2.</span>
                   <input
                     type="text"
                     value={p2.text}
@@ -726,7 +726,7 @@ export default function CalendarView({
                     value={p2.taskId || ''}
                     onChange={(e) => handleLinkPlanningTask(setP2, e.target.value)}
                     title="Vincular a uma tarefa"
-                    className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[11px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                   >
                     <option value="">🔗</option>
                     {pendingTasksForPlanning.map(t => (
@@ -735,7 +735,7 @@ export default function CalendarView({
                   </select>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold font-mono text-indigo-600 dark:text-indigo-400 w-3 shrink-0">3.</span>
+                  <span className="text-[11px] font-bold font-mono text-indigo-600 dark:text-indigo-400 w-3 shrink-0">3.</span>
                   <input
                     type="text"
                     value={p3.text}
@@ -747,7 +747,7 @@ export default function CalendarView({
                     value={p3.taskId || ''}
                     onChange={(e) => handleLinkPlanningTask(setP3, e.target.value)}
                     title="Vincular a uma tarefa"
-                    className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[11px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
                   >
                     <option value="">🔗</option>
                     {pendingTasksForPlanning.map(t => (
@@ -760,7 +760,7 @@ export default function CalendarView({
 
             {/* Mood Tracker */}
             <div className="space-y-2">
-              <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono block">
+              <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono block">
                 Estado de Espírito / Energia
               </label>
 
@@ -779,7 +779,7 @@ export default function CalendarView({
                         }`}
                     >
                       <span className="text-sm">{item.emoji}</span>
-                      <span className="text-[9px] mt-0.5 truncate font-semibold">{item.label}</span>
+                      <span className="text-[11px] mt-0.5 truncate font-semibold">{item.label}</span>
                     </button>
                   );
                 })}
@@ -788,7 +788,7 @@ export default function CalendarView({
 
             {/* Quick Notes */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
+              <label className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
                 Anotações Rápidas
               </label>
               <textarea
@@ -805,8 +805,8 @@ export default function CalendarView({
               <div className="flex items-center gap-2">
                 <Droplet className="w-4.5 h-4.5 text-indigo-500" />
                 <div>
-                  <h5 className="text-[10px] font-bold text-zinc-800 dark:text-zinc-200 leading-none">Hidratação</h5>
-                  <span className="text-[9px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5 block">{waterIntake} copos de 250ml</span>
+                  <h5 className="text-[11px] font-bold text-zinc-800 dark:text-zinc-200 leading-none">Hidratação</h5>
+                  <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5 block">{waterIntake} copos de 250ml</span>
                 </div>
               </div>
 
@@ -818,7 +818,7 @@ export default function CalendarView({
                       key={i}
                       type="button"
                       onClick={() => setWaterIntake(i + 1 === waterIntake ? i : i + 1)}
-                      className={`w-4.5 h-6 rounded-md border flex items-center justify-center transition-colors cursor-pointer text-[10px] ${done
+                      className={`w-4.5 h-6 rounded-md border flex items-center justify-center transition-colors cursor-pointer text-[11px] ${done
                         ? 'bg-indigo-600 border-indigo-600 text-white dark:bg-indigo-500 dark:border-indigo-500'
                         : 'border-zinc-300 dark:border-zinc-800 hover:border-indigo-400 text-zinc-400 hover:text-indigo-500 bg-white dark:bg-zinc-900'
                         }`}
@@ -860,7 +860,7 @@ export default function CalendarView({
               <select
                 value={newTaskCategory}
                 onChange={(e) => setNewTaskCategory(e.target.value as Category)}
-                className="px-2 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[10px] font-bold text-zinc-600 dark:text-zinc-400 focus:outline-none"
+                className="px-2 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[11px] font-bold text-zinc-600 dark:text-zinc-400 focus:outline-none"
               >
                 <option value="Trabalho">Trabalho</option>
                 <option value="Pessoal">Pessoal</option>
@@ -900,7 +900,7 @@ export default function CalendarView({
                           <p className={`text-xs font-semibold leading-tight ${done ? 'text-zinc-400 dark:text-zinc-500 line-through' : 'text-zinc-800 dark:text-zinc-100'}`}>
                             {task.title}
                           </p>
-                          <span className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 uppercase font-bold tracking-wider block mt-0.5">
+                          <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 uppercase font-bold tracking-wider block mt-0.5">
                             {task.category}
                           </span>
                         </div>
@@ -919,7 +919,7 @@ export default function CalendarView({
               ) : (
                 <div className="text-center py-6 text-zinc-400 dark:text-zinc-500 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
                   <CheckSquare className="w-6 h-6 mx-auto stroke-1 mb-1" />
-                  <p className="text-[10px]">Sem tarefas agendadas para este dia.</p>
+                  <p className="text-[11px]">Sem tarefas agendadas para este dia.</p>
                 </div>
               )}
             </div>
@@ -951,7 +951,7 @@ export default function CalendarView({
                   >
                     <div className="min-w-0">
                       <h5 className="text-xs font-bold truncate leading-tight">{habit.title}</h5>
-                      <span className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block mt-0.5">{habit.category}</span>
+                      <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block mt-0.5">{habit.category}</span>
                     </div>
 
                     <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 border ${done

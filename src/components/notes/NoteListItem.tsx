@@ -28,7 +28,7 @@ export default function NoteListItem({ note, isActive, onSelect }: NoteListItemP
             <div className="flex items-start gap-2 min-w-0">
                 {/* Pin indicator */}
                 {note.pinned && (
-                    <span className="text-[10px] shrink-0 mt-0.5" style={{ color: 'var(--accent)' }} title="Fixada">
+                    <span className="text-[11px] shrink-0 mt-0.5" style={{ color: 'var(--accent)' }} title="Fixada">
                         ★
                     </span>
                 )}
@@ -46,13 +46,13 @@ export default function NoteListItem({ note, isActive, onSelect }: NoteListItemP
                     <div className="flex items-center gap-1.5 mt-0.5 min-w-0">
                         {/* Categoria */}
                         {note.category && (
-                            <span className="notes-chip text-[9px]">{note.category}</span>
+                            <span className="notes-chip text-[11px]">{note.category}</span>
                         )}
 
                         {/* Indicador de vínculo com tarefa */}
                         {note.linkedTaskId && (
                             <span
-                                className="text-[9px] font-mono shrink-0"
+                                className="text-[11px] font-mono shrink-0"
                                 style={{ color: 'var(--info)' }}
                                 title="Vinculada a uma tarefa"
                             >
@@ -63,7 +63,7 @@ export default function NoteListItem({ note, isActive, onSelect }: NoteListItemP
                         {/* Indicador de vínculo com meta */}
                         {note.linkedGoalId && (
                             <span
-                                className="text-[9px] font-mono shrink-0"
+                                className="text-[11px] font-mono shrink-0"
                                 style={{ color: 'var(--success)' }}
                                 title="Vinculada a uma meta"
                             >
@@ -74,7 +74,7 @@ export default function NoteListItem({ note, isActive, onSelect }: NoteListItemP
                         {/* Indicador de anexo (calculado externamente via prop, se necessário) */}
                         {note.archived && (
                             <span
-                                className="text-[9px] font-mono shrink-0"
+                                className="text-[11px] font-mono shrink-0"
                                 style={{ color: 'var(--text-muted)' }}
                             >
                                 arquivada
@@ -83,7 +83,7 @@ export default function NoteListItem({ note, isActive, onSelect }: NoteListItemP
 
                         {/* Data de atualização (sempre à direita) */}
                         <span
-                            className="text-[9px] font-mono ml-auto shrink-0"
+                            className="text-[11px] font-mono ml-auto shrink-0"
                             style={{ color: 'var(--text-muted)' }}
                         >
                             {new Date(note.updatedAt).toLocaleDateString('pt-BR', {
@@ -96,7 +96,7 @@ export default function NoteListItem({ note, isActive, onSelect }: NoteListItemP
                     {/* Preview do conteúdo (primeiras ~60 chars) */}
                     {note.content && (
                         <p
-                            className="text-[10px] truncate mt-0.5 leading-relaxed"
+                            className="text-[11px] truncate mt-0.5 leading-relaxed"
                             style={{ color: 'var(--text-muted)' }}
                         >
                             {note.content.replace(/[#*`\n]/g, ' ').substring(0, 60)}

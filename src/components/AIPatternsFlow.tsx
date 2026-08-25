@@ -139,7 +139,7 @@ export default function AIPatternsFlow({ onNavigateTab, onBack }: AIPatternsFlow
       {!isGenerating && !genError && hasResult && (
         <>
           {minutesSinceGenerated !== null && minutesSinceGenerated > 0 && (
-            <p className="text-[10px] text-zinc-400 dark:text-zinc-600 text-center mb-3 font-mono">
+            <p className="text-[11px] text-zinc-400 dark:text-zinc-600 text-center mb-3 font-mono">
               gerado há {minutesSinceGenerated < 60 ? `${minutesSinceGenerated}min` : `${Math.floor(minutesSinceGenerated / 60)}h`}
             </p>
           )}

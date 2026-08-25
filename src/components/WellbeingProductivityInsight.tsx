@@ -118,11 +118,11 @@ export default function WellbeingProductivityInsight({ recentPlanningEntries, re
                             <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">{insight.title}</span>
                             <span className="ml-auto text-sm font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">{insight.value}</span>
                         </div>
-                        <p className="text-[10px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{insight.detail}</p>
+                        <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{insight.detail}</p>
                     </div>
                 ))}
             </div>
-            <p className="text-[9px] text-zinc-400 font-mono text-right">Análise local • sem envio externo</p>
+            <p className="text-[11px] text-zinc-400 font-mono text-right">Análise local • sem envio externo</p>
         </div>
     );
 }

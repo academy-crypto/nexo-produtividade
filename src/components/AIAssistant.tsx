@@ -20,14 +20,29 @@ interface AIAssistantProps {
   onNavigateTab?: (tab: ActiveTab) => void;
   onQuickCreateTask?: (title: string, priority?: string, category?: string, dueDate?: string, goalId?: string) => void;
   onSaveReview?: (action: CompositeReviewAction) => void;
+  /** Estado controlado pelo App — permite fechar o painel quando outro modal abre (Captura Rápida). */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 export default function AIAssistant({
   onNavigateTab: _onNavigateTab,
   onQuickCreateTask,
   onSaveReview,
+  open: externalOpen,
+  onOpenChange,
 }: AIAssistantProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  // Controlado externamente quando o App fornece `open`
+  const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
+  const setIsOpen = (next: boolean | ((o: boolean) => boolean)) => {
+    const val = typeof next === 'function' ? next(isOpen) : next;
+    if (externalOpen !== undefined) {
+      onOpenChange?.(val);
+    } else {
+      setInternalOpen(val);
+    }
+  };
   const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -167,10 +182,10 @@ export default function AIAssistant({
                     NEXO AI
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-[3px]">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 ai-status-dot" />
-                      <span className="text-[9px] font-semibold uppercase tracking-wider text-emerald-500">{modelLabel}</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-500">{modelLabel}</span>
                     </span>
                   </h3>
-                  <p className="text-[10px] text-zinc-500 mt-0.5">Assistente de Produtividade</p>
+                  <p className="text-[11px] text-zinc-500 mt-0.5">Assistente de Produtividade</p>
                 </div>
               </div>
 
@@ -232,7 +247,7 @@ export default function AIAssistant({
                 entities={mentionEntities}
               />
               {/* Item 5 (Auditoria) — Aviso de privacidade */}
-              <p className="text-[9px] text-zinc-400 dark:text-zinc-500 text-center leading-relaxed mt-2">
+              <p className="text-[11px] text-zinc-400 dark:text-zinc-500 text-center leading-relaxed mt-2">
                 Suas tarefas, metas, habitos e notas sao enviados como contexto ao modelo de IA.
                 {aiSettings.provider !== 'integrated' && ' Com chave propria, os dados sao processados diretamente pelo seu provedor.'}
               </p>

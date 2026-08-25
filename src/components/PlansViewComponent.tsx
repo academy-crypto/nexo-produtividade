@@ -143,7 +143,7 @@ export default function PlansView({ plans, setPlans, goals, tasks }: PlansViewPr
           {plans.map(plan => (
             <div key={plan.id} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col group">
               <div className="flex justify-between items-start mb-3">
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wider bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">
                   {plan.category}
                 </span>
                 
@@ -186,7 +186,7 @@ export default function PlansView({ plans, setPlans, goals, tasks }: PlansViewPr
                   {plan.duration}
                 </div>
                 
-                <div className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md ${
+                <div className={`text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-md ${
                   plan.status === 'completed' ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' :
                   plan.status === 'archived' ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400' :
                   'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400'

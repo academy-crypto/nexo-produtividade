@@ -255,7 +255,7 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
                   <Clock className="w-3.5 h-3.5 inline mr-1" />
                   {triggerDays} dia{triggerDays === 1 ? '' : 's'} à frente
                 </p>
-                <p className="text-[10px] text-zinc-400 mt-0.5">
+                <p className="text-[11px] text-zinc-400 mt-0.5">
                   A tarefa será reagendada para hoje + {triggerDays} dias.
                 </p>
               </div>

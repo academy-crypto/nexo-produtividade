@@ -133,7 +133,7 @@ export default function PlansSection({ plans, setPlans, goals }: PlansSectionPro
                     {plans.map(plan => (
                         <div key={plan.id} className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col group">
                             <div className="flex justify-between items-start mb-3">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wider bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400">
                                     {plan.category}
                                 </span>
                                 <div className="flex items-center gap-1 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
@@ -165,7 +165,7 @@ export default function PlansSection({ plans, setPlans, goals }: PlansSectionPro
                             )}
 
                             {(plan.startDate || plan.targetDate) && (
-                                <div className="flex items-center gap-2 text-[10px] text-zinc-400 dark:text-zinc-500 font-mono mb-3 -mt-1">
+                                <div className="flex items-center gap-2 text-[11px] text-zinc-400 dark:text-zinc-500 font-mono mb-3 -mt-1">
                                     <CalendarDays className="w-3 h-3 shrink-0" />
                                     <span>
                                         {plan.startDate ? new Date(plan.startDate + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}
@@ -177,7 +177,7 @@ export default function PlansSection({ plans, setPlans, goals }: PlansSectionPro
 
                             {plan.milestones && plan.milestones.length > 0 && (
                                 <div className="mb-3 space-y-1.5">
-                                    <div className="flex items-center justify-between text-[9px] text-zinc-400 font-mono">
+                                    <div className="flex items-center justify-between text-[11px] text-zinc-400 font-mono">
                                         <span>{plan.milestones.filter(m => m.completed).length}/{plan.milestones.length} etapas</span>
                                         <span>{Math.round((plan.milestones.filter(m => m.completed).length / plan.milestones.length) * 100)}%</span>
                                     </div>
@@ -186,15 +186,15 @@ export default function PlansSection({ plans, setPlans, goals }: PlansSectionPro
                                     </div>
                                     <div className="space-y-0.5 max-h-20 overflow-y-auto">
                                         {plan.milestones.slice(0, 3).map(m => (
-                                            <div key={m.id} className="flex items-center gap-1.5 text-[10px]">
-                                                <span className={`w-3 h-3 rounded-full flex items-center justify-center shrink-0 text-[7px] font-bold ${m.completed ? 'bg-emerald-500 text-white' : 'border border-zinc-300 dark:border-zinc-600'}`}>
+                                            <div key={m.id} className="flex items-center gap-1.5 text-[11px]">
+                                                <span className={`w-3 h-3 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold ${m.completed ? 'bg-emerald-500 text-white' : 'border border-zinc-300 dark:border-zinc-600'}`}>
                                                     {m.completed ? '✓' : ''}
                                                 </span>
                                                 <span className={`truncate ${m.completed ? 'line-through text-zinc-400' : 'text-zinc-600 dark:text-zinc-400'}`}>{m.title}</span>
                                             </div>
                                         ))}
                                         {plan.milestones.length > 3 && (
-                                            <span className="text-[9px] text-zinc-400 italic">+{plan.milestones.length - 3} mais...</span>
+                                            <span className="text-[11px] text-zinc-400 italic">+{plan.milestones.length - 3} mais...</span>
                                         )}
                                     </div>
                                 </div>
@@ -205,7 +205,7 @@ export default function PlansSection({ plans, setPlans, goals }: PlansSectionPro
                                     <CalendarDays className="w-3.5 h-3.5" />
                                     {plan.duration}
                                 </div>
-                                <div className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md ${plan.status === 'completed' ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' :
+                                <div className={`text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-md ${plan.status === 'completed' ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' :
                                     plan.status === 'archived' ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400' :
                                         'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400'
                                     }`}>
@@ -320,7 +320,7 @@ export default function PlansSection({ plans, setPlans, goals }: PlansSectionPro
                                                 <button type="button" onClick={() => handleToggleMilestone(m.id)}
                                                     className={`w-4 h-4 rounded border-2 flex items-center justify-center shrink-0 transition-colors ${m.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-zinc-300 dark:border-zinc-600'}`}
                                                 >
-                                                    {m.completed && <span className="text-[8px] font-bold">✓</span>}
+                                                    {m.completed && <span className="text-[11px] font-bold">✓</span>}
                                                 </button>
                                                 <span className={`text-xs flex-1 ${m.completed ? 'line-through text-zinc-400' : 'text-zinc-700 dark:text-zinc-300'}`}>{m.title}</span>
                                                 <button type="button" onClick={() => handleRemoveMilestone(m.id)} className="text-zinc-400 hover:text-red-500 shrink-0">

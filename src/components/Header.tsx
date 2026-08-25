@@ -124,12 +124,22 @@ export default function Header({
   // Item 10 (auditoria): toggle de busca semantica
   const [semanticMode, setSemanticMode] = useState(false);
   const [isSearchingSemantic, setIsSearchingSemantic] = useState(false);
+  const [semanticResults, setSemanticResults] = useState<{ type: string; id: string; title: string; snippet: string }[]>([]);
 
   // Chamada ao endpoint de busca semantica (SRP: funcao isolada)
   const handleSemanticSearch = async () => {
-    if (!searchQuery.trim() || semanticMode) return;
+    if (!searchQuery.trim()) return;
+    // Se já está ativo com resultados, desliga (toggle off)
+    if (semanticMode && semanticResults.length > 0) {
+      setSemanticMode(false);
+      setSemanticResults([]);
+      return;
+    }
+    // Se já está ativo sem resultados ou pesquisando, sai
+    if (semanticMode) return;
     setSemanticMode(true);
     setIsSearchingSemantic(true);
+    setSemanticResults([]);
     try {
       const items = [
         ...tasks.map(t => ({ type: 'task' as const, id: t.id, title: t.title, snippet: t.description || '' })),
@@ -146,9 +156,11 @@ export default function Header({
       if (res.ok) {
         const data = await res.json();
         if (data.results && data.results.length > 0) {
-          // Fallback: se semantica retornou resultados, mostra-los
+          setSemanticResults(data.results);
           prefs.addRecentSearch(searchQuery);
           setRecentSearches(prefs.getRecentSearches());
+        } else {
+          setSemanticResults([]);
         }
       }
     } catch { /* fallback silencioso para busca literal */ }
@@ -400,6 +412,9 @@ export default function Header({
                 setSearchQuery(e.target.value);
                 setShowResults(true);
                 setShowAllResults(false);
+                // Nova consulta invalida resultados semânticos antigos
+                if (semanticResults.length > 0) setSemanticResults([]);
+                if (semanticMode) setSemanticMode(false);
               }}
               onFocus={() => setShowResults(true)}
               placeholder="Buscar tarefas, metas ou documentos..."
@@ -413,7 +428,7 @@ export default function Header({
                 <X className="w-4 h-4" />
               </button>
             ) : (
-              <kbd className="hidden sm:inline-block absolute right-3 text-[10px] font-mono text-zinc-400 dark:text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">
+              <kbd className="hidden sm:inline-block absolute right-3 text-[11px] font-mono text-zinc-400 dark:text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">
                 ⌘K
               </kbd>
             )}
@@ -424,12 +439,12 @@ export default function Header({
             <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl overflow-hidden z-50 font-dmsans">
               <div className="p-2">
                 <div className="flex items-center justify-between px-2 py-1">
-                  <span className="text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                  <span className="text-[11px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
                     Pesquisas recentes
                   </span>
                   <button
                     onClick={handleClearRecentSearches}
-                    className="text-[10px] text-zinc-400 hover:text-red-500 dark:hover:text-red-400 font-mono flex items-center gap-1 cursor-pointer"
+                    className="text-[11px] text-zinc-400 hover:text-red-500 dark:hover:text-red-400 font-mono flex items-center gap-1 cursor-pointer"
                   >
                     <Trash2 className="w-3 h-3" />
                     Limpar
@@ -461,7 +476,7 @@ export default function Header({
                 <button
                   onClick={handleSemanticSearch}
                   disabled={isSearchingSemantic}
-                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer flex items-center gap-1 ${semanticMode
+                  className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer flex items-center gap-1 ${semanticMode
                       ? 'bg-violet-100 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300'
                       : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
@@ -478,7 +493,7 @@ export default function Header({
                   <button
                     key={type}
                     onClick={() => setSearchFilter(type)}
-                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer ${searchFilter === type
+                    className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer ${searchFilter === type
                       ? 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'
                       : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                       }`}
@@ -487,6 +502,42 @@ export default function Header({
                   </button>
                 ))}
               </div>
+
+              {/* C7-01 (Auditoria Anti-Slop): resultados da busca semântica exibidos de fato */}
+              {semanticMode && isSearchingSemantic && (
+                <div className="p-4 text-center text-xs text-zinc-500 dark:text-zinc-400 font-mono flex items-center justify-center gap-2">
+                  <Loader2 className="w-3 h-3 animate-spin" />
+                  Buscando com IA...
+                </div>
+              )}
+              {semanticMode && !isSearchingSemantic && semanticResults.length === 0 && totalMatches === 0 && (
+                <div className="p-4 text-center text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+                  Nenhum resultado semântico encontrado para "{searchQuery}".
+                </div>
+              )}
+              {semanticMode && semanticResults.length > 0 && (
+                <div className="p-2 border-b border-violet-100 dark:border-violet-950/40 bg-violet-50/40 dark:bg-violet-950/20">
+                  <div className="px-2 py-1 text-[11px] font-bold font-mono uppercase text-violet-600 dark:text-violet-400 flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" />
+                    Busca inteligente (IA) — {semanticResults.length} resultado{semanticResults.length !== 1 ? 's' : ''}
+                  </div>
+                  <div className="space-y-1">
+                    {semanticResults.map((r, i) => (
+                      <button
+                        key={`${r.type}-${r.id}-${i}`}
+                        onClick={() => {
+                          const tab = r.type as ActiveTab;
+                          handleResultClick(tab, r.id);
+                        }}
+                        className="w-full text-left p-2 rounded-md hover:bg-white dark:hover:bg-zinc-800/70 flex items-center justify-between gap-2 text-xs cursor-pointer"
+                      >
+                        <span className="text-zinc-800 dark:text-zinc-200 truncate">{r.title}</span>
+                        <span className="text-[11px] font-mono uppercase text-violet-500 dark:text-violet-400 shrink-0">{r.type}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {totalMatches === 0 ? (
                 <div className="p-4 text-center text-xs text-zinc-500 dark:text-zinc-400 font-mono">
@@ -504,7 +555,7 @@ export default function Header({
                   </button>
                   {expandedGroups.map((group) => group.rows.length > 0 && (
                     <div key={group.key}>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-[11px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
                         {group.label} ({group.rows.length})
                       </div>
                       <div className="space-y-1">
@@ -515,7 +566,7 @@ export default function Header({
                             className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
                           >
                             <span className="text-zinc-800 dark:text-zinc-200 truncate">{row.title}</span>
-                            <span className={`text-[10px] font-mono shrink-0 ${row.metaClass}`}>{row.meta}</span>
+                            <span className={`text-[11px] font-mono shrink-0 ${row.metaClass}`}>{row.meta}</span>
                           </button>
                         ))}
                       </div>
@@ -528,7 +579,7 @@ export default function Header({
                   {/* Matched Tasks */}
                   {matchedTasks.length > 0 && (
                     <div>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-[11px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
                         Tarefas ({matchedTasks.length})
                       </div>
                       <div className="space-y-1">
@@ -539,7 +590,7 @@ export default function Header({
                             className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
                           >
                             <span className="text-zinc-800 dark:text-zinc-200 truncate">{t.title}</span>
-                            <span className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 uppercase shrink-0 font-semibold">{t.status}</span>
+                            <span className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 uppercase shrink-0 font-semibold">{t.status}</span>
                           </button>
                         ))}
                       </div>
@@ -549,7 +600,7 @@ export default function Header({
                   {/* Matched Goals */}
                   {matchedGoals.length > 0 && (
                     <div>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-[11px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
                         Metas ({matchedGoals.length})
                       </div>
                       <div className="space-y-1">
@@ -560,7 +611,7 @@ export default function Header({
                             className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
                           >
                             <span className="text-zinc-800 dark:text-zinc-200 truncate">{g.title}</span>
-                            <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold shrink-0">{g.progress}%</span>
+                            <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-bold shrink-0">{g.progress}%</span>
                           </button>
                         ))}
                       </div>
@@ -570,7 +621,7 @@ export default function Header({
                   {/* Matched Habits */}
                   {matchedHabits.length > 0 && (
                     <div>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-[11px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
                         Hábitos ({matchedHabits.length})
                       </div>
                       <div className="space-y-1">
@@ -581,7 +632,7 @@ export default function Header({
                             className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
                           >
                             <span className="text-zinc-800 dark:text-zinc-200 truncate">{h.title}</span>
-                            <span className="text-[10px] font-mono text-amber-600 dark:text-amber-400 font-bold shrink-0">🔥 {h.streak}d</span>
+                            <span className="text-[11px] font-mono text-amber-600 dark:text-amber-400 font-bold shrink-0">🔥 {h.streak}d</span>
                           </button>
                         ))}
                       </div>
@@ -591,7 +642,7 @@ export default function Header({
                   {/* Matched Notes */}
                   {matchedNotes.length > 0 && (
                     <div>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-[11px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
                         Notas & Documentos ({matchedNotes.length})
                       </div>
                       <div className="space-y-1">
@@ -602,7 +653,7 @@ export default function Header({
                             className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
                           >
                             <span className="text-zinc-800 dark:text-zinc-200 truncate">{n.title}</span>
-                            <span className="text-[10px] font-mono text-zinc-400 shrink-0">Nota</span>
+                            <span className="text-[11px] font-mono text-zinc-400 shrink-0">Nota</span>
                           </button>
                         ))}
                       </div>
@@ -635,7 +686,7 @@ export default function Header({
             className="hidden md:flex items-center gap-1.5 shrink-0 px-2.5 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
           >
             <Zap className="w-4 h-4" />
-            <kbd className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">
+            <kbd className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">
               ⌘⇧K
             </kbd>
           </button>
@@ -707,7 +758,7 @@ export default function Header({
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllNotificationsAsRead}
-                    className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                    className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                   >
                     Marcar lidas
                   </button>
@@ -724,7 +775,7 @@ export default function Header({
                     <div className="w-2 h-2 rounded-full bg-indigo-500 shrink-0 mt-1.5" />
                     <div className="flex-1 min-w-0">
                       <p className="leading-snug">{notif.text}</p>
-                      <span className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 mt-1 block">{notif.time}</span>
+                      <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 mt-1 block">{notif.time}</span>
                     </div>
                   </div>
                 ))}
@@ -747,7 +798,7 @@ export default function Header({
             <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 block truncate max-w-[110px]">
               {userName}
             </span>
-            <span className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 block leading-none">
+            <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 block leading-none">
               {/* C1 (auditoria Rodada 2): "Pro Account" hard-coded sem sistema de
                   billing enganava o usuário. Substituído por placeholder genérico. */}
               Produtividade

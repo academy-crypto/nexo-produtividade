@@ -69,10 +69,11 @@ export default function AssistantSidebar({
       <aside
         className={[
           'bg-zinc-50 dark:bg-[#16161a] border-r border-zinc-200 dark:border-[#2a2a2a] h-full flex flex-col pt-5 pb-6 px-4 select-none flex-shrink-0',
-          // Desktop: largura fixa, sempre visível
+          // Desktop (md+): largura fixa, estático no fluxo, sempre visível
           'md:w-[260px] md:relative md:translate-x-0 md:z-auto md:shadow-none',
-          // Mobile: drawer slide-in overlay
-          'w-[260px] fixed top-0 left-0 bottom-0 z-50 shadow-2xl transition-transform duration-300',
+          // Mobile (<md): drawer slide-in overlay. Uso max-md: para que o fixed
+          // NUNCA seja aplicado em desktop (corrige texto cortado pela sidebar principal).
+          'w-[260px] max-md:fixed max-md:top-0 max-md:left-0 max-md:bottom-0 max-md:z-50 max-md:shadow-2xl max-md:transition-transform max-md:duration-300',
           isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
         ].join(' ')}
       >
@@ -203,7 +204,7 @@ export default function AssistantSidebar({
           <div className="pt-6 pb-2 px-3 text-[11px] font-semibold text-zinc-500 dark:text-[#c2c6d7]/40 uppercase tracking-wider flex items-center justify-between">
             <span>Chats recentes</span>
             {sessions.length > 0 && (
-              <span className="text-[10px] bg-zinc-200 dark:bg-[#282a2e] text-zinc-600 dark:text-[#c2c6d7]/70 px-1.5 rounded font-normal">
+              <span className="text-[11px] bg-zinc-200 dark:bg-[#282a2e] text-zinc-600 dark:text-[#c2c6d7]/70 px-1.5 rounded font-normal">
                 {sessions.length}
               </span>
             )}

@@ -42,7 +42,7 @@ export default function ExecutionChainCard({ tasks, goals, plans, planning }: Ex
                 <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider font-sans">
                     Cadeia de Execução Hoje
                 </h3>
-                <span className="text-[10px] text-zinc-400 font-mono ml-auto">
+                <span className="text-[11px] text-zinc-400 font-mono ml-auto">
                     {allChainItems.length} conclusões rastreadas
                 </span>
             </div>
@@ -57,7 +57,7 @@ export default function ExecutionChainCard({ tasks, goals, plans, planning }: Ex
                     return (
                         <div key={task.id} className="flex items-center gap-2 p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg">
                             {/* Plano → Meta → Tarefa */}
-                            <div className="flex items-center gap-1.5 text-[10px] font-mono flex-wrap min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5 text-[11px] font-mono flex-wrap min-w-0 flex-1">
                                 {plan && (
                                     <>
                                         <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 rounded font-bold">
@@ -80,7 +80,7 @@ export default function ExecutionChainCard({ tasks, goals, plans, planning }: Ex
                             </div>
 
                             {/* Badge de conclusão */}
-                            <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full shrink-0">
+                            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full shrink-0">
                                 ✓ Concluída
                             </span>
                         </div>

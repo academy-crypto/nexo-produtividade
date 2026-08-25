@@ -47,7 +47,7 @@ export default function WeeklyFocusBanner({ reviews }: WeeklyFocusBannerProps) {
                     <h3 className="text-xs font-bold text-amber-300 uppercase tracking-wider font-mono">
                         Focos da Semana
                     </h3>
-                    <p className="text-[9px] text-zinc-500 font-mono flex items-center gap-1">
+                    <p className="text-[11px] text-zinc-500 font-mono flex items-center gap-1">
                         <CalendarDays className="w-3 h-3" />
                         Definidos na revisão de {new Date(thisWeekReview.weekStartDate + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}
                     </p>
@@ -60,7 +60,7 @@ export default function WeeklyFocusBanner({ reviews }: WeeklyFocusBannerProps) {
                         key={idx}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500/10 border border-amber-500/20 rounded-lg text-xs text-amber-200 font-medium"
                     >
-                        <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
                             {idx + 1}
                         </span>
                         {focus.text}
@@ -68,7 +68,7 @@ export default function WeeklyFocusBanner({ reviews }: WeeklyFocusBannerProps) {
                 ))}
             </div>
 
-            <p className="text-[9px] text-zinc-500 mt-2 font-mono">
+            <p className="text-[11px] text-zinc-500 mt-2 font-mono">
                 Use estes focos como guia ao definir suas prioridades diárias.
             </p>
         </div>

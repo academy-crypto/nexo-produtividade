@@ -325,7 +325,7 @@ export default function DashboardView({
       <div className="bg-indigo-900 dark:bg-indigo-950 text-white rounded-lg p-5 shadow-sm">
         <div className="max-w-3xl">
           <div className="flex items-center justify-between mb-2.5">
-            <span className="text-[10px] font-bold tracking-wider text-indigo-300 font-mono uppercase">
+            <span className="text-[11px] font-bold tracking-wider text-indigo-300 font-mono uppercase">
               {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}
             </span>
           </div>
@@ -336,7 +336,7 @@ export default function DashboardView({
             "{planning.mainFocus || 'Defina seu foco principal do dia no Planejamento Diário para começar.'}"
           </p>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 mt-4 pt-3 border-t border-white/10 text-[10px] font-mono text-indigo-200">
+          <div className="flex flex-wrap items-center justify-between gap-4 mt-4 pt-3 border-t border-white/10 text-[11px] font-mono text-indigo-200">
             <div className="flex flex-wrap gap-4">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -398,11 +398,11 @@ export default function DashboardView({
               <div className="p-1 rounded-md bg-cyan-100 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400">
                 <BarChart2 className="w-3.5 h-3.5" />
               </div>
-              <span className="text-[10px] font-bold text-cyan-700 dark:text-cyan-300 uppercase tracking-wider font-mono">Bem-estar Hoje</span>
+              <span className="text-[11px] font-bold text-cyan-700 dark:text-cyan-300 uppercase tracking-wider font-mono">Bem-estar Hoje</span>
             </div>
             {planning.waterIntake > 0 && (
               <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                <span className="text-[9px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider font-mono">💧 Hidratação</span>
+                <span className="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider font-mono">💧 Hidratação</span>
                 <span className="font-semibold text-zinc-800 dark:text-zinc-200">{planning.waterIntake}/10</span>
                 <span className="w-16 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
                   <span className="block h-full rounded-full bg-cyan-500" style={{ width: `${Math.min(planning.waterIntake / 10 * 100, 100)}%` }} />
@@ -411,13 +411,13 @@ export default function DashboardView({
             )}
             {planning.mood && (
               <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                <span className="text-[9px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider font-mono">😊 Humor</span>
+                <span className="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider font-mono">😊 Humor</span>
                 <span className="font-semibold text-zinc-800 dark:text-zinc-200 capitalize">{planning.mood}</span>
               </div>
             )}
             <button
               onClick={() => setActiveTab('planning')}
-              className="ml-auto text-[9px] text-cyan-600 dark:text-cyan-400 hover:underline font-semibold transition-colors"
+              className="ml-auto text-[11px] text-cyan-600 dark:text-cyan-400 hover:underline font-semibold transition-colors"
             >
               Registrar →
             </button>
@@ -451,7 +451,7 @@ export default function DashboardView({
             </div>
             <button
               onClick={() => setActiveTab('tasks')}
-              className="text-[10px] text-red-700 dark:text-red-300 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-[11px] text-red-700 dark:text-red-300 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Ver todas <ArrowUpRight className="w-3 h-3" />
             </button>
@@ -467,20 +467,20 @@ export default function DashboardView({
                   <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate block">
                     {task.title}
                   </span>
-                  <span className="text-[10px] text-red-600 dark:text-red-400 font-mono">
+                  <span className="text-[11px] text-red-600 dark:text-red-400 font-mono">
                     {daysLate(task.dueDate, todayStr)} dia{daysLate(task.dueDate, todayStr) > 1 ? 's' : ''} de atraso • {task.category}
                   </span>
                 </div>
                 <button
                   onClick={() => handleReschedule(task.id)}
-                  className="text-[10px] font-semibold text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 rounded-md px-2 py-1 hover:bg-red-100 dark:hover:bg-red-950/40 transition-colors shrink-0"
+                  className="text-[11px] font-semibold text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 rounded-md px-2 py-1 hover:bg-red-100 dark:hover:bg-red-950/40 transition-colors shrink-0"
                 >
                   {onRescheduleTask ? 'Adiar para hoje' : 'Ver tarefa'}
                 </button>
               </div>
             ))}
             {overdueTasks.length > MAX_OVERDUE_VISIBLE && (
-              <p className="text-[10px] text-red-500 dark:text-red-400 font-mono pt-1">
+              <p className="text-[11px] text-red-500 dark:text-red-400 font-mono pt-1">
                 +{overdueTasks.length - MAX_OVERDUE_VISIBLE} atrasada{overdueTasks.length - MAX_OVERDUE_VISIBLE > 1 ? 's' : ''}
               </p>
             )}
@@ -504,10 +504,10 @@ export default function DashboardView({
                     3 Prioridades{isPlanningStale ? '' : ' de Hoje'}
                   </h3>
                   {isPlanningStale && (
-                    <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300 px-1.5 py-0.5 rounded">plano antigo</span>
+                    <span className="text-[11px] font-mono font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300 px-1.5 py-0.5 rounded">plano antigo</span>
                   )}
                 </div>
-                <button onClick={() => setActiveTab('planning')} className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors">
+                <button onClick={() => setActiveTab('planning')} className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors">
                   Ajustar <ArrowUpRight className="w-3 h-3" />
                 </button>
               </div>
@@ -538,7 +538,7 @@ export default function DashboardView({
                           onClick={handleToggle}
                           title={linkedTask ? 'Marcar tarefa vinculada como concluída' : 'Marcar prioridade como concluída'}
                           aria-pressed={isDone}
-                          className={`w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 border transition-colors hover:scale-110 active:scale-95 ${isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-indigo-600 border-transparent text-white'}`}
+                          className={`w-5 h-5 rounded flex items-center justify-center font-mono text-[11px] font-bold shrink-0 border transition-colors hover:scale-110 active:scale-95 ${isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-indigo-600 border-transparent text-white'}`}
                         >
                           {isDone ? '✓' : index + 1}
                         </button>
@@ -551,7 +551,7 @@ export default function DashboardView({
                 )}
               </div>
             </div>
-            <div className={`mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-2 text-[10px] font-mono ${isPlanningStale ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-500'}`}>
+            <div className={`mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-2 text-[11px] font-mono ${isPlanningStale ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-500'}`}>
               <Clock className="w-3.5 h-3.5 shrink-0" />
               <span>{planning.date ? `Planeamento de ${new Date(planning.date + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short' })}` : 'Sem planeamento para hoje'}</span>
             </div>
@@ -572,7 +572,7 @@ export default function DashboardView({
               </div>
               <button
                 onClick={() => setActiveTab('habits')}
-                className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+                className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
               >
                 Ver todos <ArrowUpRight className="w-3 h-3" />
               </button>
@@ -608,7 +608,7 @@ export default function DashboardView({
                     {(() => {
                       const isMilestone = habit.streak > 0 && ([3, 7, 14, 21, 30, 45, 60, 90, 100, 365].includes(habit.streak) || (habit.streak > 30 && habit.streak % 30 === 0));
                       return (
-                        <span className={`flex items-center gap-0.5 font-mono text-[9px] font-bold px-1.5 py-0.5 rounded ${isMilestone
+                        <span className={`flex items-center gap-0.5 font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${isMilestone
                           ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300'
                           : 'text-orange-600 bg-orange-50 dark:bg-orange-950/40 dark:text-orange-400'
                           }`}>
@@ -630,7 +630,7 @@ export default function DashboardView({
                 continua só sobre daily, preservando o fix M-01). */}
             {weeklyHabits.length > 0 && (
               <div className="mt-3 pt-2 border-t border-dashed border-zinc-100 dark:border-zinc-800">
-                <p className="text-[9px] uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider font-mono mb-1.5">
+                <p className="text-[11px] uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider font-mono mb-1.5">
                   Semanais
                 </p>
                 <div className="space-y-1">
@@ -639,7 +639,7 @@ export default function DashboardView({
                     return (
                       <div key={habit.id} className="flex items-center justify-between text-xs">
                         <span className="text-zinc-700 dark:text-zinc-300 truncate pr-2">{habit.title}</span>
-                        <span className="font-mono text-[10px] text-zinc-500 shrink-0 tabular-nums">{timesThisWeek}x esta semana</span>
+                        <span className="font-mono text-[11px] text-zinc-500 shrink-0 tabular-nums">{timesThisWeek}x esta semana</span>
                       </div>
                     );
                   })}
@@ -649,7 +649,7 @@ export default function DashboardView({
           </div>
 
           <div className="mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-            <div className="flex justify-between items-center text-[10px] text-zinc-500 mb-1 font-mono font-bold">
+            <div className="flex justify-between items-center text-[11px] text-zinc-500 mb-1 font-mono font-bold">
               <span>Aproveitamento diário</span>
               <span className="tabular-nums">{habitPercent}%</span>
             </div>
@@ -677,7 +677,7 @@ export default function DashboardView({
               </div>
               <button
                 onClick={() => setActiveTab('tasks')}
-                className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+                className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
               >
                 Gerenciar <ArrowUpRight className="w-3 h-3" />
               </button>
@@ -686,7 +686,14 @@ export default function DashboardView({
             <div className="flex items-center justify-center gap-5 py-1">
               {/* Circular SVG Progress */}
               <div className="relative w-20 h-20 shrink-0">
-                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                <svg
+                  className="w-full h-full transform -rotate-90"
+                  viewBox="0 0 36 36"
+                  role="img"
+                  aria-label={totalTodayTasksCount === 0
+                    ? 'Progresso das tarefas de hoje: nenhuma tarefa'
+                    : `Progresso das tarefas de hoje: ${todayTaskPercent} por cento (${completedTodayTasksCount} de ${totalTodayTasksCount} concluídas)`}
+                >
                   <defs>
                     <linearGradient id="indigo-emerald-ring" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stopColor="#6366f1" />
@@ -714,12 +721,12 @@ export default function DashboardView({
                   {totalTodayTasksCount === 0 ? (
                     <>
                       <span className="text-lg font-bold text-zinc-300 dark:text-zinc-600 font-mono">—</span>
-                      <span className="text-[7px] text-zinc-400 dark:text-zinc-500 mt-0.5 font-mono uppercase tracking-wider">Sem tarefas</span>
+                      <span className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-0.5 font-mono uppercase tracking-wider">Sem tarefas</span>
                     </>
                   ) : (
                     <>
                       <span className="text-sm font-bold text-zinc-900 dark:text-white font-mono leading-none tabular-nums">{todayTaskPercent}%</span>
-                      <span className="text-[7px] text-zinc-400 dark:text-zinc-500 mt-0.5 font-mono uppercase tracking-wider">Foco</span>
+                      <span className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-0.5 font-mono uppercase tracking-wider">Foco</span>
                     </>
                   )}
                 </div>
@@ -738,7 +745,7 @@ export default function DashboardView({
                     <span className="tabular-nums font-bold">{totalTodayTasksCount - completedTodayTasksCount}</span> pendentes
                   </span>
                 </div>
-                <div className="text-[9px] text-zinc-400 pt-1 font-mono font-bold">
+                <div className="text-[11px] text-zinc-400 pt-1 font-mono font-bold">
                   TOTAL HOJE: <span className="tabular-nums">{totalTodayTasksCount}</span>
                 </div>
               </div>
@@ -772,7 +779,7 @@ export default function DashboardView({
                 value={quickTaskCategory}
                 onChange={(e) => setQuickTaskCategory(e.target.value as any)}
                 aria-label="Categoria da tarefa"
-                className="bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md px-1 text-[10px] text-zinc-600 dark:text-zinc-400 focus:outline-none"
+                className="bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md px-1 text-[11px] text-zinc-600 dark:text-zinc-400 focus:outline-none"
               >
                 <option value="Trabalho">Trabalho</option>
                 <option value="Pessoal">Pessoal</option>
@@ -789,12 +796,12 @@ export default function DashboardView({
               </button>
             </form>
             {suggestedPriority !== 'medium' && (
-              <p className="text-[9px] font-mono font-bold text-indigo-600 dark:text-indigo-400">
+              <p className="text-[11px] font-mono font-bold text-indigo-600 dark:text-indigo-400">
                 IA sugeriu prioridade: {suggestedPriority === 'critical' ? 'Crítica' : suggestedPriority === 'high' ? 'Alta' : 'Baixa'}
               </p>
             )}
             {taskSuggestError && (
-              <p className="text-[9px] font-mono font-bold text-red-600 dark:text-red-400" role="alert">
+              <p className="text-[11px] font-mono font-bold text-red-600 dark:text-red-400" role="alert">
                 {taskSuggestError}
               </p>
             )}
@@ -815,7 +822,7 @@ export default function DashboardView({
                 Análise de Padrões e Consistência (IA)
               </h3>
               {/* FIX: dark:text-zinc-505 não existe (paleta vai até 950 em passos fixos); caía sem cor definida. */}
-              <p className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5">
+              <p className="text-[11px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5">
                 Detecte tendências de falhas, gargalos semanais e conquistas reais nos seus hábitos.
               </p>
             </div>
@@ -824,7 +831,7 @@ export default function DashboardView({
           <button
             onClick={handleAnalyzeHabits}
             disabled={isAnalyzingHabits}
-            className="inline-flex items-center gap-1.5 px-3 py-1 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:bg-zinc-900 dark:hover:bg-zinc-100 text-[10px] font-bold rounded-md transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:bg-zinc-900 dark:hover:bg-zinc-100 text-[11px] font-bold rounded-md transition-colors cursor-pointer disabled:opacity-50"
           >
             {isAnalyzingHabits ? (
               <>
@@ -878,14 +885,14 @@ export default function DashboardView({
             {/* Right col: General recommendations */}
             <div className="p-4 rounded-lg bg-indigo-50/20 dark:bg-zinc-950/40 border border-indigo-100/30 dark:border-zinc-800 flex flex-col justify-between">
               <div>
-                <h4 className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 font-mono uppercase tracking-wider mb-2">
+                <h4 className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 font-mono uppercase tracking-wider mb-2">
                   Recomendação Geral
                 </h4>
                 <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed font-semibold">
                   {insights.generalRecommendations}
                 </p>
               </div>
-              <span className="text-[8px] text-zinc-400 font-mono tracking-wide mt-3 uppercase font-bold text-right">
+              <span className="text-[11px] text-zinc-400 font-mono tracking-wide mt-3 uppercase font-bold text-right">
                 Análise Comportamental • Gemini
               </span>
             </div>
@@ -894,7 +901,7 @@ export default function DashboardView({
           <div className="text-center py-8 text-zinc-400 dark:text-zinc-500 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
             <Sparkles className="w-7 h-7 mx-auto stroke-1 text-zinc-400 dark:text-zinc-600 mb-1.5" />
             <p className="text-xs font-bold">Sem insights calculados</p>
-            <p className="text-[10px] text-zinc-400 mt-1 font-mono">Clique em "Analisar com IA" para examinar seu histórico de hábitos de forma automatizada.</p>
+            <p className="text-[11px] text-zinc-400 mt-1 font-mono">Clique em "Analisar com IA" para examinar seu histórico de hábitos de forma automatizada.</p>
           </div>
         )}
       </div>
@@ -913,7 +920,7 @@ export default function DashboardView({
                 Tarefas Críticas e Próximos Passos
               </h3>
             </div>
-            <span className="font-mono text-[9px] text-zinc-400 font-bold uppercase">
+            <span className="font-mono text-[11px] text-zinc-400 font-bold uppercase">
               {incompleteTasks.length} PENDENTES
             </span>
           </div>
@@ -939,19 +946,19 @@ export default function DashboardView({
                     <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate block">
                       {task.title}
                     </span>
-                    <span className="text-[10px] text-red-600 dark:text-red-400 font-medium font-mono">
+                    <span className="text-[11px] text-red-600 dark:text-red-400 font-medium font-mono">
                       Ação Crítica • {task.category} • Vence em: {task.dueDate}
                     </span>
                   </div>
                 </div>
 
-                <span className="text-[9px] font-semibold font-mono text-red-700 bg-red-100 dark:bg-red-950/80 dark:text-red-200 px-2 py-0.5 rounded-full shrink-0">
+                <span className="text-[11px] font-semibold font-mono text-red-700 bg-red-100 dark:bg-red-950/80 dark:text-red-200 px-2 py-0.5 rounded-full shrink-0">
                   Crítico
                 </span>
               </div>
             ))}
             {criticalTasks.length > MAX_CRITICAL_VISIBLE && (
-              <p className="text-[10px] text-red-500 dark:text-red-400 font-mono px-1">
+              <p className="text-[11px] text-red-500 dark:text-red-400 font-mono px-1">
                 +{criticalTasks.length - MAX_CRITICAL_VISIBLE} tarefa{criticalTasks.length - MAX_CRITICAL_VISIBLE > 1 ? 's' : ''} crítica{criticalTasks.length - MAX_CRITICAL_VISIBLE > 1 ? 's' : ''}
               </p>
             )}
@@ -977,13 +984,13 @@ export default function DashboardView({
                     <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate block">
                       {task.title}
                     </span>
-                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">
+                    <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
                       Prazos: {task.dueDate || 'sem prazo'} • Categoria: {task.category}
                     </span>
                   </div>
                 </div>
 
-                <span className={`text-[9px] font-semibold font-mono px-2 py-0.5 rounded-full shrink-0 ${task.priority === 'high'
+                <span className={`text-[11px] font-semibold font-mono px-2 py-0.5 rounded-full shrink-0 ${task.priority === 'high'
                   ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300'
                   : 'text-zinc-600 bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-400'
                   }`}>
@@ -1013,7 +1020,7 @@ export default function DashboardView({
             </div>
             <button
               onClick={() => setActiveTab('goals')}
-              className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Focar <ArrowUpRight className="w-3 h-3" />
             </button>
@@ -1043,7 +1050,7 @@ export default function DashboardView({
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-[9px] text-zinc-400 dark:text-zinc-500 font-mono">
+                  <div className="flex items-center justify-between text-[11px] text-zinc-400 dark:text-zinc-500 font-mono">
                     <span>CATEGORIA: {goal.category.toUpperCase()}</span>
                     <span>META: {goal.targetDate}</span>
                   </div>
@@ -1081,14 +1088,14 @@ export default function DashboardView({
                   <h3 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide">
                     Sua Semana em Números
                   </h3>
-                  <p className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5">
+                  <p className="text-[11px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5">
                     Métricas das últimas {recent.length} revisões semanais
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setActiveTab('review')}
-                className="text-[10px] text-violet-600 dark:text-violet-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+                className="text-[11px] text-violet-600 dark:text-violet-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
               >
                 Ver Revisões <ArrowUpRight className="w-3 h-3" />
               </button>
@@ -1099,12 +1106,12 @@ export default function DashboardView({
               <div className="text-center p-3 rounded-lg bg-violet-50/50 dark:bg-violet-950/20 border border-violet-100/50 dark:border-violet-900/30">
                 <div className="flex items-center justify-center gap-1 mb-1">
                   <Star className="w-3.5 h-3.5 text-violet-500 fill-violet-500/40" />
-                  <span className="text-[9px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider font-mono">Bem-estar Méd.</span>
+                  <span className="text-[11px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider font-mono">Bem-estar Méd.</span>
                 </div>
                 <p className="text-xl font-bold text-zinc-900 dark:text-white tabular-nums">{avgWellbeing}</p>
-                <p className="text-[9px] text-zinc-500 font-mono mt-0.5">{WELLBEING_LABELS[Math.round(avgWellbeing)] ?? ''}</p>
+                <p className="text-[11px] text-zinc-500 font-mono mt-0.5">{WELLBEING_LABELS[Math.round(avgWellbeing)] ?? ''}</p>
                 {wellbeingTrend !== 0 && (
-                  <span className={`text-[9px] font-bold font-mono ${wellbeingTrend > 0 ? 'text-emerald-500' : 'text-red-400'}`}>
+                  <span className={`text-[11px] font-bold font-mono ${wellbeingTrend > 0 ? 'text-emerald-500' : 'text-red-400'}`}>
                     {wellbeingTrend > 0 ? '↑' : '↓'} {Math.abs(wellbeingTrend)} vs. antes
                   </span>
                 )}
@@ -1114,27 +1121,27 @@ export default function DashboardView({
               <div className="text-center p-3 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100/50 dark:border-emerald-900/30">
                 <div className="flex items-center justify-center gap-1 mb-1">
                   <CheckSquare className="w-3.5 h-3.5 text-emerald-500" />
-                  <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider font-mono">Tarefas/Sem.</span>
+                  <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider font-mono">Tarefas/Sem.</span>
                 </div>
                 <p className="text-xl font-bold text-zinc-900 dark:text-white tabular-nums">{avgCompleted}</p>
-                <p className="text-[9px] text-zinc-500 font-mono mt-0.5">concluídas em média</p>
+                <p className="text-[11px] text-zinc-500 font-mono mt-0.5">concluídas em média</p>
               </div>
 
               {/* Métrica 3: Consistência de Hábitos (semana atual) */}
               <div className="text-center p-3 rounded-lg bg-orange-50/50 dark:bg-orange-950/20 border border-orange-100/50 dark:border-orange-900/30">
                 <div className="flex items-center justify-center gap-1 mb-1">
                   <Flame className="w-3.5 h-3.5 text-orange-500" />
-                  <span className="text-[9px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider font-mono">Hábitos Hoje</span>
+                  <span className="text-[11px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider font-mono">Hábitos Hoje</span>
                 </div>
                 <p className="text-xl font-bold text-zinc-900 dark:text-white tabular-nums">{habitPercent}%</p>
-                <p className="text-[9px] text-zinc-500 font-mono mt-0.5">{completedHabitsToday.length} de {dailyHabitsCount} diários</p>
+                <p className="text-[11px] text-zinc-500 font-mono mt-0.5">{completedHabitsToday.length} de {dailyHabitsCount} diários</p>
               </div>
             </div>
 
             {/* Mini spark-bar das últimas semanas */}
             {recent.length >= 2 && (
               <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-                <p className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-wider font-mono mb-2">Tendência de Bem-estar</p>
+                <p className="text-[11px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-wider font-mono mb-2">Tendência de Bem-estar</p>
                 <div className="flex items-end gap-1.5 h-8">
                   {[...recent].reverse().map((r, i) => {
                     const pct = ((r.wellbeingScore ?? 1) / 5) * 100;
@@ -1144,7 +1151,7 @@ export default function DashboardView({
                           className="w-full rounded-sm bg-violet-500/70 dark:bg-violet-500/50 transition-all"
                           style={{ height: `${pct}%` }}
                         />
-                        <span className="text-[7px] text-zinc-400 font-mono">
+                        <span className="text-[11px] text-zinc-400 font-mono">
                           {r.weekStartDate.slice(5)}
                         </span>
                       </div>
@@ -1173,7 +1180,7 @@ export default function DashboardView({
             </div>
             <button
               onClick={() => setActiveTab('notes')}
-              className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Ver todas <ArrowUpRight className="w-3 h-3" />
             </button>
@@ -1213,7 +1220,7 @@ export default function DashboardView({
             </div>
             <button
               onClick={() => setActiveTab('plans')}
-              className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Ver todos <ArrowUpRight className="w-3 h-3" />
             </button>
@@ -1232,7 +1239,7 @@ export default function DashboardView({
                   <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate block">
                     {plan.title}
                   </span>
-                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">
+                  <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
                     {plan.category} • {plan.duration}
                   </span>
                 </button>
@@ -1256,7 +1263,7 @@ export default function DashboardView({
             </div>
             <button
               onClick={() => setActiveTab('attachments')}
-              className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Ver todas <ArrowUpRight className="w-3 h-3" />
             </button>

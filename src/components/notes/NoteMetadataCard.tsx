@@ -37,7 +37,7 @@ export default function NoteMetadataCard({
     return (
         <div className="space-y-2">
             <h4
-                className="font-syne text-[10px] font-semibold uppercase tracking-wider"
+                className="font-syne text-[11px] font-semibold uppercase tracking-wider"
                 style={{ color: 'var(--text-muted)' }}
             >
                 Metadados
@@ -69,7 +69,7 @@ export default function NoteMetadataCard({
                     <select
                         value={noteCategory || ''}
                         onChange={(e) => onCategoryChange?.(e.target.value as Category | '')}
-                        className="notes-input w-full text-[10px] py-1"
+                        className="notes-input w-full text-[11px] py-1"
                         style={{ fontSize: '10px' }}
                     >
                         <option value="">Sem categoria</option>
@@ -100,7 +100,7 @@ export default function NoteMetadataCard({
                             </span>
                         ))
                     ) : (
-                        <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Sem tags</span>
+                        <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Sem tags</span>
                     )}
                 </div>
                 {!readOnly && (
@@ -116,12 +116,12 @@ export default function NoteMetadataCard({
                                 }
                             }}
                             placeholder="Nova tag..."
-                            className="notes-input flex-1 text-[10px] py-0.5"
+                            className="notes-input flex-1 text-[11px] py-0.5"
                             style={{ fontSize: '10px' }}
                         />
                         <button
                             onClick={onAddTag}
-                            className="px-2 py-0.5 rounded text-[10px] font-semibold text-white btn-primary-shine"
+                            className="px-2 py-0.5 rounded text-[11px] font-semibold text-white btn-primary-shine"
                         >
                             +
                         </button>

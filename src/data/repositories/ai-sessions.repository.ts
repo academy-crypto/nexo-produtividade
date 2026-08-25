@@ -68,7 +68,8 @@ export async function createAISession(
   session: Partial<AISession>
 ): Promise<AISession> {
   const localSession: AISession = {
-    id: session.id || 'sess_' + Math.random().toString(36).substring(2, 9),
+    // R5 [RLS-03]: RNG criptográfico (browser) em vez de Math.random.
+    id: session.id || 'sess_' + crypto.randomUUID(),
     userId,
     title: session.title || 'Nova conversa',
     summary: session.summary || '',

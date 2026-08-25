@@ -16,19 +16,120 @@ import { unlinkTasksFromGoal, unlinkNotesFromGoal, unlinkNotesFromTask, unlinkPl
 import { toLocalDateStr, todayLocalStr } from '../data/dateUtils';
 import { calculateStreak } from '../data/streakUtils';
 
-// Dados de exemplo inline (mockData.ts foi removido — dados reais vêm do Supabase)
-const INITIAL_TASKS: Task[] = [];
-const INITIAL_GOALS: Goal[] = [];
-const INITIAL_HABITS: Habit[] = [];
-const INITIAL_WEEKLY_REVIEWS: WeeklyReview[] = [];
-const INITIAL_PLANS: Plan[] = [];
+// Dados de exemplo inline (mockData.ts foi removido — dados reais vêm do Supabase).
+// A-03 (Auditoria Anti-Slop): "Carregar dados de exemplo" prometia demo e zerava o
+// workspace. Agora carrega conteúdo de demonstração real e coerente.
+const today = todayLocalStr();
+const mkDaysAgo = (n: number) => {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return toLocalDateStr(d);
+};
+const mkDaysAhead = (n: number) => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return toLocalDateStr(d);
+};
+
+const INITIAL_TASKS: Task[] = [
+  {
+    id: 'demo_task_1', title: 'Revisar e-mail do projeto', description: 'Responder pendências da equipe antes da reunião.',
+    priority: 'high', status: 'todo', dueDate: today, category: 'Trabalho', createdAt: new Date().toISOString(),
+    dueTime: '09:00', estimateMinutes: 30,
+  },
+  {
+    id: 'demo_task_2', title: 'Caminhada de 30 minutos', priority: 'medium', status: 'completed',
+    dueDate: mkDaysAgo(1), category: 'Saúde', createdAt: mkDaysAgo(1) + 'T08:00:00.000Z', completedAt: mkDaysAgo(1) + 'T08:35:00.000Z',
+  },
+  {
+    id: 'demo_task_3', title: 'Pagar fatura do cartão', priority: 'critical', status: 'todo',
+    dueDate: mkDaysAhead(2), category: 'Finanças', createdAt: new Date().toISOString(), estimateMinutes: 15,
+  },
+  {
+    id: 'demo_task_4', title: 'Ler capítulo do livro', description: 'Capítulo 3 — Gestão de tempo.',
+    priority: 'low', status: 'todo', dueDate: mkDaysAhead(1), category: 'Estudos', createdAt: new Date().toISOString(),
+    dueTime: '21:00', estimateMinutes: 45,
+  },
+  {
+    id: 'demo_task_5', title: 'Organizar mesa de trabalho', priority: 'medium', status: 'in_progress',
+    dueDate: today, category: 'Pessoal', createdAt: new Date().toISOString(),
+  },
+];
+
+const INITIAL_GOALS: Goal[] = [
+  {
+    id: 'demo_goal_1', title: 'Ler 12 livros em 2026', timeFrame: 'long', category: 'Estudos', progress: 25,
+    targetDate: mkDaysAhead(300), status: 'active', progressMode: 'numeric', currentValue: 3, targetValue: 12, unit: 'livros',
+    milestones: [
+      { id: 'demo_m_1_1', title: '3 livros (25%)', completed: true },
+      { id: 'demo_m_1_2', title: '6 livros (50%)', completed: false },
+      { id: 'demo_m_1_3', title: '9 livros (75%)', completed: false },
+    ],
+    description: 'Meta anual de leitura — 1 livro por mês em média.',
+  },
+  {
+    id: 'demo_goal_2', title: 'Correr 5 km sem parar', timeFrame: 'medium', category: 'Saúde', progress: 40,
+    targetDate: mkDaysAhead(60), status: 'active', progressMode: 'manual',
+    milestones: [
+      { id: 'demo_m_2_1', title: 'Correr 2 km', completed: true },
+      { id: 'demo_m_2_2', title: 'Correr 3.5 km', completed: true },
+      { id: 'demo_m_2_3', title: 'Correr 5 km', completed: false },
+    ],
+    description: 'Aumentar resistência cardiovascular gradualmente.',
+  },
+];
+
+const INITIAL_HABITS: Habit[] = [
+  {
+    id: 'demo_habit_1', title: 'Beber água', category: 'Saúde', streak: 6, bestStreak: 9,
+    history: [mkDaysAgo(6), mkDaysAgo(5), mkDaysAgo(4), mkDaysAgo(3), mkDaysAgo(2), mkDaysAgo(1)],
+    frequency: 'daily', weeklyTarget: 7, habitStatus: 'active', targetPerDay: 8, unit: 'copos',
+  },
+  {
+    id: 'demo_habit_2', title: 'Meditar 10 min', category: 'Saúde', streak: 3, bestStreak: 12,
+    history: [mkDaysAgo(3), mkDaysAgo(2), mkDaysAgo(1)],
+    frequency: 'daily', weeklyTarget: 6, habitStatus: 'active',
+  },
+  {
+    id: 'demo_habit_3', title: 'Estudar inglês', category: 'Estudos', streak: 0, bestStreak: 5,
+    history: [], frequency: 'weekly', weeklyTarget: 4, habitStatus: 'active', targetPerDay: 30, unit: 'min',
+  },
+];
+
+const INITIAL_WEEKLY_REVIEWS: WeeklyReview[] = [
+  {
+    id: 'demo_review_1', weekStartDate: mkDaysAgo(7), weekEndDate: mkDaysAgo(1),
+    completedHighlights: ['Entreguei o relatório semanal', 'Mantive a rotina de caminhada'],
+    pendingItems: ['Organizar documentos do cartório'],
+    lessonsLearned: 'Planejar o dia na noite anterior ajuda a começar mais rápido.',
+    focusNextWeek: [{ text: 'Fechar orçamento do mês' }, { text: 'Marcar consulta odontológica' }],
+    wellbeingScore: 4,
+  },
+];
+
+const INITIAL_PLANS: Plan[] = [
+  {
+    id: 'demo_plan_1', title: 'Preparação para meia maratona', description: 'Plano de 12 semanas de treino progressivo.',
+    category: 'Saúde', duration: 'Médio Prazo', status: 'active', startDate: mkDaysAgo(5), targetDate: mkDaysAhead(80),
+    createdAt: mkDaysAgo(5),
+    milestones: [
+      { id: 'demo_p_1_1', title: 'Base de 10 km/semana', completed: false },
+      { id: 'demo_p_1_2', title: 'Roda longa de 15 km', completed: false },
+    ],
+  },
+];
+
 const INITIAL_DAILY_PLANNING: DailyPlanning = {
-  date: todayLocalStr(),
-  mainFocus: '',
-  priorities: [],
-  quickNotes: '',
-  waterIntake: 0,
-  mood: 'balanced',
+  date: today,
+  mainFocus: 'Fechar as pendências do projeto antes do almoço',
+  priorities: [
+    { text: 'Revisar e-mail do projeto', completed: false, timeSlot: '09:00' },
+    { text: 'Pagar fatura do cartão', completed: false, timeSlot: '11:30' },
+    { text: 'Caminhada de 30 minutos', completed: true, timeSlot: '18:00' },
+  ],
+  quickNotes: 'Exemplo de demonstração — substitua pelos seus dados.',
+  waterIntake: 3,
+  mood: 'focused',
 };
 
 interface UseDataHandlersOptions {

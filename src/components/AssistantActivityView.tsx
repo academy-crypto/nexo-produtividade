@@ -165,7 +165,7 @@ export default function AssistantActivityView() {
                         )}
                       </div>
                       <div className="flex-shrink-0 text-right">
-                        <span className="flex items-center gap-1 text-[10px] text-zinc-500 dark:text-[#8c90a0]/60">
+                        <span className="flex items-center gap-1 text-[11px] text-zinc-500 dark:text-[#8c90a0]/60">
                           <Clock className="w-3 h-3" />
                           {entry.time}
                         </span>
@@ -173,7 +173,7 @@ export default function AssistantActivityView() {
                     </div>
                     {entry.provider && (
                       <div className="mt-2 pt-2 border-t border-zinc-200 dark:border-[#282a2e]">
-                        <span className="text-[10px] text-zinc-500 dark:text-[#8c90a0]/50 font-mono">{entry.provider}</span>
+                        <span className="text-[11px] text-zinc-500 dark:text-[#8c90a0]/50 font-mono">{entry.provider}</span>
                       </div>
                     )}
                   </div>

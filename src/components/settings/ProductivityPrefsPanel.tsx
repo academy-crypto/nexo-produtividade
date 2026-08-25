@@ -27,7 +27,7 @@ export default function ProductivityPrefsPanel() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="font-semibold text-zinc-800 dark:text-zinc-200">Lembrete de Hidratação</p>
-            <p className="text-[10px] text-zinc-500">Sugerir ingestão hídrica a cada 2 horas na barra superior.</p>
+            <p className="text-[11px] text-zinc-500">Sugerir ingestão hídrica a cada 2 horas na barra superior.</p>
           </div>
           <input
             type="checkbox"

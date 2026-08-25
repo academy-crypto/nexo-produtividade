@@ -638,11 +638,11 @@ export default function TasksView({
 
                     {/* Tags row */}
                     <div className="flex flex-wrap items-center gap-3 mt-2">
-                      <span className="inline-flex items-center gap-1 text-[10px] text-zinc-500 font-medium">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500 font-medium">
                         <Tag className="w-3 h-3 text-zinc-400 shrink-0" />
                         {task.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] text-zinc-500 font-mono">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500 font-mono">
                         <Calendar className="w-3 h-3 text-zinc-400 shrink-0" />
                         Prazo: {task.dueDate}
                       </span>
@@ -658,7 +658,7 @@ export default function TasksView({
                             <button
                               type="button"
                               onClick={(e) => { e.stopPropagation(); onRetryCalendarSync({ id: task.id, title: task.title, description: task.description, dueDate: task.dueDate }); }}
-                              className="inline-flex items-center gap-1 text-[9px] font-mono text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 px-1.5 py-0.5 rounded border border-red-100 dark:border-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40"
+                              className="inline-flex items-center gap-1 text-[11px] font-mono text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 px-1.5 py-0.5 rounded border border-red-100 dark:border-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40"
                               title={`Falha ao sincronizar com o Google Calendar: ${failed}. Clique pra tentar de novo.`}
                             >
                               📅 Falhou · reenviar
@@ -667,19 +667,19 @@ export default function TasksView({
                         }
                         if (synced) {
                           return (
-                            <span className="inline-flex items-center gap-1 text-[9px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 px-1.5 py-0.5 rounded border border-emerald-100 dark:border-emerald-900/20" title="Sincronizado com o Google Calendar">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 px-1.5 py-0.5 rounded border border-emerald-100 dark:border-emerald-900/20" title="Sincronizado com o Google Calendar">
                               📅 GCal
                             </span>
                           );
                         }
                         return (
-                          <span className="inline-flex items-center gap-1 text-[9px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/60 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700/60" title="Sincronizando com o Google Calendar…">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/60 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700/60" title="Sincronizando com o Google Calendar…">
                             📅 Pendente
                           </span>
                         );
                       })()}
                       {task.recurrence && task.recurrence !== 'none' && (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-purple-600 dark:text-purple-400 font-medium bg-purple-50 dark:bg-purple-950/30 px-1.5 py-0.5 rounded-sm border border-purple-100 dark:border-purple-900/20 font-mono">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-purple-600 dark:text-purple-400 font-medium bg-purple-50 dark:bg-purple-950/30 px-1.5 py-0.5 rounded-sm border border-purple-100 dark:border-purple-900/20 font-mono">
                           <RefreshCw className="w-2.5 h-2.5 shrink-0" />
                           {task.recurrence === 'daily' ? 'Diário' : task.recurrence === 'weekly' ? 'Semanal' : 'Mensal'}
                         </span>
@@ -688,7 +688,7 @@ export default function TasksView({
                         <button
                           type="button"
                           onClick={() => setExpandedTasks(prev => ({ ...prev, [task.id]: !prev[task.id] }))}
-                          className="inline-flex items-center gap-1 text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold hover:underline cursor-pointer"
                         >
                           {task.subtasks.filter(s => s.completed).length}/{task.subtasks.length} Subtarefas
                           {expandedTasks[task.id] ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -735,11 +735,11 @@ export default function TasksView({
 
                 {/* Status Indicator & Operations */}
                 <div className="flex items-center justify-end gap-3 shrink-0">
-                  <span className={`text-[10px] font-semibold font-mono px-2 py-0.5 rounded-full ${getPriorityStyle(task.priority)}`}>
+                  <span className={`text-[11px] font-semibold font-mono px-2 py-0.5 rounded-full ${getPriorityStyle(task.priority)}`}>
                     {getPriorityLabel(task.priority)}
                   </span>
 
-                  <span className="text-[10px] font-mono text-zinc-400 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-0.5 uppercase">
+                  <span className="text-[11px] font-mono text-zinc-400 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-0.5 uppercase">
                     {getStatusLabel(task.status)}
                   </span>
 
@@ -884,13 +884,13 @@ export default function TasksView({
                     type="button"
                     onClick={handleAISuggestAttributes}
                     disabled={isSuggestingTask || !title.trim()}
-                    className="inline-flex items-center gap-1.5 text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline disabled:opacity-50 cursor-pointer font-bold uppercase tracking-wider"
+                    className="inline-flex items-center gap-1.5 text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline disabled:opacity-50 cursor-pointer font-bold uppercase tracking-wider"
                   >
                     <RefreshCw className={`w-3 h-3 ${isSuggestingTask ? 'animate-spin' : ''}`} />
                     {isSuggestingTask ? 'Sugerindo com IA...' : 'Sugerir Categoria e Prioridade com IA'}
                   </button>
                   {suggestError && (
-                    <p className="text-[10px] text-red-600 dark:text-red-400 font-mono font-bold">
+                    <p className="text-[11px] text-red-600 dark:text-red-400 font-mono font-bold">
                       ⚠️ {suggestError}
                     </p>
                   )}
@@ -1053,7 +1053,7 @@ export default function TasksView({
                     ))}
                   </select>
                   {planId && (
-                    <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono mt-0.5">
+                    <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-mono mt-0.5">
                       📋 Esta tarefa está vinculada ao plano "{plans.find(p => p.id === planId)?.title || '?'}"
                     </p>
                   )}
@@ -1080,7 +1080,7 @@ export default function TasksView({
                     ))}
                   </select>
                   {goalId && (
-                    <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono mt-0.5">
+                    <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-mono mt-0.5">
                       ✓ Esta tarefa contribui para a meta seleccionada
                     </p>
                   )}

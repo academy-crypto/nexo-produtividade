@@ -42,7 +42,7 @@ export default function PlanReviewReminder({
                 <h3 className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider font-sans">
                     Planos para Revisar
                 </h3>
-                <span className="text-[10px] text-amber-600 dark:text-amber-400 font-mono ml-auto">
+                <span className="text-[11px] text-amber-600 dark:text-amber-400 font-mono ml-auto">
                     {stalePlans.length} plano{stalePlans.length > 1 ? 's' : ''}
                 </span>
             </div>
@@ -59,12 +59,12 @@ export default function PlanReviewReminder({
                                 <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 block truncate">
                                     {plan.title}
                                 </span>
-                                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono flex items-center gap-1">
+                                <span className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono flex items-center gap-1">
                                     <CalendarDays className="w-3 h-3 shrink-0" />
                                     Criado ha {daysOld} dias • {plan.category}
                                 </span>
                             </div>
-                            <span className="text-[9px] font-bold text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-500/10 px-2 py-0.5 rounded-full shrink-0 ml-2">
+                            <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-500/10 px-2 py-0.5 rounded-full shrink-0 ml-2">
                                 Revisar
                             </span>
                         </div>
@@ -75,14 +75,14 @@ export default function PlanReviewReminder({
             {onNavigateToPlans && (
                 <button
                     onClick={onNavigateToPlans}
-                    className="w-full text-center text-[10px] font-semibold text-amber-700 dark:text-amber-400 hover:underline flex items-center justify-center gap-1 mt-1 cursor-pointer"
+                    className="w-full text-center text-[11px] font-semibold text-amber-700 dark:text-amber-400 hover:underline flex items-center justify-center gap-1 mt-1 cursor-pointer"
                 >
                     <ExternalLink className="w-3 h-3" />
                     Ir para Planos
                 </button>
             )}
 
-            <p className="text-[9px] text-zinc-400 font-mono">
+            <p className="text-[11px] text-zinc-400 font-mono">
                 Planos sem revisao ha {staleDays}+ dias podem estar desatualizados. Reserve 5 min para avaliar o progresso.
             </p>
         </div>
