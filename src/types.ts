@@ -171,7 +171,7 @@ export interface Plan {
 
 export type ActiveTab = 'dashboard' | 'tasks' | 'goals' | 'habits' | 'planning' | 'review' | 'calendar' | 'plans' | 'settings' | 'notes' | 'kanban' | 'history' | 'automation' | 'attachments' | 'ai_hub';
 
-export type LLMProvider = 'integrated' | 'openai' | 'groq' | 'gemini' | 'opencode';
+export type LLMProvider = 'integrated' | 'openai' | 'groq' | 'gemini' | 'openrouter';
 
 export interface AISettings {
   provider: LLMProvider;

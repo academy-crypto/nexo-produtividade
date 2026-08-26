@@ -7,7 +7,7 @@
  * server/integrations/llm/providers/base.ts
  * 
  * Interface base para providers de LLM.
- * Todos os providers (Groq, OpenAI, Gemini, opencode) implementam esta interface.
+ * Todos os providers (Groq, OpenAI, Gemini, OpenRouter) implementam esta interface.
  */
 
 /**

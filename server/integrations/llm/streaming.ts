@@ -7,7 +7,7 @@
  * server/integrations/llm/streaming.ts
  * 
  * Parser de streams SSE no formato OpenAI-compatible.
- * Compartilhado por Groq, OpenAI e opencode (todos usam o mesmo protocolo).
+ * Compartilhado por Groq, OpenAI e OpenRouter (todos usam o mesmo protocolo).
  * 
  * Move de server.ts sem alterações — código crítico de streaming.
  */

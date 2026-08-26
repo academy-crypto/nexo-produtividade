@@ -16,14 +16,14 @@
 import { GroqProvider } from './providers/groq';
 import { OpenAIProvider } from './providers/openai';
 import { GeminiProvider } from './providers/gemini';
-import { OpencodeProvider } from './providers/opencode';
+import { OpenRouterProvider } from './providers/openrouter';
 import { env } from '../../config/env';
 import { LLMResult, LLMStreamResult } from '../../types/llm';
 
 const groqProvider = new GroqProvider();
 const openaiProvider = new OpenAIProvider();
 const geminiProvider = new GeminiProvider();
-const opencodeProvider = new OpencodeProvider();
+const openrouterProvider = new OpenRouterProvider();
 
 /**
  * Roteador de LLM (não-streaming).
@@ -62,10 +62,10 @@ export async function callLLM(
         provider: 'gemini',
       };
     }
-    if (userProvider === 'opencode') {
+    if (userProvider === 'openrouter') {
       return {
-        text: await opencodeProvider.generate(prompt, systemPrompt, userApiKey, userModel),
-        provider: 'opencode',
+        text: await openrouterProvider.generate(prompt, systemPrompt, userApiKey, userModel),
+        provider: 'openrouter',
       };
     }
   }
@@ -142,10 +142,10 @@ export async function callLLMStream(
           provider: 'gemini',
         };
       }
-      if (userProvider === 'opencode') {
+      if (userProvider === 'openrouter') {
         return {
-          fullText: await opencodeProvider.generateStream(prompt, systemPrompt, userApiKey, onChunk, userModel),
-          provider: 'opencode',
+          fullText: await openrouterProvider.generateStream(prompt, systemPrompt, userApiKey, onChunk, userModel),
+          provider: 'openrouter',
         };
       }
     } catch (err) {

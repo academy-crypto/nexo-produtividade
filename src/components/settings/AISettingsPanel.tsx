@@ -58,7 +58,7 @@ export default function AISettingsPanel({ aiSettings, setAiSettings }: AISetting
               { value: 'groq', label: 'Groq (Llama 3)', desc: 'Ultra rápido. Free tier generoso. Requer sua chave Groq.' },
               { value: 'openai', label: 'OpenAI (GPT-4o mini)', desc: 'Alta qualidade. Requer sua chave OpenAI.' },
               { value: 'gemini', label: 'Google Gemini', desc: 'Alternativa poderosa. Requer sua chave Gemini.' },
-              { value: 'opencode', label: 'opencode.ai (Gratuito)', desc: 'LLMs gratuitos estáveis. Requer sua chave opencode.' },
+              { value: 'openrouter', label: 'OpenRouter (Gratuito)', desc: 'Modelos gratuitos — Inkling, Nemotron, Gemma. Requer chave openrouter.ai.' },
             ].map((opt) => (
               <label
                 key={opt.value}

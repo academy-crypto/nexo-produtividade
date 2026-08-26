@@ -95,7 +95,7 @@ export const PROVIDERS: ProviderMeta[] = [
     docsUrl: 'https://platform.openai.com/api-keys',
   },
   {
-    id: 'opencode',
+    id: 'openrouter',
     name: 'OpenRouter',
     description: 'Modelos gratuitos via OpenRouter — Inkling, Nemotron, Gemma e mais.',
     icon: React.createElement(Flame, { className: 'w-5 h-5 text-orange-400' }),
