@@ -98,7 +98,7 @@ export const PRESET_AGENTS: AIAgent[] = [
     goal: 'Eliminar a sobrecarga mental reorganizando e reagendando tarefas atrasadas em lotes equilibrados.',
     systemPrompt: 'Você é o Agente de Triagem. Identifique acúmulos de tarefas no mesmo dia e proponha redistribuições em lote para evitar burnout.',
     allowedActions: ['reschedule_batch', 'complete_batch', 'set_priority'],
-    defaultModel: 'llama-3.1-8b-instant',
+    defaultModel: 'qwen/qwen3.8-27b',
     status: 'active',
     icon: 'cleaning_services',
     createdAt: new Date().toISOString(),

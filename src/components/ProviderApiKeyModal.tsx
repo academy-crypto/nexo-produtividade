@@ -63,10 +63,15 @@ export default function ProviderApiKeyModal({
             <div className="flex flex-wrap gap-1.5">
               {modalProvider.models.map((m) => (
                 <span
-                  key={m}
-                  className="text-[11px] font-mono bg-[#282a2e] text-[#c2c6d7] border border-[#424754]/50 px-2 py-1 rounded-lg"
+                  key={m.id}
+                  className={`text-[11px] font-mono bg-[#282a2e] text-[#c2c6d7] border px-2 py-1 rounded-lg ${
+                    m.free
+                      ? 'border-emerald-500/40 text-emerald-400'
+                      : 'border-[#424754]/50'
+                  }`}
                 >
-                  {m}
+                  {m.label}
+                  {m.free ? ' · grátis' : ' · pago'}
                 </span>
               ))}
             </div>

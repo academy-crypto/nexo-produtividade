@@ -1,40 +1,31 @@
 import React from 'react';
 import { AISettings, LLMProvider } from '../types';
+import { PROVIDERS } from '../constants/aiProviders';
 
 interface ModelSelectorProps {
   aiSettings: AISettings;
   onChange: (settings: AISettings) => void;
 }
 
-const PROVIDER_MODELS: Record<LLMProvider, { label: string; value: string }[]> = {
-  integrated: [{ label: 'Integrado (padrão)', value: '' }],
-  groq: [
-    { label: 'Llama 3.1 8B (padrão)', value: '' },
-    { label: 'Llama 3.1 70B', value: 'llama-3.1-70b-versatile' },
-    { label: 'Mixtral 8x7B', value: 'mixtral-8x7b-32768' },
-  ],
-  openai: [
-    { label: 'GPT-4o Mini (padrão)', value: '' },
-    { label: 'GPT-4o', value: 'gpt-4o' },
-    { label: 'GPT-4 Turbo', value: 'gpt-4-turbo' },
-    { label: 'GPT-3.5 Turbo', value: 'gpt-3.5-turbo' },
-  ],
-  gemini: [
-    { label: 'Gemini 1.5 Flash (padrão)', value: '' },
-    { label: 'Gemini 1.5 Pro', value: 'gemini-1.5-pro' },
-    { label: 'Gemini 2.0 Flash', value: 'gemini-2.0-flash-exp' },
-  ],
-  opencode: [
-    { label: 'Meta Llama 3.1 8B (padrão)', value: '' },
-    { label: 'Meta Llama 3.1 8B Instruct', value: 'meta-llama/llama-3.1-8b-instruct:free' },
-    { label: 'Meta Llama 3.1 70B Instruct', value: 'meta-llama/llama-3.1-70b-instruct:free' },
-    { label: 'Mistral 7B', value: 'mistralai/mistral-7b-instruct:free' },
-    { label: 'Qwen 2.5 Coder 7B', value: 'qwen/qwen-2.5-coder-7b-instruct:free' },
-  ],
-};
-
+/**
+ * Seletor de modelo por provedor.
+ * - Usa o catálogo central (src/constants/aiProviders.ts) como fonte única.
+ * - Ordena os modelos GRATUITOS primeiro, depois os pagos, com badge.
+ * - A opção em branco ("padrão") usa o modelo default do servidor.
+ */
 export default function ModelSelector({ aiSettings, onChange }: ModelSelectorProps) {
-  const models = PROVIDER_MODELS[aiSettings.provider] || PROVIDER_MODELS.integrated;
+  const meta = PROVIDERS.find(p => p.id === aiSettings.provider) || PROVIDERS[0];
+
+  const freeModels = meta.models.filter(m => m.free);
+  const paidModels = meta.models.filter(m => !m.free);
+
+  const renderOptions = (models: typeof meta.models, showBadge: boolean) =>
+    models.map(m => (
+      <option key={`${m.id}-${m.label}`} value={m.id}>
+        {m.label}
+        {showBadge ? ' (Pago)' : ''}
+      </option>
+    ));
 
   return (
     <div className="flex items-center gap-2">
@@ -46,11 +37,17 @@ export default function ModelSelector({ aiSettings, onChange }: ModelSelectorPro
         onChange={e => onChange({ ...aiSettings, model: e.target.value || undefined })}
         className="text-[11px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-1 text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-1 focus:ring-indigo-500"
       >
-        {models.map(m => (
-          <option key={m.value} value={m.value}>
-            {m.label}
-          </option>
-        ))}
+        <option value="">Padrão ({meta.models.find(m => m.free)?.label || 'automático'})</option>
+        {freeModels.length > 0 && (
+          <optgroup label="— Gratuitos —">
+            {renderOptions(freeModels, false)}
+          </optgroup>
+        )}
+        {paidModels.length > 0 && (
+          <optgroup label="— Pagos —">
+            {renderOptions(paidModels, true)}
+          </optgroup>
+        )}
       </select>
     </div>
   );

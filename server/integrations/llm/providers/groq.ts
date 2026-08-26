@@ -14,6 +14,12 @@ import { ILLMProvider } from './base';
 import { OpenAICompletionResponse } from '../../../types/llm';
 import { readOpenAICompatibleStream } from '../streaming';
 
+// Modelo padrão do provedor Groq. ATENÇÃO: os modelos Llama 3.1/3.3 clássicos
+// foram descontinuados/removidos de várias contas Groq (404 model_not_found).
+// Os modelos atualmente disponíveis incluem qwen/qwen3.8-27b, openai/gpt-oss-*,
+// groq/compound(-mini), allam-2-7b. Manter atualizado com a conta real em uso.
+export const GROQ_DEFAULT_MODEL = 'qwen/qwen3.8-27b';
+
 export class GroqProvider implements ILLMProvider {
   name = 'groq';
 
@@ -31,7 +37,7 @@ export class GroqProvider implements ILLMProvider {
       },
       signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
-        model: userModel || 'llama-3.1-8b-instant',
+        model: userModel || GROQ_DEFAULT_MODEL,
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: prompt },
@@ -68,7 +74,7 @@ export class GroqProvider implements ILLMProvider {
       // mais que os JSONs curtos dos outros três endpoints.
       signal: AbortSignal.timeout(30000),
       body: JSON.stringify({
-        model: userModel || 'llama-3.1-8b-instant',
+        model: userModel || GROQ_DEFAULT_MODEL,
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: prompt },
