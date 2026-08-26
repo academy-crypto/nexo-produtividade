@@ -39,7 +39,7 @@ export default function AIHubView({
   const { aiSettings, onUpdateAiSettings, userId, goals } = useAIChatContext();
 
   return (
-    <div className="h-[calc(100vh-5rem)] w-full flex flex-col -m-4 md:-m-8">
+    <div className="h-[calc(100vh-5rem)] w-full flex flex-col">
       <AssistantWorkspacePage
         userId={userId}
         aiSettings={aiSettings}

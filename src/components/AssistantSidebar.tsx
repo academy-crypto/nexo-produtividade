@@ -104,7 +104,7 @@ export default function AssistantSidebar({
         </div>
 
         {/* Nav Content */}
-        <nav className="flex-1 overflow-y-auto space-y-1 custom-scrollbar pr-1">
+        <nav className="flex-1 overflow-y-auto space-y-1 pr-1">
           {/* Main Group */}
           <button
             onClick={() => handleNavClick('home')}

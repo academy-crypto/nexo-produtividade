@@ -16,8 +16,11 @@ interface ModelSelectorProps {
 export default function ModelSelector({ aiSettings, onChange }: ModelSelectorProps) {
   const meta = PROVIDERS.find(p => p.id === aiSettings.provider) || PROVIDERS[0];
 
-  const freeModels = meta.models.filter(m => m.free);
-  const paidModels = meta.models.filter(m => !m.free);
+  // Exclui o modelo default (id: '') dos optgroups — ele já aparece como
+  // primeira opção "Padrão (...)"; não pode ser listado duas vezes.
+  const selectable = meta.models.filter(m => m.id !== '');
+  const freeModels = selectable.filter(m => m.free);
+  const paidModels = selectable.filter(m => !m.free);
 
   const renderOptions = (models: typeof meta.models, showBadge: boolean) =>
     models.map(m => (

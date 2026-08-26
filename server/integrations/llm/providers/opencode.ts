@@ -18,8 +18,17 @@ import { ILLMProvider } from './base';
 import { OpenAICompletionResponse } from '../../../types/llm';
 import { readOpenAICompatibleStream } from '../streaming';
 
+// Modelo padrão do OpenRouter. Usa o router automático gratuito
+// (openrouter/free) que roteia para o melhor modelo gratuito disponível.
+// Os modelos antigos (meta-llama/llama-3.1-8b-instruct:free, etc.) foram
+// descontinuados — verificar com API pública get /api/v1/models.
+export const OPENROUTER_DEFAULT_MODEL = 'openrouter/free';
+
 export class OpencodeProvider implements ILLMProvider {
   name = 'opencode';
+
+  // Endpoint oficial do OpenRouter (o antigo opencode.ai retorna 404).
+  private readonly ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 
   async generate(
     prompt: string,
@@ -27,7 +36,7 @@ export class OpencodeProvider implements ILLMProvider {
     apiKey: string,
     userModel?: string
   ): Promise<string> {
-    const response = await fetch('https://opencode.ai/api/v1/chat/completions', {
+    const response = await fetch(this.ENDPOINT, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${apiKey}`,
@@ -37,7 +46,7 @@ export class OpencodeProvider implements ILLMProvider {
       },
       signal: AbortSignal.timeout(12000),
       body: JSON.stringify({
-        model: userModel || 'meta-llama/llama-3.1-8b-instruct:free',
+        model: userModel || OPENROUTER_DEFAULT_MODEL,
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: prompt },
@@ -62,7 +71,7 @@ export class OpencodeProvider implements ILLMProvider {
     onChunk: (chunk: string) => void,
     userModel?: string
   ): Promise<string> {
-    const response = await fetch('https://opencode.ai/api/v1/chat/completions', {
+    const response = await fetch(this.ENDPOINT, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${apiKey}`,
@@ -72,7 +81,7 @@ export class OpencodeProvider implements ILLMProvider {
       },
       signal: AbortSignal.timeout(30000),
       body: JSON.stringify({
-        model: userModel || 'meta-llama/llama-3.1-8b-instruct:free',
+        model: userModel || OPENROUTER_DEFAULT_MODEL,
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: prompt },
