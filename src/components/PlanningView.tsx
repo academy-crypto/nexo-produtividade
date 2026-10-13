@@ -53,10 +53,10 @@ export default function PlanningView({
       {/* Top Tab Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-zinc-950 dark:text-white leading-none">
+          <h2 className="text-lg font-bold text-ink-strong leading-none">
             {internalTab === 'daily' ? 'Planejamento Diário Consciente' : 'Gestão de Planos'}
           </h2>
-          <p className="text-xs text-zinc-500 mt-1.5">
+          <p className="text-xs text-ink-muted mt-1.5">
             {internalTab === 'daily'
               ? 'Defina suas intenções diárias, prioridades inegociáveis e monitore sua hidratação e bem-estar.'
               : 'Planeje seu futuro em diferentes áreas da vida a curto, médio e longo prazo.'}
@@ -64,13 +64,13 @@ export default function PlanningView({
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="flex bg-zinc-100 dark:bg-zinc-800 p-0.5 rounded-lg gap-0.5">
+          <div className="flex bg-surface-sunken p-0.5 rounded-lg gap-0.5">
             <button
               id="tab-daily"
               onClick={() => setInternalTab('daily')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${internalTab === 'daily'
-                ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
+                ? 'bg-surface text-primary shadow-sm'
+                : 'text-ink-muted hover-text-ink'
                 }`}
             >
               <Calendar className="w-3.5 h-3.5" />
@@ -80,8 +80,8 @@ export default function PlanningView({
               id="tab-plans"
               onClick={() => setInternalTab('plans')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${internalTab === 'plans'
-                ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
+                ? 'bg-surface text-primary shadow-sm'
+                : 'text-ink-muted hover-text-ink'
                 }`}
             >
               <Briefcase className="w-3.5 h-3.5" />
@@ -91,8 +91,8 @@ export default function PlanningView({
               id="tab-trends"
               onClick={() => setInternalTab('trends')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${internalTab === 'trends'
-                ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
+                ? 'bg-surface text-primary shadow-sm'
+                : 'text-ink-muted hover-text-ink'
                 }`}
             >
               <Smile className="w-3.5 h-3.5" />

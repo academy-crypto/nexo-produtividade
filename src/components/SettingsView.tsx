@@ -177,11 +177,11 @@ export default function SettingsView({
       {/* Header — título estável, subtítulo contextual à aba ativa        */}
       {/* ---------------------------------------------------------------- */}
       <header>
-        <h2 className="text-lg font-bold text-zinc-950 dark:text-white leading-none">
+        <h2 className="text-lg font-bold text-ink-strong leading-none">
           Conta e Configurações
         </h2>
         <p
-          className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5"
+          className="text-xs text-ink-muted mt-1.5"
           aria-live="polite"
         >
           {activeTabDef.hint}
@@ -195,7 +195,7 @@ export default function SettingsView({
         role="tablist"
         aria-label="Secções da conta"
         onKeyDown={handleTabKeyDown}
-        className="inline-flex items-center gap-1 p-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="inline-flex items-center gap-1 p-1 rounded-full bg-surface-sunken border border-default max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {TABS.map(tab => {
           const isActive = tab.id === section;
@@ -214,9 +214,9 @@ export default function SettingsView({
               aria-controls={`account-panel-${tab.id}`}
               tabIndex={isActive ? 0 : -1}
               onClick={() => selectSection(tab.id)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 focus-visible:ring-offset-zinc-100 dark:focus-visible:ring-offset-zinc-900 ${isActive
-                  ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm'
-                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${isActive
+                  ? 'bg-surface text-ink-strong shadow-sm'
+                  : 'text-ink-muted hover-text-ink'
                 }`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

@@ -31,10 +31,10 @@ interface KanbanViewProps {
 }
 
 const COLUMNS: { status: TaskStatus; label: string; dot: string; headerStyle: string }[] = [
-  { status: 'todo', label: 'A Fazer', dot: 'bg-zinc-400', headerStyle: 'text-zinc-600 dark:text-zinc-400' },
-  { status: 'in_progress', label: 'Em Andamento', dot: 'bg-indigo-500', headerStyle: 'text-indigo-600 dark:text-indigo-400' },
-  { status: 'postponed', label: 'Adiado', dot: 'bg-amber-500', headerStyle: 'text-amber-600 dark:text-amber-400' },
-  { status: 'completed', label: 'Concluído', dot: 'bg-emerald-500', headerStyle: 'text-emerald-600 dark:text-emerald-400' },
+  { status: 'todo', label: 'A Fazer', dot: 'bg-[var(--color-ink-faint)]', headerStyle: 'text-ink-muted' },
+  { status: 'in_progress', label: 'Em Andamento', dot: 'bg-primary', headerStyle: 'text-primary' },
+  { status: 'postponed', label: 'Adiado', dot: 'bg-warning', headerStyle: 'text-warning' },
+  { status: 'completed', label: 'Concluído', dot: 'bg-success', headerStyle: 'text-success' },
 ];
 
 const getPriorityLabel = (p: Priority) => {
@@ -48,10 +48,10 @@ const getPriorityLabel = (p: Priority) => {
 
 const getPriorityStyle = (p: Priority) => {
   switch (p) {
-    case 'low': return 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
-    case 'medium': return 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300';
-    case 'high': return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300';
-    case 'critical': return 'bg-red-50 text-red-700 dark:bg-red-950/80 dark:text-red-200';
+    case 'low': return 'bg-surface-sunken text-ink';
+    case 'medium': return 'bg-info-soft text-info';
+    case 'high': return 'bg-warning-soft text-warning';
+    case 'critical': return 'bg-error-soft text-error';
   }
 };
 
@@ -112,9 +112,9 @@ export default function KanbanView({ tasks, goals, onMoveTask, onOpenTask, onDel
   return (
     <div className="space-y-5" id="kanban-view">
       <div>
-        <h2 className="text-xl font-syne font-bold text-zinc-900 dark:text-white">Kanban</h2>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
-          Arraste os cartões entre colunas pra mudar o status. Use <kbd className="px-1 py-0.5 text-[10px] bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded">Space</kbd> + <kbd className="px-1 py-0.5 text-[10px] bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 rounded">←→</kbd> para navegar por teclado.
+        <h2 className="text-xl font-display font-bold text-ink-strong">Kanban</h2>
+        <p className="text-sm text-ink-muted mt-0.5">
+          Arraste os cartões entre colunas pra mudar o status. Use <kbd className="px-1 py-0.5 text-micro bg-surface-sunken border border-strong rounded">Space</kbd> + <kbd className="px-1 py-0.5 text-micro bg-surface-sunken border border-strong rounded">←→</kbd> para navegar por teclado.
         </p>
       </div>
 
@@ -139,23 +139,23 @@ export default function KanbanView({ tasks, goals, onMoveTask, onOpenTask, onDel
               }}
               className={`rounded-xl border transition-colors ${
                 isDragOver
-                  ? 'border-indigo-400 bg-indigo-50/60 dark:border-indigo-500 dark:bg-indigo-950/20'
-                  : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40'
+                  ? 'border-primary bg-primary-soft'
+                  : 'border-default bg-[var(--color-surface-sunken)]/60'
               }`}
             >
-              <div className="flex items-center justify-between px-3.5 py-3 border-b border-zinc-200/70 dark:border-zinc-800/70">
+              <div className="flex items-center justify-between px-3.5 py-3 border-b border-[color:var(--color-border)]/70">
                 <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wide ${col.headerStyle}`}>
                   <span className={`w-2 h-2 rounded-full ${col.dot}`} />
                   {col.label}
                 </div>
-                <span className="text-[11px] font-mono font-semibold text-zinc-400 dark:text-zinc-500 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-full px-1.5 py-0.5 min-w-[20px] text-center">
+                <span className="text-micro font-mono font-semibold text-ink-soft bg-surface border border-default rounded-full px-1.5 py-0.5 min-w-[20px] text-center">
                   {colTasks.length}
                 </span>
               </div>
 
               <div className="p-2.5 space-y-2 min-h-[120px]">
                 {colTasks.length === 0 && (
-                  <p className="text-[11px] text-zinc-400 dark:text-zinc-600 text-center py-6">
+                  <p className="text-micro text-ink-soft text-center py-6">
                     Sem tarefas aqui
                   </p>
                 )}
@@ -181,25 +181,25 @@ export default function KanbanView({ tasks, goals, onMoveTask, onOpenTask, onDel
                         setDraggedId(null);
                         setDragOverColumn(null);
                       }}
-                      className={`group bg-white dark:bg-zinc-900 border rounded-lg p-2.5 shadow-xs cursor-grab active:cursor-grabbing transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                      className={`group bg-surface border rounded-lg p-2.5 shadow-xs cursor-grab active:cursor-grabbing transition-all ${
                         keyboardMovingId === task.id
-                          ? 'border-indigo-500 ring-2 ring-indigo-500 opacity-100'
+                          ? 'border-primary ring-2 ring-[color:var(--color-primary)] opacity-100'
                           : draggedId === task.id
-                            ? 'border-zinc-200 dark:border-zinc-800 opacity-40'
-                            : 'border-zinc-200 dark:border-zinc-800 opacity-100'
+                            ? 'border-default opacity-40'
+                            : 'border-default opacity-100'
                       }`}
                     >
                       <div className="flex items-start gap-1.5">
-                        <GripVertical className="w-3.5 h-3.5 text-zinc-300 dark:text-zinc-700 mt-0.5 shrink-0" />
+                        <GripVertical className="w-3.5 h-3.5 text-ink-soft mt-0.5 shrink-0" />
                         <button
                           onClick={() => onOpenTask(task.id)}
-                          className="flex-1 text-left text-[13px] font-semibold text-zinc-800 dark:text-zinc-200 leading-snug hover:text-indigo-600 dark:hover:text-indigo-400 line-clamp-3"
+                          className="flex-1 text-left text-[13px] font-semibold text-ink leading-snug hover-text-primary line-clamp-3"
                         >
                           {task.title}
                         </button>
                         <button
                           onClick={() => onDeleteTask(task.id)}
-                          className="opacity-0 group-hover:opacity-100 p-0.5 text-zinc-300 hover:text-red-500 dark:text-zinc-700 dark:hover:text-red-400 transition-opacity shrink-0"
+                          className="opacity-0 group-hover:opacity-100 p-0.5 text-ink-soft hover-text-error transition-opacity shrink-0"
                           title="Apagar tarefa"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -207,25 +207,25 @@ export default function KanbanView({ tasks, goals, onMoveTask, onOpenTask, onDel
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5 mt-2 pl-5">
-                        <span className={`text-[9px] font-bold font-mono px-1.5 py-0.5 rounded-full flex items-center gap-0.5 ${getPriorityStyle(task.priority)}`}>
+                        <span className={`text-micro font-bold font-mono px-1.5 py-0.5 rounded-full flex items-center gap-0.5 ${getPriorityStyle(task.priority)}`}>
                           <Flag className="w-2.5 h-2.5" />
                           {getPriorityLabel(task.priority)}
                         </span>
-                        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400 font-medium">
+                        <span className="text-micro px-1.5 py-0.5 rounded-full bg-surface-sunken text-ink-muted font-medium">
                           {task.category}
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between mt-2 pl-5">
-                        <span className={`text-[10px] font-mono flex items-center gap-1 ${overdue ? 'text-red-500 font-bold' : 'text-zinc-400 dark:text-zinc-500'}`}>
+                        <span className={`text-micro font-mono flex items-center gap-1 ${overdue ? 'text-error font-bold' : 'text-ink-soft'}`}>
                           <Calendar className="w-3 h-3" />
                           {task.dueDate.split('-').reverse().join('/')}
                         </span>
 
-                        <select
+                        <select aria-label="Mover status"
                           value={task.status}
                           onChange={(e) => onMoveTask(task.id, e.target.value as TaskStatus)}
-                          className="sm:hidden text-[9px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded px-1 py-0.5 border border-zinc-200 dark:border-zinc-700 focus:outline-none"
+                          className="select sm:hidden"
                           title="Mover status"
                         >
                           <option value="todo">A Fazer</option>
@@ -237,8 +237,8 @@ export default function KanbanView({ tasks, goals, onMoveTask, onOpenTask, onDel
 
                       {linkedGoalTitle && (
                         <div className="flex items-center gap-1 mt-1.5 pl-5">
-                          <Target className="w-3 h-3 text-indigo-400 shrink-0" />
-                          <span className="text-[10px] text-indigo-500 dark:text-indigo-400 truncate">
+                          <Target className="w-3 h-3 text-primary shrink-0" />
+                          <span className="text-micro text-primary truncate">
                             {linkedGoalTitle}
                           </span>
                         </div>

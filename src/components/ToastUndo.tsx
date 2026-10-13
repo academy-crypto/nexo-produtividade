@@ -41,9 +41,9 @@ export default function ToastUndo({
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-6 left-6 z-50 flex flex-col bg-zinc-900 text-white rounded-lg shadow-xl overflow-hidden border border-zinc-800 animate-slide-up min-w-[280px]"
+      className="fixed bottom-6 left-6 z-50 flex flex-col bg-surface-elevated text-ink border border-strong radius-md elev-lg overflow-hidden animate-slide-up min-w-[280px]"
     >
-      <div className="flex items-center justify-between gap-4 px-4 py-3 text-xs">
+      <div className="flex items-center justify-between gap-4 px-4 py-2 text-body-sm">
         <span className="truncate">{message}</span>
         <div className="flex items-center gap-2 shrink-0">
           <button
@@ -51,21 +51,22 @@ export default function ToastUndo({
               onUndo();
               onClose();
             }}
-            className="inline-flex items-center gap-1 font-bold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer"
+            className="btn btn-sm btn-ghost weight-bold text-primary"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="icon-sm" aria-hidden="true" />
             Desfazer
           </button>
           <button
             onClick={onClose}
-            className="text-zinc-500 hover:text-zinc-300 transition-colors p-0.5"
+            className="btn btn-sm btn-ghost btn-icon"
+            aria-label="Fechar aviso"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="icon-sm" aria-hidden="true" />
           </button>
         </div>
       </div>
       <div
-        className="h-1 bg-indigo-500 transition-all ease-linear"
+        className="h-1 bg-primary transition-all ease-linear"
         style={{ width: `${progress}%` }}
       />
     </div>

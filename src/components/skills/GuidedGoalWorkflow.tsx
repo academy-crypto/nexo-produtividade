@@ -26,30 +26,30 @@ export default function GuidedGoalWorkflow({ onCreateGoal, onLaunchSkillPrompt }
   };
 
   return (
-    <div className="bg-[#1e2024] border border-[#282a2e] rounded-2xl p-6 space-y-4">
-      <h3 className="text-sm font-semibold text-[#e2e2e8] flex items-center gap-2">
-        <Flag className="w-4 h-4 text-emerald-400" />
+    <div className="bg-surface border border-default rounded-2xl p-6 space-y-4">
+      <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+        <Flag className="w-4 h-4 text-success" />
         Gerador Interativo de Metas com Marcos
       </h3>
 
       <div className="space-y-3">
         <div>
-          <label className="block text-xs text-[#c2c6d7] font-medium mb-1">Título da Meta</label>
-          <input
+          <label htmlFor="guided-goal-workflow-titulo-da-meta" className="block text-xs text-ink-muted font-medium mb-1">Título da Meta</label>
+          <input id="guided-goal-workflow-titulo-da-meta"
             type="text"
             value={goalTitle}
             onChange={(e) => setGoalTitle(e.target.value)}
             placeholder="Ex: Lançar novo portfólio profissional em 90 dias"
-            className="w-full bg-[#111317] border border-[#282a2e] focus:border-[#528dff] rounded-xl px-3.5 py-2 text-xs text-[#e2e2e8] placeholder:text-[#8c90a0]/40 focus:outline-none"
+            className="input w-full"
           />
         </div>
 
         <div>
-          <label className="block text-xs text-[#c2c6d7] font-medium mb-1">Categoria</label>
-          <select
+          <label htmlFor="guided-goal-workflow-categoria" className="block text-xs text-ink-muted font-medium mb-1">Categoria</label>
+          <select id="guided-goal-workflow-categoria"
             value={goalCategory}
             onChange={(e) => setGoalCategory(e.target.value as GoalCategory)}
-            className="w-full bg-[#111317] border border-[#282a2e] focus:border-[#528dff] rounded-xl px-3 py-2 text-xs text-[#e2e2e8] focus:outline-none"
+            className="select w-full"
           >
             <option value="Trabalho">Trabalho</option>
             <option value="Pessoal">Pessoal</option>
@@ -65,8 +65,8 @@ export default function GuidedGoalWorkflow({ onCreateGoal, onLaunchSkillPrompt }
         disabled={!goalTitle.trim()}
         className={`w-full text-xs font-semibold px-4 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
           goalTitle.trim()
-            ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md'
-            : 'bg-[#282a2e] text-[#8c90a0] cursor-not-allowed'
+            ? 'bg-success-soft hover-bg-success-soft text-success shadow-md'
+            : 'bg-surface-elevated text-ink-soft cursor-not-allowed'
         }`}
       >
         <Plus className="w-4 h-4" />

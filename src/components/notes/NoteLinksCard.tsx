@@ -37,7 +37,7 @@ export default function NoteLinksCard({
     return (
         <div className="space-y-2">
             <h4
-                className="font-syne text-[10px] font-semibold uppercase tracking-wider"
+                className="font-display text-micro font-semibold uppercase tracking-wider"
                 style={{ color: 'var(--text-muted)' }}
             >
                 Vínculos
@@ -46,21 +46,21 @@ export default function NoteLinksCard({
             {/* Link para Tarefa */}
             <div>
                 <label
-                    className="text-[9px] font-mono"
+                    className="text-micro font-mono"
                     style={{ color: 'var(--text-muted)' }}
                 >
                     Tarefa
                 </label>
                 {readOnly ? (
-                    <div className="text-[11px] py-1 px-2 rounded mt-0.5" style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}>
+                    <div className="text-micro py-1 px-2 rounded mt-0.5" style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}>
                         {linkedTask ? linkedTask.title : 'Nenhuma'}
                     </div>
                 ) : (
-                    <select
+                    <select aria-label="Tarefa vinculada"
                         value={linkedTaskId}
                         onChange={(e) => onLinkedTaskChange?.(e.target.value)}
-                        className="notes-input w-full text-[10px] py-1 mt-0.5"
-                        style={{ fontSize: '10px' }}
+                        className="notes-input w-full text-micro py-1 mt-0.5"
+                        style={{ fontSize: '12px' }}
                     >
                         <option value="">Nenhuma</option>
                         {tasks.filter(t => t.status !== 'completed').map(t => (
@@ -75,21 +75,21 @@ export default function NoteLinksCard({
             {/* Link para Meta */}
             <div>
                 <label
-                    className="text-[9px] font-mono"
+                    className="text-micro font-mono"
                     style={{ color: 'var(--text-muted)' }}
                 >
                     Meta
                 </label>
                 {readOnly ? (
-                    <div className="text-[11px] py-1 px-2 rounded mt-0.5" style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}>
+                    <div className="text-micro py-1 px-2 rounded mt-0.5" style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}>
                         {linkedGoal ? linkedGoal.title : 'Nenhuma'}
                     </div>
                 ) : (
-                    <select
+                    <select aria-label="Meta vinculada"
                         value={linkedGoalId}
                         onChange={(e) => onLinkedGoalChange?.(e.target.value)}
-                        className="notes-input w-full text-[10px] py-1 mt-0.5"
-                        style={{ fontSize: '10px' }}
+                        className="notes-input w-full text-micro py-1 mt-0.5"
+                        style={{ fontSize: '12px' }}
                     >
                         <option value="">Nenhuma</option>
                         {goals.filter(g => g.status !== 'completed' && g.status !== 'archived').map(g => (
@@ -105,7 +105,7 @@ export default function NoteLinksCard({
             {relatedNotes.length > 0 && (
                 <div className="pt-1">
                     <p
-                        className="text-[9px] font-mono mb-1"
+                        className="text-micro font-mono mb-1"
                         style={{ color: 'var(--text-muted)' }}
                     >
                         Notas relacionadas ({relatedNotes.length})
@@ -115,7 +115,7 @@ export default function NoteLinksCard({
                             <button
                                 key={rn.id}
                                 onClick={() => onSelectNote(rn)}
-                                className="w-full text-left px-2 py-1 rounded text-[10px] hover:bg-white/5 transition-colors truncate"
+                                className="w-full text-left px-2 py-1 rounded text-micro hover-bg-sunken transition-colors truncate"
                                 style={{ color: 'var(--text-secondary)' }}
                                 title={rn.title}
                             >

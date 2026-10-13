@@ -356,12 +356,12 @@ export default function CalendarView({
 
   // Mood configuration styles and emojis
   const moodConfig: Record<string, { label: string; emoji: string; style: string; darkStyle: string }> = {
-    productive: { label: 'Produtivo', emoji: '⚡', style: 'bg-emerald-50 text-emerald-700 border-emerald-250', darkStyle: 'dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900/60' },
-    focused: { label: 'Focado', emoji: '🎯', style: 'bg-indigo-600 text-white border-indigo-600', darkStyle: 'dark:bg-indigo-500 dark:text-zinc-950 dark:border-indigo-400' },
-    balanced: { label: 'Equilibrado', emoji: '🍃', style: 'bg-cyan-50 text-cyan-700 border-cyan-200', darkStyle: 'dark:bg-cyan-950/40 dark:text-cyan-300 dark:border-cyan-900/40' },
-    tired: { label: 'Cansado', emoji: '💤', style: 'bg-amber-50 text-amber-700 border-amber-200', darkStyle: 'dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/40' },
-    stressed: { label: 'Estressado', emoji: '🤯', style: 'bg-red-50 text-red-700 border-red-200', darkStyle: 'dark:bg-red-950/40 dark:text-red-300 dark:border-red-900/40' },
-    happy: { label: 'Alegre', emoji: '☀️', style: 'bg-orange-50 text-orange-700 border-orange-200', darkStyle: 'dark:bg-orange-950/40 dark:text-orange-300 dark:border-orange-900/40' },
+    productive: { label: 'Produtivo', emoji: '⚡', style: 'bg-success-soft text-success border-[color:var(--color-success)]/30', darkStyle: '' },
+    focused: { label: 'Focado', emoji: '🎯', style: 'bg-primary text-on-primary border-primary', darkStyle: '' },
+    balanced: { label: 'Equilibrado', emoji: '🍃', style: 'bg-info-soft text-info border-[color:var(--color-info)]/30', darkStyle: '' },
+    tired: { label: 'Cansado', emoji: '💤', style: 'bg-warning-soft text-warning border-[color:var(--color-warning)]/30', darkStyle: '' },
+    stressed: { label: 'Estressado', emoji: '🤯', style: 'bg-error-soft text-error border-[color:var(--color-error)]/30', darkStyle: '' },
+    happy: { label: 'Alegre', emoji: '☀️', style: 'bg-warning-soft text-warning border-[color:var(--color-warning)]/30', darkStyle: '' },
   };
 
   const selectedDateFormatted = () => {
@@ -382,10 +382,10 @@ export default function CalendarView({
       {/* 1. Header Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-zinc-950 dark:text-white leading-none">
+          <h2 className="text-lg font-bold text-ink-strong leading-none">
             Calendário Integrado de Produtividade
           </h2>
-          <p className="text-xs text-zinc-500 mt-1.5">
+          <p className="text-xs text-ink-muted mt-1.5">
             Visualize o cruzamento de suas tarefas, hábitos monitorados e intenções diárias em uma visão de 360 graus.
           </p>
         </div>
@@ -393,16 +393,16 @@ export default function CalendarView({
         {/* Month Navigation Control */}
         <div className="flex items-center gap-2">
           {/* Toggle Mês / Semana */}
-          <div className="flex bg-[#F8F9FA] dark:bg-zinc-950 p-0.5 rounded-md border border-zinc-200 dark:border-zinc-800 gap-0.5 mr-1">
+          <div className="flex bg-surface-sunken p-0.5 rounded-md border border-default gap-0.5 mr-1">
             <button
               onClick={() => setViewMode('month')}
-              className={`px-2 py-1 rounded text-[10px] font-bold transition-all ${viewMode === 'month' ? 'bg-indigo-600 text-white shadow-xs' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
+              className={`px-2 py-1 rounded text-micro font-bold transition-all ${viewMode === 'month' ? 'bg-primary text-on-primary shadow-xs' : 'text-ink-muted hover-text-ink-strong'}`}
             >
               Mês
             </button>
             <button
               onClick={() => setViewMode('week')}
-              className={`px-2 py-1 rounded text-[10px] font-bold transition-all ${viewMode === 'week' ? 'bg-indigo-600 text-white shadow-xs' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
+              className={`px-2 py-1 rounded text-micro font-bold transition-all ${viewMode === 'week' ? 'bg-primary text-on-primary shadow-xs' : 'text-ink-muted hover-text-ink-strong'}`}
             >
               Semana
             </button>
@@ -410,25 +410,25 @@ export default function CalendarView({
 
           {viewMode === 'week' ? (
             <>
-              <button onClick={goToPrevWeek} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Semana Anterior" aria-label="Semana Anterior">
+              <button onClick={goToPrevWeek} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-default hover-bg-sunken text-ink-muted cursor-pointer" title="Semana Anterior" aria-label="Semana Anterior">
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 font-mono min-w-24 text-center uppercase tracking-wider">
+              <span className="text-xs font-bold text-ink font-mono min-w-24 text-center uppercase tracking-wider">
                 Sem. {weekOffset === 0 ? 'atual' : weekOffset > 0 ? `+${weekOffset}` : `${weekOffset}`}
               </span>
-              <button onClick={goToNextWeek} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Próxima Semana" aria-label="Próxima Semana">
+              <button onClick={goToNextWeek} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-default hover-bg-sunken text-ink-muted cursor-pointer" title="Próxima Semana" aria-label="Próxima Semana">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </>
           ) : (
             <>
-              <button onClick={handlePrevMonth} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Mês Anterior" aria-label="Mês Anterior">
+              <button onClick={handlePrevMonth} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-default hover-bg-sunken text-ink-muted cursor-pointer" title="Mês Anterior" aria-label="Mês Anterior">
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 font-mono min-w-32 text-center uppercase tracking-wider">
+              <span className="text-xs font-bold text-ink font-mono min-w-32 text-center uppercase tracking-wider">
                 {monthNames[currentMonth.getMonth()]} {currentMonth.getFullYear()}
               </span>
-              <button onClick={handleNextMonth} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer" title="Próximo Mês" aria-label="Próximo Mês">
+              <button onClick={handleNextMonth} className="p-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md border border-default hover-bg-sunken text-ink-muted cursor-pointer" title="Próximo Mês" aria-label="Próximo Mês">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </>
@@ -436,26 +436,26 @@ export default function CalendarView({
 
           <button
             onClick={handleGoToToday}
-            className="px-2.5 py-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 font-mono cursor-pointer"
+            className="btn btn-sm btn-secondary"
           >
             Hoje
           </button>
 
           {/* Fase 2.3 — Limite de carga de trabalho diária */}
           <div
-            className="flex items-center gap-1.5 pl-2 ml-1 border-l border-zinc-200 dark:border-zinc-800"
+            className="flex items-center gap-1.5 pl-2 ml-1 border-l border-default"
             title="Nº máximo de tarefas abertas por dia antes do alerta visual de sobrecarga"
           >
-            <Gauge className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500" />
+            <Gauge className="w-3.5 h-3.5 text-ink-soft" />
             <input
               id="workload-limit-input"
               type="number"
               min={1}
               value={workloadLimit}
               onChange={(e) => setWorkloadLimit(Math.max(1, parseInt(e.target.value, 10) || 1))}
-              className="w-12 px-1.5 py-1 text-xs font-mono text-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+              className="input w-12 font-code text-center"
             />
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono">/dia</span>
+            <span className="text-micro text-ink-soft font-mono">/dia</span>
           </div>
         </div>
       </div>
@@ -464,14 +464,14 @@ export default function CalendarView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         {/* Left Side: Calendar (span 7) */}
-        <div className="lg:col-span-7 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 shadow-xs">
+        <div className="lg:col-span-7 bg-surface border border-default rounded-xl p-4 shadow-xs">
 
           {/* Day of Week Headers */}
           <div className="grid grid-cols-7 gap-1 mb-2">
             {weekDayLabels.map((lbl, idx) => (
               <div
                 key={idx}
-                className="text-center font-mono text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest py-1"
+                className="text-center font-mono text-micro font-bold text-ink-soft uppercase tracking-widest py-1"
               >
                 {lbl}
               </div>
@@ -512,28 +512,28 @@ export default function CalendarView({
                   onClick={() => setSelectedDateStr(cell.dateStr)}
                   title={overloadTitle}
                   className={`min-h-20 p-1.5 rounded-lg border text-left flex flex-col justify-between transition-all select-none cursor-pointer group ${cell.isCurrentMonth
-                    ? 'bg-zinc-50/20 dark:bg-zinc-950/10 text-zinc-900 dark:text-white'
-                    : 'bg-zinc-100/10 dark:bg-zinc-900/10 text-zinc-400 dark:text-zinc-600'
+                    ? 'bg-[var(--color-canvas)]/20 text-ink-strong'
+                    : 'bg-[var(--color-surface-sunken)]/10 text-ink-soft'
                     } ${isCellSelected
-                      ? 'ring-2 ring-indigo-500 border-indigo-500 dark:border-indigo-400 dark:ring-indigo-400 bg-indigo-50/10 dark:bg-indigo-950/20'
+                      ? 'ring-2 ring-[color:var(--color-primary)] border-primary bg-primary-soft'
                       : isOverloaded
-                        ? 'border-red-300 dark:border-red-900 bg-red-50/40 dark:bg-red-950/20 hover:border-red-400 dark:hover:border-red-800'
-                        : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50/50 dark:hover:bg-zinc-800/40'
+                        ? 'border-[color:var(--color-error)]/30 bg-error-soft hover-border-error'
+                        : 'border-default hover-border-strong hover:bg-[var(--color-surface-sunken)]/50'
                     }`}
                 >
                   {/* Top Day Bar */}
                   <div className="flex items-center justify-between w-full">
-                    <span className={`text-[10px] font-bold font-mono px-1 py-0.5 rounded flex items-center gap-1 relative ${isCellToday
-                      ? 'bg-indigo-600 text-white dark:bg-indigo-500'
+                    <span className={`text-micro font-bold font-mono px-1 py-0.5 rounded flex items-center gap-1 relative ${isCellToday
+                      ? 'bg-primary text-on-primary'
                       : isCellSelected
-                        ? 'text-indigo-600 dark:text-indigo-400'
-                        : 'text-zinc-600 dark:text-zinc-400'
+                        ? 'text-primary'
+                        : 'text-ink-muted'
                       }`}>
                       {cell.dayLabel}
                       {isCellToday && (
                         <span className="flex h-1.5 w-1.5 relative">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400 pulse-dot"></span>
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success pulse-dot"></span>
                         </span>
                       )}
                     </span>
@@ -541,7 +541,7 @@ export default function CalendarView({
                     <div className="flex items-center gap-1">
                       {/* Overload indicator — mostra minutos se houver estimativa, senão contagem */}
                       {isOverloaded && (
-                        <span className="flex items-center gap-0.5 text-[8px] font-bold font-mono px-1 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-400" title={workloadLabel}>
+                        <span className="badge badge-error flex" title={workloadLabel}>
                           <Gauge className="w-2.5 h-2.5" />
                           {workloadMin !== null ? `${Math.floor(workloadMin / 60)}h${workloadMin % 60 > 0 ? `${workloadMin % 60}m` : ''}` : openCount}
                         </span>
@@ -550,7 +550,7 @@ export default function CalendarView({
                       {/* Planning indicator icon */}
                       {dayPlanning && (
                         <span
-                          className="text-[10px]"
+                          className="text-micro"
                           title={`Foco principal: ${dayPlanning.mainFocus}`}
                         >
                           {dayPlanning.mood ? moodConfig[dayPlanning.mood]?.emoji : '🎯'}
@@ -563,10 +563,10 @@ export default function CalendarView({
                   {googleEvents.filter(ev => ev.startDate === cell.dateStr || ev.endDate === cell.dateStr).slice(0, 2).map(ev => (
                     <div
                       key={`gcal-${ev.id}`}
-                      className="text-[7px] px-1 py-0.2 rounded truncate leading-tight font-sans flex items-center gap-0.5 bg-zinc-200 dark:bg-zinc-700/50 text-zinc-500 dark:text-zinc-400 opacity-70"
+                      className="text-micro px-1 py-0.2 rounded truncate leading-tight font-sans flex items-center gap-0.5 bg-border text-ink-muted opacity-70"
                       title={`${ev.title}${ev.startDateTime ? ` (${ev.startDateTime.slice(11, 16)})` : ''}`}
                     >
-                      <span className="w-1 h-1 rounded-full bg-zinc-400 shrink-0" />
+                      <span className="w-1 h-1 rounded-full bg-[var(--color-ink-faint)] shrink-0" />
                       <span className="truncate">{ev.title}</span>
                     </div>
                   ))}
@@ -576,13 +576,13 @@ export default function CalendarView({
                     {dayTasks.slice(0, 2).map(task => (
                       <div
                         key={task.id}
-                        className={`text-[8px] px-1 py-0.2 rounded truncate leading-tight font-sans flex items-center gap-0.5 ${task.status === 'completed'
-                          ? 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-400 dark:text-zinc-500 line-through'
+                        className={`text-micro px-1 py-0.2 rounded truncate leading-tight font-sans flex items-center gap-0.5 ${task.status === 'completed'
+                          ? 'bg-surface-sunken text-ink-soft line-through'
                           : task.priority === 'critical'
-                            ? 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300 font-semibold'
+                            ? 'bg-error-soft text-error font-semibold'
                             : task.priority === 'high'
-                              ? 'bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300'
-                              : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300'
+                              ? 'bg-warning-soft text-warning'
+                              : 'bg-primary-softer text-primary'
                           }`}
                       >
                         <span className="w-1 h-1 rounded-full bg-current shrink-0" />
@@ -591,7 +591,7 @@ export default function CalendarView({
                     ))}
 
                     {totalCount > 2 && (
-                      <div className="text-[7.5px] font-semibold font-mono text-zinc-400 dark:text-zinc-500 pl-1 leading-none">
+                      <div className="text-micro font-semibold font-mono text-ink-soft pl-1 leading-none">
                         + {totalCount - 2} mais
                       </div>
                     )}
@@ -603,10 +603,10 @@ export default function CalendarView({
                       <span
                         key={habit.id}
                         className={`w-1.5 h-1.5 rounded-full ${habit.category === 'Saúde'
-                          ? 'bg-emerald-500'
+                          ? 'bg-success'
                           : habit.category === 'Trabalho'
-                            ? 'bg-indigo-500'
-                            : 'bg-amber-500'
+                            ? 'bg-primary'
+                            : 'bg-warning'
                           }`}
                         title={`Hábito concluído: ${habit.title}`}
                       />
@@ -624,14 +624,14 @@ export default function CalendarView({
         <div className="lg:col-span-5 space-y-6">
 
           {/* Active Date Header Card */}
-          <div className="bg-white text-zinc-900 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 shadow-sm">
+          <div className="bg-surface text-ink-strong border border-default rounded-xl p-4 shadow-sm">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-lg shrink-0">
+              <div className="p-2 bg-primary-softer text-primary rounded-lg shrink-0">
                 <CalendarDays className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-xs font-bold font-mono tracking-wider text-indigo-600 dark:text-indigo-400 uppercase">Visão Detalhada do Dia</h3>
-                <p className="text-xs font-semibold mt-1 text-zinc-500 dark:text-zinc-200">
+                <h3 className="text-xs font-bold font-mono tracking-wider text-primary uppercase">Visão Detalhada do Dia</h3>
+                <p className="text-xs font-semibold mt-1 text-ink-muted">
                   {selectedDateFormatted()}
                 </p>
               </div>
@@ -639,13 +639,13 @@ export default function CalendarView({
           </div>
 
           {/* Section A: Daily Planning for Selected Date */}
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 shadow-xs space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+          <div className="bg-surface border border-default rounded-xl p-4 shadow-xs space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-soft">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-zinc-50 dark:bg-zinc-800 rounded-lg text-indigo-600 dark:text-indigo-400">
+                <div className="p-1.5 bg-surface-sunken rounded-lg text-primary">
                   <Calendar className="w-4 h-4" />
                 </div>
-                <h4 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide">
+                <h4 className="text-xs font-bold text-ink uppercase tracking-wide">
                   Planejamento Diário
                 </h4>
               </div>
@@ -653,7 +653,7 @@ export default function CalendarView({
               <button
                 id="save-calendar-planning-btn"
                 onClick={handleSavePlanning}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold rounded-md transition-colors cursor-pointer"
+                className="btn btn-sm btn-primary"
               >
                 {showSavedFeedback ? (
                   <>
@@ -671,39 +671,39 @@ export default function CalendarView({
 
             {/* Main Focus */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
+              <label htmlFor="calendar-view-foco-principal-do-dia" className="text-micro font-bold text-ink-muted uppercase tracking-wider font-mono">
                 Foco Principal do Dia
               </label>
-              <textarea
+              <textarea id="calendar-view-foco-principal-do-dia"
                 value={mainFocus}
                 onChange={(e) => setMainFocus(e.target.value)}
                 placeholder="Qual o seu principal objetivo para esta data?"
                 rows={2}
-                className="w-full px-2.5 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="textarea w-full"
               />
             </div>
 
             {/* Top 3 Priorities */}
             <div className="space-y-2">
-              <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono block">
+              <label className="text-micro font-bold text-ink-muted uppercase tracking-wider font-mono block">
                 Top 3 Prioridades
               </label>
 
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold font-mono text-indigo-600 dark:text-indigo-400 w-3 shrink-0">1.</span>
-                  <input
+                  <span className="text-micro font-bold font-mono text-primary w-3 shrink-0">1.</span>
+                  <input aria-label="Primeira prioridade inegociável"
                     type="text"
                     value={p1.text}
                     onChange={(e) => setP1(prev => ({ ...prev, text: e.target.value }))}
                     placeholder="Primeira prioridade inegociável"
-                    className="flex-1 px-2.5 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="input flex-1"
                   />
-                  <select
+                  <select aria-label="Vincular primeira prioridade a uma tarefa"
                     value={p1.taskId || ''}
                     onChange={(e) => handleLinkPlanningTask(setP1, e.target.value)}
                     title="Vincular a uma tarefa"
-                    className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="select shrink-0 w-9 px-1 bg-none"
                   >
                     <option value="">🔗</option>
                     {pendingTasksForPlanning.map(t => (
@@ -712,19 +712,19 @@ export default function CalendarView({
                   </select>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold font-mono text-indigo-600 dark:text-indigo-400 w-3 shrink-0">2.</span>
-                  <input
+                  <span className="text-micro font-bold font-mono text-primary w-3 shrink-0">2.</span>
+                  <input aria-label="Segunda prioridade"
                     type="text"
                     value={p2.text}
                     onChange={(e) => setP2(prev => ({ ...prev, text: e.target.value }))}
                     placeholder="Segunda prioridade"
-                    className="flex-1 px-2.5 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="input flex-1"
                   />
-                  <select
+                  <select aria-label="Vincular segunda prioridade a uma tarefa"
                     value={p2.taskId || ''}
                     onChange={(e) => handleLinkPlanningTask(setP2, e.target.value)}
                     title="Vincular a uma tarefa"
-                    className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="select shrink-0 w-9 px-1 bg-none"
                   >
                     <option value="">🔗</option>
                     {pendingTasksForPlanning.map(t => (
@@ -733,19 +733,19 @@ export default function CalendarView({
                   </select>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold font-mono text-indigo-600 dark:text-indigo-400 w-3 shrink-0">3.</span>
-                  <input
+                  <span className="text-micro font-bold font-mono text-primary w-3 shrink-0">3.</span>
+                  <input aria-label="Terceira prioridade"
                     type="text"
                     value={p3.text}
                     onChange={(e) => setP3(prev => ({ ...prev, text: e.target.value }))}
                     placeholder="Terceira prioridade"
-                    className="flex-1 px-2.5 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="input flex-1"
                   />
-                  <select
+                  <select aria-label="Vincular terceira prioridade a uma tarefa"
                     value={p3.taskId || ''}
                     onChange={(e) => handleLinkPlanningTask(setP3, e.target.value)}
                     title="Vincular a uma tarefa"
-                    className="shrink-0 w-9 px-1 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[10px] text-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="select shrink-0 w-9 px-1 bg-none"
                   >
                     <option value="">🔗</option>
                     {pendingTasksForPlanning.map(t => (
@@ -758,7 +758,7 @@ export default function CalendarView({
 
             {/* Mood Tracker */}
             <div className="space-y-2">
-              <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono block">
+              <label className="text-micro font-bold text-ink-muted uppercase tracking-wider font-mono block">
                 Estado de Espírito / Energia
               </label>
 
@@ -772,12 +772,12 @@ export default function CalendarView({
                       type="button"
                       onClick={() => setMood(key as any)}
                       className={`flex flex-col items-center justify-center py-2 px-1.5 rounded-lg border text-center transition-all cursor-pointer ${active
-                        ? `${item.style} ${item.darkStyle} ring-1 ring-indigo-500`
-                        : 'border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300'
+                        ? `${item.style} ${item.darkStyle} ring-1 ring-[color:var(--color-primary)]`
+                        : 'border-default hover-bg-sunken bg-surface text-ink'
                         }`}
                     >
                       <span className="text-sm">{item.emoji}</span>
-                      <span className="text-[9px] mt-0.5 truncate font-semibold">{item.label}</span>
+                      <span className="text-micro mt-0.5 truncate font-semibold">{item.label}</span>
                     </button>
                   );
                 })}
@@ -786,25 +786,25 @@ export default function CalendarView({
 
             {/* Quick Notes */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
+              <label htmlFor="calendar-view-anotacoes-rapidas" className="text-micro font-bold text-ink-muted uppercase tracking-wider font-mono">
                 Anotações Rápidas
               </label>
-              <textarea
+              <textarea id="calendar-view-anotacoes-rapidas"
                 value={quickNotes}
                 onChange={(e) => setQuickNotes(e.target.value)}
                 placeholder="Algum lembrete, compromisso específico ou reflexão técnica?"
                 rows={2}
-                className="w-full px-2.5 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="textarea w-full"
               />
             </div>
 
             {/* Hydration */}
-            <div className="flex items-center justify-between bg-indigo-50/10 dark:bg-zinc-950/20 p-2.5 rounded-lg border border-indigo-100/30 dark:border-zinc-800">
+            <div className="flex items-center justify-between bg-primary-soft p-2.5 rounded-lg border border-[color:var(--color-primary)]/30">
               <div className="flex items-center gap-2">
-                <Droplet className="w-4.5 h-4.5 text-indigo-500" />
+                <Droplet className="w-4.5 h-4.5 text-primary" />
                 <div>
-                  <h5 className="text-[10px] font-bold text-zinc-800 dark:text-zinc-200 leading-none">Hidratação</h5>
-                  <span className="text-[9px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5 block">{waterIntake} copos de 250ml</span>
+                  <h5 className="text-micro font-bold text-ink leading-none">Hidratação</h5>
+                  <span className="text-micro text-ink-soft font-mono mt-0.5 block">{waterIntake} copos de 250ml</span>
                 </div>
               </div>
 
@@ -816,9 +816,9 @@ export default function CalendarView({
                       key={i}
                       type="button"
                       onClick={() => setWaterIntake(i + 1 === waterIntake ? i : i + 1)}
-                      className={`w-4.5 h-6 rounded-md border flex items-center justify-center transition-colors cursor-pointer text-[10px] ${done
-                        ? 'bg-indigo-600 border-indigo-600 text-white dark:bg-indigo-500 dark:border-indigo-500'
-                        : 'border-zinc-300 dark:border-zinc-800 hover:border-indigo-400 text-zinc-400 hover:text-indigo-500 bg-white dark:bg-zinc-900'
+                      className={`w-4.5 h-6 rounded-md border flex items-center justify-center transition-colors cursor-pointer text-micro ${done
+                        ? 'bg-primary border-primary text-on-primary'
+                        : 'border-strong hover-border-primary text-ink-soft hover-text-primary bg-surface'
                         }`}
                     >
                       🥛
@@ -831,15 +831,15 @@ export default function CalendarView({
           </div>
 
           {/* Section B: Daily Tasks Checklist for Selected Date */}
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 shadow-xs space-y-4">
+          <div className="bg-surface border border-default rounded-xl p-4 shadow-xs space-y-4">
 
             {/* Header / Creator Form */}
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+            <div className="flex items-center justify-between pb-3 border-b border-soft">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-zinc-50 dark:bg-zinc-800 rounded-lg text-indigo-600 dark:text-indigo-400">
+                <div className="p-1.5 bg-surface-sunken rounded-lg text-primary">
                   <CheckSquare className="w-4 h-4" />
                 </div>
-                <h4 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide">
+                <h4 className="text-xs font-bold text-ink uppercase tracking-wide">
                   Tarefas deste Dia ({getTasksForDate(selectedDateStr).length})
                 </h4>
               </div>
@@ -847,18 +847,18 @@ export default function CalendarView({
 
             {/* Quick Task Creation */}
             <form onSubmit={handleCreateTask} className="flex gap-2">
-              <input
+              <input aria-label="Adicionar tarefa rápida para esta data"
                 type="text"
                 required
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
                 placeholder="Adicionar tarefa rápida para esta data..."
-                className="flex-1 px-2.5 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="input flex-1"
               />
-              <select
+              <select aria-label="Categoria da tarefa rápida"
                 value={newTaskCategory}
                 onChange={(e) => setNewTaskCategory(e.target.value as Category)}
-                className="px-2 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg text-[10px] font-bold text-zinc-600 dark:text-zinc-400 focus:outline-none"
+                className="select"
               >
                 <option value="Trabalho">Trabalho</option>
                 <option value="Pessoal">Pessoal</option>
@@ -866,9 +866,9 @@ export default function CalendarView({
                 <option value="Finanças">Finanças</option>
                 <option value="Estudos">Estudos</option>
               </select>
-              <button
+              <button aria-label="Adicionar"
                 type="submit"
-                className="p-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg cursor-pointer shrink-0"
+                className="p-1.5 bg-primary hover-bg-primary text-on-primary rounded-lg cursor-pointer shrink-0"
               >
                 <Plus className="w-4.5 h-4.5" />
               </button>
@@ -882,23 +882,23 @@ export default function CalendarView({
                   return (
                     <div
                       key={task.id}
-                      className="flex items-center justify-between gap-3 p-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/40"
+                      className="flex items-center justify-between gap-3 p-2 rounded-lg bg-canvas border border-default"
                     >
                       <button
                         onClick={() => toggleTaskStatus(task.id)}
                         className="flex items-center gap-2.5 text-left flex-1 min-w-0 cursor-pointer"
                       >
                         <div className={`w-4.5 h-4.5 rounded-md border flex items-center justify-center shrink-0 ${done
-                          ? 'bg-indigo-600 border-indigo-600 text-white dark:bg-indigo-500 dark:border-indigo-500'
-                          : 'border-zinc-300 dark:border-zinc-700 hover:border-indigo-500 text-transparent bg-white dark:bg-zinc-900'
+                          ? 'bg-primary border-primary text-on-primary'
+                          : 'border-strong hover-border-primary text-transparent bg-surface'
                           }`}>
                           <Check className="w-3 h-3 stroke-[3]" />
                         </div>
                         <div className="min-w-0">
-                          <p className={`text-xs font-semibold leading-tight ${done ? 'text-zinc-400 dark:text-zinc-500 line-through' : 'text-zinc-800 dark:text-zinc-100'}`}>
+                          <p className={`text-xs font-semibold leading-tight ${done ? 'text-ink-soft line-through' : 'text-ink'}`}>
                             {task.title}
                           </p>
-                          <span className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 uppercase font-bold tracking-wider block mt-0.5">
+                          <span className="text-micro font-mono text-ink-soft uppercase font-bold tracking-wider block mt-0.5">
                             {task.category}
                           </span>
                         </div>
@@ -906,7 +906,7 @@ export default function CalendarView({
 
                       <button
                         onClick={() => handleDeleteTask(task.id)}
-                        className="p-1 text-zinc-400 hover:text-red-500 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 shrink-0 transition-colors"
+                        className="p-1 text-ink-soft hover-text-error rounded-md hover-bg-sunken shrink-0 transition-colors"
                         title="Deletar Tarefa"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -915,9 +915,9 @@ export default function CalendarView({
                   );
                 })
               ) : (
-                <div className="text-center py-6 text-zinc-400 dark:text-zinc-500 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
+                <div className="text-center py-6 text-ink-soft border border-dashed border-default rounded-lg">
                   <CheckSquare className="w-6 h-6 mx-auto stroke-1 mb-1" />
-                  <p className="text-[10px]">Sem tarefas agendadas para este dia.</p>
+                  <p className="text-micro">Sem tarefas agendadas para este dia.</p>
                 </div>
               )}
             </div>
@@ -925,12 +925,12 @@ export default function CalendarView({
           </div>
 
           {/* Section C: Habits Done List for Selected Date */}
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 shadow-xs space-y-3">
-            <div className="flex items-center gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800">
-              <div className="p-1.5 bg-zinc-50 dark:bg-zinc-800 rounded-lg text-indigo-600 dark:text-indigo-400">
+          <div className="bg-surface border border-default rounded-xl p-4 shadow-xs space-y-3">
+            <div className="flex items-center gap-2 pb-2 border-b border-soft">
+              <div className="p-1.5 bg-surface-sunken rounded-lg text-primary">
                 <Flame className="w-4 h-4" />
               </div>
-              <h4 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide">
+              <h4 className="text-xs font-bold text-ink uppercase tracking-wide">
                 Hábitos Registrados neste Dia
               </h4>
             </div>
@@ -943,18 +943,18 @@ export default function CalendarView({
                     key={habit.id}
                     onClick={() => toggleHabitForDate(habit.id, selectedDateStr)}
                     className={`p-2.5 rounded-lg border text-left flex items-center justify-between gap-2.5 transition-all cursor-pointer ${done
-                      ? 'bg-emerald-50/50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/20 dark:border-emerald-900/60 dark:text-emerald-300'
-                      : 'bg-zinc-50/40 border-zinc-200 dark:bg-zinc-950/20 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 text-zinc-700 dark:text-zinc-400'
+                      ? 'bg-success-soft border-[color:var(--color-success)]/30 text-success'
+                      : 'bg-[var(--color-canvas)]/40 border-default hover-border-strong text-ink'
                       }`}
                   >
                     <div className="min-w-0">
                       <h5 className="text-xs font-bold truncate leading-tight">{habit.title}</h5>
-                      <span className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block mt-0.5">{habit.category}</span>
+                      <span className="text-micro font-mono text-ink-soft uppercase tracking-wider block mt-0.5">{habit.category}</span>
                     </div>
 
                     <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 border ${done
-                      ? 'bg-emerald-600 border-emerald-600 text-white dark:bg-emerald-500 dark:border-emerald-500'
-                      : 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900'
+                      ? 'bg-success-soft border-success text-success'
+                      : 'border-strong bg-surface'
                       }`}>
                       <Check className="w-3.5 h-3.5 stroke-[3.5]" />
                     </div>

@@ -76,49 +76,51 @@ export default function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-overlay backdrop-blur-[2px]"
       onClick={handleCancel}
       role="presentation"
     >
       <div
         ref={dialogRef}
-        className="w-full max-w-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-5 space-y-4"
+        className="w-full max-w-sm bg-surface-elevated border border-default radius-lg elev-xl p-5 space-y-4"
         onClick={(e) => e.stopPropagation()}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
+        aria-describedby="confirm-dialog-message"
       >
         <div className="flex items-start gap-3">
           <div
             className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center ${
               isDanger
-                ? 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400'
-                : 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400'
+                ? 'bg-error-soft text-error'
+                : 'bg-primary-softer text-primary'
             }`}
           >
             <AlertTriangle className="w-4 h-4" />
           </div>
           <div className="min-w-0 pt-0.5">
-            <h3 id="confirm-dialog-title" className="text-sm font-bold text-zinc-900 dark:text-white">
+            <h3 id="confirm-dialog-title" className="text-body-sm weight-bold text-ink-strong">
               {title}
             </h3>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
+            <p id="confirm-dialog-message" className="text-caption mt-1">
               {message}
             </p>
           </div>
         </div>
 
         {typeToConfirm && (
-          <div className="space-y-1">
-            <label className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
-              Digita <span className="font-mono text-red-600 dark:text-red-400">{typeToConfirm}</span> pra confirmar
+          <div className="field">
+            <label className="label" htmlFor="confirm-dialog-typed">
+              Digita <span className="font-code text-error">{typeToConfirm}</span> pra confirmar
             </label>
             <input
+              id="confirm-dialog-typed"
               type="text"
               value={typedValue}
               onChange={(e) => setTypedValue(e.target.value)}
               autoFocus
-              className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs font-mono text-zinc-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="input font-code"
             />
           </div>
         )}
@@ -131,7 +133,7 @@ export default function ConfirmDialog({
           <button
             type="button"
             onClick={handleCancel}
-            className="px-3.5 py-2 text-xs font-semibold rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            className="btn btn-sm btn-ghost"
           >
             {cancelLabel}
           </button>
@@ -140,11 +142,7 @@ export default function ConfirmDialog({
             onClick={handleConfirm}
             disabled={isConfirmLocked}
             autoFocus={!typeToConfirm}
-            className={`px-3.5 py-2 text-xs font-semibold rounded-lg text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
-              isDanger
-                ? 'bg-red-600 hover:bg-red-700 disabled:hover:bg-red-600'
-                : 'bg-indigo-600 hover:bg-indigo-700 disabled:hover:bg-indigo-600'
-            }`}
+            className={`btn btn-sm ${isDanger ? 'btn-danger' : 'btn-primary'}`}
           >
             {confirmLabel}
           </button>

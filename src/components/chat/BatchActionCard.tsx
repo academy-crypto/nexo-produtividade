@@ -45,27 +45,27 @@ export default function BatchActionCard({ action, onConfirm }: BatchActionCardPr
 
   return (
     <ChatActionCardWrapper>
-      <p className="text-[10px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide font-mono">
+      <p className="text-micro font-bold text-primary uppercase tracking-wide font-mono">
         {isReschedule ? '📅 Reagendar em lote' : '✅ Concluir em lote'}
       </p>
-      <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+      <p className="text-micro text-ink-muted">
         {isReschedule ? `Nova data: ${formatDatePtShort(action.newDueDate)}` : `${ids.length} tarefa(s)`}
       </p>
       <div className="space-y-1 max-h-32 overflow-y-auto">
         {titles.map((title, i) => (
           <label
             key={i}
-            className={`flex items-center gap-2 px-2 py-1 rounded text-[11px] transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 px-2 py-1 rounded text-micro transition-colors cursor-pointer ${
               selected.has(i)
-                ? 'bg-zinc-50 dark:bg-zinc-800/50 text-zinc-800 dark:text-zinc-200'
-                : 'text-zinc-400 dark:text-zinc-500 line-through'
+                ? 'bg-surface-sunken text-ink'
+                : 'text-ink-soft line-through'
             }`}
           >
             <input
               type="checkbox"
               checked={selected.has(i)}
               onChange={() => toggleItem(i)}
-              className="w-3 h-3 rounded border-zinc-300 dark:border-zinc-600 text-violet-600 focus:ring-violet-500 cursor-pointer"
+              className="checkbox"
             />
             {title}
           </label>
@@ -75,7 +75,7 @@ export default function BatchActionCard({ action, onConfirm }: BatchActionCardPr
         type="button"
         onClick={handleConfirmBatch}
         disabled={selected.size === 0}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-[11px] font-medium rounded-md transition-colors cursor-pointer w-full justify-center"
+        className="btn btn-sm btn-primary w-full"
       >
         <ListChecks className="w-3.5 h-3.5" />
         {isReschedule

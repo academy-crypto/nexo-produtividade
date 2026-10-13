@@ -48,43 +48,43 @@ export default function AIHomeComposer({ onSend }: AIHomeComposerProps) {
   return (
     <div className="w-full max-w-2xl mx-auto relative">
       {/* Badge "NEXO AI POWERED" flutuante */}
-      <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-white dark:bg-zinc-900 px-4 py-1.5 rounded-full border border-violet-400/40 dark:border-violet-500/30 flex items-center gap-2 z-10 ai-glow">
-        <Sparkles className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
-        <span className="text-[10px] font-bold text-violet-700 dark:text-violet-300 tracking-widest uppercase">
+      <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-surface px-4 py-1.5 rounded-full border border-[color:var(--color-primary)]/40 flex items-center gap-2 z-10 ai-glow">
+        <Sparkles className="w-3.5 h-3.5 text-primary" />
+        <span className="text-micro font-bold text-primary tracking-widest uppercase">
           NEXO AI Powered
         </span>
       </div>
 
       {/* AI Command Bar */}
-      <div className="ai-glass rounded-2xl p-4 border-2 border-zinc-200 dark:border-zinc-800 focus-within:border-violet-500 dark:focus-within:border-violet-500 shadow-xl shadow-violet-500/5 transition-all">
+      <div className="ai-glass rounded-2xl p-4 border-2 border-default focus-within:border-[color:var(--color-primary)] shadow-xl shadow-[color:var(--color-primary)]/5 transition-all">
         <div className="flex items-end gap-3">
           <div className="flex-1">
-            <textarea
+            <textarea aria-label="Mensagem para o assistente"
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={fade ? CYCLING_PHRASES[phraseIndex] : ''}
               rows={1}
-              className="w-full bg-transparent text-base text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 resize-none focus:outline-none max-h-32 leading-relaxed"
+              className="textarea w-full resize-none"
               style={{ scrollbarWidth: 'none' }}
             />
             <div className="flex items-center gap-4 mt-1.5">
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400/60 flex items-center gap-1">
-                <kbd className="px-1 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 font-mono text-[9px]">⏎</kbd>
+              <span className="text-micro text-ink-muted flex items-center gap-1">
+                <kbd className="px-1 py-0.5 rounded border border-default font-mono text-micro">⏎</kbd>
                 Enter para enviar
               </span>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400/60 flex items-center gap-1">
-                <kbd className="px-1 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 font-mono text-[9px]">⇧⏎</kbd>
+              <span className="text-micro text-ink-muted flex items-center gap-1">
+                <kbd className="px-1 py-0.5 rounded border border-default font-mono text-micro">⇧⏎</kbd>
                 Shift+Enter para nova linha
               </span>
             </div>
           </div>
-          <button
+          <button aria-label="Enviar mensagem"
             onClick={handleSend}
             disabled={!input.trim()}
-            className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-violet-700 hover:from-violet-400 hover:to-violet-600 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center shadow-lg shadow-violet-600/25 transition-all active:scale-95 shrink-0"
+            className="w-12 h-12 rounded-xl bg-primary hover-bg-primary disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center shadow-lg shadow-[color:var(--color-primary)]/25 transition-all active:scale-95 shrink-0"
           >
-            <Send className="w-4.5 h-4.5 text-white" />
+            <Send className="w-4.5 h-4.5 text-on-primary" />
           </button>
         </div>
       </div>

@@ -144,22 +144,22 @@ export default function NotesShell(props: NotesShellProps) {
             <div className="flex md:hidden items-center border-b notes-divider px-3 py-2 gap-2">
                 <button
                     onClick={() => { setShowCollectionMobile(!showCollectionMobile); if (!showCollectionMobile) setShowContextMobile(false); }}
-                    className="flex-1 px-3 py-1.5 rounded text-[10px] font-semibold transition-colors"
+                    className="flex-1 px-3 py-1.5 rounded text-micro font-semibold transition-colors"
                     style={{
                         backgroundColor: showCollectionMobile ? 'var(--accent-soft)' : 'var(--bg-elevated)',
-                        color: showCollectionMobile ? 'var(--accent)' : 'var(--text-muted)',
-                        border: `1px solid ${showCollectionMobile ? 'rgba(99,102,241,0.25)' : 'var(--border-subtle)'}`,
+                        color: showCollectionMobile ? 'var(--accent-ink)' : 'var(--text-muted)',
+                        border: `1px solid ${showCollectionMobile ? 'color-mix(in srgb, var(--color-primary) 25%, transparent)' : 'var(--border-subtle)'}`,
                     }}
                 >
                     📚 Coleção
                 </button>
                 <button
                     onClick={() => { setShowContextMobile(!showContextMobile); if (!showContextMobile) setShowCollectionMobile(false); }}
-                    className="flex-1 px-3 py-1.5 rounded text-[10px] font-semibold transition-colors"
+                    className="flex-1 px-3 py-1.5 rounded text-micro font-semibold transition-colors"
                     style={{
                         backgroundColor: showContextMobile ? 'var(--accent-soft)' : 'var(--bg-elevated)',
-                        color: showContextMobile ? 'var(--accent)' : 'var(--text-muted)',
-                        border: `1px solid ${showContextMobile ? 'rgba(99,102,241,0.25)' : 'var(--border-subtle)'}`,
+                        color: showContextMobile ? 'var(--accent-ink)' : 'var(--text-muted)',
+                        border: `1px solid ${showContextMobile ? 'color-mix(in srgb, var(--color-primary) 25%, transparent)' : 'var(--border-subtle)'}`,
                     }}
                 >
                     📋 Contexto

@@ -153,8 +153,8 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
     <div className="space-y-5" id="automation-view">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">Automação</h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+          <h2 className="text-lg font-bold text-ink-strong">Automação</h2>
+          <p className="text-sm text-ink-muted mt-0.5">
             Regras que agem sozinhas sobre tarefas atrasadas. Rodam sempre que uma tarefa muda.
           </p>
         </div>
@@ -164,7 +164,7 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
             resetForm();
             setShowForm(true);
           }}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shrink-0"
+          className="btn btn-md btn-primary shrink-0"
         >
           <Plus className="w-4 h-4" />
           Nova regra
@@ -172,39 +172,39 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
       </div>
 
       {showForm && (
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 space-y-3.5">
+        <div className="bg-surface border border-default rounded-xl p-4 space-y-3.5">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+            <h3 className="text-sm font-semibold text-ink">
               {editingRuleId ? 'Editar regra' : 'Nova regra'}
             </h3>
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1 block">Nome da regra</label>
+            <label className="text-xs font-semibold text-ink-muted mb-1 block">Nome da regra</label>
             <input
               id="automation-rule-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder='Ex.: "Escalar prioridade de tarefas esquecidas"'
-              className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-3 py-2 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              className="input w-full"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1 block">Gatilho</label>
+              <label className="text-xs font-semibold text-ink-muted mb-1 block">Gatilho</label>
               <select
                 id="automation-rule-trigger-type"
                 value={triggerType}
                 onChange={(e) => setTriggerType(e.target.value as AutomationTriggerType)}
-                className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-3 py-2 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                className="select w-full"
               >
                 <option value="overdue">Tarefa atrasada (prazo vencido)</option>
                 <option value="stale_in_progress">Presa em "Em Andamento" há N dias</option>
               </select>
             </div>
             <div>
-              <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1 block">
+              <label className="text-xs font-semibold text-ink-muted mb-1 block">
                 {triggerType === 'stale_in_progress' ? 'Dias parada' : 'Dias de atraso'}
               </label>
               <input
@@ -213,19 +213,19 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
                 min={1}
                 value={triggerDays}
                 onChange={(e) => setTriggerDays(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-3 py-2 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                className="input w-full"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1 block">Então...</label>
+              <label className="text-xs font-semibold text-ink-muted mb-1 block">Então...</label>
               <select
                 id="automation-rule-action-type"
                 value={actionType}
                 onChange={(e) => setActionType(e.target.value as AutomationActionType)}
-                className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-3 py-2 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                className="select w-full"
               >
                 <option value="raise_priority">Elevar prioridade</option>
                 <option value="set_status">Mudar status</option>
@@ -235,12 +235,12 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
 
             {actionType === 'set_status' && (
               <div>
-                <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1 block">Novo status</label>
+                <label className="text-xs font-semibold text-ink-muted mb-1 block">Novo status</label>
                 <select
                   id="automation-rule-action-value"
                   value={actionValue}
                   onChange={(e) => setActionValue(e.target.value as TaskStatus)}
-                  className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-3 py-2 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  className="select w-full"
                 >
                   <option value="postponed">Adiado</option>
                   <option value="in_progress">Em Andamento</option>
@@ -250,12 +250,12 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
 
             {actionType === 'reschedule' && (
               <div>
-                <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1 block">Reagendar para</label>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 pt-1.5">
+                <label className="text-xs font-semibold text-ink-muted mb-1 block">Reagendar para</label>
+                <p className="text-sm text-ink-muted pt-1.5">
                   <Clock className="w-3.5 h-3.5 inline mr-1" />
                   {triggerDays} dia{triggerDays === 1 ? '' : 's'} à frente
                 </p>
-                <p className="text-[10px] text-zinc-400 mt-0.5">
+                <p className="text-micro text-ink-soft mt-0.5">
                   A tarefa será reagendada para hoje + {triggerDays} dias.
                 </p>
               </div>
@@ -263,7 +263,7 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
           </div>
 
           {/* D4: Pré-visualização de Impacto */}
-          <div className="text-xs text-indigo-600 dark:text-indigo-400 font-mono bg-indigo-50 dark:bg-indigo-950/40 px-3 py-1.5 rounded-md border border-indigo-100 dark:border-indigo-900/30">
+          <div className="text-xs text-primary font-mono bg-primary-softer px-3 py-1.5 rounded-md border border-[color:var(--color-primary)]/30">
             ℹ️ Esta regra afetaria {impactCount} {triggerType === 'stale_in_progress' ? 'tarefas presas em "Em Andamento" hoje' : 'tarefas atrasadas hoje'}.
           </div>
 
@@ -272,13 +272,13 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
               id="automation-rule-save-btn"
               onClick={handleSubmit}
               disabled={!name.trim()}
-              className="text-sm font-semibold px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white transition-colors"
+              className="btn btn-sm btn-primary"
             >
               {editingRuleId ? 'Guardar alterações' : 'Criar regra'}
             </button>
             <button
               onClick={resetForm}
-              className="text-sm font-medium px-3.5 py-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              className="btn btn-sm btn-ghost"
             >
               Cancelar
             </button>
@@ -288,10 +288,10 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
 
       <div className="space-y-2.5">
         {rules.length === 0 && !showForm && (
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+          <div className="bg-surface border border-default rounded-xl overflow-hidden">
             <div className="flex flex-col items-center py-10 text-center px-4">
-              <Zap className="w-8 h-8 text-zinc-300 dark:text-zinc-700 mb-2" />
-              <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4">
+              <Zap className="w-8 h-8 text-ink-soft mb-2" />
+              <p className="text-sm text-ink-muted mb-4">
                 Nenhuma regra ainda. Cria a primeira ou usa um template:
               </p>
 
@@ -301,14 +301,14 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
                   <button
                     key={i}
                     onClick={() => loadTemplate(tpl)}
-                    className="w-full text-left flex items-center gap-3 p-3 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+                    className="w-full text-left flex items-center gap-3 p-3 rounded-lg border border-default hover-bg-sunken transition-colors"
                   >
-                    <Zap className="w-4 h-4 text-amber-500 shrink-0" />
+                    <Zap className="w-4 h-4 text-warning shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">{tpl.name}</p>
-                      <p className="text-xs text-zinc-500">{describeRule(tpl as any)}</p>
+                      <p className="text-sm font-semibold text-ink">{tpl.name}</p>
+                      <p className="text-xs text-ink-muted">{describeRule(tpl as any)}</p>
                     </div>
-                    <Plus className="w-4 h-4 text-zinc-400 shrink-0 ml-auto" />
+                    <Plus className="w-4 h-4 text-ink-soft shrink-0 ml-auto" />
                   </button>
                 ))}
               </div>
@@ -324,23 +324,23 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
             <div
               key={rule.id}
               id={`automation-rule-${rule.id}`}
-              className={`flex items-center gap-3 bg-white dark:bg-zinc-900 border rounded-xl px-4 py-3 transition-colors ${rule.enabled ? 'border-zinc-200 dark:border-zinc-800' : 'border-zinc-100 dark:border-zinc-900 opacity-60'
+              className={`flex items-center gap-3 bg-surface border rounded-xl px-4 py-3 transition-colors ${rule.enabled ? 'border-default' : 'border-soft opacity-60'
                 }`}
             >
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${rule.enabled ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400' : 'bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-600'
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${rule.enabled ? 'bg-primary-softer text-primary' : 'bg-surface-sunken text-ink-soft'
                 }`}>
                 <ActionIcon className="w-4 h-4" />
               </div>
 
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 truncate">{rule.name}</p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-500 truncate">{describeRule(rule)}</p>
+                <p className="text-sm font-semibold text-ink truncate">{rule.name}</p>
+                <p className="text-xs text-ink-muted truncate">{describeRule(rule)}</p>
               </div>
 
               {/* E1: Botão de editar regra */}
               <button
                 onClick={() => openEditForm(rule)}
-                className="p-1.5 text-zinc-300 hover:text-zinc-500 dark:text-zinc-700 dark:hover:text-zinc-400 transition-colors shrink-0"
+                className="p-1.5 text-ink-soft hover-text-ink-muted transition-colors shrink-0"
                 title="Editar regra"
               >
                 <Edit3 className="w-3.5 h-3.5" />
@@ -348,15 +348,15 @@ export default function AutomationView({ rules, tasks = [], onCreateRule, onUpda
 
               <button
                 onClick={() => onToggleRule(rule.id, !rule.enabled)}
-                className={`relative w-9 h-5 rounded-full shrink-0 transition-colors ${rule.enabled ? 'bg-indigo-600' : 'bg-zinc-300 dark:bg-zinc-700'}`}
+                className={`relative w-9 h-5 rounded-full shrink-0 transition-colors ${rule.enabled ? 'bg-primary' : 'bg-border-strong'}`}
                 title={rule.enabled ? 'Desativar regra' : 'Ativar regra'}
               >
-                <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform ${rule.enabled ? 'translate-x-4' : 'translate-x-0.5'}`} />
+                <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-surface transition-transform ${rule.enabled ? 'translate-x-4' : 'translate-x-0.5'}`} />
               </button>
 
               <button
                 onClick={() => onDeleteRule(rule.id)}
-                className="p-1.5 text-zinc-300 hover:text-red-500 dark:text-zinc-700 dark:hover:text-red-400 transition-colors shrink-0"
+                className="p-1.5 text-ink-soft hover-text-error transition-colors shrink-0"
                 title="Apagar regra"
               >
                 <Trash2 className="w-4 h-4" />

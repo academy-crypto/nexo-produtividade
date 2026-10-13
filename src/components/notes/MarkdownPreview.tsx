@@ -46,8 +46,8 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             if (lang) {
                 children.push(React.createElement('div', {
                     key: nextKey(),
-                    className: 'text-[10px] font-mono mb-2 px-1 py-0.5 inline-block rounded',
-                    style: { color: 'var(--accent)', backgroundColor: 'var(--accent-soft)' },
+                    className: 'text-micro font-mono mb-2 px-1 py-0.5 inline-block rounded',
+                    style: { color: 'var(--accent-ink)', backgroundColor: 'var(--accent-soft)' },
                 }, lang));
             }
             children.push(React.createElement('code', {
@@ -96,7 +96,7 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
                 5: 'mt-3 mb-2',
                 6: 'mt-3 mb-2',
             };
-            const className = `${sizes[level] || 'text-xs'} ${margins[level] || 'mt-3 mb-2'} font-bold font-syne`;
+            const className = `${sizes[level] || 'text-xs'} ${margins[level] || 'mt-3 mb-2'} font-bold font-display`;
             const style: React.CSSProperties = { 
                 color: 'var(--text-primary)',
                 letterSpacing: level <= 2 ? '-0.02em' : '0',
@@ -156,7 +156,7 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
                         React.createElement('th', {
                             key: ci,
                             className: 'border px-2 py-1 text-left font-semibold',
-                            style: { borderColor: 'var(--border-subtle)', color: 'var(--text-primary)', fontSize: '10px' },
+                            style: { borderColor: 'var(--border-subtle)', color: 'var(--text-primary)', fontSize: '12px' },
                         }, renderInlineMarkdown(cell)),
                     )),
                 ));
@@ -171,14 +171,14 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
                         React.createElement('td', {
                             key: ci,
                             className: 'border px-2 py-1',
-                            style: { borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)', fontSize: '10px' },
+                            style: { borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)', fontSize: '12px' },
                         }, renderInlineMarkdown(cell)),
                     )),
                 ),
             ));
 
             elements.push(React.createElement('div', { key: nextKey(), className: 'overflow-x-auto my-2' },
-                React.createElement('table', { className: 'w-full text-[10px] border-collapse' }, ...tableChildren),
+                React.createElement('table', { className: 'w-full text-micro border-collapse' }, ...tableChildren),
             ));
             continue;
         }
@@ -190,7 +190,7 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             while (i < lines.length && lines[i].trim().match(/^\d+\.\s/)) {
                 const itemLine = lines[i].trim().replace(/^\d+\.\s/, '');
                 listItems.push(React.createElement('li', { key: i, className: 'flex gap-2 text-sm leading-relaxed mb-2', style: { color: 'var(--text-primary)' } },
-                    React.createElement('span', { className: 'font-mono font-semibold min-w-[20px]', style: { color: 'var(--accent)' } }, `${counter}.`),
+                    React.createElement('span', { className: 'font-mono font-semibold min-w-[20px]', style: { color: 'var(--accent-ink)' } }, `${counter}.`),
                     React.createElement('span', { className: 'flex-1' }, renderInlineMarkdown(itemLine)),
                 ));
                 counter++;
@@ -206,7 +206,7 @@ export default function MarkdownPreview({ text }: MarkdownPreviewProps): React.R
             while (i < lines.length && lines[i].trim().match(/^[-*]\s/)) {
                 const itemLine = lines[i].trim().replace(/^[-*]\s/, '');
                 listItems.push(React.createElement('li', { key: i, className: 'flex gap-2 text-sm leading-relaxed mb-2', style: { color: 'var(--text-primary)' } },
-                    React.createElement('span', { className: 'font-semibold min-w-[16px]', style: { color: 'var(--accent)' } }, '•'),
+                    React.createElement('span', { className: 'font-semibold min-w-[16px]', style: { color: 'var(--accent-ink)' } }, '•'),
                     React.createElement('span', { className: 'flex-1' }, renderInlineMarkdown(itemLine)),
                 ));
                 i++;

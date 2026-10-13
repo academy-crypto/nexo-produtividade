@@ -33,13 +33,13 @@ export default function PlanReviewReminder({
     if (stalePlans.length === 0) return null;
 
     return (
-        <div className="bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-xl p-4 shadow-sm space-y-3">
+        <div className="bg-warning-soft border border-[color:var(--color-warning)]/30 rounded-xl p-4 shadow-sm space-y-3">
             <div className="flex items-center gap-2">
-                <Bell className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                <h3 className="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider font-sans">
+                <Bell className="w-4 h-4 text-warning" />
+                <h3 className="text-xs font-bold text-warning uppercase tracking-wider font-sans">
                     Planos para Revisar
                 </h3>
-                <span className="text-[10px] text-amber-600 dark:text-amber-400 font-mono ml-auto">
+                <span className="text-micro text-warning font-mono ml-auto">
                     {stalePlans.length} plano{stalePlans.length > 1 ? 's' : ''}
                 </span>
             </div>
@@ -50,18 +50,18 @@ export default function PlanReviewReminder({
                     return (
                         <div
                             key={plan.id}
-                            className="flex items-center justify-between p-2.5 rounded-lg bg-white/70 dark:bg-zinc-900/50 border border-amber-100 dark:border-amber-900/30"
+                            className="flex items-center justify-between p-2.5 rounded-lg bg-[var(--color-surface)]/70 border border-[color:var(--color-warning)]/30"
                         >
                             <div className="min-w-0 flex-1">
-                                <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 block truncate">
+                                <span className="text-xs font-semibold text-ink block truncate">
                                     {plan.title}
                                 </span>
-                                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono flex items-center gap-1">
+                                <span className="text-micro text-ink-muted font-mono flex items-center gap-1">
                                     <CalendarDays className="w-3 h-3 shrink-0" />
                                     Criado ha {daysOld} dias • {plan.category}
                                 </span>
                             </div>
-                            <span className="text-[9px] font-bold text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-500/10 px-2 py-0.5 rounded-full shrink-0 ml-2">
+                            <span className="badge badge-warning shrink-0 ml-2">
                                 Revisar
                             </span>
                         </div>
@@ -72,14 +72,14 @@ export default function PlanReviewReminder({
             {onNavigateToPlans && (
                 <button
                     onClick={onNavigateToPlans}
-                    className="w-full text-center text-[10px] font-semibold text-amber-700 dark:text-amber-400 hover:underline flex items-center justify-center gap-1 mt-1 cursor-pointer"
+                    className="w-full text-center text-micro font-semibold text-warning hover:underline flex items-center justify-center gap-1 mt-1 cursor-pointer"
                 >
                     <ExternalLink className="w-3 h-3" />
                     Ir para Planos
                 </button>
             )}
 
-            <p className="text-[9px] text-zinc-400 font-mono">
+            <p className="text-micro text-ink-soft font-mono">
                 Planos sem revisao ha {staleDays}+ dias podem estar desatualizados. Reserve 5 min para avaliar o progresso.
             </p>
         </div>

@@ -233,7 +233,7 @@ export default function AssistantWorkspacePage({
   };
 
   return (
-    <div className="flex h-full w-full bg-zinc-50 dark:bg-[#111317] overflow-hidden">
+    <div className="flex h-full w-full bg-surface-sunken overflow-hidden">
       {/* Sidebar Secundária da IA */}
       <AssistantSidebar
         activeSection={activeSection}
@@ -255,18 +255,18 @@ export default function AssistantWorkspacePage({
       {/* Área Central de Conteúdo */}
       <div className="flex-1 flex flex-col h-full overflow-hidden relative">
         {/* Mobile toggle bar — visível apenas em telas pequenas */}
-        <div className="flex items-center gap-3 px-4 py-2 bg-zinc-100 dark:bg-[#16161a] border-b border-zinc-200 dark:border-[#2a2a2a] md:hidden flex-shrink-0">
+        <div className="flex items-center gap-3 px-4 py-2 bg-surface-sunken border-b border-default md:hidden flex-shrink-0">
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="flex items-center gap-2 text-zinc-700 dark:text-[#c2c6d7] hover:text-zinc-900 dark:hover:text-[#e2e2e8] transition-colors min-h-[44px] min-w-[44px] justify-center"
+            className="flex items-center gap-2 text-ink hover-text-ink-strong transition-colors min-h-[44px] min-w-[44px] justify-center"
             aria-label="Abrir menu IA"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <span className="text-sm font-semibold text-zinc-900 dark:text-[#e2e2e8] tracking-tight">IA</span>
-          <span className="text-xs text-zinc-600 dark:text-[#8c90a0] ml-auto capitalize">
+          <span className="text-sm font-semibold text-ink-strong tracking-tight">IA</span>
+          <span className="text-xs text-ink-muted ml-auto capitalize">
             {activeSection === 'home' ? 'Assistente' : activeSection.replace('_', ' ')}
           </span>
         </div>

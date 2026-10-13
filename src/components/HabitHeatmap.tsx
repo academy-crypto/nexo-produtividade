@@ -76,22 +76,22 @@ export default function HabitHeatmap({
   };
 
   const getIntensityClass = (count: number) => {
-    if (count === 0) return 'bg-zinc-100 dark:bg-zinc-800/60';
+    if (count === 0) return 'bg-surface-sunken';
     if (colorClass === 'indigo') {
-      if (count === 1) return 'bg-indigo-200 dark:bg-indigo-950';
-      if (count === 2) return 'bg-indigo-400 dark:bg-indigo-800';
-      if (count === 3) return 'bg-indigo-500 dark:bg-indigo-600';
-      return 'bg-indigo-600 dark:bg-indigo-500';
+      if (count === 1) return 'bg-primary-soft';
+      if (count === 2) return 'bg-primary';
+      if (count === 3) return 'bg-primary';
+      return 'bg-primary';
     }
     if (colorClass === 'emerald') {
-      if (count === 1) return 'bg-emerald-200 dark:bg-emerald-950/60';
-      if (count === 2) return 'bg-emerald-400 dark:bg-emerald-800/80';
-      return 'bg-emerald-600 dark:bg-emerald-500';
+      if (count === 1) return 'bg-success-soft';
+      if (count === 2) return 'bg-success';
+      return 'bg-success';
     }
     // orange
-    if (count === 1) return 'bg-orange-200 dark:bg-orange-950/60';
-    if (count === 2) return 'bg-orange-400 dark:bg-orange-800/80';
-    return 'bg-orange-500 dark:bg-orange-400';
+    if (count === 1) return 'bg-warning-soft';
+    if (count === 2) return 'bg-warning';
+    return 'bg-warning';
   };
 
   const getTooltip = (dateStr: string, count: number) => {
@@ -107,17 +107,17 @@ export default function HabitHeatmap({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 shadow-xs">
+    <div className="bg-surface border border-default rounded-lg p-4 shadow-xs">
       <div className="flex items-center justify-between mb-3">
-        <h4 className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
+        <h4 className="text-micro font-bold text-ink-muted uppercase tracking-wider font-mono">
           {title}
         </h4>
-        <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 dark:text-zinc-500 font-mono">
+        <div className="flex items-center gap-1.5 text-micro text-ink-soft font-mono">
           <span>Menos</span>
-          <div className="w-2.5 h-2.5 rounded-xs bg-zinc-100 dark:bg-zinc-800" />
-          <div className={`w-2.5 h-2.5 rounded-xs ${colorClass === 'indigo' ? 'bg-indigo-200 dark:bg-indigo-950' : colorClass === 'emerald' ? 'bg-emerald-200 dark:bg-emerald-950/60' : 'bg-orange-200 dark:bg-orange-950/60'}`} />
-          <div className={`w-2.5 h-2.5 rounded-xs ${colorClass === 'indigo' ? 'bg-indigo-400 dark:bg-indigo-800' : colorClass === 'emerald' ? 'bg-emerald-400 dark:bg-emerald-800/80' : 'bg-orange-400 dark:bg-orange-800/80'}`} />
-          <div className={`w-2.5 h-2.5 rounded-xs ${colorClass === 'indigo' ? 'bg-indigo-600 dark:bg-indigo-500' : colorClass === 'emerald' ? 'bg-emerald-600 dark:bg-emerald-500' : 'bg-orange-500 dark:bg-orange-400'}`} />
+          <div className="w-2.5 h-2.5 rounded-xs bg-surface-sunken" />
+          <div className={`w-2.5 h-2.5 rounded-xs ${colorClass === 'indigo' ? 'bg-primary-soft' : colorClass === 'emerald' ? 'bg-success-soft' : 'bg-warning-soft'}`} />
+          <div className={`w-2.5 h-2.5 rounded-xs ${colorClass === 'indigo' ? 'bg-primary-graphic' : colorClass === 'emerald' ? 'bg-success' : 'bg-warning'}`} />
+          <div className={`w-2.5 h-2.5 rounded-xs ${colorClass === 'indigo' ? 'bg-primary-graphic' : colorClass === 'emerald' ? 'bg-success' : 'bg-warning'}`} />
           <span>Mais</span>
         </div>
       </div>
@@ -125,7 +125,7 @@ export default function HabitHeatmap({
       <div className="overflow-x-auto pb-1 select-none">
         <div className="min-w-[360px] flex gap-2">
           {/* Day of week labels */}
-          <div className="grid grid-rows-7 gap-1 pt-4 text-[9px] text-zinc-400 dark:text-zinc-500 font-bold font-mono w-3 shrink-0 leading-none">
+          <div className="grid grid-rows-7 gap-1 pt-4 text-micro text-ink-soft font-bold font-mono w-3 shrink-0 leading-none">
             {weekDayLabels.map((l, idx) => (
               <div key={idx} className="flex items-center justify-center h-2.5">
                 {idx % 2 === 0 ? l : ''}
@@ -136,7 +136,7 @@ export default function HabitHeatmap({
           {/* Grid columns */}
           <div className="flex-1 flex flex-col">
             {/* Month headers row */}
-            <div className="h-4 relative text-[9px] text-zinc-400 dark:text-zinc-500 font-bold font-mono">
+            <div className="h-4 relative text-micro text-ink-soft font-bold font-mono">
               {monthHeaders.map((m, idx) => {
                 // Cell is w-2.5 (10px) + gap-1 (4px) = 14px
                 const leftOffset = m.colIndex * 14;
@@ -164,12 +164,12 @@ export default function HabitHeatmap({
                       <div
                         key={day.dateStr}
                         className={`w-2.5 h-2.5 rounded-xs transition-all duration-250 relative group ${cellBg} ${
-                          isToday ? 'ring-1 ring-indigo-500 ring-offset-1 dark:ring-offset-zinc-900' : ''
+                          isToday ? 'ring-1 ring-[color:var(--color-primary)] ring-offset-1 ring-offset-[var(--color-surface)]' : ''
                         }`}
                         title={getTooltip(day.dateStr, completions)}
                       >
                         {/* Tooltip hover popover */}
-                        <div className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:block z-10 bg-zinc-900 text-white text-[9px] font-medium font-mono px-1.5 py-0.5 rounded shadow-xs whitespace-nowrap">
+                        <div className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:block z-10 bg-[var(--color-ink-strong)] text-[color:var(--color-canvas)] text-micro font-medium font-mono px-1.5 py-0.5 rounded shadow-xs whitespace-nowrap">
                           {getTooltip(day.dateStr, completions)}
                         </div>
                       </div>

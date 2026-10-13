@@ -37,48 +37,48 @@ export default function ProfileSettingsPanel({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs space-y-4">
-      <div className="flex items-center gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800">
-        <User className="w-4 h-4 text-zinc-400" />
-        <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider font-sans">
+    <div className="bg-surface border border-default rounded-xl p-5 shadow-xs space-y-4">
+      <div className="flex items-center gap-2 pb-2 border-b border-soft">
+        <User className="w-4 h-4 text-ink-soft" />
+        <h3 className="text-xs font-bold text-ink-strong uppercase tracking-wider font-sans">
           Perfil do Usuário
         </h3>
       </div>
 
       <form onSubmit={handleSaveProfile} className="space-y-4">
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Nome Completo</label>
-          <input
+          <label htmlFor="profile-settings-panel-nome-completo" className="text-xs font-semibold text-ink">Nome Completo</label>
+          <input id="profile-settings-panel-nome-completo"
             type="text"
             required
             value={localName}
             onChange={(e) => setLocalName(e.target.value)}
-            className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none"
+            className="input w-full"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Email de Contato</label>
-          <input
+          <label htmlFor="profile-settings-panel-email-de-contato" className="text-xs font-semibold text-ink">Email de Contato</label>
+          <input id="profile-settings-panel-email-de-contato"
             type="email"
             required
             value={localEmail}
             onChange={(e) => setLocalEmail(e.target.value)}
-            className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none"
+            className="input w-full"
           />
         </div>
 
         {/* Timezone & Week Settings */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-soft">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Fuso Horário</label>
-            <select
+            <label htmlFor="profile-settings-panel-fuso-horario" className="text-xs font-semibold text-ink">Fuso Horário</label>
+            <select id="profile-settings-panel-fuso-horario"
               value={timezone}
               onChange={(e) => {
                 setTimezone(e.target.value);
                 prefs.setTimezone(e.target.value);
               }}
-              className="w-full px-2.5 py-1.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none"
+              className="select w-full"
             >
               <option value="Africa/Luanda">Africa/Luanda (WAT)</option>
               <option value="Africa/Maputo">Africa/Maputo (CAT)</option>
@@ -88,23 +88,23 @@ export default function ProfileSettingsPanel({
               <option value="Europe/London">Europe/London (GMT/BST)</option>
               <option value="Europe/Paris">Europe/Paris (CET/CEST)</option>
             </select>
-            <p className="text-[9px] text-zinc-400">Usado pelo envio agendado de emails.</p>
+            <p className="text-micro text-ink-soft">Usado pelo envio agendado de emails.</p>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Início da Semana</label>
-            <select
+            <label htmlFor="profile-settings-panel-inicio-da-semana" className="text-xs font-semibold text-ink">Início da Semana</label>
+            <select id="profile-settings-panel-inicio-da-semana"
               value={weekStartsOn}
               onChange={(e) => {
                 const val = Number(e.target.value) as 0 | 1;
                 setWeekStartsOn(val);
                 prefs.setWeekStartsOn(val);
               }}
-              className="w-full px-2.5 py-1.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none"
+              className="select w-full"
             >
               <option value={1}>Segunda-feira (ISO)</option>
               <option value={0}>Domingo</option>
             </select>
-            <p className="text-[9px] text-zinc-400">Define a semana no Calendário e Revisão.</p>
+            <p className="text-micro text-ink-soft">Define a semana no Calendário e Revisão.</p>
           </div>
         </div>
 
@@ -112,11 +112,11 @@ export default function ProfileSettingsPanel({
           <button
             id="save-profile-btn"
             type="submit"
-            className="px-4 py-2 text-white font-semibold rounded-lg text-xs transition-all flex items-center gap-1.5 btn-primary-shine cursor-pointer"
+            className="btn btn-sm btn-primary"
           >
             {showSaveFeedback ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="w-3.5 h-3.5 text-success" />
                 Perfil Atualizado!
               </>
             ) : (

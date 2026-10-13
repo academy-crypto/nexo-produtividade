@@ -35,22 +35,22 @@ export default function ProviderApiKeyModal({
   if (!open || !modalProvider || modalProvider.id === 'integrated') return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-[#1e2024] border border-[#424754] rounded-2xl w-full max-w-md shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm">
+      <div className="bg-surface border border-strong rounded-2xl w-full max-w-md shadow-2xl">
         {/* Modal header */}
-        <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-[#282a2e]">
+        <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-default">
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded-xl ${modalProvider.iconBg} flex items-center justify-center`}>
               {modalProvider.icon}
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#e2e2e8]">{modalProvider.name}</h3>
-              <p className="text-xs text-[#8c90a0]">Configurar chave de acesso</p>
+              <h3 className="text-base font-bold text-ink">{modalProvider.name}</h3>
+              <p className="text-xs text-ink-soft">Configurar chave de acesso</p>
             </div>
           </div>
-          <button
+          <button aria-label="Fechar"
             onClick={onClose}
-            className="text-[#8c90a0] hover:text-[#e2e2e8] p-1.5 rounded-lg hover:bg-[#282a2e] transition-colors cursor-pointer"
+            className="text-ink-soft hover-text-ink p-1.5 rounded-lg hover:bg-[var(--color-surface-elevated)] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -59,12 +59,12 @@ export default function ProviderApiKeyModal({
         <div className="px-6 py-5 space-y-4">
           {/* Models available */}
           <div>
-            <p className="text-xs font-medium text-[#8c90a0] mb-2">Modelos disponíveis:</p>
+            <p className="text-xs font-medium text-ink-soft mb-2">Modelos disponíveis:</p>
             <div className="flex flex-wrap gap-1.5">
               {modalProvider.models.map((m) => (
                 <span
                   key={m}
-                  className="text-[10px] font-mono bg-[#282a2e] text-[#c2c6d7] border border-[#424754]/50 px-2 py-1 rounded-lg"
+                  className="text-micro font-mono bg-surface-elevated text-ink-muted border border-[color:var(--color-border-strong)]/50 px-2 py-1 rounded-lg"
                 >
                   {m}
                 </span>
@@ -75,8 +75,8 @@ export default function ProviderApiKeyModal({
           {/* API Key field */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-medium text-[#c2c6d7] flex items-center gap-1.5">
-                <Key className="w-3.5 h-3.5 text-[#afc6ff]" />
+              <label className="text-xs font-medium text-ink-muted flex items-center gap-1.5">
+                <Key className="w-3.5 h-3.5 text-primary" />
                 Chave API
               </label>
               {modalProvider.docsUrl && (
@@ -84,19 +84,19 @@ export default function ProviderApiKeyModal({
                   href={modalProvider.docsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] text-[#afc6ff] hover:underline flex items-center gap-1"
+                  className="text-micro text-primary hover:underline flex items-center gap-1"
                 >
                   <ExternalLink className="w-3 h-3" />
                   Obter chave API
                 </a>
               )}
             </div>
-            <input
+            <input aria-label="Chave de API"
               type="password"
               value={keyInput}
               onChange={(e) => setKeyInput(e.target.value)}
               placeholder={`Cole sua chave ${modalProvider.name}...`}
-              className="w-full bg-[#111317] border border-[#282a2e] focus:border-[#528dff] rounded-xl px-3.5 py-2.5 text-xs text-[#e2e2e8] placeholder:text-[#8c90a0]/40 focus:outline-none font-mono transition-colors"
+              className="input w-full font-code"
               autoFocus
             />
           </div>
@@ -106,8 +106,8 @@ export default function ProviderApiKeyModal({
             <div
               className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
                 testResult.ok
-                  ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-                  : 'bg-rose-500/10 border border-rose-500/20 text-rose-400'
+                  ? 'bg-success-soft border border-[color:var(--color-success)]/20 text-success'
+                  : 'bg-error-soft border border-[color:var(--color-error)]/20 text-error'
               }`}
             >
               {testResult.ok ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -120,7 +120,7 @@ export default function ProviderApiKeyModal({
             <button
               onClick={onTest}
               disabled={testing || !keyInput.trim()}
-              className="flex items-center gap-1.5 text-xs font-medium text-[#c2c6d7] hover:text-[#e2e2e8] bg-[#282a2e] hover:bg-[#333539] border border-[#424754]/60 px-3 py-2 rounded-xl transition-colors disabled:opacity-40 cursor-pointer"
+              className="flex items-center gap-1.5 text-xs font-medium text-ink-muted hover-text-ink bg-surface-elevated hover:bg-[var(--color-surface-elevated)] border border-[color:var(--color-border-strong)]/60 px-3 py-2 rounded-xl transition-colors disabled:opacity-40 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${testing ? 'animate-spin' : ''}`} />
               Testar conexão
@@ -130,8 +130,8 @@ export default function ProviderApiKeyModal({
               disabled={!keyInput.trim() || saved}
               className={`flex items-center gap-1.5 text-sm font-semibold px-5 py-2 rounded-xl transition-all cursor-pointer ${
                 saved
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-[#528dff] hover:bg-[#6ba3ff] text-white shadow-md shadow-blue-600/20 disabled:opacity-40'
+                  ? 'bg-success-soft text-success'
+                  : 'bg-primary hover-bg-primary text-on-primary shadow-md shadow-[color:var(--color-info)]/20 disabled:opacity-40'
               }`}
             >
               {saved ? <Check className="w-4 h-4" /> : <Save className="w-4 h-4" />}

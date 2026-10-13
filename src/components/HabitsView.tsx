@@ -142,10 +142,10 @@ export default function HabitsView({
       {/* 1. Header Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-syne font-bold text-zinc-950 dark:text-white leading-none">
+          <h2 className="text-xl font-display font-bold text-ink-strong leading-none">
             Rastreador de Hábitos Diários e Semanais
           </h2>
-          <p className="text-xs text-zinc-500 mt-1.5">
+          <p className="text-xs text-ink-muted mt-1.5">
             Mapeie sua consistência. Clique nos dias da semana para registrar seu progresso instantaneamente.
           </p>
         </div>
@@ -153,7 +153,7 @@ export default function HabitsView({
         <button
           id="btn-new-habit"
           onClick={handleOpenModal}
-          className="inline-flex items-center justify-center gap-2 px-3 py-1.5 text-white font-semibold rounded-md text-xs transition-colors self-start sm:self-auto btn-primary-shine"
+          className="btn btn-sm btn-primary self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           Novo Hábito
@@ -161,39 +161,39 @@ export default function HabitsView({
       </div>
 
       {/* 2. Visual Week Banner */}
-      <div className="bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800/80 rounded-lg p-3 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-surface-sunken border border-default rounded-lg p-3 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-white dark:bg-zinc-900 rounded-md text-indigo-600 dark:text-indigo-400 border border-gray-200 dark:border-zinc-800 shrink-0">
+          <div className="p-2 bg-surface rounded-md text-primary border border-default shrink-0">
             <CalendarDays className="w-4.5 h-4.5" />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-zinc-900 dark:text-white">Semana de Monitoramento</h3>
-            <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
+            <h3 className="text-xs font-bold text-ink-strong">Semana de Monitoramento</h3>
+            <p className="text-micro text-ink-muted font-mono mt-0.5">
               {currentWeekDays[0]?.dateStr.split('-').reverse().join('/')} a {currentWeekDays[6]?.dateStr.split('-').reverse().join('/')}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-6 text-xs text-zinc-600 dark:text-zinc-400">
+        <div className="flex items-center gap-6 text-xs text-ink-muted">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded bg-indigo-600 inline-block" />
+            <span className="w-2.5 h-2.5 rounded bg-primary-graphic inline-block" />
             <span>Hoje ({new Date().toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric' })})</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 fill-emerald-500/10" />
+            <CheckCircle2 className="w-4 h-4 text-success fill-[var(--color-success)]/10" />
             <span>Hábitos Ativos: {habits.filter(h => (h.habitStatus ?? 'active') === 'active').length}</span>
           </div>
         </div>
 
         {/* Status filter tabs */}
-        <div className="flex bg-[#F8F9FA] dark:bg-zinc-950 p-0.5 rounded-md border border-gray-200 dark:border-zinc-800 gap-0.5 self-start">
+        <div className="flex bg-surface-sunken p-0.5 rounded-md border border-default gap-0.5 self-start">
           {(['all', 'active', 'paused', 'archived'] as const).map(s => (
             <button
               key={s}
               onClick={() => setHabitStatusFilter(s)}
-              className={`px-2.5 py-1 rounded text-[10px] font-bold transition-all ${habitStatusFilter === s
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
+              className={`px-2.5 py-1 rounded text-micro font-bold transition-all ${habitStatusFilter === s
+                ? 'bg-primary text-on-primary shadow-xs'
+                : 'text-ink-muted hover-text-ink-strong'
                 }`}
             >
               {s === 'all' ? 'Todas' : s === 'active' ? 'Ativas' : s === 'paused' ? 'Pausadas' : 'Arquivadas'}
@@ -213,10 +213,10 @@ export default function HabitsView({
 
       {/* 3. Habit Grid Cards */}
       {habitStatusFilter !== 'all' && (
-        <div className="flex items-center gap-2 text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">
+        <div className="flex items-center gap-2 text-micro text-ink-muted font-mono">
           <span className="font-bold">Filtrando:</span>
           <span>{habitStatusFilter === 'active' ? 'Ativos' : habitStatusFilter === 'paused' ? 'Pausados' : 'Arquivados'}</span>
-          <span className="text-zinc-300 dark:text-zinc-600">•</span>
+          <span className="text-ink-soft">•</span>
           <span>{habits.filter(h => (h.habitStatus ?? 'active') === habitStatusFilter).length} hábitos</span>
         </div>
       )}
@@ -232,23 +232,23 @@ export default function HabitsView({
               return (
                 <div
                   key={habit.id}
-                  className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-3.5 shadow-sm space-y-4"
+                  className="bg-surface border border-default rounded-lg p-3.5 shadow-sm space-y-4"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                     {/* Col 1: Title and Category (span 4) */}
                     <div className="lg:col-span-4 min-w-0">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1.5 text-micro font-bold text-ink-muted font-mono uppercase tracking-wider">
                         <span>{habit.category} • {habit.frequency === 'daily' ? 'Diário' : 'Semanal'}</span>
                         {habit.habitStatus && habit.habitStatus !== 'active' && (
-                          <span className={`px-1 py-0.5 rounded text-[9px] font-bold ${habit.habitStatus === 'paused'
-                            ? 'bg-amber-50 text-amber-600 dark:bg-amber-950/30 dark:text-amber-300'
-                            : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'
+                          <span className={`px-1 py-0.5 rounded text-micro font-bold ${habit.habitStatus === 'paused'
+                            ? 'bg-warning-soft text-warning'
+                            : 'bg-surface-sunken text-ink-muted'
                             }`}>
                             {habit.habitStatus === 'paused' ? '⏸ Pausado' : '📁 Arquivado'}
                           </span>
                         )}
                       </span>
-                      <h3 className="text-sm font-bold text-zinc-900 dark:text-white mt-1 leading-tight truncate">
+                      <h3 className="text-sm font-bold text-ink-strong mt-1 leading-tight truncate">
                         {habit.title}
                       </h3>
 
@@ -257,26 +257,26 @@ export default function HabitsView({
                         {(() => {
                           const isMilestone = habit.streak > 0 && ([3, 7, 14, 21, 30, 45, 60, 90, 100, 365].includes(habit.streak) || (habit.streak > 30 && habit.streak % 30 === 0));
                           return (
-                            <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-orange-600 bg-orange-50 dark:bg-orange-950/40 dark:text-orange-400 px-1.5 py-0.5 rounded relative overflow-visible">
-                              <Flame className="w-3.5 h-3.5 fill-orange-500 stroke-orange-500" />
+                            <span className="badge badge-warning inline-flex">
+                              <Flame className="w-3.5 h-3.5 fill-[var(--color-warning)] stroke-[var(--color-warning)]" />
                               <span className="tabular-nums">{habit.streak} dias de sequência</span>
                               {isMilestone && (
                                 <span className="absolute -top-0.5 -right-0.5 flex h-1.5 w-1.5">
-                                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500 pulse-dot"></span>
+                                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-warning opacity-75"></span>
+                                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-warning pulse-dot"></span>
                                 </span>
                               )}
                             </span>
                           );
                         })()}
-                        <span className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono font-bold">
+                        <span className="text-micro text-ink-soft font-mono font-bold">
                           Meta: <span className="tabular-nums">{habit.weeklyTarget}</span>x/sem
                         </span>
                       </div>
                     </div>
 
                     {/* Col 2: 7 Days Checkboxes Grid (span 5) */}
-                    <div className="lg:col-span-5 flex justify-between items-center bg-[#F8F9FA] dark:bg-zinc-950/20 p-2.5 rounded-lg border border-gray-200 dark:border-zinc-800/40">
+                    <div className="lg:col-span-5 flex justify-between items-center bg-surface-sunken p-2.5 rounded-lg border border-default">
                       {currentWeekDays.map((day) => {
                         const done = isCompleted(habit, day.dateStr);
                         const isToday = day.dateStr === todayLocalStr();
@@ -285,18 +285,18 @@ export default function HabitsView({
                             key={day.dateStr}
                             id={`habit-cell-${habit.id}-${day.dateStr}`}
                             onClick={() => toggleHabitForDate(habit.id, day.dateStr)}
-                            className={`flex flex-col items-center p-1 rounded transition-all focus:outline-none cursor-pointer ${isToday
-                              ? 'ring-1 ring-indigo-500 bg-indigo-50/10 dark:bg-zinc-800/30'
-                              : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                            className={`flex flex-col items-center p-1 rounded transition-all cursor-pointer ${isToday
+                              ? 'ring-1 ring-[color:var(--color-primary)] bg-primary-soft'
+                              : 'hover-bg-sunken'
                               }`}
                           >
-                            <span className="text-[9px] text-zinc-500 dark:text-zinc-400 font-bold mb-1 uppercase font-mono leading-none">
+                            <span className="text-micro text-ink-muted font-bold mb-1 uppercase font-mono leading-none">
                               {day.name}
                             </span>
 
                             <div className={`w-7 h-7 rounded-md flex items-center justify-center font-bold text-xs transition-all border ${done
-                              ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs'
-                              : 'border-zinc-300 dark:border-zinc-700 hover:border-indigo-500 text-zinc-600 dark:text-zinc-400 bg-white dark:bg-zinc-900'
+                              ? 'bg-success-soft border-success text-success shadow-xs'
+                              : 'border-strong hover-border-primary text-ink-muted bg-surface'
                               }`}>
                               {done ? '✓' : day.label}
                             </div>
@@ -306,25 +306,25 @@ export default function HabitsView({
                     </div>
 
                     {/* Col 3: Metrics / Deletion (span 3) */}
-                    <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-3 border-t lg:border-t-0 pt-3 lg:pt-0 border-zinc-100 dark:border-zinc-800">
+                    <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-3 border-t lg:border-t-0 pt-3 lg:pt-0 border-soft">
 
                       {/* Consistency Progress Gauge */}
                       <div className="flex flex-col items-end flex-1 lg:flex-initial">
-                        <div className="flex items-center gap-1 text-[10px] text-zinc-400 dark:text-zinc-500 font-mono mb-1 leading-none font-bold">
+                        <div className="flex items-center gap-1 text-micro text-ink-soft font-mono mb-1 leading-none font-bold">
                           <BarChart4 className="w-3.5 h-3.5" />
                           <span>
                             <span className="tabular-nums">{completionsThisWeek}</span> de <span className="tabular-nums">{habit.weeklyTarget}</span> (<span className="tabular-nums">{consistency}%</span>)
                           </span>
                         </div>
-                        <div className="w-32 bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full relative">
+                        <div className="w-32 bg-surface-sunken h-1.5 rounded-full relative">
                           <div
-                            className="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full transition-all duration-300 relative rounded-full"
+                            className="bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-success)] h-full transition-all duration-300 relative rounded-full"
                             style={{ width: `${consistency}%` }}
                           >
                             {consistency > 0 && (
                               <div
-                                className="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-emerald-400 rounded-full"
-                                style={{ boxShadow: '0 0 8px 3px rgba(99, 102, 241, 0.55)' }}
+                                className="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-success rounded-full"
+                                style={{ boxShadow: '0 0 8px 3px color-mix(in srgb, var(--color-primary) 55%, transparent)' }}
                               />
                             )}
                           </div>
@@ -335,9 +335,9 @@ export default function HabitsView({
                         <button
                           type="button"
                           onClick={() => setExpandedHeatmaps(prev => ({ ...prev, [habit.id]: !prev[habit.id] }))}
-                          className={`p-1.5 rounded-md border transition-all text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer ${showHeatmap
-                            ? 'border-indigo-200 bg-indigo-50/50 text-indigo-700 dark:border-indigo-900/40 dark:bg-indigo-950/20 dark:text-indigo-400'
-                            : 'border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                          className={`p-1.5 rounded-md border transition-all text-ink-muted hover-text-ink-strong cursor-pointer ${showHeatmap
+                            ? 'border-[color:var(--color-primary)]/30 bg-primary-soft text-primary'
+                            : 'border-default hover-bg-sunken'
                             }`}
                           title="Ver mapa de consistência detalhado"
                         >
@@ -347,7 +347,7 @@ export default function HabitsView({
                         {(habit.habitStatus ?? 'active') === 'active' ? (
                           <button
                             onClick={() => setHabits(habits.map(h => h.id === habit.id ? { ...h, habitStatus: 'paused' } : h))}
-                            className="p-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-md hover-bg-sunken text-ink-soft hover:text-[color:var(--color-warning-ink)] transition-colors cursor-pointer"
                             title="Pausar Hábito"
                           >
                             <span className="text-xs font-bold">⏸</span>
@@ -355,7 +355,7 @@ export default function HabitsView({
                         ) : (
                           <button
                             onClick={() => setHabits(habits.map(h => h.id === habit.id ? { ...h, habitStatus: 'active' } : h))}
-                            className="p-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-md hover-bg-sunken text-ink-soft hover-text-success transition-colors cursor-pointer"
                             title={habit.habitStatus === 'paused' ? 'Reativar' : 'Restaurar'}
                           >
                             <span className="text-xs font-bold">{habit.habitStatus === 'paused' ? '▶' : '↩'}</span>
@@ -364,7 +364,7 @@ export default function HabitsView({
                         <button
                           id={`delete-habit-btn-${habit.id}`}
                           onClick={() => handleDeleteHabit(habit.id)}
-                          className="p-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-md hover-bg-sunken text-ink-soft hover-text-error transition-colors cursor-pointer"
                           title="Excluir Hábito"
                         >
                           <Trash2 className="w-4.5 h-4.5" />
@@ -375,7 +375,7 @@ export default function HabitsView({
                   </div>
 
                   {showHeatmap && (
-                    <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800">
+                    <div className="pt-3 border-t border-soft">
                       <HabitHeatmap
                         history={habit.history}
                         title={`Mapa de Consistência Anual para "${habit.title}"`}
@@ -399,17 +399,17 @@ export default function HabitsView({
 
       {/* 4. Habit Creation Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden flex flex-col">
+        <div className="fixed inset-0 bg-overlay backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-surface border border-default rounded-xl shadow-xl w-full max-w-md overflow-hidden flex flex-col">
 
             {/* Modal Header */}
-            <div className="h-14 px-6 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-              <h3 className="font-semibold text-sm text-zinc-900 dark:text-white">
+            <div className="h-14 px-6 border-b border-soft flex items-center justify-between">
+              <h3 className="font-semibold text-sm text-ink-strong">
                 Cadastrar Novo Hábito
               </h3>
-              <button
+              <button aria-label="Fechar"
                 onClick={handleCloseModal}
-                className="p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500"
+                className="p-1 rounded-md hover-bg-sunken text-ink-muted"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -420,7 +420,7 @@ export default function HabitsView({
 
               {/* Title */}
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <label className="text-xs font-semibold text-ink">
                   Nome do Hábito *
                 </label>
                 <input
@@ -430,20 +430,20 @@ export default function HabitsView({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Ex: Ler 15 páginas, Meditar, Beber água..."
-                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                  className="input w-full"
                 />
               </div>
 
               {/* Category */}
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <label className="text-xs font-semibold text-ink">
                   Categoria
                 </label>
                 <select
                   id="habit-category-select"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as Category)}
-                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                  className="select w-full"
                 >
                   <option value="Saúde">Saúde</option>
                   <option value="Trabalho">Trabalho</option>
@@ -458,14 +458,14 @@ export default function HabitsView({
 
                 {/* Freq */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Frequência
                   </label>
                   <select
                     id="habit-freq-select"
                     value={frequency}
                     onChange={(e) => setFrequency(e.target.value as any)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="daily">Diário</option>
                     <option value="weekly">Semanal</option>
@@ -474,7 +474,7 @@ export default function HabitsView({
 
                 {/* Target */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Meta de Dias/Semana
                   </label>
                   <input
@@ -484,41 +484,41 @@ export default function HabitsView({
                     max={7}
                     value={weeklyTarget}
                     onChange={(e) => setWeeklyTarget(parseInt(e.target.value) || 5)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="input w-full"
                   />
                 </div>
 
               </div>
 
               {/* A2 — Hábito Quantitativo */}
-              <div className="space-y-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <div className="space-y-2 pt-2 border-t border-soft">
+                <label className="text-xs font-semibold text-ink">
                   Meta Quantitativa (Opcional)
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-zinc-500">Meta/Dia</label>
-                    <input
+                    <label htmlFor="habits-view-meta-dia" className="text-micro font-semibold text-ink-muted">Meta/Dia</label>
+                    <input id="habits-view-meta-dia"
                       type="number"
                       min={0}
                       value={targetPerDay}
                       onChange={(e) => setTargetPerDay(Math.max(0, Number(e.target.value)))}
                       placeholder="0"
-                      className="w-full px-2 py-1.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                      className="input w-full"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-zinc-500">Unidade</label>
-                    <input
+                    <label htmlFor="habits-view-unidade" className="text-micro font-semibold text-ink-muted">Unidade</label>
+                    <input id="habits-view-unidade"
                       type="text"
                       value={unit}
                       onChange={(e) => setUnit(e.target.value)}
                       placeholder="copos, min, km"
-                      className="w-full px-2 py-1.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                      className="input w-full"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-zinc-500">Descanso</label>
+                    <label className="text-micro font-semibold text-ink-muted">Descanso</label>
                     <div className="flex flex-wrap gap-0.5">
                       {[
                         { day: 6, label: 'S' },
@@ -530,9 +530,9 @@ export default function HabitsView({
                             key={day}
                             type="button"
                             onClick={() => setRestDays(active ? restDays.filter(d => d !== day) : [...restDays, day])}
-                            className={`w-7 h-6 rounded text-[10px] font-bold transition-all ${active
-                              ? 'bg-amber-500 text-white'
-                              : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700'
+                            className={`w-7 h-6 rounded text-micro font-bold transition-all ${active
+                              ? 'bg-warning-soft text-warning'
+                              : 'bg-surface-sunken text-ink-soft hover-bg-border'
                               }`}
                             title={day === 0 ? 'Domingo' : 'Sábado'}
                           >
@@ -543,7 +543,7 @@ export default function HabitsView({
                     </div>
                   </div>
                 </div>
-                <p className="text-[9px] text-zinc-400">
+                <p className="text-micro text-ink-soft">
                   {targetPerDay > 0 && unit ? `${targetPerDay} ${unit}/dia` : 'Deixa 0 para hábito binário (feito/não).'} • Dias de descanso não contam como falha.
                 </p>
               </div>
@@ -551,13 +551,13 @@ export default function HabitsView({
               {/* B4: Linked Goal Selector */}
               {goals.length > 0 && (
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label htmlFor="habits-view-meta-estrategica-vinculada-opc" className="text-xs font-semibold text-ink">
                     Meta Estratégica Vinculada (Opcional)
                   </label>
-                  <select
+                  <select id="habits-view-meta-estrategica-vinculada-opc"
                     value={goalId}
                     onChange={(e) => setGoalId(e.target.value)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="">Nenhuma meta vinculada</option>
                     {goals.map(g => (
@@ -568,18 +568,18 @@ export default function HabitsView({
               )}
 
               {/* Form Actions */}
-              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex justify-end gap-3">
+              <div className="pt-4 border-t border-soft flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="px-4 py-2 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                  className="btn btn-sm btn-secondary"
                 >
                   Cancelar
                 </button>
                 <button
                   id="habit-form-submit"
                   type="submit"
-                  className="px-4 py-2 text-white rounded-lg text-xs font-semibold btn-primary-shine"
+                  className="btn btn-sm btn-primary"
                 >
                   Rastrear Hábito
                 </button>

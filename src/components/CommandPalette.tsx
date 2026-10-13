@@ -45,8 +45,8 @@ function CommandItemRow({
             onClick={onSelect}
             onMouseEnter={() => onHover(index)}
             className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors cursor-pointer ${isSelected
-                ? 'bg-indigo-50 dark:bg-indigo-950/40'
-                : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
+                ? 'bg-primary-softer'
+                : 'hover-bg-sunken'
                 }`}
         >
             {/* Icon */}
@@ -56,11 +56,11 @@ function CommandItemRow({
 
             {/* Label + Subtitle */}
             <div className="flex-1 min-w-0">
-                <span className="text-sm font-medium text-zinc-800 dark:text-zinc-200 truncate block">
+                <span className="text-sm font-medium text-ink truncate block">
                     {item.label}
                 </span>
                 {item.subtitle && (
-                    <span className="text-[11px] text-zinc-400 dark:text-zinc-500 truncate block">
+                    <span className="text-micro text-ink-soft truncate block">
                         {item.subtitle}
                     </span>
                 )}
@@ -68,7 +68,7 @@ function CommandItemRow({
 
             {/* Enter hint */}
             {isSelected && (
-                <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 flex items-center gap-1 shrink-0">
+                <span className="text-micro font-mono text-ink-soft flex items-center gap-1 shrink-0">
                     <CornerDownLeft className="w-3 h-3" />
                 </span>
             )}
@@ -84,7 +84,7 @@ function CommandSection({
 }) {
     return (
         <div className="mb-1">
-            <div className="px-2 py-1.5 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500 tracking-wider">
+            <div className="px-2 py-1.5 text-micro font-bold font-mono uppercase text-ink-soft tracking-wider">
                 {label}
             </div>
             {items.map((item, i) => {
@@ -131,7 +131,7 @@ function CommandPaletteInner({
     return (
         <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh]">
             {/* Backdrop */}
-            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
+            <div className="absolute inset-0 bg-overlay backdrop-blur-sm" onClick={onClose} />
 
             {/* Panel */}
             <div
@@ -139,22 +139,22 @@ function CommandPaletteInner({
                 role="dialog"
                 aria-modal="true"
                 aria-label="Paleta de comandos"
-                className="relative w-full max-w-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-2xl overflow-hidden"
+                className="relative w-full max-w-lg bg-surface border border-default rounded-xl shadow-2xl overflow-hidden"
             >
                 {/* Search Input */}
-                <div className="flex items-center gap-3 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
-                    <Search className="w-5 h-5 text-zinc-400 dark:text-zinc-500 shrink-0" />
-                    <input
+                <div className="flex items-center gap-3 px-4 py-3 border-b border-default">
+                    <Search className="w-5 h-5 text-ink-soft shrink-0" />
+                    <input aria-label="Navegar, buscar ou executar uma acao"
                         ref={inputRef}
                         type="text"
                         value={query}
                         onChange={(e) => { setQuery(e.target.value); setSel(0); }}
                         placeholder="Navegar, buscar ou executar uma acao..."
-                        className="flex-1 bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none"
+                        className="input flex-1"
                     />
                     <button
                         onClick={onClose}
-                        className="p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 dark:text-zinc-500 cursor-pointer"
+                        className="p-1 rounded-md hover-bg-sunken text-ink-soft cursor-pointer"
                         aria-label="Fechar paleta"
                     >
                         <X className="w-4 h-4" />
@@ -164,8 +164,8 @@ function CommandPaletteInner({
                 {/* Results List */}
                 <div ref={listRef} className="max-h-[380px] overflow-y-auto p-2" role="listbox">
                     {items.length === 0 ? (
-                        <div className="p-6 text-center text-sm text-zinc-400 dark:text-zinc-500">
-                            <Search className="w-8 h-8 mx-auto mb-2 text-zinc-300 dark:text-zinc-700" />
+                        <div className="p-6 text-center text-sm text-ink-soft">
+                            <Search className="w-8 h-8 mx-auto mb-2 text-ink-soft" />
                             Nenhum resultado encontrado
                         </div>
                     ) : (
@@ -187,7 +187,7 @@ function CommandPaletteInner({
                 </div>
 
                 {/* Footer */}
-                <div className="px-4 py-2 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-4 text-[10px] text-zinc-400 dark:text-zinc-500 font-mono">
+                <div className="px-4 py-2 border-t border-default flex items-center gap-4 text-micro text-ink-soft font-mono">
                     <span>↑↓ Navegar</span>
                     <span>↵ Selecionar</span>
                     <span>Esc Fechar</span>

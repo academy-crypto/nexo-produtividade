@@ -91,25 +91,25 @@ export default function AIReviewFlow({ onSave, onBack }: AIReviewFlowProps) {
           type="button"
           onClick={onBack}
           title="Voltar ao Hub de IA"
-          className="text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 p-1.5 -ml-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          className="text-ink-muted hover-text-ink p-1.5 -ml-1.5 rounded-lg hover-bg-sunken transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
         </button>
         <div>
-          <h2 className="text-base font-semibold text-zinc-800 dark:text-zinc-100 leading-none">Revisar minha semana</h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">{formatDatePt(start)} – {formatDatePt(end)}</p>
+          <h2 className="text-base font-semibold text-ink leading-none">Revisar minha semana</h2>
+          <p className="text-xs text-ink-muted mt-1">{formatDatePt(start)} – {formatDatePt(end)}</p>
         </div>
       </div>
 
       {!hasDraft && !isGenerating && !genError && (
         <div className="text-center py-14">
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6 max-w-xs mx-auto leading-relaxed">
+          <p className="text-sm text-ink-muted mb-6 max-w-xs mx-auto leading-relaxed">
             Analise seus dados da semana e gere um rascunho de revisão para ajustar e salvar.
           </p>
           <button
             type="button"
             onClick={handleGenerate}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
+            className="btn btn-md btn-primary"
           >
             <Play className="w-4 h-4" />
             Analisar minha semana
@@ -119,18 +119,18 @@ export default function AIReviewFlow({ onSave, onBack }: AIReviewFlowProps) {
 
       {isGenerating && (
         <div className="flex flex-col items-center justify-center py-16 text-center">
-          <Loader2 className="w-6 h-6 text-violet-500 animate-spin mb-3" />
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Analisando sua semana...</p>
+          <Loader2 className="w-6 h-6 text-primary animate-spin mb-3" />
+          <p className="text-sm text-ink-muted">Analisando sua semana...</p>
         </div>
       )}
 
       {!isGenerating && genError && (
         <div className="text-center py-10">
-          <p className="text-sm text-red-600 dark:text-red-400 mb-4">{genError}</p>
+          <p className="text-sm text-error mb-4">{genError}</p>
           <button
             type="button"
             onClick={handleGenerate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
+            className="btn btn-md btn-primary"
           >
             <RotateCcw className="w-4 h-4" />
             Tentar de novo
@@ -141,37 +141,37 @@ export default function AIReviewFlow({ onSave, onBack }: AIReviewFlowProps) {
       {!isGenerating && !genError && hasDraft && (
         <>
           {minutesSinceGenerated !== null && minutesSinceGenerated > 0 && (
-            <p className="text-[10px] text-zinc-400 dark:text-zinc-600 text-center mb-3 font-mono">
+            <p className="text-micro text-ink-soft text-center mb-3 font-mono">
               gerado há {minutesSinceGenerated < 60 ? `${minutesSinceGenerated}min` : `${Math.floor(minutesSinceGenerated / 60)}h`}
             </p>
           )}
 
           <Card className="p-4 mb-3">
-            <label className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Principais aprendizados</label>
-            <textarea
+            <label htmlFor="aireview-flow-principais-aprendizados" className="block text-xs font-medium text-ink-muted mb-1.5">Principais aprendizados</label>
+            <textarea id="aireview-flow-principais-aprendizados"
               value={lessonsLearned}
               onChange={e => setLessonsLearned(e.target.value)}
               rows={3}
-              className="w-full px-2.5 py-2 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none text-zinc-800 dark:text-zinc-100"
+              className="textarea w-full resize-none"
             />
           </Card>
 
           <Card className="p-4 mb-3 space-y-2">
-            <label className="block text-xs font-medium text-zinc-600 dark:text-zinc-400">Focos para a próxima semana</label>
+            <label htmlFor="aireview-flow-focos-para-a-proxima-semana" className="block text-xs font-medium text-ink-muted">Focos para a próxima semana</label>
             {[[p1, setP1], [p2, setP2], [p3, setP3]].map(([value, setter], i) => (
-              <input
+              <input id="aireview-flow-focos-para-a-proxima-semana"
                 key={i}
                 type="text"
                 value={value as string}
                 onChange={e => (setter as React.Dispatch<React.SetStateAction<string>>)(e.target.value)}
                 placeholder={`Foco ${i + 1}`}
-                className="w-full px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-500 text-zinc-800 dark:text-zinc-100"
+                className="w-full px-2.5 py-1.5 text-sm bg-surface border border-default rounded-lg text-ink"
               />
             ))}
           </Card>
 
           <Card className="p-4 mb-5">
-            <label className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-2">Bem-estar / energia da semana</label>
+            <label className="block text-xs font-medium text-ink-muted mb-2">Bem-estar / energia da semana</label>
             <div className="flex gap-1.5">
               {[1, 2, 3, 4, 5].map(score => (
                 <button
@@ -180,8 +180,8 @@ export default function AIReviewFlow({ onSave, onBack }: AIReviewFlowProps) {
                   onClick={() => setWellbeingScore(score)}
                   className={`w-9 h-9 rounded-md border text-xs font-bold transition-all cursor-pointer ${
                     wellbeingScore === score
-                      ? 'bg-violet-600 text-white border-violet-600'
-                      : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 text-zinc-600 dark:text-zinc-400'
+                      ? 'bg-primary text-on-primary border-primary'
+                      : 'border-default bg-surface hover-bg-sunken text-ink-muted'
                   }`}
                 >
                   {score}
@@ -193,7 +193,7 @@ export default function AIReviewFlow({ onSave, onBack }: AIReviewFlowProps) {
           <button
             type="button"
             onClick={handleSave}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-success-soft hover-bg-success-soft text-success text-sm font-medium rounded-lg transition-colors cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             Salvar revisão da semana
@@ -201,7 +201,7 @@ export default function AIReviewFlow({ onSave, onBack }: AIReviewFlowProps) {
           <button
             type="button"
             onClick={handleGenerate}
-            className="w-full mt-2 inline-flex items-center justify-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors cursor-pointer py-1"
+            className="w-full mt-2 inline-flex items-center justify-center gap-1.5 text-xs text-ink-soft hover-text-ink-muted transition-colors cursor-pointer py-1"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Atualizar

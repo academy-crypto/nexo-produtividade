@@ -36,13 +36,13 @@ export default function ExecutionChainCard({ tasks, goals, plans, planning }: Ex
     if (allChainItems.length === 0) return null;
 
     return (
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm space-y-4">
+        <div className="bg-surface border border-default rounded-xl p-5 shadow-sm space-y-4">
             <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-indigo-500" />
-                <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider font-sans">
+                <Layers className="w-4 h-4 text-primary" />
+                <h3 className="text-xs font-bold text-ink-strong uppercase tracking-wider font-sans">
                     Cadeia de Execução Hoje
                 </h3>
-                <span className="text-[10px] text-zinc-400 font-mono ml-auto">
+                <span className="text-micro text-ink-soft font-mono ml-auto">
                     {allChainItems.length} conclusões rastreadas
                 </span>
             </div>
@@ -55,32 +55,32 @@ export default function ExecutionChainCard({ tasks, goals, plans, planning }: Ex
                     const derivedGoal = goal || (plan?.goalId ? goals.find(g => g.id === plan.goalId) : null);
 
                     return (
-                        <div key={task.id} className="flex items-center gap-2 p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg">
+                        <div key={task.id} className="flex items-center gap-2 p-3 bg-canvas border border-default rounded-lg">
                             {/* Plano → Meta → Tarefa */}
-                            <div className="flex items-center gap-1.5 text-[10px] font-mono flex-wrap min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5 text-micro font-mono flex-wrap min-w-0 flex-1">
                                 {plan && (
                                     <>
-                                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 rounded font-bold">
+                                        <span className="badge badge-primary inline-flex">
                                             <Briefcase className="w-3 h-3" /> {plan.title}
                                         </span>
-                                        <ArrowRight className="w-3 h-3 text-zinc-300 dark:text-zinc-600 shrink-0" />
+                                        <ArrowRight className="w-3 h-3 text-ink-soft shrink-0" />
                                     </>
                                 )}
                                 {derivedGoal && (
                                     <>
-                                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 rounded font-bold">
+                                        <span className="badge badge-primary inline-flex">
                                             <Target className="w-3 h-3" /> {derivedGoal.title}
                                         </span>
-                                        <ArrowRight className="w-3 h-3 text-zinc-300 dark:text-zinc-600 shrink-0" />
+                                        <ArrowRight className="w-3 h-3 text-ink-soft shrink-0" />
                                     </>
                                 )}
-                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded font-bold line-through opacity-80">
+                                <span className="badge badge-success inline-flex">
                                     <CheckSquare className="w-3 h-3" /> {task.title}
                                 </span>
                             </div>
 
                             {/* Badge de conclusão */}
-                            <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full shrink-0">
+                            <span className="badge badge-success shrink-0">
                                 ✓ Concluída
                             </span>
                         </div>
@@ -89,7 +89,7 @@ export default function ExecutionChainCard({ tasks, goals, plans, planning }: Ex
             </div>
 
             {allChainItems.length === 0 && (
-                <p className="text-[11px] text-zinc-400 italic text-center py-2">
+                <p className="text-micro text-ink-soft italic text-center py-2">
                     Nenhuma tarefa concluída hoje com rastreamento de plano ou meta.
                 </p>
             )}

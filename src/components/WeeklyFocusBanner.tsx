@@ -38,16 +38,16 @@ export default function WeeklyFocusBanner({ reviews }: WeeklyFocusBannerProps) {
     }
 
     return (
-        <div className="bg-gradient-to-r from-amber-900/30 via-zinc-900 to-amber-950/30 border border-amber-500/20 rounded-xl p-4 shadow-sm animate-fade-in">
+        <div className="bg-gradient-to-r from-[var(--color-warning)]/30 via-[var(--color-surface)] to-[var(--color-warning)]/30 border border-[color:var(--color-warning)]/20 rounded-xl p-4 shadow-sm animate-fade-in">
             <div className="flex items-center gap-2 mb-3">
-                <div className="p-1 bg-amber-500/20 rounded-md text-amber-400 shrink-0">
+                <div className="p-1 bg-warning-soft rounded-md text-warning shrink-0">
                     <Target className="w-4 h-4" />
                 </div>
                 <div>
-                    <h3 className="text-xs font-bold text-amber-300 uppercase tracking-wider font-mono">
+                    <h3 className="text-xs font-bold text-warning uppercase tracking-wider font-mono">
                         Focos da Semana
                     </h3>
-                    <p className="text-[9px] text-zinc-500 font-mono flex items-center gap-1">
+                    <p className="text-micro text-ink-muted font-mono flex items-center gap-1">
                         <CalendarDays className="w-3 h-3" />
                         Definidos na revisão de {new Date(thisWeekReview.weekStartDate + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}
                     </p>
@@ -58,9 +58,9 @@ export default function WeeklyFocusBanner({ reviews }: WeeklyFocusBannerProps) {
                 {foci.map((focus, idx) => (
                     <span
                         key={idx}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500/10 border border-amber-500/20 rounded-lg text-xs text-amber-200 font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-warning-soft border border-[color:var(--color-warning)]/20 rounded-lg text-xs text-warning font-medium"
                     >
-                        <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-full bg-warning-soft text-warning font-mono text-micro font-bold flex items-center justify-center shrink-0">
                             {idx + 1}
                         </span>
                         {focus.text}
@@ -68,7 +68,7 @@ export default function WeeklyFocusBanner({ reviews }: WeeklyFocusBannerProps) {
                 ))}
             </div>
 
-            <p className="text-[9px] text-zinc-500 mt-2 font-mono">
+            <p className="text-micro text-ink-muted mt-2 font-mono">
                 Use estes focos como guia ao definir suas prioridades diárias.
             </p>
         </div>

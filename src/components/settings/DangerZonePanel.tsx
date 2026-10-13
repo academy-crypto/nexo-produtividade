@@ -60,23 +60,23 @@ export default function DangerZonePanel({
 
   return (
     <>
-      <div className="bg-red-50/20 dark:bg-red-950/10 border border-red-100 dark:border-red-950/30 rounded-xl p-5 shadow-xs space-y-4">
+      <div className="bg-error-soft border border-[color:var(--color-error)]/30 rounded-xl p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-red-500" />
-          <h3 className="text-xs font-bold text-red-800 dark:text-red-400 uppercase tracking-wider font-sans">
+          <AlertTriangle className="w-4 h-4 text-error" />
+          <h3 className="text-xs font-bold text-error uppercase tracking-wider font-sans">
             Zona de Risco
           </h3>
         </div>
 
         <div className="space-y-3">
-          <p className="text-xs text-red-700/80 dark:text-red-300/80 leading-normal">
+          <p className="text-xs text-error leading-normal">
             Carregar dados de exemplo substitui tarefas, hábitos, planejamentos e metas pelo conteúdo de demonstração padrão. Limpar tudo apaga tudo e deixa o app vazio, sem repor exemplos.
           </p>
           <div className="flex flex-wrap gap-2">
             <button
               id="btn-load-example-data"
               onClick={() => setShowLoadExampleConfirm(true)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-red-200 dark:border-red-900/60 hover:bg-red-100/50 text-red-700 dark:text-red-400 font-semibold rounded-lg text-xs transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-[color:var(--color-error)]/30 hover-bg-error-soft text-error font-semibold rounded-lg text-xs transition-all cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               {loadExampleFeedback ? 'Exemplo Carregado!' : 'Carregar Dados de Exemplo'}
@@ -84,7 +84,7 @@ export default function DangerZonePanel({
             <button
               id="btn-clear-all-data"
               onClick={() => setShowClearAllConfirm(true)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-red-200 dark:border-red-900/60 hover:bg-red-100/50 text-red-700 dark:text-red-400 font-semibold rounded-lg text-xs transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 border border-[color:var(--color-error)]/30 hover-bg-error-soft text-error font-semibold rounded-lg text-xs transition-all cursor-pointer"
             >
               <Eraser className="w-4 h-4" />
               {clearAllFeedback ? 'Tudo Limpo!' : 'Limpar Tudo'}
@@ -92,12 +92,12 @@ export default function DangerZonePanel({
           </div>
         </div>
 
-        <div className="h-px bg-red-100 dark:bg-red-950/40" />
+        <div className="h-px bg-error-soft" />
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <button
             onClick={() => setShowLogoutConfirm(true)}
-            className="inline-flex items-center gap-2 text-red-700 dark:text-red-400 font-semibold text-xs hover:underline cursor-pointer"
+            className="inline-flex items-center gap-2 text-error font-semibold text-xs hover:underline cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             Sair da Conta
@@ -105,7 +105,7 @@ export default function DangerZonePanel({
 
           <button
             onClick={() => { setDeleteError(null); setShowDeleteConfirm(true); }}
-            className="inline-flex items-center gap-2 text-red-700 dark:text-red-400 font-semibold text-xs hover:underline cursor-pointer"
+            className="inline-flex items-center gap-2 text-error font-semibold text-xs hover:underline cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
             Excluir Conta Permanentemente
@@ -113,7 +113,7 @@ export default function DangerZonePanel({
         </div>
 
         {deleteError && (
-          <p className="text-xs text-red-600 dark:text-red-400">{deleteError}</p>
+          <p className="text-xs text-error">{deleteError}</p>
         )}
       </div>
 

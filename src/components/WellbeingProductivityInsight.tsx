@@ -78,24 +78,24 @@ function computeInsights(
 }
 
 const ICON_MAP: Record<CorrelatedInsight['icon'], React.ReactNode> = {
-    droplet: <Droplet className="w-4 h-4 text-blue-500" />,
-    smile: <Smile className="w-4 h-4 text-amber-500" />,
-    trending: <TrendingUp className="w-4 h-4 text-emerald-500" />,
-    check: <CheckSquare className="w-4 h-4 text-indigo-500" />,
+    droplet: <Droplet className="w-4 h-4 text-info" />,
+    smile: <Smile className="w-4 h-4 text-warning" />,
+    trending: <TrendingUp className="w-4 h-4 text-success" />,
+    check: <CheckSquare className="w-4 h-4 text-primary" />,
 };
 
 const BORDER_MAP: Record<CorrelatedInsight['type'], string> = {
-    water_productivity: 'border-blue-200 dark:border-blue-900/40',
-    water_mood: 'border-cyan-200 dark:border-cyan-900/40',
-    mood_productivity: 'border-purple-200 dark:border-purple-900/40',
-    consistency: 'border-amber-200 dark:border-amber-900/40',
+    water_productivity: 'border-[color:var(--color-info)]/30',
+    water_mood: 'border-[color:var(--color-info)]/30',
+    mood_productivity: 'border-[color:var(--color-primary)]/30',
+    consistency: 'border-[color:var(--color-warning)]/30',
 };
 
 const BG_MAP: Record<CorrelatedInsight['type'], string> = {
-    water_productivity: 'bg-blue-50/50 dark:bg-blue-950/20',
-    water_mood: 'bg-cyan-50/50 dark:bg-cyan-950/20',
-    mood_productivity: 'bg-purple-50/50 dark:bg-purple-950/20',
-    consistency: 'bg-amber-50/50 dark:bg-amber-950/20',
+    water_productivity: 'bg-info-soft',
+    water_mood: 'bg-info-soft',
+    mood_productivity: 'bg-primary-soft',
+    consistency: 'bg-warning-soft',
 };
 
 export default function WellbeingProductivityInsight({ recentPlanningEntries, reviews }: WellbeingProductivityInsightProps) {
@@ -103,10 +103,10 @@ export default function WellbeingProductivityInsight({ recentPlanningEntries, re
     if (insights.length === 0) return null;
 
     return (
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm space-y-4">
+        <div className="bg-surface border border-default rounded-xl p-5 shadow-sm space-y-4">
             <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                <h3 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide">
+                <Sparkles className="w-4 h-4 text-warning" />
+                <h3 className="text-xs font-bold text-ink uppercase tracking-wide">
                     Correlações IA: Bem-estar × Produtividade
                 </h3>
             </div>
@@ -115,14 +115,14 @@ export default function WellbeingProductivityInsight({ recentPlanningEntries, re
                     <div key={idx} className={`p-3 rounded-lg border ${BORDER_MAP[insight.type]} ${BG_MAP[insight.type]} space-y-1.5`}>
                         <div className="flex items-center gap-2">
                             {ICON_MAP[insight.icon]}
-                            <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">{insight.title}</span>
-                            <span className="ml-auto text-sm font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">{insight.value}</span>
+                            <span className="text-xs font-bold text-ink">{insight.title}</span>
+                            <span className="ml-auto text-sm font-bold text-primary tabular-nums">{insight.value}</span>
                         </div>
-                        <p className="text-[10px] text-zinc-600 dark:text-zinc-400 leading-relaxed">{insight.detail}</p>
+                        <p className="text-micro text-ink-muted leading-relaxed">{insight.detail}</p>
                     </div>
                 ))}
             </div>
-            <p className="text-[9px] text-zinc-400 font-mono text-right">Análise local • sem envio externo</p>
+            <p className="text-micro text-ink-soft font-mono text-right">Análise local • sem envio externo</p>
         </div>
     );
 }

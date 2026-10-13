@@ -36,83 +36,83 @@ export default function EmailNotificationsPanel({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs space-y-4">
-      <div className="flex items-center gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800">
-        <Mail className="w-4 h-4 text-zinc-400" />
-        <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider font-sans">
+    <div className="bg-surface border border-default rounded-xl p-5 shadow-xs space-y-4">
+      <div className="flex items-center gap-2 pb-2 border-b border-soft">
+        <Mail className="w-4 h-4 text-ink-soft" />
+        <h3 className="text-xs font-bold text-ink-strong uppercase tracking-wider font-sans">
           Notificações por Email
         </h3>
       </div>
 
       <div className="space-y-3">
         <div>
-          <label className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wide mb-1 block">
+          <label htmlFor="email-notifications-panel-email-para-envio" className="text-micro font-semibold text-ink-muted uppercase tracking-wide mb-1 block">
             Email para envio
           </label>
-          <input
+          <input id="email-notifications-panel-email-para-envio"
             type="email"
             value={notifEmail}
             onChange={(e) => setNotifEmail(e.target.value)}
             placeholder="seu@email.com"
-            className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-3 py-2 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            className="input w-full"
           />
         </div>
 
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="font-semibold text-xs text-zinc-800 dark:text-zinc-200">Ativar envio por email</p>
-            <p className="text-[10px] text-zinc-500">Precisa de um email válido acima. Sem isto, nenhum email é enviado.</p>
+            <p className="font-semibold text-xs text-ink">Ativar envio por email</p>
+            <p className="text-micro text-ink-muted">Precisa de um email válido acima. Sem isto, nenhum email é enviado.</p>
           </div>
-          <input
+          <input aria-label="Ativar envio por email"
             type="checkbox"
             checked={notifEmailEnabled}
             onChange={(e) => setNotifEmailEnabled(e.target.checked)}
-            className="rounded border-zinc-300 focus:ring-zinc-950 text-zinc-950 shrink-0 cursor-pointer"
+            className="checkbox"
           />
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex items-center justify-between gap-3 pt-2 border-t border-soft">
           <div>
-            <p className="font-semibold text-xs text-zinc-800 dark:text-zinc-200">Resumo diário</p>
-            <p className="text-[10px] text-zinc-500">Tarefas de hoje, atrasadas e sequências de hábito em risco.</p>
+            <p className="font-semibold text-xs text-ink">Resumo diário</p>
+            <p className="text-micro text-ink-muted">Tarefas de hoje, atrasadas e sequências de hábito em risco.</p>
           </div>
-          <input
+          <input aria-label="Resumo diário"
             type="checkbox"
             checked={notifDailyDigest}
             onChange={(e) => setNotifDailyDigest(e.target.checked)}
-            className="rounded border-zinc-300 focus:ring-zinc-950 text-zinc-950 shrink-0 cursor-pointer"
+            className="checkbox"
           />
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex items-center justify-between gap-3 pt-2 border-t border-soft">
           <div>
-            <p className="font-semibold text-xs text-zinc-800 dark:text-zinc-200">Alerta de sequência em risco</p>
-            <p className="text-[10px] text-zinc-500">Avisa quando um hábito diário com sequência ativa ainda não foi feito hoje.</p>
+            <p className="font-semibold text-xs text-ink">Alerta de sequência em risco</p>
+            <p className="text-micro text-ink-muted">Avisa quando um hábito diário com sequência ativa ainda não foi feito hoje.</p>
           </div>
-          <input
+          <input aria-label="Alerta de sequência em risco"
             type="checkbox"
             checked={notifStreakRisk}
             onChange={(e) => setNotifStreakRisk(e.target.checked)}
-            className="rounded border-zinc-300 focus:ring-zinc-950 text-zinc-950 shrink-0 cursor-pointer"
+            className="checkbox"
           />
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex items-center justify-between gap-3 pt-2 border-t border-soft">
           <div>
-            <p className="font-semibold text-xs text-zinc-800 dark:text-zinc-200">Lembrete de revisão semanal</p>
-            <p className="text-[10px] text-zinc-500">Um empurrãozinho pra não esquecer a revisão da semana.</p>
+            <p className="font-semibold text-xs text-ink">Lembrete de revisão semanal</p>
+            <p className="text-micro text-ink-muted">Um empurrãozinho pra não esquecer a revisão da semana.</p>
           </div>
-          <input
+          <input aria-label="Lembrete de revisão semanal"
             type="checkbox"
             checked={notifWeeklyReminder}
             onChange={(e) => setNotifWeeklyReminder(e.target.checked)}
-            className="rounded border-zinc-300 focus:ring-zinc-950 text-zinc-950 shrink-0 cursor-pointer"
+            className="checkbox"
           />
         </div>
 
         <button
           onClick={handleSaveNotifPrefs}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+          className="btn btn-sm btn-primary"
         >
           {notifSaveFeedback ? <Check className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}
           {notifSaveFeedback ? 'Salvo!' : 'Salvar Preferências de Notificação'}

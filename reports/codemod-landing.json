@@ -1,0 +1,17 @@
+{
+  "files": {
+    "LandingView.tsx": 177
+  },
+  "darkOnlyDropped": [],
+  "unresolved": [],
+  "whiteTextLeft": [
+    "LandingView.tsx:724"
+  ],
+  "totals": {
+    "replaced": 273,
+    "darkRemoved": 244,
+    "darkOnly": 0,
+    "removed": 2,
+    "focusClean": 0
+  }
+}

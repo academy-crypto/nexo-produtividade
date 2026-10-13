@@ -164,7 +164,7 @@ export default function AIChatComposer({
               key={i}
               type="button"
               onClick={() => onSend(s)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-700/50 text-[10px] text-zinc-500 dark:text-zinc-400 hover:border-violet-400 dark:hover:border-violet-500 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface border border-default text-micro text-ink-muted hover-border-primary hover-text-primary hover:bg-[var(--color-primary-softer)] transition-all cursor-pointer"
             >
               <Sparkles className="w-2.5 h-2.5" />
               {s}
@@ -177,17 +177,17 @@ export default function AIChatComposer({
       {mentionOpen && filtered.length > 0 && (
         <div
           ref={dropdownRef}
-          className="absolute bottom-full left-0 right-0 mb-1 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-lg max-h-32 overflow-y-auto z-10"
+          className="absolute bottom-full left-0 right-0 mb-1 bg-surface border border-default rounded-lg shadow-lg max-h-32 overflow-y-auto z-10"
         >
           {filtered.map((entity, i) => (
             <button
               key={entity.id}
               type="button"
               onMouseDown={(e) => { e.preventDefault(); insertMention(entity); }}
-              className={`w-full text-left px-3 py-1.5 text-[11px] flex items-center gap-2 transition-colors cursor-pointer ${i === mentionIdx ? 'bg-violet-50 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300' : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+              className={`w-full text-left px-3 py-1.5 text-micro flex items-center gap-2 transition-colors cursor-pointer ${i === mentionIdx ? 'bg-primary-softer text-primary' : 'text-ink hover-bg-sunken'
                 }`}
             >
-              <span className="text-[11px] font-mono uppercase text-zinc-400 w-8 shrink-0">
+              <span className="text-micro font-mono uppercase text-ink-soft w-8 shrink-0">
                 {entity.type === 'task' ? '📋' : entity.type === 'goal' ? '🎯' : '📝'}
               </span>
               <span className="truncate">{entity.title}</span>
@@ -196,36 +196,36 @@ export default function AIChatComposer({
         </div>
       )}
 
-      <div className="flex items-end gap-2 ai-glass rounded-2xl px-4 py-2.5 focus-within:border-violet-500/70 focus-within:ring-2 focus-within:ring-violet-500/20 transition-all">
-        <textarea
+      <div className="flex items-end gap-2 ai-glass rounded-2xl px-4 py-2.5 focus-within:border-[color:var(--color-primary)]/70 focus-within:ring-2 focus-within:ring-[color:var(--color-primary)]/20 transition-all">
+        <textarea aria-label="Mensagem para o assistente"
           ref={inputRef}
           value={input}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           placeholder={placeholder || 'Mensagem para o NEXO AI...'}
           rows={1}
-          className="flex-1 bg-transparent text-base md:text-sm text-zinc-900 dark:text-zinc-200 placeholder-zinc-400 dark:placeholder-zinc-600 resize-none focus:outline-none max-h-24"
+          className="textarea flex-1 resize-none"
           style={{ scrollbarWidth: 'none' }}
         />
         {isLoading && onStop ? (
           <button
             onClick={onStop}
             title="Parar resposta"
-            className="w-8 h-8 rounded-lg bg-red-600 hover:bg-red-500 flex items-center justify-center transition-colors shrink-0"
+            className="w-8 h-8 rounded-lg bg-error hover-bg-error flex items-center justify-center transition-colors shrink-0"
           >
-            <Square className="w-3.5 h-3.5 text-white" />
+            <Square className="w-3.5 h-3.5 text-on-error" />
           </button>
         ) : (
           <button
             onClick={handleSend}
             disabled={!input.trim() || isLoading}
-            className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-violet-700 hover:from-violet-500 hover:to-violet-600 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-all shrink-0 ai-glow"
+            className="w-8 h-8 rounded-lg bg-primary hover-bg-primary disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-all shrink-0 ai-glow"
           >
-            {isEditing ? <Pencil className="w-3.5 h-3.5 text-white" /> : <Send className="w-3.5 h-3.5 text-white" />}
+            {isEditing ? <Pencil className="w-3.5 h-3.5 text-on-primary" /> : <Send className="w-3.5 h-3.5 text-on-primary" />}
           </button>
         )}
       </div>
-      <p className="text-xs text-zinc-500 text-center mt-2">
+      <p className="text-xs text-ink-muted text-center mt-2">
         Enter para enviar · Shift+Enter para nova linha
         {onEditLastMessage && !isLoading && ' · ↑ para editar última mensagem'}
         {entities.length > 0 && ' · @ para mencionar'}

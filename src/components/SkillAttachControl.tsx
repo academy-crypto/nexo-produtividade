@@ -23,14 +23,14 @@ import {
 
 export function getSkillIcon(iconName: string, className = 'w-4 h-4') {
   switch (iconName) {
-    case 'flag': return <Flag className={`${className} text-emerald-400`} />;
-    case 'monitoring': return <Activity className={`${className} text-purple-400`} />;
-    case 'today': return <Calendar className={`${className} text-amber-400`} />;
-    case 'auto_stories': return <BookOpen className={`${className} text-cyan-400`} />;
-    case 'bolt': return <Zap className={`${className} text-rose-400`} />;
-    case 'bar_chart': return <BarChart2 className={`${className} text-indigo-400`} />;
-    case 'summarize': return <Sparkles className={`${className} text-[#afc6ff]`} />;
-    default: return <Compass className={`${className} text-[#afc6ff]`} />;
+    case 'flag': return <Flag className={`${className} text-success`} />;
+    case 'monitoring': return <Activity className={`${className} text-primary`} />;
+    case 'today': return <Calendar className={`${className} text-warning`} />;
+    case 'auto_stories': return <BookOpen className={`${className} text-info`} />;
+    case 'bolt': return <Zap className={`${className} text-error`} />;
+    case 'bar_chart': return <BarChart2 className={`${className} text-primary`} />;
+    case 'summarize': return <Sparkles className={`${className} text-primary`} />;
+    default: return <Compass className={`${className} text-primary`} />;
   }
 }
 
@@ -79,10 +79,10 @@ export function useSkillAttachment() {
 
 export function SkillChip({ skill, onRemove }: { skill: AISkill; onRemove: () => void }) {
   return (
-    <div className="flex items-center gap-1.5 bg-[#5417be]/20 border border-[#5417be]/40 text-[#d0bcff] text-[11px] font-semibold rounded-full px-3 py-1">
+    <div className="flex items-center gap-1.5 bg-[var(--color-primary)]/20 border border-[color:var(--color-primary)]/40 text-primary text-micro font-semibold rounded-full px-3 py-1">
       {getSkillIcon(skill.icon, 'w-3.5 h-3.5')}
       <span>{skill.name}</span>
-      <button type="button" onClick={onRemove} className="ml-1 text-[#d0bcff]/60 hover:text-[#d0bcff] transition-colors cursor-pointer">
+      <button aria-label="Remover skill" type="button" onClick={onRemove} className="ml-1 text-[color:var(--color-primary-ink)]/60 hover-text-primary transition-colors cursor-pointer">
         <X className="w-3 h-3" />
       </button>
     </div>
@@ -112,11 +112,11 @@ export function SkillAttachPopover({
   return (
     <div
       ref={popoverRef}
-      className="absolute bottom-full left-0 mb-2 w-72 bg-[#1e2024] border border-[#424754] rounded-2xl shadow-2xl z-50 overflow-hidden"
+      className="absolute bottom-full left-0 mb-2 w-72 bg-surface border border-strong rounded-2xl shadow-2xl z-50 overflow-hidden"
     >
-      <div className="px-4 pt-3 pb-2 border-b border-[#282a2e]">
-        <h4 className="text-xs font-bold text-[#e2e2e8]">Anexar Skill ao Contexto</h4>
-        <p className="text-[11px] text-[#8c90a0] mt-0.5">A skill orienta a IA nesta mensagem.</p>
+      <div className="px-4 pt-3 pb-2 border-b border-default">
+        <h4 className="text-xs font-bold text-ink">Anexar Skill ao Contexto</h4>
+        <p className="text-micro text-ink-soft mt-0.5">A skill orienta a IA nesta mensagem.</p>
       </div>
       <div className="py-1.5 max-h-64 overflow-y-auto custom-scrollbar">
         {skills.map(skill => {
@@ -126,28 +126,28 @@ export function SkillAttachPopover({
               key={skill.id}
               type="button"
               onClick={() => onSelect(skill)}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-[#282a2e] transition-colors cursor-pointer ${isSelected ? 'bg-[#2a2a35]' : ''}`}
+              className={`w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-[var(--color-surface-elevated)] transition-colors cursor-pointer ${isSelected ? 'bg-surface-sunken' : ''}`}
             >
-              <div className="w-7 h-7 rounded-lg bg-[#282a2e] border border-[#424754]/40 flex items-center justify-center flex-shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-surface-elevated border border-[color:var(--color-border-strong)]/40 flex items-center justify-center flex-shrink-0">
                 {getSkillIcon(skill.icon)}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-xs font-semibold text-[#e2e2e8] flex items-center gap-1.5">
+                <div className="text-xs font-semibold text-ink flex items-center gap-1.5">
                   {skill.name}
-                  {isSelected && <Check className="w-3 h-3 text-emerald-400" />}
+                  {isSelected && <Check className="w-3 h-3 text-success" />}
                 </div>
-                <p className="text-[11px] text-[#8c90a0] truncate">{skill.description}</p>
+                <p className="text-micro text-ink-soft truncate">{skill.description}</p>
               </div>
             </button>
           );
         })}
       </div>
       {onOpenSkills && (
-        <div className="px-4 py-2 border-t border-[#282a2e]">
+        <div className="px-4 py-2 border-t border-default">
           <button
             type="button"
             onClick={onOpenSkills}
-            className="w-full flex items-center justify-between text-[11px] font-medium text-[#afc6ff] hover:text-[#d0bcff] transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between text-micro font-medium text-primary hover-text-primary transition-colors cursor-pointer"
           >
             Ver todas as skills
             <ChevronRight className="w-3.5 h-3.5" />

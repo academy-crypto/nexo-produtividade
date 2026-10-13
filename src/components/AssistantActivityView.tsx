@@ -90,49 +90,49 @@ const mockActivities: ActivityEntry[] = [
 const typeConfig: Record<ActivityEntry['type'], { icon: React.ReactNode; color: string; bg: string }> = {
   response: {
     icon: <MessageSquare className="w-3.5 h-3.5" />,
-    color: 'text-blue-400',
-    bg: 'bg-blue-400/10 border-blue-400/20',
+    color: 'text-info',
+    bg: 'bg-info-soft border-[color:var(--color-info)]/20',
   },
   action: {
     icon: <CheckCircle className="w-3.5 h-3.5" />,
-    color: 'text-emerald-400',
-    bg: 'bg-emerald-400/10 border-emerald-400/20',
+    color: 'text-success',
+    bg: 'bg-success-soft border-[color:var(--color-success)]/20',
   },
   automation: {
     icon: <Zap className="w-3.5 h-3.5" />,
-    color: 'text-amber-400',
-    bg: 'bg-amber-400/10 border-amber-400/20',
+    color: 'text-warning',
+    bg: 'bg-warning-soft border-[color:var(--color-warning)]/20',
   },
   skill: {
     icon: <Compass className="w-3.5 h-3.5" />,
-    color: 'text-purple-400',
-    bg: 'bg-purple-400/10 border-purple-400/20',
+    color: 'text-primary',
+    bg: 'bg-primary-soft border-[color:var(--color-primary)]/20',
   },
   agent: {
     icon: <Bot className="w-3.5 h-3.5" />,
-    color: 'text-indigo-400',
-    bg: 'bg-indigo-400/10 border-indigo-400/20',
+    color: 'text-primary',
+    bg: 'bg-primary-soft border-[color:var(--color-primary)]/20',
   },
   warning: {
     icon: <AlertTriangle className="w-3.5 h-3.5" />,
-    color: 'text-rose-400',
-    bg: 'bg-rose-400/10 border-rose-400/20',
+    color: 'text-error',
+    bg: 'bg-error-soft border-[color:var(--color-error)]/20',
   },
 };
 
 export default function AssistantActivityView() {
   return (
-    <div className="flex-1 p-6 md:p-8 bg-zinc-50 dark:bg-[#111317] text-zinc-900 dark:text-[#e2e2e8] overflow-y-auto custom-scrollbar">
+    <div className="flex-1 p-6 md:p-8 bg-surface-sunken text-ink-strong overflow-y-auto custom-scrollbar">
       <div className="max-w-3xl mx-auto">
 
         {/* Header */}
         <div className="flex items-start gap-4 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-[#282a2e] border border-zinc-200 dark:border-[#424754]/50 flex items-center justify-center flex-shrink-0">
-            <Activity className="w-5 h-5 text-blue-600 dark:text-[#afc6ff]" />
+          <div className="w-10 h-10 rounded-xl bg-surface-sunken border border-default flex items-center justify-center flex-shrink-0">
+            <Activity className="w-5 h-5 text-info" />
           </div>
           <div>
-            <h2 className="text-xl font-semibold text-zinc-900 dark:text-[#e2e2e8]">Atividade da IA</h2>
-            <p className="text-sm text-zinc-600 dark:text-[#8c90a0] mt-0.5">
+            <h2 className="text-xl font-semibold text-ink-strong">Atividade da IA</h2>
+            <p className="text-sm text-ink-muted mt-0.5">
               Histórico de respostas, ações confirmadas, automações e skills do NEXO AI.
             </p>
           </div>
@@ -141,7 +141,7 @@ export default function AssistantActivityView() {
         {/* Activity list */}
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-[19px] top-0 bottom-0 w-px bg-zinc-200 dark:bg-[#282a2e]" />
+          <div className="absolute left-[19px] top-0 bottom-0 w-px bg-border" />
 
           <div className="space-y-1">
             {mockActivities.map((entry, i) => {
@@ -156,24 +156,24 @@ export default function AssistantActivityView() {
                   </div>
 
                   {/* Content card */}
-                  <div className="flex-1 bg-white dark:bg-[#1e2024] border border-zinc-200 dark:border-[#282a2e] group-hover:border-zinc-300 dark:group-hover:border-[#424754] rounded-xl p-4 transition-all">
+                  <div className="flex-1 bg-surface border border-default group-hover-border-strong rounded-xl p-4 transition-all">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-zinc-900 dark:text-[#e2e2e8] leading-snug">{entry.title}</p>
+                        <p className="text-sm font-medium text-ink-strong leading-snug">{entry.title}</p>
                         {entry.detail && (
-                          <p className="text-xs text-zinc-600 dark:text-[#8c90a0] mt-1 leading-relaxed">{entry.detail}</p>
+                          <p className="text-xs text-ink-muted mt-1 leading-relaxed">{entry.detail}</p>
                         )}
                       </div>
                       <div className="flex-shrink-0 text-right">
-                        <span className="flex items-center gap-1 text-[10px] text-zinc-500 dark:text-[#8c90a0]/60">
+                        <span className="flex items-center gap-1 text-micro text-ink-muted">
                           <Clock className="w-3 h-3" />
                           {entry.time}
                         </span>
                       </div>
                     </div>
                     {entry.provider && (
-                      <div className="mt-2 pt-2 border-t border-zinc-200 dark:border-[#282a2e]">
-                        <span className="text-[10px] text-zinc-500 dark:text-[#8c90a0]/50 font-mono">{entry.provider}</span>
+                      <div className="mt-2 pt-2 border-t border-default">
+                        <span className="text-micro text-ink-muted font-mono">{entry.provider}</span>
                       </div>
                     )}
                   </div>
@@ -184,7 +184,7 @@ export default function AssistantActivityView() {
         </div>
 
         {/* End of log note */}
-        <div className="text-center py-6 text-xs text-zinc-400 dark:text-[#8c90a0]/40">
+        <div className="text-center py-6 text-xs text-ink-soft">
           Fim do histórico recente — atividades são mantidas por 30 dias
         </div>
       </div>

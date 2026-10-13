@@ -33,38 +33,38 @@ export default function AccountOverview({
     : 'UP';
 
   const stats = [
-    { icon: CheckCircle2, label: 'Tarefas concluídas', value: tasksCompleted, color: 'text-emerald-500' },
-    { icon: Flame, label: 'Melhor sequência (recorde)', value: `${bestStreak} dias`, color: 'text-orange-500' },
-    { icon: StickyNote, label: 'Notas criadas', value: notesCount, color: 'text-indigo-500' },
+    { icon: CheckCircle2, label: 'Tarefas concluídas', value: tasksCompleted, color: 'text-success' },
+    { icon: Flame, label: 'Melhor sequência (recorde)', value: `${bestStreak} dias`, color: 'text-warning' },
+    { icon: StickyNote, label: 'Notas criadas', value: notesCount, color: 'text-primary' },
   ];
 
   return (
     <div className="space-y-6">
       {/* Profile card */}
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xs">
+      <div className="bg-surface border border-default rounded-2xl p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="w-14 h-14 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center font-bold text-base text-zinc-700 dark:text-zinc-300 uppercase shrink-0">
+          <div className="w-14 h-14 rounded-full bg-border flex items-center justify-center font-bold text-base text-ink uppercase shrink-0">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-base font-bold text-zinc-900 dark:text-white truncate">
+            <p className="text-base font-bold text-ink-strong truncate">
               {userName || 'Usuário'}
             </p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate">{userEmail}</p>
+            <p className="text-xs text-ink-muted truncate">{userEmail}</p>
           </div>
         </div>
       </div>
 
       {/* Progress stats */}
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xs">
-        <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider mb-4">
+      <div className="bg-surface border border-default rounded-2xl p-5 sm:p-6 shadow-xs">
+        <h3 className="text-xs font-bold text-ink-strong uppercase tracking-wider mb-4">
           Seu Progresso
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-100 dark:divide-zinc-800">
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-soft">
           {stats.map((stat, i) => (
             <div key={stat.label} className={`py-3 sm:py-0 ${i > 0 ? 'sm:pl-5' : ''} ${i < stats.length - 1 ? 'sm:pr-5' : ''}`}>
-              <p className="text-xl font-bold text-zinc-900 dark:text-white leading-none tabular-nums">{stat.value}</p>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1.5 flex items-center gap-1">
+              <p className="text-xl font-bold text-ink-strong leading-none tabular-nums">{stat.value}</p>
+              <p className="text-micro text-ink-muted mt-1.5 flex items-center gap-1">
                 <stat.icon className={`w-3 h-3 shrink-0 ${stat.color}`} />
                 {stat.label}
               </p>
@@ -76,18 +76,18 @@ export default function AccountOverview({
       {/* Link to full activity history */}
       <button
         onClick={onGoToHistory}
-        className="w-full flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors text-left"
+        className="w-full flex items-center justify-between gap-3 p-4 rounded-2xl bg-surface border border-default shadow-xs hover-bg-sunken transition-colors text-left"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center shrink-0">
-            <History className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+          <div className="w-9 h-9 rounded-lg bg-surface-sunken flex items-center justify-center shrink-0">
+            <History className="w-4 h-4 text-ink-muted" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Ver histórico completo</p>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Toda a atividade da tua conta, com filtros por tipo</p>
+            <p className="text-xs font-semibold text-ink">Ver histórico completo</p>
+            <p className="text-micro text-ink-muted">Toda a atividade da tua conta, com filtros por tipo</p>
           </div>
         </div>
-        <span className="text-zinc-400 shrink-0">→</span>
+        <span className="text-ink-soft shrink-0">→</span>
       </button>
     </div>
   );

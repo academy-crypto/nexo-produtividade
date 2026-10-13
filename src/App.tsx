@@ -232,7 +232,7 @@ export default function App() {
     if (!authLoading && session) {
       window.history.replaceState({}, '', '/dashboard');
       window.location.pathname = '/dashboard';
-      return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Redirecionando...</div>;
+      return <div className="min-h-screen flex items-center justify-center bg-canvas text-ink-muted">Redirecionando...</div>;
     }
     // Caso contrário, mostra a landing page
     return <LandingView onEnterApp={enterApp} />;
@@ -244,25 +244,25 @@ export default function App() {
     if (!authLoading && session) {
       window.history.replaceState({}, '', '/dashboard');
       window.location.pathname = '/dashboard';
-      return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Redirecionando...</div>;
+      return <div className="min-h-screen flex items-center justify-center bg-canvas text-ink-muted">Redirecionando...</div>;
     }
     // Mostra a tela de login
     if (authLoading) {
-      return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Carregando...</div>;
+      return <div className="min-h-screen flex items-center justify-center bg-canvas text-ink-muted">Carregando...</div>;
     }
     return <AuthView initialMode={authMode} onOfflineLogin={handleOfflineLogin} />;
   }
 
   // Todas as outras rotas requerem autenticação
   if (authLoading) {
-    return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Carregando...</div>;
+    return <div className="min-h-screen flex items-center justify-center bg-canvas text-ink-muted">Carregando...</div>;
   }
 
   if (!session) {
     // Redireciona para a tela de login se não estiver autenticado
     window.history.replaceState({}, '', '/entrar');
     window.location.pathname = '/entrar';
-    return <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 text-zinc-500">Redirecionando...</div>;
+    return <div className="min-h-screen flex items-center justify-center bg-canvas text-ink-muted">Redirecionando...</div>;
   }
 
   return (
@@ -292,7 +292,7 @@ export default function App() {
       onRestoreTaskStatus={handleRestoreTaskStatus}
       onCreateAutomationRule={handleCreateAutomationRuleFromAI}
     >
-      <div id="app-root-container" className="flex h-screen bg-[#F8F9FA] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 overflow-hidden font-sans antialiased">
+      <div id="app-root-container" className="flex h-screen bg-surface-sunken text-ink-strong overflow-hidden font-sans antialiased">
         {/* Sidebar */}
         <Sidebar
           activeTab={activeTab}

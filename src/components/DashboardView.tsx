@@ -319,28 +319,28 @@ export default function DashboardView({
       />
 
       {/* 1. Header Hero / Welcome Panel */}
-      <div className="bg-indigo-900 dark:bg-indigo-950 text-white rounded-lg p-5 shadow-sm">
+      <div className="bg-primary-soft text-ink rounded-lg p-5 shadow-sm">
         <div className="max-w-3xl">
           <div className="flex items-center justify-between mb-2.5">
-            <span className="text-[10px] font-bold tracking-wider text-indigo-300 font-mono uppercase">
+            <span className="text-micro font-bold tracking-wider text-primary font-mono uppercase">
               {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}
             </span>
           </div>
-          <h2 className="text-xl font-syne font-bold tracking-tight leading-tight">
+          <h2 className="text-xl font-display font-bold tracking-tight leading-tight">
             Seu Foco do Dia
           </h2>
-          <p className="text-indigo-100 text-xs mt-1.5 leading-relaxed max-w-2xl italic">
+          <p className="text-primary text-xs mt-1.5 leading-relaxed max-w-2xl italic">
             "{planning.mainFocus || 'Defina seu foco principal do dia no Planejamento Diário para começar.'}"
           </p>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 mt-4 pt-3 border-t border-white/10 text-[10px] font-mono text-indigo-200">
+          <div className="flex flex-wrap items-center justify-between gap-4 mt-4 pt-3 border-t border-strong text-micro font-mono text-primary">
             <div className="flex flex-wrap gap-4">
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="w-1.5 h-1.5 rounded-full bg-success" />
                 <span>{completedTodayTasksCount} de {totalTodayTasksCount} tarefas concluídas hoje</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                <span className="w-1.5 h-1.5 rounded-full bg-info" />
                 <span>{completedHabitsToday.length} de {dailyHabitsCount} hábitos diários mantidos</span>
               </div>
               {/* FIX (auditoria — "mostrar atrasadas no hero"): único sinal de
@@ -348,9 +348,9 @@ export default function DashboardView({
               {overdueTasks.length > 0 && (
                 <button
                   onClick={() => setActiveTab('tasks')}
-                  className="flex items-center gap-2 text-red-200 hover:text-white transition-colors"
+                  className="flex items-center gap-2 text-error hover-text-ink transition-colors"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-error" />
                   <span>{overdueTasks.length} tarefa{overdueTasks.length > 1 ? 's' : ''} atrasada{overdueTasks.length > 1 ? 's' : ''}</span>
                 </button>
               )}
@@ -359,9 +359,9 @@ export default function DashboardView({
             {/* Q12: Cartão/Botão discreto de lembrete da Revisão Semanal */}
             <button
               onClick={() => setActiveTab('review')}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white rounded text-xs font-sans transition-colors cursor-pointer"
+              className="btn btn-sm btn-secondary"
             >
-              <Activity className="w-3.5 h-3.5 text-amber-300" />
+              <Activity className="w-3.5 h-3.5 text-warning" />
               <span>Revisão Semanal →</span>
             </button>
           </div>
@@ -389,32 +389,32 @@ export default function DashboardView({
 
       {/* Widget: wellbeing */}
       {show('wellbeing') && planning.date === todayStr && (planning.waterIntake > 0 || planning.mood) && (
-        <div className="bg-cyan-50/60 dark:bg-cyan-950/20 border border-cyan-200 dark:border-cyan-900/40 rounded-lg p-3 shadow-sm">
+        <div className="bg-info-soft border border-[color:var(--color-info)]/30 rounded-lg p-3 shadow-sm">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <div className="p-1 rounded-md bg-cyan-100 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400">
+              <div className="p-1 rounded-md bg-info-soft text-info">
                 <BarChart2 className="w-3.5 h-3.5" />
               </div>
-              <span className="text-[10px] font-bold text-cyan-700 dark:text-cyan-300 uppercase tracking-wider font-mono">Bem-estar Hoje</span>
+              <span className="text-micro font-bold text-info uppercase tracking-wider font-mono">Bem-estar Hoje</span>
             </div>
             {planning.waterIntake > 0 && (
-              <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                <span className="text-[9px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider font-mono">💧 Hidratação</span>
-                <span className="font-semibold text-zinc-800 dark:text-zinc-200">{planning.waterIntake}/10</span>
-                <span className="w-16 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
-                  <span className="block h-full rounded-full bg-cyan-500" style={{ width: `${Math.min(planning.waterIntake / 10 * 100, 100)}%` }} />
+              <div className="flex items-center gap-1.5 text-xs text-ink-muted">
+                <span className="text-micro font-bold text-info uppercase tracking-wider font-mono">💧 Hidratação</span>
+                <span className="font-semibold text-ink">{planning.waterIntake}/10</span>
+                <span className="w-16 h-1.5 rounded-full bg-border overflow-hidden">
+                  <span className="block h-full rounded-full bg-info" style={{ width: `${Math.min(planning.waterIntake / 10 * 100, 100)}%` }} />
                 </span>
               </div>
             )}
             {planning.mood && (
-              <div className="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400">
-                <span className="text-[9px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider font-mono">😊 Humor</span>
-                <span className="font-semibold text-zinc-800 dark:text-zinc-200 capitalize">{planning.mood}</span>
+              <div className="flex items-center gap-1.5 text-xs text-ink-muted">
+                <span className="text-micro font-bold text-info uppercase tracking-wider font-mono">😊 Humor</span>
+                <span className="font-semibold text-ink capitalize">{planning.mood}</span>
               </div>
             )}
             <button
               onClick={() => setActiveTab('planning')}
-              className="ml-auto text-[9px] text-cyan-600 dark:text-cyan-400 hover:underline font-semibold transition-colors"
+              className="ml-auto text-micro text-info hover:underline font-semibold transition-colors"
             >
               Registrar →
             </button>
@@ -436,19 +436,19 @@ export default function DashboardView({
 
       {/* Widget: overdue */}
       {show('overdue') && overdueTasks.length > 0 && (
-        <div className="bg-red-50/60 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 rounded-lg p-4 shadow-sm">
-          <div className="flex items-center justify-between pb-2 border-b border-red-100 dark:border-red-900/30 mb-3">
+        <div className="bg-error-soft border border-[color:var(--color-error)]/30 rounded-lg p-4 shadow-sm">
+          <div className="flex items-center justify-between pb-2 border-b border-[color:var(--color-error)]/30 mb-3">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-md bg-red-100 dark:bg-red-950/40 text-red-600 dark:text-red-400">
+              <div className="p-1.5 rounded-md bg-error-soft text-error">
                 <CalendarClock className="w-4 h-4" />
               </div>
-              <h3 className="text-[11px] uppercase font-bold text-red-700 dark:text-red-300 tracking-wider font-sans">
+              <h3 className="text-micro uppercase font-bold text-error tracking-wider font-sans">
                 Atrasadas
               </h3>
             </div>
             <button
               onClick={() => setActiveTab('tasks')}
-              className="text-[10px] text-red-700 dark:text-red-300 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-micro text-error hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Ver todas <ArrowUpRight className="w-3 h-3" />
             </button>
@@ -458,26 +458,26 @@ export default function DashboardView({
             {overdueTasks.slice(0, MAX_OVERDUE_VISIBLE).map(task => (
               <div
                 key={task.id}
-                className="flex items-center justify-between gap-3 p-2 rounded-md bg-white/60 dark:bg-zinc-950/40"
+                className="flex items-center justify-between gap-3 p-2 rounded-md bg-[var(--color-surface)]/60"
               >
                 <div className="min-w-0">
-                  <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate block">
+                  <span className="text-xs font-semibold text-ink-strong truncate block">
                     {task.title}
                   </span>
-                  <span className="text-[10px] text-red-600 dark:text-red-400 font-mono">
+                  <span className="text-micro text-error font-mono">
                     {daysLate(task.dueDate, todayStr)} dia{daysLate(task.dueDate, todayStr) > 1 ? 's' : ''} de atraso • {task.category}
                   </span>
                 </div>
                 <button
                   onClick={() => handleReschedule(task.id)}
-                  className="text-[10px] font-semibold text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 rounded-md px-2 py-1 hover:bg-red-100 dark:hover:bg-red-950/40 transition-colors shrink-0"
+                  className="text-micro font-semibold text-error border border-[color:var(--color-error)]/30 rounded-md px-2 py-1 hover-bg-error-soft transition-colors shrink-0"
                 >
                   {onRescheduleTask ? 'Adiar para hoje' : 'Ver tarefa'}
                 </button>
               </div>
             ))}
             {overdueTasks.length > MAX_OVERDUE_VISIBLE && (
-              <p className="text-[10px] text-red-500 dark:text-red-400 font-mono pt-1">
+              <p className="text-micro text-error font-mono pt-1">
                 +{overdueTasks.length - MAX_OVERDUE_VISIBLE} atrasada{overdueTasks.length - MAX_OVERDUE_VISIBLE > 1 ? 's' : ''}
               </p>
             )}
@@ -490,21 +490,21 @@ export default function DashboardView({
 
         {/* Widget: priorities */}
         {show('priorities') && (
-          <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm flex flex-col justify-between">
+          <div className="bg-surface border border-default rounded-lg p-4 shadow-sm flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800/80 mb-3">
+              <div className="flex items-center justify-between pb-2 border-b border-soft mb-3">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-md bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
+                  <div className="p-1.5 rounded-md bg-primary-softer text-primary">
                     <Award className="w-4 h-4" />
                   </div>
-                  <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
+                  <h3 className="text-micro uppercase font-bold text-ink-muted tracking-wider font-sans">
                     3 Prioridades{isPlanningStale ? '' : ' de Hoje'}
                   </h3>
                   {isPlanningStale && (
-                    <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300 px-1.5 py-0.5 rounded">plano antigo</span>
+                    <span className="badge badge-warning">plano antigo</span>
                   )}
                 </div>
-                <button onClick={() => setActiveTab('planning')} className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors">
+                <button onClick={() => setActiveTab('planning')} className="text-micro text-primary hover:underline flex items-center gap-0.5 font-semibold transition-colors">
                   Ajustar <ArrowUpRight className="w-3 h-3" />
                 </button>
               </div>
@@ -530,25 +530,25 @@ export default function DashboardView({
                       }
                     };
                     return (
-                      <div key={index} className="flex gap-2.5 p-2 rounded-md bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-100 dark:border-zinc-800/80">
+                      <div key={index} className="flex gap-2.5 p-2 rounded-md bg-surface-sunken border border-soft">
                         <button
                           onClick={handleToggle}
                           title={linkedTask ? 'Marcar tarefa vinculada como concluída' : 'Marcar prioridade como concluída'}
                           aria-pressed={isDone}
-                          className={`w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 border transition-colors hover:scale-110 active:scale-95 ${isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-indigo-600 border-transparent text-white'}`}
+                          className={`w-5 h-5 rounded flex items-center justify-center font-mono text-micro font-bold shrink-0 border transition-colors hover:scale-110 active:scale-95 ${isDone ? 'bg-success-soft border-success text-success' : 'bg-primary border-transparent text-success'}`}
                         >
                           {isDone ? '✓' : index + 1}
                         </button>
-                        <p className={`text-xs font-medium leading-relaxed transition-all ${isDone ? 'text-zinc-400 dark:text-zinc-500 line-through' : 'text-zinc-700 dark:text-zinc-300'}`}>{priority.text}</p>
+                        <p className={`text-xs font-medium leading-relaxed transition-all ${isDone ? 'text-ink-soft line-through' : 'text-ink'}`}>{priority.text}</p>
                       </div>
                     );
                   })
                 ) : (
-                  <div className="text-center py-6 text-zinc-400 dark:text-zinc-500 text-xs">Nenhuma prioridade listada para hoje. Defina-as na aba Planejamento.</div>
+                  <div className="text-center py-6 text-ink-soft text-xs">Nenhuma prioridade listada para hoje. Defina-as na aba Planejamento.</div>
                 )}
               </div>
             </div>
-            <div className={`mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-2 text-[10px] font-mono ${isPlanningStale ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-500'}`}>
+            <div className={`mt-4 pt-3 border-t border-soft flex items-center gap-2 text-micro font-mono ${isPlanningStale ? 'text-warning' : 'text-ink-muted'}`}>
               <Clock className="w-3.5 h-3.5 shrink-0" />
               <span>{planning.date ? `Planeamento de ${new Date(planning.date + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'short' })}` : 'Sem planeamento para hoje'}</span>
             </div>
@@ -556,20 +556,20 @@ export default function DashboardView({
         )}
 
         {/* Box B: Habit Progress Drawer */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm flex flex-col justify-between">
+        <div className="bg-surface border border-default rounded-lg p-4 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800/80 mb-3">
+            <div className="flex items-center justify-between pb-2 border-b border-soft mb-3">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-md bg-orange-50 dark:bg-orange-950/40 text-orange-500">
-                  <Flame className="w-4 h-4 fill-orange-500/20" />
+                <div className="p-1.5 rounded-md bg-warning-soft text-warning">
+                  <Flame className="w-4 h-4 fill-[var(--color-warning)]/20" />
                 </div>
-                <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
+                <h3 className="text-micro uppercase font-bold text-ink-muted tracking-wider font-sans">
                   Hábitos Diários
                 </h3>
               </div>
               <button
                 onClick={() => setActiveTab('habits')}
-                className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+                className="text-micro text-primary hover:underline flex items-center gap-0.5 font-semibold transition-colors"
               >
                 Ver todos <ArrowUpRight className="w-3 h-3" />
               </button>
@@ -582,7 +582,7 @@ export default function DashboardView({
                 return (
                   <div
                     key={habit.id}
-                    className="flex items-center justify-between p-1.5 rounded-md bg-[#F8F9FA] dark:bg-zinc-950/50 hover:bg-gray-100 dark:hover:bg-zinc-800/30 transition-all"
+                    className="flex items-center justify-between p-1.5 rounded-md bg-surface-sunken hover-bg-sunken transition-all"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <button
@@ -591,13 +591,13 @@ export default function DashboardView({
                         aria-pressed={isCompletedToday}
                         aria-label={`Marcar hábito ${habit.title} como concluído hoje`}
                         className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${isCompletedToday
-                          ? 'bg-indigo-600 border-indigo-600 text-white'
-                          : 'border-zinc-300 dark:border-zinc-700 hover:border-indigo-500'
+                          ? 'bg-primary border-primary text-on-primary'
+                          : 'border-strong hover-border-primary'
                           }`}
                       >
-                        {isCompletedToday && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                        {isCompletedToday && <span className="w-1.5 h-1.5 rounded-full bg-surface" />}
                       </button>
-                      <span className={`text-xs font-medium truncate ${isCompletedToday ? 'line-through text-zinc-400 dark:text-zinc-500' : 'text-zinc-700 dark:text-zinc-300'}`}>
+                      <span className={`text-xs font-medium truncate ${isCompletedToday ? 'line-through text-ink-soft' : 'text-ink'}`}>
                         {habit.title}
                       </span>
                     </div>
@@ -605,11 +605,11 @@ export default function DashboardView({
                     {(() => {
                       const isMilestone = habit.streak > 0 && ([3, 7, 14, 21, 30, 45, 60, 90, 100, 365].includes(habit.streak) || (habit.streak > 30 && habit.streak % 30 === 0));
                       return (
-                        <span className={`flex items-center gap-0.5 font-mono text-[9px] font-bold px-1.5 py-0.5 rounded ${isMilestone
-                          ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300'
-                          : 'text-orange-600 bg-orange-50 dark:bg-orange-950/40 dark:text-orange-400'
+                        <span className={`flex items-center gap-0.5 font-mono text-micro font-bold px-1.5 py-0.5 rounded ${isMilestone
+                          ? 'text-warning bg-warning-soft'
+                          : 'text-warning bg-warning-soft'
                           }`}>
-                          <Flame className="w-2.5 h-2.5 fill-orange-500 stroke-orange-500" />
+                          <Flame className="w-2.5 h-2.5 fill-[var(--color-warning)] stroke-[var(--color-warning)]" />
                           <span className="tabular-nums">{habit.streak}d</span>
                         </span>
                       );
@@ -618,7 +618,7 @@ export default function DashboardView({
                 );
               })}
               {dailyHabitsCount === 0 && (
-                <p className="text-xs text-zinc-400 dark:text-zinc-500 italic py-1">Nenhum hábito diário cadastrado.</p>
+                <p className="text-xs text-ink-soft italic py-1">Nenhum hábito diário cadastrado.</p>
               )}
             </div>
 
@@ -626,8 +626,8 @@ export default function DashboardView({
                 lista curta separada, sem mexer no cálculo de habitPercent (que
                 continua só sobre daily, preservando o fix M-01). */}
             {weeklyHabits.length > 0 && (
-              <div className="mt-3 pt-2 border-t border-dashed border-zinc-100 dark:border-zinc-800">
-                <p className="text-[9px] uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider font-mono mb-1.5">
+              <div className="mt-3 pt-2 border-t border-dashed border-soft">
+                <p className="text-micro uppercase font-bold text-ink-soft tracking-wider font-mono mb-1.5">
                   Semanais
                 </p>
                 <div className="space-y-1">
@@ -635,8 +635,8 @@ export default function DashboardView({
                     const timesThisWeek = habit.history.filter(d => currentWeekDates.includes(d)).length;
                     return (
                       <div key={habit.id} className="flex items-center justify-between text-xs">
-                        <span className="text-zinc-700 dark:text-zinc-300 truncate pr-2">{habit.title}</span>
-                        <span className="font-mono text-[10px] text-zinc-500 shrink-0 tabular-nums">{timesThisWeek}x esta semana</span>
+                        <span className="text-ink truncate pr-2">{habit.title}</span>
+                        <span className="font-mono text-micro text-ink-muted shrink-0 tabular-nums">{timesThisWeek}x esta semana</span>
                       </div>
                     );
                   })}
@@ -645,14 +645,14 @@ export default function DashboardView({
             )}
           </div>
 
-          <div className="mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-            <div className="flex justify-between items-center text-[10px] text-zinc-500 mb-1 font-mono font-bold">
+          <div className="mt-3 pt-2 border-t border-soft">
+            <div className="flex justify-between items-center text-micro text-ink-muted mb-1 font-mono font-bold">
               <span>Aproveitamento diário</span>
               <span className="tabular-nums">{habitPercent}%</span>
             </div>
-            <div className="w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full relative">
+            <div className="w-full bg-surface-sunken h-1.5 rounded-full relative">
               <div
-                className="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full transition-all duration-500 rounded-full"
+                className="bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-success)] h-full transition-all duration-500 rounded-full"
                 style={{ width: `${habitPercent}%` }}
               />
             </div>
@@ -660,21 +660,21 @@ export default function DashboardView({
         </div>
 
         {/* Box C: Realtime Task Circular Progress & Stats */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-1">
+        <div className="bg-surface border border-default rounded-lg p-4 shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-1">
           <div>
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800/80 mb-3">
+            <div className="flex items-center justify-between pb-2 border-b border-soft mb-3">
               <div className="flex items-center gap-2">
-                {/* FIX: text-emerald-650 não existe na paleta Tailwind (só 50..900,950); virava classe morta e caía no preto/cinza padrão. */}
-                <div className="p-1.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400">
+                {/* FIX: text-success não existe na paleta Tailwind (só 50..900,950); virava classe morta e caía no preto/cinza padrão. */}
+                <div className="p-1.5 rounded-md bg-success-soft text-success">
                   <Activity className="w-4 h-4" />
                 </div>
-                <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
+                <h3 className="text-micro uppercase font-bold text-ink-muted tracking-wider font-sans">
                   Tarefas de Hoje
                 </h3>
               </div>
               <button
                 onClick={() => setActiveTab('tasks')}
-                className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+                className="text-micro text-primary hover:underline flex items-center gap-0.5 font-semibold transition-colors"
               >
                 Gerenciar <ArrowUpRight className="w-3 h-3" />
               </button>
@@ -686,12 +686,12 @@ export default function DashboardView({
                 <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                   <defs>
                     <linearGradient id="indigo-emerald-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#6366f1" />
-                      <stop offset="100%" stopColor="#10b981" />
+                      <stop offset="0%" stopColor="var(--color-primary)" />
+                      <stop offset="100%" stopColor="var(--color-success)" />
                     </linearGradient>
                   </defs>
                   <path
-                    className="text-gray-100 dark:text-zinc-800"
+                    className="text-ink"
                     strokeWidth="3.5"
                     stroke="currentColor"
                     fill="none"
@@ -710,55 +710,55 @@ export default function DashboardView({
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   {totalTodayTasksCount === 0 ? (
                     <>
-                      <span className="text-lg font-bold text-zinc-300 dark:text-zinc-600 font-mono">—</span>
-                      <span className="text-[7px] text-zinc-400 dark:text-zinc-500 mt-0.5 font-mono uppercase tracking-wider">Sem tarefas</span>
+                      <span className="text-lg font-bold text-ink-soft font-mono">—</span>
+                      <span className="text-micro text-ink-soft mt-0.5 font-mono uppercase tracking-wider">Sem tarefas</span>
                     </>
                   ) : (
                     <>
-                      <span className="text-sm font-bold text-zinc-900 dark:text-white font-mono leading-none tabular-nums">{todayTaskPercent}%</span>
-                      <span className="text-[7px] text-zinc-400 dark:text-zinc-500 mt-0.5 font-mono uppercase tracking-wider">Foco</span>
+                      <span className="text-sm font-bold text-ink-strong font-mono leading-none tabular-nums">{todayTaskPercent}%</span>
+                      <span className="text-micro text-ink-soft mt-0.5 font-mono uppercase tracking-wider">Foco</span>
                     </>
                   )}
                 </div>
               </div>
 
-              <div className="space-y-0.5 text-zinc-600 dark:text-zinc-400 text-xs">
+              <div className="space-y-0.5 text-ink-muted text-xs">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-indigo-600 inline-block shrink-0" />
-                  <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                  <span className="w-2 h-2 rounded-full bg-primary-graphic inline-block shrink-0" />
+                  <span className="font-semibold text-ink">
                     <span className="tabular-nums font-bold">{completedTodayTasksCount}</span> concluídas
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-gray-200 dark:bg-zinc-700 inline-block shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-border inline-block shrink-0" />
                   <span>
                     <span className="tabular-nums font-bold">{totalTodayTasksCount - completedTodayTasksCount}</span> pendentes
                   </span>
                 </div>
-                <div className="text-[9px] text-zinc-400 pt-1 font-mono font-bold">
+                <div className="text-micro text-ink-soft pt-1 font-mono font-bold">
                   TOTAL HOJE: <span className="tabular-nums">{totalTodayTasksCount}</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-3 pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+          <div className="mt-3 pt-2 border-t border-soft space-y-2">
             {/* Quick Capture Task Box */}
             <form onSubmit={handleQuickTaskSubmit} className="flex gap-1.5">
               <div className="flex-1 relative flex items-center">
-                <input
+                <input aria-label="Capturar tarefa para hoje"
                   name="quickTaskTitle"
                   type="text"
                   value={quickTaskTitle}
                   onChange={(e) => setQuickTaskTitle(e.target.value)}
                   placeholder="Capturar tarefa para hoje..."
-                  className="w-full bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md pl-2 pr-7 py-1 text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="input w-full"
                 />
                 <button
                   type="button"
                   onClick={handleAISuggestTask}
                   disabled={isSuggestingTask || !quickTaskTitle.trim()}
-                  className="absolute right-1.5 p-0.5 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 disabled:opacity-40 cursor-pointer"
+                  className="absolute right-1.5 p-0.5 text-primary hover-text-primary disabled:opacity-40 cursor-pointer"
                   title="Sugerir categoria e prioridade com IA"
                 >
                   <Sparkles className={`w-3.5 h-3.5 ${isSuggestingTask ? 'animate-spin' : ''}`} />
@@ -769,7 +769,7 @@ export default function DashboardView({
                 value={quickTaskCategory}
                 onChange={(e) => setQuickTaskCategory(e.target.value as any)}
                 aria-label="Categoria da tarefa"
-                className="bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md px-1 text-[10px] text-zinc-600 dark:text-zinc-400 focus:outline-none"
+                className="select"
               >
                 <option value="Trabalho">Trabalho</option>
                 <option value="Pessoal">Pessoal</option>
@@ -779,19 +779,19 @@ export default function DashboardView({
               </select>
               <button
                 type="submit"
-                className="bg-indigo-600 text-white dark:bg-indigo-600 p-1.5 rounded-md hover:bg-indigo-700 shrink-0 cursor-pointer"
+                className="bg-primary text-on-primary p-1.5 rounded-md hover-bg-primary shrink-0 cursor-pointer"
                 title="Capturar"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
             </form>
             {suggestedPriority !== 'medium' && (
-              <p className="text-[9px] font-mono font-bold text-indigo-600 dark:text-indigo-400">
+              <p className="text-micro font-mono font-bold text-primary">
                 IA sugeriu prioridade: {suggestedPriority === 'critical' ? 'Crítica' : suggestedPriority === 'high' ? 'Alta' : 'Baixa'}
               </p>
             )}
             {taskSuggestError && (
-              <p className="text-[9px] font-mono font-bold text-red-600 dark:text-red-400" role="alert">
+              <p className="text-micro font-mono font-bold text-error" role="alert">
                 {taskSuggestError}
               </p>
             )}
@@ -801,18 +801,18 @@ export default function DashboardView({
       </div>
 
       {/* AI Habit Insights Panel */}
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+      <div className="bg-surface border border-default rounded-xl p-5 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-soft">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
-              <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" />
+            <div className="p-1.5 rounded-lg bg-primary-softer text-primary">
+              <Sparkles className="w-4 h-4 text-warning fill-[var(--color-warning)]" />
             </div>
             <div>
-              <h3 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide">
+              <h3 className="text-xs font-bold text-ink uppercase tracking-wide">
                 Análise de Padrões e Consistência (IA)
               </h3>
-              {/* FIX: dark:text-zinc-505 não existe (paleta vai até 950 em passos fixos); caía sem cor definida. */}
-              <p className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5">
+              {/* FIX: não existe (paleta vai até 950 em passos fixos); caía sem cor definida. */}
+              <p className="text-micro text-ink-soft font-mono mt-0.5">
                 Detecte tendências de falhas, gargalos semanais e conquistas reais nos seus hábitos.
               </p>
             </div>
@@ -821,7 +821,7 @@ export default function DashboardView({
           <button
             onClick={handleAnalyzeHabits}
             disabled={isAnalyzingHabits}
-            className="inline-flex items-center gap-1.5 px-3 py-1 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 hover:bg-zinc-900 dark:hover:bg-zinc-100 text-[10px] font-bold rounded-md transition-colors cursor-pointer disabled:opacity-50"
+            className="btn btn-sm btn-primary"
           >
             {isAnalyzingHabits ? (
               <>
@@ -830,7 +830,7 @@ export default function DashboardView({
               </>
             ) : (
               <>
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <Sparkles className="w-3.5 h-3.5 text-warning" />
                 <span>Analisar com IA</span>
               </>
             )}
@@ -838,8 +838,8 @@ export default function DashboardView({
         </div>
 
         {habitAnalysisError && (
-          // FIX: border-red-150 e text-red-350 não existem na paleta (passos fixos: 50,100,200...900,950).
-          <div className="p-3.5 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 rounded-lg text-xs font-semibold text-red-700 dark:text-red-300" role="alert">
+          // FIX: border-[color:var(--color-error)]/30 e text-error não existem na paleta (passos fixos: 50,100,200...900,950).
+          <div className="p-3.5 bg-error-soft border border-[color:var(--color-error)]/30 rounded-lg text-xs font-semibold text-error" role="alert">
             {habitAnalysisError}
           </div>
         )}
@@ -852,46 +852,46 @@ export default function DashboardView({
                 insights.insights.map((ins, index) => (
                   <div
                     key={index}
-                    className="p-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/20 text-xs flex gap-2.5 items-start"
+                    className="p-3 rounded-lg border border-default bg-[var(--color-canvas)]/50 text-xs flex gap-2.5 items-start"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary-graphic mt-1.5 shrink-0" />
                     <div className="space-y-0.5">
-                      <span className="font-bold text-zinc-800 dark:text-zinc-200">
+                      <span className="font-bold text-ink">
                         {ins.habitTitle}:
                       </span>
-                      <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed font-semibold">
+                      <p className="text-ink-muted leading-relaxed font-semibold">
                         {ins.text}
                       </p>
                     </div>
                   </div>
                 ))
               ) : (
-                <p className="text-xs text-zinc-400 dark:text-zinc-500 italic">
+                <p className="text-xs text-ink-soft italic">
                   Nenhum padrão detectado ainda. Registre mais histórico de conclusão para obter análises detalhadas por hábito.
                 </p>
               )}
             </div>
 
             {/* Right col: General recommendations */}
-            <div className="p-4 rounded-lg bg-indigo-50/20 dark:bg-zinc-950/40 border border-indigo-100/30 dark:border-zinc-800 flex flex-col justify-between">
+            <div className="p-4 rounded-lg bg-primary-soft border border-[color:var(--color-primary)]/30 flex flex-col justify-between">
               <div>
-                <h4 className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 font-mono uppercase tracking-wider mb-2">
+                <h4 className="text-micro font-bold text-primary font-mono uppercase tracking-wider mb-2">
                   Recomendação Geral
                 </h4>
-                <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed font-semibold">
+                <p className="text-xs text-ink leading-relaxed font-semibold">
                   {insights.generalRecommendations}
                 </p>
               </div>
-              <span className="text-[8px] text-zinc-400 font-mono tracking-wide mt-3 uppercase font-bold text-right">
+              <span className="text-micro text-ink-soft font-mono tracking-wide mt-3 uppercase font-bold text-right">
                 Análise Comportamental • Gemini
               </span>
             </div>
           </div>
         ) : (
-          <div className="text-center py-8 text-zinc-400 dark:text-zinc-500 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
-            <Sparkles className="w-7 h-7 mx-auto stroke-1 text-zinc-400 dark:text-zinc-600 mb-1.5" />
+          <div className="text-center py-8 text-ink-soft border border-dashed border-default rounded-lg">
+            <Sparkles className="w-7 h-7 mx-auto stroke-1 text-ink-soft mb-1.5" />
             <p className="text-xs font-bold">Sem insights calculados</p>
-            <p className="text-[10px] text-zinc-400 mt-1 font-mono">Clique em "Analisar com IA" para examinar seu histórico de hábitos de forma automatizada.</p>
+            <p className="text-micro text-ink-soft mt-1 font-mono">Clique em "Analisar com IA" para examinar seu histórico de hábitos de forma automatizada.</p>
           </div>
         )}
       </div>
@@ -900,17 +900,17 @@ export default function DashboardView({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         {/* Left 2 Cols: Critical tasks and Next actions */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm lg:col-span-2">
-          <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800/80 mb-3">
+        <div className="bg-surface border border-default rounded-lg p-4 shadow-sm lg:col-span-2">
+          <div className="flex items-center justify-between pb-2 border-b border-soft mb-3">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-md bg-red-50 dark:bg-red-950/20 text-red-500">
+              <div className="p-1.5 rounded-md bg-error-soft text-error">
                 <AlertTriangle className="w-4 h-4" />
               </div>
-              <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
+              <h3 className="text-micro uppercase font-bold text-ink-muted tracking-wider font-sans">
                 Tarefas Críticas e Próximos Passos
               </h3>
             </div>
-            <span className="font-mono text-[9px] text-zinc-400 font-bold uppercase">
+            <span className="font-mono text-micro text-ink-soft font-bold uppercase">
               {incompleteTasks.length} PENDENTES
             </span>
           </div>
@@ -921,34 +921,34 @@ export default function DashboardView({
             {criticalTasks.slice(0, MAX_CRITICAL_VISIBLE).map((task) => (
               <div
                 key={task.id}
-                className="flex items-center justify-between p-3 rounded-lg border border-red-100 dark:border-red-950/40 bg-red-50/20 dark:bg-red-950/10 hover:bg-red-50/40 dark:hover:bg-red-950/20 transition-colors"
+                className="flex items-center justify-between p-3 rounded-lg border border-[color:var(--color-error)]/30 bg-error-soft hover-bg-error-soft transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     id={`dash-task-check-${task.id}`}
                     onClick={() => toggleTaskStatus(task.id)}
                     aria-label={`Marcar tarefa crítica ${task.title} como concluída`}
-                    className="w-4 h-4 rounded border border-red-300 dark:border-red-800 flex items-center justify-center shrink-0 hover:border-red-500 transition-colors"
+                    className="w-4 h-4 rounded border border-[color:var(--color-error)]/30 flex items-center justify-center shrink-0 hover-border-error transition-colors"
                   >
-                    {task.status === 'completed' && <span className="w-1.5 h-1.5 rounded-sm bg-red-500" />}
+                    {task.status === 'completed' && <span className="w-1.5 h-1.5 rounded-sm bg-error" />}
                   </button>
                   <div className="min-w-0">
-                    <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate block">
+                    <span className="text-xs font-semibold text-ink-strong truncate block">
                       {task.title}
                     </span>
-                    <span className="text-[10px] text-red-600 dark:text-red-400 font-medium font-mono">
+                    <span className="text-micro text-error font-medium font-mono">
                       Ação Crítica • {task.category} • Vence em: {task.dueDate}
                     </span>
                   </div>
                 </div>
 
-                <span className="text-[9px] font-semibold font-mono text-red-700 bg-red-100 dark:bg-red-950/80 dark:text-red-200 px-2 py-0.5 rounded-full shrink-0">
+                <span className="badge badge-error shrink-0">
                   Crítico
                 </span>
               </div>
             ))}
             {criticalTasks.length > MAX_CRITICAL_VISIBLE && (
-              <p className="text-[10px] text-red-500 dark:text-red-400 font-mono px-1">
+              <p className="text-micro text-error font-mono px-1">
                 +{criticalTasks.length - MAX_CRITICAL_VISIBLE} tarefa{criticalTasks.length - MAX_CRITICAL_VISIBLE > 1 ? 's' : ''} crítica{criticalTasks.length - MAX_CRITICAL_VISIBLE > 1 ? 's' : ''}
               </p>
             )}
@@ -959,30 +959,30 @@ export default function DashboardView({
             {nextStepsTasks.map((task) => (
               <div
                 key={task.id}
-                className="flex items-center justify-between p-3 rounded-lg border border-zinc-100 dark:border-zinc-800/60 bg-zinc-50/50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors"
+                className="flex items-center justify-between p-3 rounded-lg border border-soft bg-[var(--color-surface-sunken)]/50 hover-bg-sunken transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     id={`dash-task-check-other-${task.id}`}
                     onClick={() => toggleTaskStatus(task.id)}
                     aria-label={`Marcar tarefa ${task.title} como concluída`}
-                    className="w-4 h-4 rounded border border-zinc-300 dark:border-zinc-700 flex items-center justify-center shrink-0 hover:border-zinc-500 transition-colors"
+                    className="w-4 h-4 rounded border border-strong flex items-center justify-center shrink-0 hover-border-strong transition-colors"
                   >
-                    {task.status === 'completed' && <span className="w-1.5 h-1.5 rounded bg-indigo-600 dark:bg-white" />}
+                    {task.status === 'completed' && <span className="w-1.5 h-1.5 rounded bg-primary-graphic" />}
                   </button>
                   <div className="min-w-0">
-                    <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate block">
+                    <span className="text-xs font-semibold text-ink truncate block">
                       {task.title}
                     </span>
-                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">
+                    <span className="text-micro text-ink-muted font-mono">
                       Prazos: {task.dueDate || 'sem prazo'} • Categoria: {task.category}
                     </span>
                   </div>
                 </div>
 
-                <span className={`text-[9px] font-semibold font-mono px-2 py-0.5 rounded-full shrink-0 ${task.priority === 'high'
-                  ? 'text-amber-700 bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300'
-                  : 'text-zinc-600 bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-400'
+                <span className={`text-micro font-semibold font-mono px-2 py-0.5 rounded-full shrink-0 ${task.priority === 'high'
+                  ? 'text-warning bg-warning-soft'
+                  : 'text-ink-muted bg-surface-sunken'
                   }`}>
                   {task.priority === 'high' ? 'Alta' : task.priority === 'medium' ? 'Média' : 'Baixa'}
                 </span>
@@ -990,7 +990,7 @@ export default function DashboardView({
             ))}
 
             {criticalTasks.length === 0 && nextStepsTasks.length === 0 && (
-              <div className="text-center py-8 text-zinc-400 dark:text-zinc-500 text-xs">
+              <div className="text-center py-8 text-ink-soft text-xs">
                 Excelente! Você não possui nenhuma tarefa pendente.
               </div>
             )}
@@ -998,19 +998,19 @@ export default function DashboardView({
         </div>
 
         {/* Right Col: Goal milestones / active track */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm">
-          <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-3">
+        <div className="bg-surface border border-default rounded-lg p-4 shadow-sm">
+          <div className="flex items-center justify-between pb-2 border-b border-soft mb-3">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-md bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
+              <div className="p-1.5 rounded-md bg-primary-softer text-primary">
                 <Target className="w-4 h-4" />
               </div>
-              <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
+              <h3 className="text-micro uppercase font-bold text-ink-muted tracking-wider font-sans">
                 Metas em Progresso
               </h3>
             </div>
             <button
               onClick={() => setActiveTab('goals')}
-              className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-micro text-primary hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Focar <ArrowUpRight className="w-3 h-3" />
             </button>
@@ -1024,23 +1024,23 @@ export default function DashboardView({
               return (
                 <div key={goal.id} className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="font-semibold text-zinc-800 dark:text-zinc-200 truncate pr-2">
+                    <span className="font-semibold text-ink truncate pr-2">
                       {goal.title}
                     </span>
-                    <span className="font-mono text-zinc-500 font-bold shrink-0">
+                    <span className="font-mono text-ink-muted font-bold shrink-0">
                       {goal.progress}%
                     </span>
                   </div>
 
                   {/* Custom Progress Bar */}
-                  <div className="w-full bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-surface-sunken h-1.5 rounded-full overflow-hidden">
                     <div
-                      className={`h-full transition-all duration-500 ${isFinance ? 'bg-emerald-500' : 'bg-indigo-600'}`}
+                      className={`h-full transition-all duration-500 ${isFinance ? 'bg-success' : 'bg-primary'}`}
                       style={{ width: `${goal.progress}%` }}
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-[9px] text-zinc-400 dark:text-zinc-500 font-mono">
+                  <div className="flex items-center justify-between text-micro text-ink-soft font-mono">
                     <span>CATEGORIA: {goal.category.toUpperCase()}</span>
                     <span>META: {goal.targetDate}</span>
                   </div>
@@ -1048,7 +1048,7 @@ export default function DashboardView({
               );
             })}
             {goalsInProgress.length === 0 && (
-              <p className="text-xs text-zinc-400 dark:text-zinc-500 italic py-2">
+              <p className="text-xs text-ink-soft italic py-2">
                 {goals.length > 0 ? 'Todas as metas estão concluídas. 🎉' : 'Nenhuma meta cadastrada ainda.'}
               </p>
             )}
@@ -1068,24 +1068,24 @@ export default function DashboardView({
         const WELLBEING_LABELS: Record<number, string> = { 1: 'Esgotado', 2: 'Cansado', 3: 'Regular', 4: 'Bem', 5: 'Excelente' };
 
         return (
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm">
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800 mb-4">
+          <div className="bg-surface border border-default rounded-xl p-5 shadow-sm">
+            <div className="flex items-center justify-between pb-3 border-b border-soft mb-4">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-violet-50 dark:bg-violet-950/30 text-violet-600 dark:text-violet-400">
+                <div className="p-1.5 rounded-lg bg-primary-softer text-primary">
                   <BarChart2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide">
+                  <h3 className="text-xs font-bold text-ink uppercase tracking-wide">
                     Sua Semana em Números
                   </h3>
-                  <p className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono mt-0.5">
+                  <p className="text-micro text-ink-soft font-mono mt-0.5">
                     Métricas das últimas {recent.length} revisões semanais
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setActiveTab('review')}
-                className="text-[10px] text-violet-600 dark:text-violet-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+                className="text-micro text-primary hover:underline flex items-center gap-0.5 font-semibold transition-colors"
               >
                 Ver Revisões <ArrowUpRight className="w-3 h-3" />
               </button>
@@ -1093,55 +1093,55 @@ export default function DashboardView({
 
             <div className="grid grid-cols-3 gap-4">
               {/* Métrica 1: Well-being Médio */}
-              <div className="text-center p-3 rounded-lg bg-violet-50/50 dark:bg-violet-950/20 border border-violet-100/50 dark:border-violet-900/30">
+              <div className="text-center p-3 rounded-lg bg-primary-soft border border-[color:var(--color-primary)]/50">
                 <div className="flex items-center justify-center gap-1 mb-1">
-                  <Star className="w-3.5 h-3.5 text-violet-500 fill-violet-500/40" />
-                  <span className="text-[9px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider font-mono">Bem-estar Méd.</span>
+                  <Star className="w-3.5 h-3.5 text-primary fill-[var(--color-primary)]/40" />
+                  <span className="text-micro font-bold text-primary uppercase tracking-wider font-mono">Bem-estar Méd.</span>
                 </div>
-                <p className="text-xl font-bold text-zinc-900 dark:text-white tabular-nums">{avgWellbeing}</p>
-                <p className="text-[9px] text-zinc-500 font-mono mt-0.5">{WELLBEING_LABELS[Math.round(avgWellbeing)] ?? ''}</p>
+                <p className="text-xl font-bold text-ink-strong tabular-nums">{avgWellbeing}</p>
+                <p className="text-micro text-ink-muted font-mono mt-0.5">{WELLBEING_LABELS[Math.round(avgWellbeing)] ?? ''}</p>
                 {wellbeingTrend !== 0 && (
-                  <span className={`text-[9px] font-bold font-mono ${wellbeingTrend > 0 ? 'text-emerald-500' : 'text-red-400'}`}>
+                  <span className={`text-micro font-bold font-mono ${wellbeingTrend > 0 ? 'text-success' : 'text-error'}`}>
                     {wellbeingTrend > 0 ? '↑' : '↓'} {Math.abs(wellbeingTrend)} vs. antes
                   </span>
                 )}
               </div>
 
               {/* Métrica 2: Média de Tarefas Concluídas */}
-              <div className="text-center p-3 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100/50 dark:border-emerald-900/30">
+              <div className="text-center p-3 rounded-lg bg-success-soft border border-[color:var(--color-success)]/50">
                 <div className="flex items-center justify-center gap-1 mb-1">
-                  <CheckSquare className="w-3.5 h-3.5 text-emerald-500" />
-                  <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider font-mono">Tarefas/Sem.</span>
+                  <CheckSquare className="w-3.5 h-3.5 text-success" />
+                  <span className="text-micro font-bold text-success uppercase tracking-wider font-mono">Tarefas/Sem.</span>
                 </div>
-                <p className="text-xl font-bold text-zinc-900 dark:text-white tabular-nums">{avgCompleted}</p>
-                <p className="text-[9px] text-zinc-500 font-mono mt-0.5">concluídas em média</p>
+                <p className="text-xl font-bold text-ink-strong tabular-nums">{avgCompleted}</p>
+                <p className="text-micro text-ink-muted font-mono mt-0.5">concluídas em média</p>
               </div>
 
               {/* Métrica 3: Consistência de Hábitos (semana atual) */}
-              <div className="text-center p-3 rounded-lg bg-orange-50/50 dark:bg-orange-950/20 border border-orange-100/50 dark:border-orange-900/30">
+              <div className="text-center p-3 rounded-lg bg-warning-soft border border-[color:var(--color-warning)]/50">
                 <div className="flex items-center justify-center gap-1 mb-1">
-                  <Flame className="w-3.5 h-3.5 text-orange-500" />
-                  <span className="text-[9px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider font-mono">Hábitos Hoje</span>
+                  <Flame className="w-3.5 h-3.5 text-warning" />
+                  <span className="text-micro font-bold text-warning uppercase tracking-wider font-mono">Hábitos Hoje</span>
                 </div>
-                <p className="text-xl font-bold text-zinc-900 dark:text-white tabular-nums">{habitPercent}%</p>
-                <p className="text-[9px] text-zinc-500 font-mono mt-0.5">{completedHabitsToday.length} de {dailyHabitsCount} diários</p>
+                <p className="text-xl font-bold text-ink-strong tabular-nums">{habitPercent}%</p>
+                <p className="text-micro text-ink-muted font-mono mt-0.5">{completedHabitsToday.length} de {dailyHabitsCount} diários</p>
               </div>
             </div>
 
             {/* Mini spark-bar das últimas semanas */}
             {recent.length >= 2 && (
-              <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-                <p className="text-[9px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-wider font-mono mb-2">Tendência de Bem-estar</p>
+              <div className="mt-4 pt-3 border-t border-soft">
+                <p className="text-micro font-bold text-ink-soft uppercase tracking-wider font-mono mb-2">Tendência de Bem-estar</p>
                 <div className="flex items-end gap-1.5 h-8">
                   {[...recent].reverse().map((r, i) => {
                     const pct = ((r.wellbeingScore ?? 1) / 5) * 100;
                     return (
                       <div key={i} className="flex-1 flex flex-col items-center gap-1" title={`Semana de ${r.weekStartDate}: ${r.wellbeingScore}/5`}>
                         <div
-                          className="w-full rounded-sm bg-violet-500/70 dark:bg-violet-500/50 transition-all"
+                          className="w-full rounded-sm bg-[var(--color-primary)]/70 transition-all"
                           style={{ height: `${pct}%` }}
                         />
-                        <span className="text-[7px] text-zinc-400 font-mono">
+                        <span className="text-micro text-ink-soft font-mono">
                           {r.weekStartDate.slice(5)}
                         </span>
                       </div>
@@ -1158,19 +1158,19 @@ export default function DashboardView({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
         {/* Notas Recentes */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm">
-          <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-3">
+        <div className="bg-surface border border-default rounded-lg p-4 shadow-sm">
+          <div className="flex items-center justify-between pb-2 border-b border-soft mb-3">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-md bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400">
+              <div className="p-1.5 rounded-md bg-warning-soft text-warning">
                 <StickyNote className="w-4 h-4" />
               </div>
-              <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
+              <h3 className="text-micro uppercase font-bold text-ink-muted tracking-wider font-sans">
                 Notas Recentes
               </h3>
             </div>
             <button
               onClick={() => setActiveTab('notes')}
-              className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-micro text-primary hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Ver todas <ArrowUpRight className="w-3 h-3" />
             </button>
@@ -1184,33 +1184,33 @@ export default function DashboardView({
                 <button
                   key={note.id}
                   onClick={() => setActiveTab('notes')}
-                  className="w-full text-left p-2 rounded-md bg-zinc-50/50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  className="w-full text-left p-2 rounded-md bg-[var(--color-surface-sunken)]/50 hover-bg-sunken transition-colors"
                 >
-                  <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate block">
+                  <span className="text-xs font-semibold text-ink truncate block">
                     {note.title || note.content.slice(0, 40) || '(sem título)'}
                   </span>
                 </button>
               ))}
             {notes.length === 0 && (
-              <p className="text-xs text-zinc-400 dark:text-zinc-500 italic py-2">Nenhuma nota criada ainda.</p>
+              <p className="text-xs text-ink-soft italic py-2">Nenhuma nota criada ainda.</p>
             )}
           </div>
         </div>
 
         {/* Planos Ativos */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm">
-          <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-3">
+        <div className="bg-surface border border-default rounded-lg p-4 shadow-sm">
+          <div className="flex items-center justify-between pb-2 border-b border-soft mb-3">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-md bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400">
+              <div className="p-1.5 rounded-md bg-success-soft text-success">
                 <Layers className="w-4 h-4" />
               </div>
-              <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
+              <h3 className="text-micro uppercase font-bold text-ink-muted tracking-wider font-sans">
                 Planos Ativos
               </h3>
             </div>
             <button
               onClick={() => setActiveTab('plans')}
-              className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-micro text-primary hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Ver todos <ArrowUpRight className="w-3 h-3" />
             </button>
@@ -1224,36 +1224,36 @@ export default function DashboardView({
                 <button
                   key={plan.id}
                   onClick={() => setActiveTab('plans')}
-                  className="w-full text-left p-2 rounded-md bg-zinc-50/50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  className="w-full text-left p-2 rounded-md bg-[var(--color-surface-sunken)]/50 hover-bg-sunken transition-colors"
                 >
-                  <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate block">
+                  <span className="text-xs font-semibold text-ink truncate block">
                     {plan.title}
                   </span>
-                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">
+                  <span className="text-micro text-ink-muted font-mono">
                     {plan.category} • {plan.duration}
                   </span>
                 </button>
               ))}
             {plans.filter(p => p.status !== 'archived' && p.status !== 'completed').length === 0 && (
-              <p className="text-xs text-zinc-400 dark:text-zinc-500 italic py-2">Nenhum plano ativo no momento.</p>
+              <p className="text-xs text-ink-soft italic py-2">Nenhum plano ativo no momento.</p>
             )}
           </div>
         </div>
 
         {/* Anexos Recentes */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm">
-          <div className="flex items-center justify-between pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-3">
+        <div className="bg-surface border border-default rounded-lg p-4 shadow-sm">
+          <div className="flex items-center justify-between pb-2 border-b border-soft mb-3">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-md bg-sky-50 dark:bg-sky-950/30 text-sky-600 dark:text-sky-400">
+              <div className="p-1.5 rounded-md bg-info-soft text-info">
                 <Paperclip className="w-4 h-4" />
               </div>
-              <h3 className="text-[11px] uppercase font-bold text-gray-500 dark:text-zinc-400 tracking-wider font-sans">
+              <h3 className="text-micro uppercase font-bold text-ink-muted tracking-wider font-sans">
                 Anexos Recentes
               </h3>
             </div>
             <button
               onClick={() => setActiveTab('attachments')}
-              className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5 font-semibold transition-colors"
+              className="text-micro text-primary hover:underline flex items-center gap-0.5 font-semibold transition-colors"
             >
               Ver todas <ArrowUpRight className="w-3 h-3" />
             </button>
@@ -1269,16 +1269,16 @@ export default function DashboardView({
                   <button
                     key={att.id}
                     onClick={() => setActiveTab(targetTab)}
-                    className="w-full text-left p-2 rounded-md bg-zinc-50/50 dark:bg-zinc-900/50 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors"
+                    className="w-full text-left p-2 rounded-md bg-[var(--color-surface-sunken)]/50 hover-bg-sunken transition-colors"
                   >
-                    <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate block">
+                    <span className="text-xs font-semibold text-ink truncate block">
                       {att.fileName}
                     </span>
                   </button>
                 );
               })}
             {attachments.length === 0 && (
-              <p className="text-xs text-zinc-400 dark:text-zinc-500 italic py-2">Nenhum anexo enviado ainda.</p>
+              <p className="text-xs text-ink-soft italic py-2">Nenhum anexo enviado ainda.</p>
             )}
           </div>
         </div>

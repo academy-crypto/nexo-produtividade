@@ -25,7 +25,7 @@ export default function ConnectivityBadge() {
   if (isOnline) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-center gap-2 px-4 py-2 bg-amber-500 text-white text-xs font-medium animate-slide-down">
+    <div className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-center gap-2 px-4 py-2 bg-warning-soft text-warning text-xs font-medium animate-slide-down">
       <WifiOff className="w-3.5 h-3.5 shrink-0" />
       <span>Sem ligação — as alterações serão guardadas quando a ligação for restaurada.</span>
     </div>

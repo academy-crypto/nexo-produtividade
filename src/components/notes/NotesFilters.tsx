@@ -35,11 +35,11 @@ export default function NotesFilters({
                     <button
                         key={cat}
                         onClick={() => onCategoryChange(cat)}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono font-medium transition-colors"
+                        className="px-2 py-0.5 rounded text-micro font-mono font-medium transition-colors"
                         style={{
                             backgroundColor: categoryFilter === cat ? 'var(--accent-soft)' : 'transparent',
-                            color: categoryFilter === cat ? 'var(--accent)' : 'var(--text-muted)',
-                            border: `1px solid ${categoryFilter === cat ? 'rgba(99,102,241,0.25)' : 'transparent'}`,
+                            color: categoryFilter === cat ? 'var(--accent-ink)' : 'var(--text-muted)',
+                            border: `1px solid ${categoryFilter === cat ? 'color-mix(in srgb, var(--color-primary) 25%, transparent)' : 'transparent'}`,
                         }}
                     >
                         {cat === 'All' ? 'Todas' : cat}
@@ -49,22 +49,22 @@ export default function NotesFilters({
 
             {/* Ordenação + Filtro vínculo */}
             <div className="flex items-center gap-2">
-                <select
+                <select aria-label="Ordenar notas"
                     value={sortBy}
                     onChange={(e) => onSortByChange(e.target.value as SortBy)}
-                    className="notes-input text-[10px] py-1 px-2 flex-1"
-                    style={{ fontSize: '10px' }}
+                    className="notes-input text-micro py-1 px-2 flex-1"
+                    style={{ fontSize: '12px' }}
                 >
                     <option value="updatedAt">Mais recentes</option>
                     <option value="createdAt">Criação</option>
                     <option value="title">Título A-Z</option>
                 </select>
 
-                <select
+                <select aria-label="Filtrar por vínculo"
                     value={filterLinked}
                     onChange={(e) => onFilterLinkedChange(e.target.value as FilterLinked)}
-                    className="notes-input text-[10px] py-1 px-2 flex-1"
-                    style={{ fontSize: '10px' }}
+                    className="notes-input text-micro py-1 px-2 flex-1"
+                    style={{ fontSize: '12px' }}
                 >
                     <option value="All">Todos vínculos</option>
                     <option value="withTask">Com tarefa</option>

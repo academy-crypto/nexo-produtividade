@@ -77,7 +77,7 @@ export default function AssistantSkillLauncher({
   };
 
   return (
-    <div className="flex-1 p-6 md:p-8 bg-zinc-50 dark:bg-[#111317] text-zinc-900 dark:text-[#e2e2e8] overflow-y-auto custom-scrollbar select-none">
+    <div className="flex-1 p-6 md:p-8 bg-surface-sunken text-ink-strong overflow-y-auto custom-scrollbar select-none">
       <div className="max-w-4xl mx-auto">
 
         {/* ── Skill Execution View ── */}
@@ -85,31 +85,31 @@ export default function AssistantSkillLauncher({
           <div className="space-y-6">
             <button
               onClick={handleBack}
-              className="text-xs text-zinc-600 dark:text-[#8c90a0] hover:text-zinc-900 dark:hover:text-[#e2e2e8] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="text-xs text-ink-muted hover-text-ink-strong flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               Voltar para Galeria de Skills
             </button>
 
             {/* Skill Header */}
-            <div className="bg-white dark:bg-[#1e2024] border border-zinc-200 dark:border-[#282a2e] rounded-2xl p-6 flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-[#282a2e] border border-zinc-200 dark:border-[#424754]/40 flex items-center justify-center flex-shrink-0">
+            <div className="bg-surface border border-default rounded-2xl p-6 flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-surface-sunken border border-default flex items-center justify-center flex-shrink-0">
                 {getSkillIcon(selectedSkill.icon, 'w-6 h-6')}
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h2 className="text-xl font-bold text-zinc-900 dark:text-[#e2e2e8]">{selectedSkill.name}</h2>
-                  <span className="text-[10px] font-bold bg-purple-100 dark:bg-[#5417be]/40 text-purple-700 dark:text-[#d0bcff] border border-purple-200 dark:border-[#5417be]/40 px-2 py-0.5 rounded uppercase">
+                  <h2 className="text-xl font-bold text-ink-strong">{selectedSkill.name}</h2>
+                  <span className="badge badge-primary uppercase">
                     Funcionalidade Ativa
                   </span>
                 </div>
-                <p className="text-xs text-zinc-600 dark:text-[#8c90a0] leading-relaxed">{selectedSkill.description}</p>
+                <p className="text-xs text-ink-muted leading-relaxed">{selectedSkill.description}</p>
               </div>
             </div>
 
             {/* Success feedback */}
             {executedSuccess && (
-              <div className="p-4 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-2xl text-xs text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+              <div className="p-4 bg-success-soft border border-[color:var(--color-success)]/30 rounded-2xl text-xs text-success flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                 <span>{executedSuccess}</span>
               </div>
@@ -145,16 +145,16 @@ export default function AssistantSkillLauncher({
 
             {/* Fallback para skills personalizadas */}
             {!['weekly-review', 'guided-goal', 'pattern-detection'].includes(selectedSkill.slug) && (
-              <div className="bg-white dark:bg-[#1e2024] border border-zinc-200 dark:border-[#282a2e] rounded-2xl p-6 space-y-4">
-                <div className="p-4 bg-zinc-50 dark:bg-[#111317] border border-zinc-200 dark:border-[#282a2e] rounded-xl text-xs space-y-2">
-                  <span className="font-semibold text-blue-600 dark:text-[#afc6ff] block">Instruções do Skill:</span>
-                  <pre className="text-[11px] text-zinc-700 dark:text-[#c2c6d7] font-mono whitespace-pre-wrap leading-relaxed">
+              <div className="bg-surface border border-default rounded-2xl p-6 space-y-4">
+                <div className="p-4 bg-surface-sunken border border-default rounded-xl text-xs space-y-2">
+                  <span className="font-semibold text-info block">Instruções do Skill:</span>
+                  <pre className="text-micro text-ink font-mono whitespace-pre-wrap leading-relaxed">
                     {selectedSkill.systemPrompt}
                   </pre>
                 </div>
                 <button
                   onClick={executeGenericSkill}
-                  className="w-full bg-blue-600 dark:bg-[#528dff] hover:bg-blue-700 dark:hover:bg-[#6ba3ff] text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-info-soft hover:bg-[var(--color-info-soft)] text-info text-xs font-semibold px-4 py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Play className="w-4 h-4" />
                   Executar Skill com o Assistente
@@ -168,17 +168,17 @@ export default function AssistantSkillLauncher({
           <div>
             <div className="flex items-start justify-between gap-4 mb-8">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-[#5417be]/20 border border-purple-200 dark:border-[#5417be]/30 flex items-center justify-center flex-shrink-0">
-                  <Compass className="w-5 h-5 text-purple-600 dark:text-[#d0bcff]" />
+                <div className="w-10 h-10 rounded-xl bg-primary-soft border border-[color:var(--color-primary)]/30 flex items-center justify-center flex-shrink-0">
+                  <Compass className="w-5 h-5 text-primary" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-0.5">
-                    <h2 className="text-xl font-bold text-zinc-900 dark:text-[#e2e2e8]">Galeria de Skills da IA</h2>
-                    <span className="text-[10px] font-bold bg-purple-100 dark:bg-[#5417be]/40 text-purple-700 dark:text-[#d0bcff] border border-purple-200 dark:border-[#5417be]/40 px-2 py-0.5 rounded uppercase">
+                    <h2 className="text-xl font-bold text-ink-strong">Galeria de Skills da IA</h2>
+                    <span className="badge badge-primary uppercase">
                       Padrão TDD
                     </span>
                   </div>
-                  <p className="text-sm text-zinc-600 dark:text-[#8c90a0]">
+                  <p className="text-sm text-ink-muted">
                     Skills especializadas com instruções e contexto controlado para o assistente.
                   </p>
                 </div>
@@ -186,7 +186,7 @@ export default function AssistantSkillLauncher({
 
               <button
                 onClick={() => setIsCreatingSkill(true)}
-                className="bg-white hover:bg-zinc-100 dark:bg-white dark:hover:bg-zinc-100 text-zinc-900 text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer flex-shrink-0"
+                className="bg-surface hover-bg-sunken text-ink-strong text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer flex-shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 Criar Nova Skill
@@ -194,7 +194,7 @@ export default function AssistantSkillLauncher({
             </div>
 
             {executedSuccess && (
-              <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-2xl text-xs text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+              <div className="mb-6 p-4 bg-success-soft border border-[color:var(--color-success)]/30 rounded-2xl text-xs text-success flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                 <span>{executedSuccess}</span>
               </div>
@@ -205,26 +205,26 @@ export default function AssistantSkillLauncher({
                 <div
                   key={skill.id}
                   onClick={() => setSelectedSkill(skill)}
-                  className="bg-white dark:bg-[#1e2024] border border-zinc-200 dark:border-[#282a2e] hover:border-zinc-300 dark:hover:border-[#424754] rounded-2xl p-5 flex flex-col justify-between transition-all group cursor-pointer"
+                  className="bg-surface border border-default hover-border-strong rounded-2xl p-5 flex flex-col justify-between transition-all group cursor-pointer"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-[#282a2e] border border-zinc-200 dark:border-[#424754]/40 flex items-center justify-center flex-shrink-0 group-hover:border-blue-300 dark:group-hover:border-[#afc6ff]/30 transition-colors">
+                      <div className="w-10 h-10 rounded-xl bg-surface-sunken border border-default flex items-center justify-center flex-shrink-0 group-hover:border-[color:var(--color-info)]/30 transition-colors">
                         {getSkillIcon(skill.icon)}
                       </div>
-                      <ArrowRight className="w-4 h-4 text-zinc-400 dark:text-[#8c90a0] group-hover:text-blue-600 dark:group-hover:text-[#afc6ff] group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="w-4 h-4 text-ink-soft group-hover:text-[color:var(--color-info-ink)] group-hover:translate-x-0.5 transition-all" />
                     </div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-[#e2e2e8] group-hover:text-blue-600 dark:group-hover:text-[#afc6ff] transition-colors mb-1">
+                    <h3 className="text-sm font-semibold text-ink-strong group-hover:text-[color:var(--color-info-ink)] transition-colors mb-1">
                       {skill.name}
                     </h3>
-                    <p className="text-xs text-zinc-600 dark:text-[#8c90a0] leading-relaxed line-clamp-2">{skill.description}</p>
+                    <p className="text-xs text-ink-muted leading-relaxed line-clamp-2">{skill.description}</p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-zinc-200 dark:border-[#282a2e] flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-blue-600 dark:text-[#afc6ff] group-hover:underline">
+                  <div className="mt-4 pt-3 border-t border-default flex items-center justify-between">
+                    <span className="text-micro font-medium text-info group-hover:underline">
                       Abrir Skill →
                     </span>
-                    <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-400/10 border border-emerald-200 dark:border-emerald-400/20 px-2 py-0.5 rounded-full">
+                    <span className="badge badge-success">
                       {skill.id.startsWith('custom_') ? 'Personalizada' : 'Nativa'}
                     </span>
                   </div>

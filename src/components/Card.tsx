@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Additional Tailwind classes to extend the base card style */
+  /** Classes extra (layout/espaçamento). Cor, borda, raio e sombra vêm do design system. */
   className?: string;
   /** Content of the card */
   children: React.ReactNode;
@@ -9,7 +9,7 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export const Card: React.FC<CardProps> = ({ className = '', children, ...rest }) => {
   const baseClasses =
-    "bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl overflow-hidden shadow-xs transition-shadow";
+    "bg-surface border border-default radius-md elev-xs overflow-hidden motion-all";
   return (
     <div className={`${baseClasses} ${className}`} {...rest}>
       {children}

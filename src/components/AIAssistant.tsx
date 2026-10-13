@@ -130,7 +130,7 @@ export default function AIAssistant({
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-violet-500 to-violet-700 hover:from-violet-500 hover:to-violet-600 text-white shadow-lg shadow-violet-500/40 flex items-center justify-center transition-all hover:scale-105 active:scale-95 ai-glow-strong cursor-pointer"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-primary hover-bg-primary text-on-primary shadow-lg shadow-[color:var(--color-primary)]/40 flex items-center justify-center transition-all hover:scale-105 active:scale-95 ai-glow-strong cursor-pointer"
         title="Abrir NEXO AI (Ctrl+K)"
         aria-label="Abrir assistente NEXO AI (Ctrl+K)"
       >
@@ -142,7 +142,7 @@ export default function AIAssistant({
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:justify-end p-0 sm:p-4">
           {/* Backdrop */}
           <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            className="absolute inset-0 bg-overlay backdrop-blur-sm"
             onClick={() => setIsOpen(false)}
           />
 
@@ -152,25 +152,25 @@ export default function AIAssistant({
             role="dialog"
             aria-modal="true"
             aria-label="Assistente NEXO AI"
-            className="relative w-full sm:w-[420px] h-[90vh] sm:h-[680px] flex flex-col bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden"
+            className="relative w-full sm:w-[420px] h-[90vh] sm:h-[680px] flex flex-col bg-surface border border-default rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="relative flex items-center justify-between px-5 py-4 border-b border-zinc-200 dark:border-zinc-800/80">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-16 bg-violet-600/20 blur-2xl rounded-full pointer-events-none" />
+            <div className="relative flex items-center justify-between px-5 py-4 border-b border-default">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-16 bg-primary-soft blur-2xl rounded-full pointer-events-none" />
 
               <div className="flex items-center gap-2.5 relative">
-                <div className="w-8 h-8 rounded-full bg-violet-600/20 border border-violet-500/30 flex items-center justify-center ai-glow">
-                  <Bot className="w-4 h-4 text-violet-400" />
+                <div className="w-8 h-8 rounded-full bg-primary-soft border border-[color:var(--color-primary)]/30 flex items-center justify-center ai-glow">
+                  <Bot className="w-4 h-4 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-zinc-900 dark:text-white leading-none flex items-center gap-1.5">
+                  <h3 className="text-sm font-bold text-ink-strong leading-none flex items-center gap-1.5">
                     NEXO AI
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-[3px]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 ai-status-dot" />
-                      <span className="text-[9px] font-semibold uppercase tracking-wider text-emerald-500">{modelLabel}</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--color-success)]/30 bg-success-soft px-2 py-[3px]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-success ai-status-dot" />
+                      <span className="text-micro font-semibold uppercase tracking-wider text-success">{modelLabel}</span>
                     </span>
                   </h3>
-                  <p className="text-[10px] text-zinc-500 mt-0.5">Assistente de Produtividade</p>
+                  <p className="text-micro text-ink-muted mt-0.5">Assistente de Produtividade</p>
                 </div>
               </div>
 
@@ -179,14 +179,14 @@ export default function AIAssistant({
                   <button
                     onClick={() => setShowClearConfirm(true)}
                     title="Limpar histórico da conversa"
-                    className="text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                    className="text-ink-muted hover-text-ink p-1.5 rounded-lg hover-bg-sunken transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
                 )}
-                <button
+                <button aria-label="Fechar assistente"
                   onClick={() => setIsOpen(false)}
-                  className="text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                  className="text-ink-muted hover-text-ink p-1.5 rounded-lg hover-bg-sunken transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -218,7 +218,7 @@ export default function AIAssistant({
             </div>
 
             {/* Composer */}
-            <div className="px-4 py-3 border-t border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-950">
+            <div className="px-4 py-3 border-t border-default bg-surface">
               <AIChatComposer
                 input={input}
                 setInput={setInput}
@@ -232,7 +232,7 @@ export default function AIAssistant({
                 entities={mentionEntities}
               />
               {/* Item 5 (Auditoria) — Aviso de privacidade */}
-              <p className="text-[9px] text-zinc-400 dark:text-zinc-500 text-center leading-relaxed mt-2">
+              <p className="text-micro text-ink-soft text-center leading-relaxed mt-2">
                 Suas tarefas, metas, habitos e notas sao enviados como contexto ao modelo de IA.
                 {aiSettings.provider !== 'integrated' && ' Com chave propria, os dados sao processados diretamente pelo seu provedor.'}
               </p>
@@ -256,7 +256,7 @@ export default function AIAssistant({
           <button
             type="button"
             onClick={() => exportConversationAsMarkdown(messages)}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
+            className="btn btn-sm btn-secondary w-full"
           >
             <Download className="w-3.5 h-3.5" />
             Exportar conversa (.md)

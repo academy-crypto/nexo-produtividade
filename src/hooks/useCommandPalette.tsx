@@ -67,15 +67,15 @@ const NAV_ITEMS: NavItemDef[] = [
 const MAX_RECENT = 5;
 const STORAGE_KEY = 'orga_app_command_palette_recent';
 
-const BG_NAV_ACTIVE = 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400';
-const BG_NAV = 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400';
-const BG_RECENT = 'bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400';
-const BG_TASK = 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400';
-const BG_NOTE = 'bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400';
-const BG_AI = 'bg-violet-50 dark:bg-violet-950/30 text-violet-600 dark:text-violet-400';
-const BG_SEARCH_TASK = 'bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400';
-const BG_SEARCH_GOAL = 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400';
-const BG_SEARCH_NOTE = 'bg-amber-50 dark:bg-amber-950/30 text-amber-500 dark:text-amber-400';
+const BG_NAV_ACTIVE = 'bg-primary-soft text-primary';
+const BG_NAV = 'bg-surface-sunken text-ink-muted';
+const BG_RECENT = 'bg-warning-soft text-warning';
+const BG_TASK = 'bg-success-soft text-success';
+const BG_NOTE = 'bg-warning-soft text-warning';
+const BG_AI = 'bg-primary-softer text-primary';
+const BG_SEARCH_TASK = 'bg-primary-softer text-primary';
+const BG_SEARCH_GOAL = 'bg-success-soft text-success';
+const BG_SEARCH_NOTE = 'bg-warning-soft text-warning';
 
 // ─── Logica pura (testavel) ──────────────────────────────────────────────────
 

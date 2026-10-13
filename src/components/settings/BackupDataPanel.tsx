@@ -53,15 +53,15 @@ export default function BackupDataPanel({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-xs space-y-4">
-      <div className="flex items-center gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800">
-        <Download className="w-4 h-4 text-zinc-400" />
-        <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider font-sans">
+    <div className="bg-surface border border-default rounded-xl p-5 shadow-xs space-y-4">
+      <div className="flex items-center gap-2 pb-2 border-b border-soft">
+        <Download className="w-4 h-4 text-ink-soft" />
+        <h3 className="text-xs font-bold text-ink-strong uppercase tracking-wider font-sans">
           Backup e Portabilidade de Dados
         </h3>
       </div>
 
-      <p className="text-xs text-zinc-500 leading-normal">
+      <p className="text-xs text-ink-muted leading-normal">
         Seus dados ficam sincronizados no Supabase, mas recomendamos baixar um backup periódico — o JSON permite restauração completa, o CSV é útil para abrir em planilhas.
       </p>
 
@@ -69,7 +69,7 @@ export default function BackupDataPanel({
         <button
           id="btn-export-backup"
           onClick={handleExport}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 dark:bg-zinc-950 dark:border-zinc-800 dark:hover:bg-zinc-800 rounded-lg text-xs text-zinc-800 dark:text-zinc-200 font-semibold cursor-pointer"
+          className="btn btn-sm btn-secondary flex-1"
         >
           <Download className="w-4 h-4" />
           Exportar Backup (JSON)
@@ -77,23 +77,23 @@ export default function BackupDataPanel({
         <button
           id="btn-export-csv"
           onClick={handleExportCSVClick}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 dark:bg-zinc-950 dark:border-zinc-800 dark:hover:bg-zinc-800 rounded-lg text-xs text-zinc-800 dark:text-zinc-200 font-semibold cursor-pointer"
+          className="btn btn-sm btn-secondary flex-1"
         >
           <Download className="w-4 h-4" />
           Exportar CSV
         </button>
       </div>
 
-      <div className="space-y-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-        <label className="text-[10px] font-bold text-zinc-500 font-mono uppercase block">
+      <div className="space-y-2 pt-2 border-t border-soft">
+        <label className="text-micro font-bold text-ink-muted font-mono uppercase block">
           Restaurar / Importar Dados via JSON
         </label>
 
         <div className="flex flex-col sm:flex-row gap-2">
-          <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 dark:bg-zinc-950 dark:border-zinc-800 dark:hover:bg-zinc-800 rounded-lg text-xs text-zinc-800 dark:text-zinc-200 font-semibold cursor-pointer">
+          <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-canvas hover-bg-sunken border border-default rounded-lg text-xs text-ink font-semibold cursor-pointer">
             {importFileName ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-500" /> {importFileName}
+                <Check className="w-3.5 h-3.5 text-success" /> {importFileName}
               </>
             ) : (
               <>
@@ -125,7 +125,7 @@ export default function BackupDataPanel({
                 setImportJson('');
                 setImportFileName('');
               }}
-              className="px-3 py-2 text-xs text-zinc-500 hover:text-red-500 border border-zinc-200 dark:border-zinc-800 rounded-lg font-semibold transition-colors cursor-pointer"
+              className="btn btn-sm btn-secondary"
             >
               Limpar
             </button>
@@ -133,7 +133,7 @@ export default function BackupDataPanel({
         </div>
 
         {importJson && !showImportConfirm && (
-          <div className="text-[10px] text-zinc-400 dark:text-zinc-500 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg p-2 max-h-24 overflow-y-auto font-mono whitespace-pre-wrap">
+          <div className="text-micro text-ink-soft bg-canvas border border-default rounded-lg p-2 max-h-24 overflow-y-auto font-mono whitespace-pre-wrap">
             {importJson.length > 400 ? importJson.slice(0, 400) + '…' : importJson}
           </div>
         )}
@@ -141,7 +141,7 @@ export default function BackupDataPanel({
         {showImportFeedback && (
           <div
             className={`p-2 rounded-lg text-xs ${
-              showImportFeedback.success ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800'
+              showImportFeedback.success ? 'bg-success-soft text-success' : 'bg-error-soft text-error'
             }`}
           >
             {showImportFeedback.msg}

@@ -39,7 +39,7 @@ export default function NoteList({
                 {isEmpty && !showTrash && (
                     <button
                         onClick={onCreateNote}
-                        className="px-3 py-1.5 rounded-md text-xs font-semibold text-white btn-primary-shine"
+                        className="btn btn-sm btn-primary"
                     >
                         Criar primeira nota
                     </button>
@@ -69,7 +69,7 @@ export default function NoteList({
                     {/* Título da seção */}
                     {sections.length > 1 && (
                         <div className="px-3 pt-2 pb-1">
-                            <p className="text-[9px] font-mono font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                            <p className="text-micro font-mono font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                                 {section.title} ({section.items.length})
                             </p>
                         </div>

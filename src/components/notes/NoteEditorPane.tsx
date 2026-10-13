@@ -98,7 +98,7 @@ export default function NoteEditorPane({
                     <span style={{ fontSize: '1.5rem' }}>📝</span>
                 </div>
                 <h3
-                    className="font-syne font-semibold text-base mb-1.5"
+                    className="font-display font-semibold text-base mb-1.5"
                     style={{ color: 'var(--text-primary)' }}
                 >
                     Editor de Notas
@@ -111,7 +111,7 @@ export default function NoteEditorPane({
                 {isEmpty && (
                     <button
                         onClick={onCreateNote}
-                        className="mt-4 px-4 py-2 rounded-md text-sm font-semibold text-white btn-primary-shine"
+                        className="mt-4 btn btn-md btn-primary"
                     >
                         Criar Nota
                     </button>

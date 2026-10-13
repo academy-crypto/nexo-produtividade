@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Organiza Hub — Design System v2.0.0 — UTILITÁRIAS SEMÂNTICAS
+   Nomes que não colidem com o Tailwind (radius-*, elev-*, weight-*, motion-*,
+   ratio-*, font-code). Cor muda sozinha com o tema: não escrever `dark:`.
+   Variantes de interação (hover/focus/group-hover) têm classes próprias
+   porque estas utilitárias são CSS simples, não utilitárias do Tailwind.
+   ========================================================================== */
+
+@layer utilities {
+
+  /* ---------- Fundos ---------- */
+  .bg-canvas { background-color: var(--color-canvas); }
+  .bg-surface { background-color: var(--color-surface); }
+  .bg-surface-elevated { background-color: var(--color-surface-elevated); }
+  .bg-surface-sunken { background-color: var(--color-surface-sunken); }
+  .bg-primary { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .bg-primary-graphic { background-color: var(--color-primary-active); }
+  .bg-primary-soft { background-color: var(--color-primary-soft); }
+  .bg-primary-softer { background-color: var(--color-primary-softer); }
+  .bg-success { background-color: var(--color-success); }
+  .bg-warning { background-color: var(--color-warning); }
+  .bg-error { background-color: var(--color-error); }
+  .bg-info { background-color: var(--color-info); }
+  .bg-success-soft { background-color: var(--color-success-soft); }
+  .bg-warning-soft { background-color: var(--color-warning-soft); }
+  .bg-error-soft { background-color: var(--color-error-soft); }
+  .bg-info-soft { background-color: var(--color-info-soft); }
+  .bg-accent-teal { background-color: var(--color-accent-teal); }
+  .bg-accent-plum { background-color: var(--color-accent-plum); }
+  .bg-overlay { background-color: var(--color-overlay); }
+  .bg-border { background-color: var(--color-border); }
+  .bg-border-strong { background-color: var(--color-border-strong); }
+
+  /* ---------- Texto ---------- */
+  .text-ink-strong { color: var(--color-ink-strong); }
+  .text-ink { color: var(--color-ink); }
+  .text-ink-muted { color: var(--color-ink-muted); }
+  .text-ink-soft { color: var(--color-ink-soft); }
+  .text-ink-faint { color: var(--color-ink-faint); }
+  .text-on-primary { color: var(--color-on-primary); }
+  .text-on-error { color: var(--color-on-error); }
+  .text-primary { color: var(--color-primary-ink); }
+  .text-success { color: var(--color-success-ink); }
+  .text-warning { color: var(--color-warning-ink); }
+  .text-error { color: var(--color-error-ink); }
+  .text-info { color: var(--color-info-ink); }
+
+  /* ---------- Bordas ---------- */
+  .border-default { border-color: var(--color-border); }
+  .border-soft { border-color: var(--color-border-soft); }
+  .border-strong { border-color: var(--color-border-strong); }
+  .border-input { border-color: var(--color-border-input); }
+  .border-primary { border-color: var(--color-primary); }
+  .border-success { border-color: var(--color-success); }
+  .border-warning { border-color: var(--color-warning); }
+  .border-error { border-color: var(--color-error); }
+  .border-info { border-color: var(--color-info); }
+  .divide-default > :not(:last-child) { border-color: var(--color-border); }
+  .divide-soft > :not(:last-child) { border-color: var(--color-border-soft); }
+
+  /* ---------- Cor de ícones SVG ---------- */
+  .fill-current-ink { fill: var(--color-ink); }
+  .stroke-primary { stroke: var(--color-primary-active); }
+  .fill-primary { fill: var(--color-primary); }
+
+  /* ---------- Interação (hover / focus / group-hover) ---------- */
+  .hover-bg-primary:hover { background-color: var(--color-primary-hover); }
+  .hover-bg-primary-soft:hover { background-color: var(--color-primary-soft); }
+  .hover-bg-sunken:hover { background-color: var(--color-surface-sunken); }
+  .hover-bg-surface:hover { background-color: var(--color-surface); }
+  .hover-bg-border:hover { background-color: var(--color-border); }
+  .hover-bg-error-soft:hover { background-color: var(--color-error-soft); }
+  .hover-bg-success-soft:hover { background-color: var(--color-success-soft); }
+  .hover-bg-error:hover { background-color: var(--color-error-hover); }
+  .hover-text-ink:hover { color: var(--color-ink); }
+  .hover-text-ink-strong:hover { color: var(--color-ink-strong); }
+  .hover-text-ink-muted:hover { color: var(--color-ink-muted); }
+  .hover-text-primary:hover { color: var(--color-primary-ink); }
+  .hover-text-error:hover { color: var(--color-error-ink); }
+  .hover-text-success:hover { color: var(--color-success-ink); }
+  .hover-border-default:hover { border-color: var(--color-border); }
+  .hover-border-strong:hover { border-color: var(--color-border-strong); }
+  .hover-border-primary:hover { border-color: var(--color-primary); }
+  .hover-border-error:hover { border-color: var(--color-error); }
+  .focus-border-primary:focus,
+  .focus-border-primary:focus-visible { border-color: var(--color-focus); }
+  .group:hover .group-hover-text-ink { color: var(--color-ink); }
+  .group:hover .group-hover-text-primary { color: var(--color-primary-ink); }
+  .group:hover .group-hover-text-error { color: var(--color-error-ink); }
+  .group:hover .group-hover-bg-sunken { background-color: var(--color-surface-sunken); }
+  .group:hover .group-hover-border-strong { border-color: var(--color-border-strong); }
+  .placeholder-soft::placeholder { color: var(--color-ink-soft); opacity: 1; }
+  .is-disabled { cursor: not-allowed; opacity: 0.6; }
+
+  /* ---------- Tipografia ---------- */
+  .font-display { font-family: var(--ds-font-display); }
+  .font-body { font-family: var(--ds-font-body); }
+  .font-code { font-family: var(--ds-font-mono); }
+
+  .text-display-2xl { font-family: var(--ds-font-display); font-size: var(--ds-text-display-2xl); font-weight: var(--ds-font-weight-extrabold); line-height: var(--ds-leading-tight); letter-spacing: var(--ds-tracking-tight); color: var(--color-ink-strong); }
+  .text-display-xl { font-family: var(--ds-font-display); font-size: var(--ds-text-display-xl); font-weight: var(--ds-font-weight-bold); line-height: var(--ds-leading-tight); letter-spacing: var(--ds-tracking-tight); color: var(--color-ink-strong); }
+  .text-display-lg { font-family: var(--ds-font-display); font-size: var(--ds-text-display-lg); font-weight: var(--ds-font-weight-bold); line-height: var(--ds-leading-snug); letter-spacing: var(--ds-tracking-tight); color: var(--color-ink-strong); }
+  .text-display-md { font-family: var(--ds-font-display); font-size: var(--ds-text-display-md); font-weight: var(--ds-font-weight-semibold); line-height: var(--ds-leading-snug); color: var(--color-ink-strong); }
+  .text-display-sm { font-family: var(--ds-font-display); font-size: var(--ds-text-display-sm); font-weight: var(--ds-font-weight-semibold); line-height: var(--ds-leading-snug); color: var(--color-ink-strong); }
+  .text-body-xl { font-size: var(--ds-text-body-xl); line-height: var(--ds-leading-relaxed); }
+  .text-body-lg { font-size: var(--ds-text-body-lg); line-height: var(--ds-leading-relaxed); }
+  .text-body { font-size: var(--ds-text-body); line-height: var(--ds-leading-normal); }
+  .text-body-sm { font-size: var(--ds-text-body-sm); line-height: var(--ds-leading-normal); }
+  .text-caption { font-size: var(--ds-text-caption); line-height: var(--ds-leading-normal); color: var(--color-ink-muted); }
+  .text-micro { font-size: var(--ds-text-micro); line-height: var(--ds-leading-normal); }
+  .text-eyebrow { font-size: var(--ds-text-micro); font-weight: var(--ds-font-weight-semibold); letter-spacing: var(--ds-tracking-wide); text-transform: uppercase; color: var(--color-ink-muted); }
+
+  .weight-normal { font-weight: var(--ds-font-weight-normal); }
+  .weight-medium { font-weight: var(--ds-font-weight-medium); }
+  .weight-semibold { font-weight: var(--ds-font-weight-semibold); }
+  .weight-bold { font-weight: var(--ds-font-weight-bold); }
+  .weight-extrabold { font-weight: var(--ds-font-weight-extrabold); }
+
+  .num-tabular { font-variant-numeric: tabular-nums; }
+  .measure { max-width: 68ch; }
+
+  /* ---------- Raios, sombras, movimento, proporção ---------- */
+  .radius-sm { border-radius: var(--ds-radius-sm); }
+  .radius-md { border-radius: var(--ds-radius-md); }
+  .radius-lg { border-radius: var(--ds-radius-lg); }
+  .radius-xl { border-radius: var(--ds-radius-xl); }
+  .radius-full { border-radius: var(--ds-radius-full); }
+
+  .elev-none { box-shadow: none; }
+  .elev-xs { box-shadow: var(--ds-shadow-xs); }
+  .elev-sm { box-shadow: var(--ds-shadow-sm); }
+  .elev-md { box-shadow: var(--ds-shadow-md); }
+  .elev-lg { box-shadow: var(--ds-shadow-lg); }
+  .elev-xl { box-shadow: var(--ds-shadow-xl); }
+
+  .motion-fast { transition-duration: var(--transition-fast); transition-timing-function: var(--ease-out); }
+  .motion-base { transition-duration: var(--transition-base); transition-timing-function: var(--ease-out); }
+  .motion-slow { transition-duration: var(--transition-slow); transition-timing-function: var(--ease-out); }
+  .motion-colors { transition-property: color, background-color, border-color, fill, stroke; transition-duration: var(--transition-base); transition-timing-function: var(--ease-out); }
+  .motion-all { transition-property: color, background-color, border-color, box-shadow, opacity, transform; transition-duration: var(--transition-base); transition-timing-function: var(--ease-out); }
+
+  .ratio-square { aspect-ratio: 1 / 1; }
+  .ratio-video { aspect-ratio: 16 / 9; }
+  .ratio-golden { aspect-ratio: 1.618 / 1; }
+}

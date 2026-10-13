@@ -71,7 +71,7 @@ export default function QuickCaptureModal({ open, onClose, onSubmit }: QuickCapt
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] p-4 bg-black/50 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] p-4 bg-overlay backdrop-blur-[2px]"
       onClick={onClose}
       role="presentation"
     >
@@ -79,43 +79,43 @@ export default function QuickCaptureModal({ open, onClose, onSubmit }: QuickCapt
         ref={formRef}
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-5 space-y-4"
+        className="w-full max-w-md bg-surface border border-default rounded-2xl shadow-2xl p-5 space-y-4"
         role="dialog"
         aria-modal="true"
         aria-labelledby="quick-capture-title"
       >
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 shrink-0 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+          <div className="w-8 h-8 shrink-0 rounded-full bg-primary-softer text-primary flex items-center justify-center">
             <Zap className="w-4 h-4" />
           </div>
-          <h3 id="quick-capture-title" className="text-sm font-bold text-zinc-900 dark:text-white">
+          <h3 id="quick-capture-title" className="text-sm font-bold text-ink-strong">
             Captura rápida de tarefa
           </h3>
         </div>
 
-        <input
+        <input aria-label="O que precisa ser feito?"
           ref={inputRef}
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="O que precisa ser feito?"
-          className="w-full px-3 py-2.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="input w-full"
         />
 
         <div className="flex gap-2">
-          <select
+          <select aria-label="Prioridade"
             value={priority}
             onChange={(e) => setPriority(e.target.value as Priority)}
-            className="flex-1 px-2.5 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="select flex-1"
           >
             {PRIORITIES.map((p) => (
               <option key={p} value={p}>{PRIORITY_LABELS[p]}</option>
             ))}
           </select>
-          <select
+          <select aria-label="Categoria"
             value={category}
             onChange={(e) => setCategory(e.target.value as Category)}
-            className="flex-1 px-2.5 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="select flex-1"
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -124,21 +124,21 @@ export default function QuickCaptureModal({ open, onClose, onSubmit }: QuickCapt
         </div>
 
         <div className="flex items-center justify-between pt-1">
-          <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500">
+          <span className="text-micro font-mono text-ink-soft">
             Esc pra fechar · Enter pra criar
           </span>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 text-xs font-semibold rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              className="btn btn-sm btn-ghost"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={!title.trim()}
-              className="px-3.5 py-2 text-xs font-semibold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="btn btn-sm btn-primary"
             >
               Criar tarefa
             </button>

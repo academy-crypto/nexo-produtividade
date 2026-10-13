@@ -122,26 +122,26 @@ export default function AttachmentsView({
     <div className="space-y-5" id="attachments-view">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">Anexos</h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
+          <h2 className="text-lg font-bold text-ink-strong">Anexos</h2>
+          <p className="text-sm text-ink-muted mt-0.5">
             Ficheiros enviados — {attachments.length} no total
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <Search className="w-4 h-4 text-zinc-400 shrink-0" />
-          <input
+          <Search className="w-4 h-4 text-ink-soft shrink-0" />
+          <input aria-label="Buscar por nome"
             type="text"
             placeholder="Buscar por nome..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-2.5 py-1.5 text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 w-40 sm:w-48"
+            className="input w-40 sm:w-48"
           />
-          <ListFilter className="w-4 h-4 text-zinc-400 shrink-0 ml-1" />
-          <select
+          <ListFilter className="w-4 h-4 text-ink-soft shrink-0 ml-1" />
+          <select aria-label="Filtrar anexos"
             value={filter}
             onChange={e => setFilter(e.target.value as AttachmentFilter)}
-            className="text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-2 py-1.5 text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            className="select"
           >
             {(Object.keys(FILTER_LABEL) as AttachmentFilter[]).map(k => (
               <option key={k} value={k}>{FILTER_LABEL[k]}</option>
@@ -150,11 +150,11 @@ export default function AttachmentsView({
         </div>
       </div>
 
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl divide-y divide-zinc-100 dark:divide-zinc-800/80">
+      <div className="bg-surface border border-default rounded-xl divide-y divide-soft">
         {filtered.length === 0 && (
           <div className="flex flex-col items-center py-14 text-center px-4">
-            <HardDrive className="w-8 h-8 text-zinc-300 dark:text-zinc-700 mb-2" />
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <HardDrive className="w-8 h-8 text-ink-soft mb-2" />
+            <p className="text-sm text-ink-muted">
               {attachments.length === 0
                 ? 'Nenhum anexo enviado ainda.'
                 : 'Nenhum anexo corresponde ao filtro atual.'}
@@ -166,28 +166,28 @@ export default function AttachmentsView({
           const linked = getLinkedEntityLabel(att);
           return (
             <div key={att.id} className="flex items-center gap-3 px-4 py-3">
-              <div className="w-8 h-8 rounded-lg bg-sky-50 dark:bg-sky-950/30 flex items-center justify-center shrink-0">
-                <Paperclip className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+              <div className="w-8 h-8 rounded-lg bg-info-soft flex items-center justify-center shrink-0">
+                <Paperclip className="w-4 h-4 text-info" />
               </div>
 
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 truncate">
+                <p className="text-sm font-semibold text-ink truncate">
                   {att.fileName}
                 </p>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
+                  <span className="text-micro text-ink-soft">
                     {formatFileSize(att.fileSize)}
                   </span>
                   {att.mimeType && (
                     <>
-                      <span className="text-zinc-300 dark:text-zinc-700">·</span>
-                      <span className="text-[11px] text-zinc-400 dark:text-zinc-500 truncate max-w-[120px]">
+                      <span className="text-ink-soft">·</span>
+                      <span className="text-micro text-ink-soft truncate max-w-[120px]">
                         {att.mimeType}
                       </span>
                     </>
                   )}
-                  <span className="text-zinc-300 dark:text-zinc-700">·</span>
-                  <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
+                  <span className="text-ink-soft">·</span>
+                  <span className="text-micro text-ink-soft">
                     {formatDate(att.createdAt)}
                   </span>
                 </div>
@@ -198,7 +198,7 @@ export default function AttachmentsView({
                   <button
                     onClick={() => setActiveTab(linked.tab)}
                     title={`Ir para ${linked.label}`}
-                    className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-indigo-500 dark:text-zinc-500 dark:hover:text-indigo-400 transition-colors"
+                    className="p-1.5 rounded-lg hover-bg-sunken text-ink-soft hover-text-primary transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                   </button>
@@ -208,7 +208,7 @@ export default function AttachmentsView({
                   <button
                     onClick={() => setConfirmUnlinkId(att.id)}
                     title="Desvincular"
-                    className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-amber-500 dark:text-zinc-500 dark:hover:text-amber-400 transition-colors"
+                    className="p-1.5 rounded-lg hover-bg-sunken text-ink-soft hover:text-[color:var(--color-warning-ink)] transition-colors"
                   >
                     <Unlink className="w-3.5 h-3.5" />
                   </button>
@@ -218,7 +218,7 @@ export default function AttachmentsView({
                   onClick={() => handleDownload(att)}
                   disabled={downloadingId === att.id}
                   title="Transferir"
-                  className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-emerald-500 dark:text-zinc-500 dark:hover:text-emerald-400 transition-colors disabled:opacity-50"
+                  className="p-1.5 rounded-lg hover-bg-sunken text-ink-soft hover-text-success transition-colors disabled:opacity-50"
                 >
                   {downloadingId === att.id
                     ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -229,7 +229,7 @@ export default function AttachmentsView({
                 <button
                   onClick={() => setConfirmDeleteId(att.id)}
                   title="Apagar definitivamente"
-                  className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors"
+                  className="p-1.5 rounded-lg hover-bg-sunken text-ink-soft hover-text-error transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

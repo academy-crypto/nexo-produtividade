@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Organiza Hub — Design System v2.0.0 — TOKENS
+   Fonte única da verdade. Qualquer cor nova entra nos DOIS temas e passa
+   por `node scripts/check-contrast.mjs`.
+   Tokens que o Tailwind v4 também define levam o prefixo --ds-.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Cores: acento âmbar ---- */
+  --color-primary: #c8853f;
+  --color-primary-hover: #bd7b36;
+  --color-primary-active: #b4722e;
+  --color-on-primary: #141716;
+  --color-primary-ink: #80490f;
+  --color-primary-soft: #f0e3d0;
+  --color-primary-softer: #f8f3ea;
+  --color-focus: #8f5410;
+
+  /* ---- Superfícies ---- */
+  --color-canvas: #f6f1e8;
+  --color-surface: #fffdf9;
+  --color-surface-elevated: #ffffff;
+  --color-surface-sunken: #efe8db;
+
+  /* ---- Tinta ---- */
+  --color-ink-strong: #141716;
+  --color-ink: #1f2421;
+  --color-ink-muted: #555a55;
+  --color-ink-soft: #696356;
+  --color-ink-faint: #a8a193;
+
+  /* ---- Bordas ---- */
+  --color-border: #ddd5c5;
+  --color-border-soft: #e8e1d2;
+  --color-border-strong: #c4baa6;
+  --color-border-input: #877f6e;
+
+  /* ---- Semânticas (base = preenchimento, -ink = texto, -soft = fundo) ---- */
+  --color-success: #2f8a52;
+  --color-success-soft: #ddefe3;
+  --color-success-ink: #1e6a3c;
+  --color-warning: #aa7709;
+  --color-warning-soft: #fbecc8;
+  --color-warning-ink: #7a4a00;
+  --color-error: #c0392b;
+  --color-error-hover: #a93024;
+  --color-error-active: #942a1f;
+  --color-on-error: #ffffff;
+  --color-error-soft: #f9dfdb;
+  --color-error-ink: #a52a20;
+  --color-info: #2f78c0;
+  --color-info-soft: #dbe9f7;
+  --color-info-ink: #1d5a96;
+
+  /* ---- Decorativas (nunca para texto) e overlay ---- */
+  --color-accent-teal: #2a8c8c;
+  --color-accent-plum: #7a4a7e;
+  --color-overlay: rgb(20 23 22 / 0.5);
+
+  /* ---- Sombras (tema claro) ---- */
+  --ds-shadow-xs: 0 1px 2px rgb(31 36 33 / 0.06);
+  --ds-shadow-sm: 0 1px 3px rgb(31 36 33 / 0.1), 0 1px 2px rgb(31 36 33 / 0.06);
+  --ds-shadow-md: 0 4px 8px -2px rgb(31 36 33 / 0.12), 0 2px 4px -2px rgb(31 36 33 / 0.08);
+  --ds-shadow-lg: 0 12px 20px -4px rgb(31 36 33 / 0.14), 0 4px 8px -4px rgb(31 36 33 / 0.08);
+  --ds-shadow-xl: 0 24px 40px -8px rgb(31 36 33 / 0.2), 0 8px 16px -8px rgb(31 36 33 / 0.1);
+}
+
+/* ---- Tema escuro: três formas equivalentes ---- */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-primary: #daa05f;
+  --color-primary-hover: #edb678;
+  --color-primary-active: #c98d4d;
+  --color-on-primary: #1a1816;
+  --color-primary-ink: #daa05f;
+  --color-primary-soft: #3d3020;
+  --color-primary-softer: #2d2418;
+  --color-focus: #edb678;
+
+  --color-canvas: #1a1816;
+  --color-surface: #24201d;
+  --color-surface-elevated: #2e2925;
+  --color-surface-sunken: #141210;
+
+  --color-ink-strong: #faf8f3;
+  --color-ink: #f0ede6;
+  --color-ink-muted: #bdb7aa;
+  --color-ink-soft: #9f988b;
+  --color-ink-faint: #6b655b;
+
+  --color-border: #3a352f;
+  --color-border-soft: #2e2a25;
+  --color-border-strong: #4d463d;
+  --color-border-input: #8b8374;
+
+  --color-success: #4fb37a;
+  --color-success-soft: #1d3326;
+  --color-success-ink: #6fcf97;
+  --color-warning: #e0a93a;
+  --color-warning-soft: #3a2e12;
+  --color-warning-ink: #f0c060;
+  --color-error: #e5604f;
+  --color-error-hover: #ef7566;
+  --color-error-active: #d9564a;
+  --color-on-error: #1a1816;
+  --color-error-soft: #3d1f1b;
+  --color-error-ink: #f0867a;
+  --color-info: #5a9fe0;
+  --color-info-soft: #1b2c3f;
+  --color-info-ink: #7db6ea;
+
+  --color-accent-teal: #4fb5b0;
+  --color-accent-plum: #b88ac0;
+  --color-overlay: rgb(0 0 0 / 0.6);
+
+  --ds-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --ds-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+  --ds-shadow-md: 0 4px 8px -2px rgb(0 0 0 / 0.55), 0 2px 4px -2px rgb(0 0 0 / 0.45);
+  --ds-shadow-lg: 0 12px 20px -4px rgb(0 0 0 / 0.6), 0 4px 8px -4px rgb(0 0 0 / 0.5);
+  --ds-shadow-xl: 0 24px 40px -8px rgb(0 0 0 / 0.7), 0 8px 16px -8px rgb(0 0 0 / 0.55);
+}
+
+/* Seguir o sistema operativo (opt-in): <html data-theme="system"> */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    color-scheme: dark;
+
+    --color-primary: #daa05f;
+    --color-primary-hover: #edb678;
+    --color-primary-active: #c98d4d;
+    --color-on-primary: #1a1816;
+    --color-primary-ink: #daa05f;
+    --color-primary-soft: #3d3020;
+    --color-primary-softer: #2d2418;
+    --color-focus: #edb678;
+
+    --color-canvas: #1a1816;
+    --color-surface: #24201d;
+    --color-surface-elevated: #2e2925;
+    --color-surface-sunken: #141210;
+
+    --color-ink-strong: #faf8f3;
+    --color-ink: #f0ede6;
+    --color-ink-muted: #bdb7aa;
+    --color-ink-soft: #9f988b;
+    --color-ink-faint: #6b655b;
+
+    --color-border: #3a352f;
+    --color-border-soft: #2e2a25;
+    --color-border-strong: #4d463d;
+    --color-border-input: #8b8374;
+
+    --color-success: #4fb37a;
+    --color-success-soft: #1d3326;
+    --color-success-ink: #6fcf97;
+    --color-warning: #e0a93a;
+    --color-warning-soft: #3a2e12;
+    --color-warning-ink: #f0c060;
+    --color-error: #e5604f;
+    --color-error-hover: #ef7566;
+    --color-error-active: #d9564a;
+    --color-on-error: #1a1816;
+    --color-error-soft: #3d1f1b;
+    --color-error-ink: #f0867a;
+    --color-info: #5a9fe0;
+    --color-info-soft: #1b2c3f;
+    --color-info-ink: #7db6ea;
+
+    --color-accent-teal: #4fb5b0;
+    --color-accent-plum: #b88ac0;
+    --color-overlay: rgb(0 0 0 / 0.6);
+
+    --ds-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+    --ds-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+    --ds-shadow-md: 0 4px 8px -2px rgb(0 0 0 / 0.55), 0 2px 4px -2px rgb(0 0 0 / 0.45);
+    --ds-shadow-lg: 0 12px 20px -4px rgb(0 0 0 / 0.6), 0 4px 8px -4px rgb(0 0 0 / 0.5);
+    --ds-shadow-xl: 0 24px 40px -8px rgb(0 0 0 / 0.7), 0 8px 16px -8px rgb(0 0 0 / 0.55);
+  }
+}
+
+/* ---- Tokens independentes do tema ---- */
+:root {
+  /* Tipografia */
+  --ds-font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ds-text-display-2xl: clamp(2.5rem, 1.9rem + 2.7vw, 3.5rem);
+  --ds-text-display-xl: clamp(2.125rem, 1.7rem + 1.9vw, 3rem);
+  --ds-text-display-lg: clamp(1.75rem, 1.55rem + 0.9vw, 2.25rem);
+  --ds-text-display-md: clamp(1.5rem, 1.4rem + 0.45vw, 1.875rem);
+  --ds-text-display-sm: 1.5rem;
+  --ds-text-body-xl: 1.25rem;
+  --ds-text-body-lg: 1.125rem;
+  --ds-text-body: 1rem;
+  --ds-text-body-sm: 0.875rem;
+  --ds-text-caption: 0.8125rem;
+  --ds-text-micro: 0.75rem;
+
+  --ds-font-weight-normal: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+  --ds-font-weight-extrabold: 800;
+
+  --ds-leading-tight: 1.1;
+  --ds-leading-snug: 1.3;
+  --ds-leading-normal: 1.5;
+  --ds-leading-relaxed: 1.65;
+
+  --ds-tracking-tight: -0.03em;
+  --ds-tracking-normal: 0;
+  --ds-tracking-wide: 0.06em;
+
+  /* Espaçamento (base 4px) */
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Raios */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-xl: 20px;
+  --ds-radius-full: 9999px;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms;
+  --transition-base: 200ms;
+  --transition-slow: 300ms;
+
+  /* Camadas */
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-fixed: 1200;
+  --z-modal-backdrop: 1300;
+  --z-modal: 1400;
+  --z-popover: 1500;
+  --z-tooltip: 1600;
+  --z-toast: 1700;
+
+  /* Alvos de interação */
+  --size-control-sm: 2rem;
+  --size-control-md: 2.5rem;
+  --size-control-lg: 3rem;
+  --size-icon-sm: 1rem;
+  --size-icon-md: 1.25rem;
+  --size-icon-lg: 1.5rem;
+
+  /* Painéis */
+  --container-sm: 40rem;
+  --container-md: 48rem;
+  --container-lg: 64rem;
+  --container-xl: 80rem;
+}
+
+/* Alvos de 44px em dispositivos de toque */
+@media (pointer: coarse) {
+  :root {
+    --size-control-sm: 2.75rem;
+    --size-control-md: 2.75rem;
+    --size-control-lg: 3rem;
+  }
+}
+
+/* Movimento reduzido: tokens a zero */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+    --transition-slow: 0ms;
+  }
+}

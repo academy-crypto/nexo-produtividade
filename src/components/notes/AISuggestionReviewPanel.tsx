@@ -46,12 +46,12 @@ export default function AISuggestionReviewPanel({
                     className="rounded-lg p-2 space-y-1.5"
                     style={{
                         backgroundColor: 'var(--accent-soft)',
-                        border: '1px solid rgba(99,102,241,0.2)',
+                        border: '1px solid color-mix(in srgb, var(--color-primary) 20%, transparent)',
                     }}
                 >
                     <p
-                        className="text-[10px] font-semibold"
-                        style={{ color: 'var(--accent)' }}
+                        className="text-micro font-semibold"
+                        style={{ color: 'var(--accent-ink)' }}
                     >
                         Tarefas extraídas — revise antes de criar:
                     </p>
@@ -60,7 +60,7 @@ export default function AISuggestionReviewPanel({
                         {pendingExtractedTasks.tasks.map((t, i) => (
                             <label
                                 key={i}
-                                className="flex items-start gap-1.5 text-[10px] cursor-pointer"
+                                className="flex items-start gap-1.5 text-micro cursor-pointer"
                                 style={{ color: 'var(--text-primary)' }}
                             >
                                 <input
@@ -77,14 +77,14 @@ export default function AISuggestionReviewPanel({
                     <div className="flex gap-1.5 pt-1">
                         <button
                             onClick={onConfirmExtractedTasks}
-                            className="px-2 py-0.5 text-[10px] font-semibold text-white rounded transition-colors hover:opacity-90"
+                            className="px-2 py-0.5 text-micro font-semibold text-on-primary rounded transition-colors hover:opacity-90"
                             style={{ backgroundColor: 'var(--accent)' }}
                         >
                             Criar selecionadas
                         </button>
                         <button
                             onClick={onCancelExtractedTasks}
-                            className="px-2 py-0.5 text-[10px] font-semibold rounded transition-colors hover:bg-white/5"
+                            className="px-2 py-0.5 text-micro font-semibold rounded transition-colors hover-bg-sunken"
                             style={{ color: 'var(--text-muted)' }}
                         >
                             Cancelar
@@ -100,19 +100,19 @@ export default function AISuggestionReviewPanel({
                 <div
                     className="rounded-lg p-2 space-y-1.5"
                     style={{
-                        backgroundColor: 'rgba(99,102,241,0.08)',
-                        border: '1px solid rgba(99,102,241,0.2)',
+                        backgroundColor: 'color-mix(in srgb, var(--color-primary) 8%, transparent)',
+                        border: '1px solid color-mix(in srgb, var(--color-primary) 20%, transparent)',
                     }}
                 >
                     <p
-                        className="text-[10px] font-semibold"
-                        style={{ color: 'var(--accent)' }}
+                        className="text-micro font-semibold"
+                        style={{ color: 'var(--accent-ink)' }}
                     >
                         Resumo gerado — escolha como aplicar:
                     </p>
 
                     <p
-                        className="text-[10px] max-h-[100px] overflow-y-auto leading-relaxed"
+                        className="text-micro max-h-[100px] overflow-y-auto leading-relaxed"
                         style={{ color: 'var(--text-secondary)' }}
                     >
                         {pendingSummary.summary}
@@ -121,7 +121,7 @@ export default function AISuggestionReviewPanel({
                     <div className="flex flex-wrap gap-1 pt-1">
                         <button
                             onClick={() => onApplySummary('insert')}
-                            className="px-2 py-0.5 text-[10px] font-semibold text-white rounded transition-colors hover:opacity-90"
+                            className="px-2 py-0.5 text-micro font-semibold text-on-primary rounded transition-colors hover:opacity-90"
                             style={{ backgroundColor: 'var(--accent)' }}
                             title="Insere o resumo no topo da nota"
                         >
@@ -129,7 +129,7 @@ export default function AISuggestionReviewPanel({
                         </button>
                         <button
                             onClick={() => onApplySummary('replace')}
-                            className="px-2 py-0.5 text-[10px] font-semibold text-white rounded transition-colors hover:opacity-90"
+                            className="px-2 py-0.5 text-micro font-semibold text-on-primary rounded transition-colors hover:opacity-90"
                             style={{ backgroundColor: 'var(--accent)' }}
                             title="Substitui todo o conteúdo pelo resumo"
                         >
@@ -137,7 +137,7 @@ export default function AISuggestionReviewPanel({
                         </button>
                         <button
                             onClick={onCopySummary}
-                            className="px-2 py-0.5 text-[10px] font-semibold rounded transition-colors hover:bg-white/5"
+                            className="px-2 py-0.5 text-micro font-semibold rounded transition-colors hover-bg-sunken"
                             style={{
                                 color: 'var(--text-secondary)',
                                 border: '1px solid var(--border-subtle)',
@@ -148,7 +148,7 @@ export default function AISuggestionReviewPanel({
                         </button>
                         <button
                             onClick={onDiscardSummary}
-                            className="px-2 py-0.5 text-[10px] font-semibold rounded transition-colors hover:bg-white/5"
+                            className="px-2 py-0.5 text-micro font-semibold rounded transition-colors hover-bg-sunken"
                             style={{ color: 'var(--text-muted)' }}
                             title="Descarta o resumo sem aplicar"
                         >

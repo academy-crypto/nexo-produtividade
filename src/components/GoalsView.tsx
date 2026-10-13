@@ -309,10 +309,10 @@ export default function GoalsView({
 
   const getStatusStyle = (s?: GoalStatus) => {
     switch (s) {
-      case 'paused': return 'bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300';
-      case 'completed': return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300';
-      case 'archived': return 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400';
-      default: return 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-300';
+      case 'paused': return 'bg-warning-soft text-warning';
+      case 'completed': return 'bg-success-soft text-success';
+      case 'archived': return 'bg-surface-sunken text-ink-muted';
+      default: return 'bg-primary-softer text-primary';
     }
   };
   const getStatusLabel = (s?: GoalStatus) => {
@@ -342,9 +342,9 @@ export default function GoalsView({
 
   const getTimeframeStyle = (tf: TimeFrame) => {
     switch (tf) {
-      case 'short': return 'bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200';
-      case 'medium': return 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300';
-      case 'long': return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300';
+      case 'short': return 'bg-surface-sunken text-ink';
+      case 'medium': return 'bg-primary-softer text-primary';
+      case 'long': return 'bg-success-soft text-success';
     }
   };
 
@@ -354,10 +354,10 @@ export default function GoalsView({
       {/* 1. Toolbar & Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-syne font-bold text-zinc-950 dark:text-white leading-none">
+          <h2 className="text-xl font-display font-bold text-ink-strong leading-none">
             Metas e Objetivos Estratégicos
           </h2>
-          <p className="text-xs text-zinc-500 mt-1.5">
+          <p className="text-xs text-ink-muted mt-1.5">
             Cadastre objetivos de curto, médio e longo prazo e distribua-os em marcos acionáveis.
           </p>
         </div>
@@ -365,7 +365,7 @@ export default function GoalsView({
         <button
           id="btn-new-goal"
           onClick={handleOpenCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-3 py-1.5 text-white font-semibold rounded-md text-xs transition-colors self-start sm:self-auto btn-primary-shine"
+          className="btn btn-sm btn-primary self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           Nova Meta
@@ -373,21 +373,21 @@ export default function GoalsView({
       </div>
 
       {/* 2. Filters Grid */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-3 shadow-sm flex flex-wrap gap-3 items-center">
-        <span className="text-xs font-bold text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider">
+      <div className="bg-surface border border-default rounded-lg p-3 shadow-sm flex flex-wrap gap-3 items-center">
+        <span className="text-xs font-bold text-ink-muted font-mono uppercase tracking-wider">
           Filtros:
         </span>
 
         {/* Timeframe selector tabs */}
-        <div className="flex bg-[#F8F9FA] dark:bg-zinc-950 p-0.5 rounded-md border border-gray-200 dark:border-zinc-800 gap-0.5">
+        <div className="flex bg-surface-sunken p-0.5 rounded-md border border-default gap-0.5">
           {['All', 'short', 'medium', 'long'].map((tf) => (
             <button
               key={tf}
               id={`filter-goal-tf-${tf}`}
               onClick={() => setTimeframeFilter(tf as any)}
-              className={`px-2.5 py-1 rounded text-[10px] font-bold transition-all ${timeframeFilter === tf
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
+              className={`px-2.5 py-1 rounded text-micro font-bold transition-all ${timeframeFilter === tf
+                ? 'bg-primary text-on-primary shadow-xs'
+                : 'text-ink-muted hover-text-ink-strong'
                 }`}
             >
               {tf === 'All' ? 'Todos' : tf === 'short' ? 'Curto' : tf === 'medium' ? 'Médio' : 'Longo'}
@@ -400,7 +400,7 @@ export default function GoalsView({
           id="filter-goal-category"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value as any)}
-          className="px-3 py-1 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          className="select"
         >
           <option value="All">Todas as Categorias</option>
           <option value="Trabalho">Trabalho</option>
@@ -411,14 +411,14 @@ export default function GoalsView({
         </select>
 
         {/* Status filter tabs */}
-        <div className="flex bg-[#F8F9FA] dark:bg-zinc-950 p-0.5 rounded-md border border-gray-200 dark:border-zinc-800 gap-0.5">
+        <div className="flex bg-surface-sunken p-0.5 rounded-md border border-default gap-0.5">
           {(['All', 'active', 'paused', 'completed', 'archived'] as const).map((s) => (
             <button
               key={s}
               onClick={() => setStatusFilter(s)}
-              className={`px-2.5 py-1 rounded text-[10px] font-bold transition-all ${statusFilter === s
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
+              className={`px-2.5 py-1 rounded text-micro font-bold transition-all ${statusFilter === s
+                ? 'bg-primary text-on-primary shadow-xs'
+                : 'text-ink-muted hover-text-ink-strong'
                 }`}
             >
               {s === 'All' ? 'Todas' : s === 'active' ? 'Ativas' : s === 'paused' ? 'Pausadas' : s === 'completed' ? 'Concluídas' : 'Arquivadas'}
@@ -435,7 +435,7 @@ export default function GoalsView({
             return (
               <div
                 key={goal.id}
-                className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg overflow-hidden shadow-sm transition-shadow"
+                className="bg-surface border border-default rounded-lg overflow-hidden shadow-sm transition-shadow"
               >
                 {/* Main Goal Header Panel */}
                 <div
@@ -444,30 +444,30 @@ export default function GoalsView({
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded-full ${getTimeframeStyle(goal.timeFrame)}`}>
+                      <span className={`text-micro font-bold font-mono px-2 py-0.5 rounded-full ${getTimeframeStyle(goal.timeFrame)}`}>
                         {getTimeframeLabel(goal.timeFrame)}
                       </span>
                       {(goal.status && goal.status !== 'active') && (
-                        <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded-full ${getStatusStyle(goal.status)}`}>
+                        <span className={`text-micro font-bold font-mono px-2 py-0.5 rounded-full ${getStatusStyle(goal.status)}`}>
                           {getStatusLabel(goal.status)}
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-1 text-[10px] text-zinc-500 font-semibold font-mono">
-                        <Tag className="w-3.5 h-3.5 text-zinc-400" />
+                      <span className="inline-flex items-center gap-1 text-micro text-ink-muted font-semibold font-mono">
+                        <Tag className="w-3.5 h-3.5 text-ink-soft" />
                         {goal.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] text-zinc-500 font-mono">
-                        <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+                      <span className="inline-flex items-center gap-1 text-micro text-ink-muted font-mono">
+                        <Calendar className="w-3.5 h-3.5 text-ink-soft" />
                         Até: {goal.targetDate}
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-bold text-zinc-950 dark:text-white mt-2 leading-snug">
+                    <h3 className="text-sm font-bold text-ink-strong mt-2 leading-snug">
                       {goal.title}
                     </h3>
 
                     {goal.description && (
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed max-w-2xl">
+                      <p className="text-xs text-ink-muted mt-1 leading-relaxed max-w-2xl">
                         {goal.description}
                       </p>
                     )}
@@ -478,25 +478,25 @@ export default function GoalsView({
 
                     <div className="flex flex-col items-end">
                       <div className="flex items-center gap-1.5 mb-1 group relative cursor-help">
-                        <span className="text-[10px] text-zinc-400 font-mono">Progresso ℹ️</span>
-                        <span className="text-xs font-bold text-zinc-900 dark:text-white font-mono tabular-nums">{goal.progress}%</span>
+                        <span className="text-micro text-ink-soft font-mono">Progresso ℹ️</span>
+                        <span className="text-xs font-bold text-ink-strong font-mono tabular-nums">{goal.progress}%</span>
 
                         {/* B1: Tooltip de Decomposição do Progresso */}
-                        <div className="absolute right-0 bottom-full mb-2 hidden group-hover:block w-48 p-2 bg-zinc-900 text-white text-[10px] rounded shadow-lg z-20 space-y-1">
-                          <p className="font-bold border-b border-zinc-700 pb-1">Cálculo de Progresso</p>
+                        <div className="absolute right-0 bottom-full mb-2 hidden group-hover:block w-48 p-2 bg-[var(--color-ink-strong)] text-[color:var(--color-canvas)] text-micro rounded shadow-lg z-20 space-y-1">
+                          <p className="font-bold border-b border-strong pb-1">Cálculo de Progresso</p>
                           <p>• Marcos ({goal.milestones.length}): {goal.milestones.length > 0 ? Math.round((goal.milestones.filter(m => m.completed).length / goal.milestones.length) * 100) : 0}%</p>
                           <p>• Tarefas ({tasks.filter(t => t.goalId === goal.id).length}): {tasks.filter(t => t.goalId === goal.id).length > 0 ? Math.round((tasks.filter(t => t.goalId === goal.id && t.status === 'completed').length / tasks.filter(t => t.goalId === goal.id).length) * 100) : 0}%</p>
                         </div>
                       </div>
-                      <div className="w-28 bg-zinc-100 dark:bg-zinc-800 h-1.5 rounded-full relative">
+                      <div className="w-28 bg-surface-sunken h-1.5 rounded-full relative">
                         <div
-                          className="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full transition-all duration-300 relative rounded-full"
+                          className="bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-success)] h-full transition-all duration-300 relative rounded-full"
                           style={{ width: `${goal.progress}%` }}
                         >
                           {goal.progress > 0 && (
                             <div
-                              className="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-emerald-400 rounded-full"
-                              style={{ boxShadow: '0 0 8px 3px rgba(99, 102, 241, 0.55)' }}
+                              className="absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-success rounded-full"
+                              style={{ boxShadow: '0 0 8px 3px color-mix(in srgb, var(--color-primary) 55%, transparent)' }}
                             />
                           )}
                         </div>
@@ -507,7 +507,7 @@ export default function GoalsView({
                       <button
                         id={`edit-goal-${goal.id}`}
                         onClick={() => handleOpenEditModal(goal)}
-                        className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                        className="p-1.5 rounded-lg hover-bg-sunken text-ink-soft hover-text-primary transition-colors"
                         title="Editar Meta"
                       >
                         <Edit3 className="w-4.5 h-4.5" />
@@ -515,7 +515,7 @@ export default function GoalsView({
                       {(goal.status ?? 'active') === 'active' && (
                         <button
                           onClick={() => setGoals(goals.map(g => g.id === goal.id ? { ...g, status: 'paused' } : g))}
-                          className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                          className="p-1.5 rounded-lg hover-bg-sunken text-ink-soft hover:text-[color:var(--color-warning-ink)] transition-colors"
                           title="Pausar Meta"
                         >
                           <span className="text-xs font-bold">⏸</span>
@@ -524,7 +524,7 @@ export default function GoalsView({
                       {(goal.status ?? 'active') === 'paused' && (
                         <button
                           onClick={() => setGoals(goals.map(g => g.id === goal.id ? { ...g, status: 'active' } : g))}
-                          className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                          className="p-1.5 rounded-lg hover-bg-sunken text-ink-soft hover-text-success transition-colors"
                           title="Reativar Meta"
                         >
                           <span className="text-xs font-bold">▶</span>
@@ -533,7 +533,7 @@ export default function GoalsView({
                       {(goal.status ?? 'active') !== 'completed' && (goal.status ?? 'active') !== 'archived' && (
                         <button
                           onClick={() => setGoals(goals.map(g => g.id === goal.id ? { ...g, status: 'completed' } : g))}
-                          className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                          className="p-1.5 rounded-lg hover-bg-sunken text-ink-soft hover-text-success transition-colors"
                           title="Concluir Meta"
                         >
                           <span className="text-xs font-bold">✓</span>
@@ -542,7 +542,7 @@ export default function GoalsView({
                       <button
                         id={`delete-goal-${goal.id}`}
                         onClick={() => handleDeleteGoal(goal.id)}
-                        className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                        className="p-1.5 rounded-lg hover-bg-sunken text-ink-soft hover-text-error transition-colors"
                         title="Excluir Meta"
                       >
                         <Trash2 className="w-4.5 h-4.5" />
@@ -550,7 +550,7 @@ export default function GoalsView({
                       <button
                         id={`toggle-expand-${goal.id}`}
                         onClick={() => toggleExpand(goal.id)}
-                        className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400"
+                        className="p-1.5 rounded-lg hover-bg-sunken text-ink-muted"
                       >
                         {isExpanded ? <ChevronUp className="w-4.5 h-4.5" /> : <ChevronDown className="w-4.5 h-4.5" />}
                       </button>
@@ -561,9 +561,9 @@ export default function GoalsView({
 
                 {/* Expanded Milestones Content */}
                 {isExpanded && (
-                  <div className="px-4 pb-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 bg-[#F8F9FA]/50 dark:bg-zinc-950/20 space-y-3">
+                  <div className="px-4 pb-4 pt-3 border-t border-soft bg-[var(--color-surface-sunken)]/50 space-y-3">
                     <div>
-                      <h4 className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider mb-2">
+                      <h4 className="text-micro font-bold text-ink-muted font-mono uppercase tracking-wider mb-2">
                         Marcos e Passos de Conclusão ({goal.milestones.length})
                       </h4>
 
@@ -571,23 +571,23 @@ export default function GoalsView({
                         {goal.milestones.map((milestone) => (
                           <div
                             key={milestone.id}
-                            className="flex items-center justify-between p-1.5 rounded-md bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800/60 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+                            className="flex items-center justify-between p-1.5 rounded-md bg-surface border border-default hover-bg-sunken transition-colors"
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <button
                                 id={`toggle-milestone-${goal.id}-${milestone.id}`}
                                 onClick={() => toggleMilestone(goal.id, milestone.id)}
-                                className="text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shrink-0"
+                                className="text-ink-soft hover-text-primary transition-colors shrink-0"
                               >
                                 {milestone.completed ? (
-                                  <CheckSquare className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                  <CheckSquare className="w-4.5 h-4.5 text-primary shrink-0" />
                                 ) : (
                                   <Square className="w-4.5 h-4.5 shrink-0" />
                                 )}
                               </button>
                               <span className={`text-xs font-medium truncate ${milestone.completed
-                                ? 'line-through text-zinc-400 dark:text-zinc-500'
-                                : 'text-zinc-700 dark:text-zinc-300'
+                                ? 'line-through text-ink-soft'
+                                : 'text-ink'
                                 }`}>
                                 {milestone.title}
                               </span>
@@ -596,7 +596,7 @@ export default function GoalsView({
                             <button
                               id={`delete-milestone-${goal.id}-${milestone.id}`}
                               onClick={() => deleteMilestone(goal.id, milestone.id)}
-                              className="p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-700 dark:hover:text-white"
+                              className="p-1 rounded hover-bg-sunken text-ink-soft hover-text-ink"
                               title="Remover Marco"
                             >
                               <X className="w-3.5 h-3.5" />
@@ -605,7 +605,7 @@ export default function GoalsView({
                         ))}
 
                         {goal.milestones.length === 0 && (
-                          <p className="text-xs text-zinc-400 dark:text-zinc-500 py-2 italic text-center">
+                          <p className="text-xs text-ink-soft py-2 italic text-center">
                             Nenhum marco de progresso adicionado ainda. Adicione abaixo para medir sua conclusão de forma científica.
                           </p>
                         )}
@@ -613,7 +613,7 @@ export default function GoalsView({
                     </div>
 
                     {/* Quick Milestone Adder */}
-                    <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex gap-1.5">
+                    <div className="pt-2 border-t border-soft flex gap-1.5">
                       <input
                         id={`quick-milestone-input-${goal.id}`}
                         type="text"
@@ -630,7 +630,7 @@ export default function GoalsView({
                             }
                           }
                         }}
-                        className="flex-1 px-2.5 py-1.5 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-md text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                        className="flex-1 px-2.5 py-1.5 bg-surface border border-default rounded-md text-xs text-ink-strong"
                       />
                       <button
                         id={`quick-milestone-add-btn-${goal.id}`}
@@ -641,23 +641,23 @@ export default function GoalsView({
                             setMilestoneDrafts(prev => ({ ...prev, [goal.id]: '' }));
                           }
                         }}
-                        className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-md shrink-0 transition-colors"
+                        className="btn btn-sm btn-primary shrink-0"
                       >
                         Adicionar
                       </button>
                     </div>
 
                     {/* Tarefas Vinculadas a Esta Meta + B2/Q11 Criar Tarefa para esta Meta */}
-                    <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                    <div className="pt-2 border-t border-soft">
                       <div className="flex items-center justify-between mb-2">
-                        <h4 className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider flex items-center gap-1.5">
-                          <CheckSquare className="w-3 h-3 text-indigo-500" />
+                        <h4 className="text-micro font-bold text-ink-muted font-mono uppercase tracking-wider flex items-center gap-1.5">
+                          <CheckSquare className="w-3 h-3 text-primary" />
                           Tarefas Vinculadas ({tasks.filter(t => t.goalId === goal.id).length})
                         </h4>
                         <button
                           type="button"
                           onClick={() => onCreateTaskForGoal(goal.id)}
-                          className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-micro font-mono text-primary hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           + Criar Tarefa Vinculada
                         </button>
@@ -667,21 +667,21 @@ export default function GoalsView({
                           <button
                             key={task.id}
                             onClick={() => setActiveTab('tasks')}
-                            className="w-full text-left flex items-center justify-between p-1.5 rounded-md bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800/60 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+                            className="w-full text-left flex items-center justify-between p-1.5 rounded-md bg-surface border border-default hover-bg-sunken transition-colors"
                           >
-                            <span className={`text-xs ${task.status === 'completed' ? 'line-through text-zinc-400 dark:text-zinc-500' : 'text-zinc-700 dark:text-zinc-300'} truncate`}>
+                            <span className={`text-xs ${task.status === 'completed' ? 'line-through text-ink-soft' : 'text-ink'} truncate`}>
                               {task.title}
                             </span>
-                            <span className={`text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded-full ${task.status === 'completed'
-                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                              : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400'
+                            <span className={`text-micro font-mono font-semibold px-1.5 py-0.5 rounded-full ${task.status === 'completed'
+                              ? 'bg-success-soft text-success'
+                              : 'bg-surface-sunken text-ink-muted'
                               }`}>
                               {task.status === 'completed' ? 'Concluída' : 'Pendente'}
                             </span>
                           </button>
                         ))}
                         {tasks.filter(t => t.goalId === goal.id).length === 0 && (
-                          <p className="text-xs text-zinc-400 dark:text-zinc-500 py-1 italic">
+                          <p className="text-xs text-ink-soft py-1 italic">
                             Nenhuma tarefa vinculada a esta meta.
                           </p>
                         )}
@@ -689,8 +689,8 @@ export default function GoalsView({
                     </div>
 
                     {/* Fase 2.1 — Notas Ligadas a Esta Meta */}
-                    <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                      <h4 className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <div className="pt-2 border-t border-soft">
+                      <h4 className="text-micro font-bold text-ink-muted font-mono uppercase tracking-wider mb-2 flex items-center gap-1.5">
                         <FileText className="w-3 h-3" />
                         Notas Ligadas ({notes.filter(n => n.linkedGoalId === goal.id).length})
                       </h4>
@@ -699,14 +699,14 @@ export default function GoalsView({
                         {notes.filter(n => n.linkedGoalId === goal.id).map(note => (
                           <div
                             key={note.id}
-                            className="flex items-start justify-between gap-2 p-1.5 rounded-md bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800/60"
+                            className="flex items-start justify-between gap-2 p-1.5 rounded-md bg-surface border border-default"
                           >
-                            <span className="text-xs text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap break-words">
+                            <span className="text-xs text-ink whitespace-pre-wrap break-words">
                               {note.content}
                             </span>
                             <button
                               onClick={() => handleDeleteLinkedNote(note.id)}
-                              className="p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 shrink-0"
+                              className="p-1 rounded hover-bg-sunken text-ink-soft hover-text-error shrink-0"
                               title="Remover nota"
                             >
                               <X className="w-3.5 h-3.5" />
@@ -714,7 +714,7 @@ export default function GoalsView({
                           </div>
                         ))}
                         {notes.filter(n => n.linkedGoalId === goal.id).length === 0 && (
-                          <p className="text-xs text-zinc-400 dark:text-zinc-500 py-1 italic">
+                          <p className="text-xs text-ink-soft py-1 italic">
                             Nenhuma nota ligada a esta meta.
                           </p>
                         )}
@@ -733,11 +733,11 @@ export default function GoalsView({
                               handleAddLinkedNote(goal.id);
                             }
                           }}
-                          className="flex-1 px-2.5 py-1.5 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-md text-xs text-zinc-950 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                          className="input flex-1"
                         />
                         <button
                           onClick={() => handleAddLinkedNote(goal.id)}
-                          className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-md shrink-0 transition-colors"
+                          className="btn btn-sm btn-primary shrink-0"
                         >
                           Adicionar
                         </button>
@@ -746,8 +746,8 @@ export default function GoalsView({
 
                     {/* Fase 6.5 — Planos Ligados a Esta Meta (edição fica no módulo de Planos) */}
                     {plans.some(p => p.goalId === goal.id) && (
-                      <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                        <h4 className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                      <div className="pt-2 border-t border-soft">
+                        <h4 className="text-micro font-bold text-ink-muted font-mono uppercase tracking-wider mb-2 flex items-center gap-1.5">
                           <Layers className="w-3 h-3" />
                           Planos Ligados ({plans.filter(p => p.goalId === goal.id).length})
                         </h4>
@@ -756,10 +756,10 @@ export default function GoalsView({
                             <button
                               key={plan.id}
                               onClick={() => setActiveTab('plans')}
-                              className="w-full text-left flex items-center justify-between p-1.5 rounded-md bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800/60 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+                              className="w-full text-left flex items-center justify-between p-1.5 rounded-md bg-surface border border-default hover-bg-sunken transition-colors"
                             >
-                              <span className="text-xs text-zinc-700 dark:text-zinc-300 truncate">{plan.title}</span>
-                              <span className="text-[9px] text-zinc-400 font-mono shrink-0">{plan.duration}</span>
+                              <span className="text-xs text-ink truncate">{plan.title}</span>
+                              <span className="text-micro text-ink-soft font-mono shrink-0">{plan.duration}</span>
                             </button>
                           ))}
                         </div>
@@ -767,49 +767,49 @@ export default function GoalsView({
                     )}
 
                     {/* Fase 6.3 — Anexos Ligados Diretamente a Esta Meta */}
-                    <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                      <h4 className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 font-mono uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <div className="pt-2 border-t border-soft">
+                      <h4 className="text-micro font-bold text-ink-muted font-mono uppercase tracking-wider mb-2 flex items-center gap-1.5">
                         <Paperclip className="w-3 h-3" />
                         Anexos ({attachments.filter(a => a.linkedGoalId === goal.id).length})
                       </h4>
 
                       <div className="space-y-1.5 mb-2 max-h-32 overflow-y-auto">
                         {attachments.filter(a => a.linkedGoalId === goal.id).map(att => (
-                          <div key={att.id} className="flex items-center justify-between gap-2 bg-white dark:bg-zinc-900 px-2.5 py-1.5 rounded-md border border-gray-200 dark:border-zinc-800/60">
+                          <div key={att.id} className="flex items-center justify-between gap-2 bg-surface px-2.5 py-1.5 rounded-md border border-default">
                             <button
                               type="button"
                               onClick={() => handleDownloadAttachment(att)}
-                              className="flex items-center gap-2 min-w-0 text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                              className="flex items-center gap-2 min-w-0 text-left hover-text-primary transition-colors"
                             >
                               {downloadingAttachmentId === att.id ? (
                                 <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin" />
                               ) : (
-                                <Download className="w-3.5 h-3.5 shrink-0 text-zinc-400" />
+                                <Download className="w-3.5 h-3.5 shrink-0 text-ink-soft" />
                               )}
-                              <span className="text-xs text-zinc-700 dark:text-zinc-300 truncate font-medium">
+                              <span className="text-xs text-ink truncate font-medium">
                                 {att.fileName}
                               </span>
                               {att.fileSize && (
-                                <span className="text-[10px] text-zinc-400 shrink-0">{formatFileSize(att.fileSize)}</span>
+                                <span className="text-micro text-ink-soft shrink-0">{formatFileSize(att.fileSize)}</span>
                               )}
                             </button>
-                            <button
+                            <button aria-label="Remover anexo"
                               type="button"
                               onClick={() => onDeleteAttachment(att)}
-                              className="text-zinc-400 hover:text-red-500 p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer shrink-0"
+                              className="text-ink-soft hover-text-error p-1 rounded hover-bg-sunken cursor-pointer shrink-0"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         ))}
                         {attachments.filter(a => a.linkedGoalId === goal.id).length === 0 && (
-                          <p className="text-xs text-zinc-400 dark:text-zinc-500 py-1 italic">
+                          <p className="text-xs text-ink-soft py-1 italic">
                             Nenhum anexo nesta meta.
                           </p>
                         )}
                       </div>
 
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-50 dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer transition-colors">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-canvas hover-bg-sunken border border-default rounded-lg text-xs font-semibold text-ink cursor-pointer transition-colors">
                         {uploadingGoalId === goal.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
                         ) : (
@@ -831,8 +831,8 @@ export default function GoalsView({
             );
           })
         ) : (
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl py-12 text-center text-zinc-400 dark:text-zinc-500">
-            <Target className="w-8 h-8 mx-auto stroke-1 text-zinc-300 dark:text-zinc-700 mb-2" />
+          <div className="bg-surface border border-default rounded-xl py-12 text-center text-ink-soft">
+            <Target className="w-8 h-8 mx-auto stroke-1 text-ink-soft mb-2" />
             <p className="text-xs">Nenhuma meta estratégica listada neste filtro.</p>
           </div>
         )}
@@ -840,17 +840,17 @@ export default function GoalsView({
 
       {/* 4. Goal Creation / Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 bg-overlay backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-surface border border-default rounded-xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
 
             {/* Modal Header */}
-            <div className="h-14 px-6 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-              <h3 className="font-semibold text-sm text-zinc-900 dark:text-white">
+            <div className="h-14 px-6 border-b border-soft flex items-center justify-between">
+              <h3 className="font-semibold text-sm text-ink-strong">
                 {editingGoal ? 'Editar Meta Estratégica' : 'Nova Meta Estratégica'}
               </h3>
-              <button
+              <button aria-label="Fechar"
                 onClick={handleCloseModal}
-                className="p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500"
+                className="p-1 rounded-md hover-bg-sunken text-ink-muted"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -861,7 +861,7 @@ export default function GoalsView({
 
               {/* Title */}
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <label className="text-xs font-semibold text-ink">
                   Nome da Meta *
                 </label>
                 <input
@@ -871,13 +871,13 @@ export default function GoalsView({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Ex: Correr Meia Maratona, Elevar reserva de emergência..."
-                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                  className="input w-full"
                 />
               </div>
 
               {/* Description */}
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <label className="text-xs font-semibold text-ink">
                   Definição ou Motivação (opcional)
                 </label>
                 <textarea
@@ -886,7 +886,7 @@ export default function GoalsView({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Por que este objetivo é vital para sua vida ou carreira?"
-                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                  className="textarea w-full"
                 />
               </div>
 
@@ -895,14 +895,14 @@ export default function GoalsView({
 
                 {/* Category */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Categoria
                   </label>
                   <select
                     id="goal-category-select"
                     value={category}
                     onChange={(e) => setCategory(e.target.value as Category)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="Trabalho">Trabalho</option>
                     <option value="Pessoal">Pessoal</option>
@@ -914,14 +914,14 @@ export default function GoalsView({
 
                 {/* Horizon */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Horizonte Temporal
                   </label>
                   <select
                     id="goal-timeframe-select"
                     value={timeFrame}
                     onChange={(e) => setTimeFrame(e.target.value as TimeFrame)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="short">Curto Prazo (até 3 meses)</option>
                     <option value="medium">Médio Prazo (até 1 ano)</option>
@@ -931,7 +931,7 @@ export default function GoalsView({
 
                 {/* Target Date */}
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Data Limite Estimada
                   </label>
                   <input
@@ -939,20 +939,20 @@ export default function GoalsView({
                     type="date"
                     value={targetDate}
                     onChange={(e) => setTargetDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="input w-full"
                   />
                 </div>
 
                 {/* Status selector — only on edit (new goals start as active) */}
                 {editingGoal && (
                   <div className="space-y-1">
-                    <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    <label htmlFor="goals-view-estado-da-meta" className="text-xs font-semibold text-ink">
                       Estado da Meta
                     </label>
-                    <select
+                    <select id="goals-view-estado-da-meta"
                       value={status}
                       onChange={(e) => setStatus(e.target.value as GoalStatus)}
-                      className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                      className="select w-full"
                     >
                       <option value="active">Ativa</option>
                       <option value="paused">Pausada</option>
@@ -965,11 +965,11 @@ export default function GoalsView({
               </div>
 
               {/* Progress Mode Selector */}
-              <div className="space-y-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              <div className="space-y-2 pt-2 border-t border-soft">
+                <label className="text-xs font-semibold text-ink">
                   Modo de Progresso
                 </label>
-                <div className="flex bg-[#F8F9FA] dark:bg-zinc-950 p-0.5 rounded-md border border-gray-200 dark:border-zinc-800 gap-0.5">
+                <div className="flex bg-surface-sunken p-0.5 rounded-md border border-default gap-0.5">
                   {([
                     { value: 'milestones' as ProgressMode, label: 'Marcos', hint: 'Baseado nos marcos' },
                     { value: 'tasks' as ProgressMode, label: 'Tarefas', hint: 'Baseado nas tarefas vinculadas' },
@@ -980,9 +980,9 @@ export default function GoalsView({
                       key={mode.value}
                       type="button"
                       onClick={() => setProgressMode(mode.value)}
-                      className={`flex-1 px-2 py-1.5 rounded text-[10px] font-bold transition-all ${progressMode === mode.value
-                          ? 'bg-indigo-600 text-white shadow-xs'
-                          : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
+                      className={`flex-1 px-2 py-1.5 rounded text-micro font-bold transition-all ${progressMode === mode.value
+                          ? 'bg-primary text-on-primary shadow-xs'
+                          : 'text-ink-muted hover-text-ink-strong'
                         }`}
                       title={mode.hint}
                     >
@@ -990,7 +990,7 @@ export default function GoalsView({
                     </button>
                   ))}
                 </div>
-                <p className="text-[10px] text-zinc-400">{{
+                <p className="text-micro text-ink-soft">{{
                   milestones: 'Progresso calculado pela média entre marcos concluídos e tarefas vinculadas.',
                   tasks: 'Progresso calculado apenas pelas tarefas vinculadas concluídas.',
                   manual: 'Define manualmente a percentagem de progresso.',
@@ -1000,35 +1000,35 @@ export default function GoalsView({
 
               {/* Numeric Goal Fields */}
               {progressMode === 'numeric' && (
-                <div className="grid grid-cols-3 gap-2 p-3 bg-zinc-50 dark:bg-zinc-950 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                <div className="grid grid-cols-3 gap-2 p-3 bg-canvas rounded-lg border border-default">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-zinc-500">Valor Atual</label>
-                    <input
+                    <label htmlFor="goals-view-valor-atual" className="text-micro font-semibold text-ink-muted">Valor Atual</label>
+                    <input id="goals-view-valor-atual"
                       type="number"
                       min={0}
                       value={currentValue}
                       onChange={(e) => setCurrentValue(Math.max(0, Number(e.target.value)))}
-                      className="w-full px-2 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md text-xs focus:outline-none text-zinc-950 dark:text-white"
+                      className="input w-full"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-zinc-500">Valor Alvo</label>
-                    <input
+                    <label htmlFor="goals-view-valor-alvo" className="text-micro font-semibold text-ink-muted">Valor Alvo</label>
+                    <input id="goals-view-valor-alvo"
                       type="number"
                       min={1}
                       value={targetValue}
                       onChange={(e) => setTargetValue(Math.max(1, Number(e.target.value)))}
-                      className="w-full px-2 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md text-xs focus:outline-none text-zinc-950 dark:text-white"
+                      className="input w-full"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-zinc-500">Unidade</label>
-                    <input
+                    <label htmlFor="goals-view-unidade" className="text-micro font-semibold text-ink-muted">Unidade</label>
+                    <input id="goals-view-unidade"
                       type="text"
                       value={unit}
                       onChange={(e) => setUnit(e.target.value)}
                       placeholder="ex: livros, km, €"
-                      className="w-full px-2 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md text-xs focus:outline-none text-zinc-950 dark:text-white"
+                      className="input w-full"
                     />
                   </div>
                 </div>
@@ -1036,18 +1036,18 @@ export default function GoalsView({
 
               {/* Manual Progress Slider */}
               {progressMode === 'manual' && (
-                <div className="space-y-1.5 p-3 bg-zinc-50 dark:bg-zinc-950 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                <div className="space-y-1.5 p-3 bg-canvas rounded-lg border border-default">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-semibold text-zinc-500">Progresso Manual</label>
-                    <span className="text-xs font-bold text-indigo-600 tabular-nums">{manualProgress}%</span>
+                    <label htmlFor="goals-view-progresso-manual" className="text-micro font-semibold text-ink-muted">Progresso Manual</label>
+                    <span className="text-xs font-bold text-primary tabular-nums">{manualProgress}%</span>
                   </div>
-                  <input
+                  <input id="goals-view-progresso-manual"
                     type="range"
                     min={0}
                     max={100}
                     value={manualProgress}
                     onChange={(e) => setManualProgress(Number(e.target.value))}
-                    className="w-full h-1.5 accent-indigo-600"
+                    className="w-full h-1.5 accent-[color:var(--color-primary)]"
                   />
                 </div>
               )}
@@ -1055,7 +1055,7 @@ export default function GoalsView({
               {/* Milestones seed block — only on creation and when mode is milestones */}
               {!editingGoal && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Marcos Iniciais (Insira um por linha)
                   </label>
                   <textarea
@@ -1064,24 +1064,24 @@ export default function GoalsView({
                     value={milestonesInput}
                     onChange={(e) => setMilestonesInput(e.target.value)}
                     placeholder={`Ex:\nCompletar prova de 10km\nAumentar volume de treinos\nTreino longo de 18km concluído`}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white font-sans"
+                    className="textarea w-full"
                   />
                 </div>
               )}
 
               {/* Form Actions */}
-              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex justify-end gap-3">
+              <div className="pt-4 border-t border-soft flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="px-4 py-2 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                  className="btn btn-sm btn-secondary"
                 >
                   Cancelar
                 </button>
                 <button
                   id="goal-form-submit"
                   type="submit"
-                  className="px-4 py-2 text-white rounded-lg text-xs font-semibold btn-primary-shine"
+                  className="btn btn-sm btn-primary"
                 >
                   {editingGoal ? 'Guardar Alterações' : 'Criar Objetivo'}
                 </button>

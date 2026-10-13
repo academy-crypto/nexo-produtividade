@@ -69,18 +69,18 @@ export default function PlanningHeatmap({ plannedDates }: PlanningHeatmapProps) 
     }
 
     return (
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5 shadow-sm space-y-4">
+        <div className="bg-surface border border-default rounded-xl p-5 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <CalendarDays className="w-4 h-4 text-emerald-500" />
-                    <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider font-sans">
+                    <CalendarDays className="w-4 h-4 text-success" />
+                    <h3 className="text-xs font-bold text-ink-strong uppercase tracking-wider font-sans">
                         Consistencia de Planejamento
                     </h3>
                 </div>
-                <div className="flex items-center gap-3 text-[10px] font-mono text-zinc-500">
+                <div className="flex items-center gap-3 text-micro font-mono text-ink-muted">
                     <span>{filledDays}/{totalDays} dias</span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{pct}%</span>
-                    <span className="text-indigo-500">{streak} dias seguidos 🔥</span>
+                    <span className="font-bold text-success">{pct}%</span>
+                    <span className="text-primary">{streak} dias seguidos 🔥</span>
                 </div>
             </div>
 
@@ -88,7 +88,7 @@ export default function PlanningHeatmap({ plannedDates }: PlanningHeatmapProps) 
                 <div className="flex gap-0.5 min-w-[576px]">
                     <div className="flex flex-col gap-0.5 mr-1 shrink-0">
                         {DAY_LABELS.map(label => (
-                            <div key={label} className="w-6 h-3 flex items-center text-[7px] text-zinc-400 font-mono leading-none">
+                            <div key={label} className="w-6 h-3 flex items-center text-micro text-ink-soft font-mono leading-none">
                                 {label}
                             </div>
                         ))}
@@ -99,11 +99,11 @@ export default function PlanningHeatmap({ plannedDates }: PlanningHeatmapProps) 
                                 <div
                                     key={di}
                                     className={`w-3 h-3 rounded-sm transition-all ${cell.isToday
-                                        ? 'ring-1 ring-indigo-400 ring-offset-1 ring-offset-transparent'
+                                        ? 'ring-1 ring-[color:var(--color-primary)] ring-offset-1 ring-offset-transparent'
                                         : ''
                                         } ${cell.filled
-                                            ? 'bg-emerald-500 hover:bg-emerald-400'
-                                            : 'bg-zinc-200 dark:bg-zinc-700'
+                                            ? 'bg-success hover:bg-[var(--color-success)]'
+                                            : 'bg-border'
                                         }`}
                                     title={`${cell.date}: ${cell.filled ? 'Planejado ✅' : 'Nao planejado'}`}
                                 />
@@ -113,15 +113,15 @@ export default function PlanningHeatmap({ plannedDates }: PlanningHeatmapProps) 
                 </div>
             </div>
 
-            <div className="flex items-center gap-4 text-[9px] text-zinc-400 font-mono">
+            <div className="flex items-center gap-4 text-micro text-ink-soft font-mono">
                 <span className="flex items-center gap-1">
-                    <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block" /> Planejado
+                    <span className="w-2.5 h-2.5 rounded-sm bg-success inline-block" /> Planejado
                 </span>
                 <span className="flex items-center gap-1">
-                    <span className="w-2.5 h-2.5 rounded-sm bg-zinc-200 dark:bg-zinc-700 inline-block" /> Nao planejado
+                    <span className="w-2.5 h-2.5 rounded-sm bg-border inline-block" /> Nao planejado
                 </span>
                 <span className="flex items-center gap-1">
-                    <span className="w-2.5 h-2.5 rounded-sm ring-1 ring-indigo-400 inline-block" /> Hoje
+                    <span className="w-2.5 h-2.5 rounded-sm ring-1 ring-[color:var(--color-primary)] inline-block" /> Hoje
                 </span>
                 <span className="ml-auto font-bold">
                     {pct >= 80 ? '🏆 Excelente consistencia!' : pct >= 50 ? '📈 Bom progresso!' : '🌱 Comece a construir o habito!'}

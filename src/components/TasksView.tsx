@@ -466,10 +466,10 @@ export default function TasksView({
 
   const getPriorityStyle = (p: Priority) => {
     switch (p) {
-      case 'low': return 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
-      case 'medium': return 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300';
-      case 'high': return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300';
-      case 'critical': return 'bg-red-50 text-red-700 dark:bg-red-950/80 dark:text-red-200';
+      case 'low': return 'bg-surface-sunken text-ink';
+      case 'medium': return 'bg-info-soft text-info';
+      case 'high': return 'bg-warning-soft text-warning';
+      case 'critical': return 'bg-error-soft text-error';
     }
   };
 
@@ -484,10 +484,10 @@ export default function TasksView({
 
   const getStatusStyle = (s: TaskStatus) => {
     switch (s) {
-      case 'todo': return 'border-zinc-300 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400';
-      case 'in_progress': return 'border-indigo-600 bg-indigo-50/50 text-indigo-600 dark:border-indigo-400 dark:bg-indigo-950/20 dark:text-indigo-400';
-      case 'completed': return 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-500 dark:text-white';
-      case 'postponed': return 'border-amber-400 bg-amber-500/10 text-amber-600 dark:border-amber-400 dark:text-amber-400';
+      case 'todo': return 'border-strong text-ink-muted';
+      case 'in_progress': return 'border-primary bg-primary-soft text-primary';
+      case 'completed': return 'border-success bg-success-soft text-success';
+      case 'postponed': return 'border-warning bg-warning-soft text-warning';
     }
   };
 
@@ -497,10 +497,10 @@ export default function TasksView({
       {/* 1. Header Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-syne font-bold text-zinc-950 dark:text-white leading-none">
+          <h2 className="text-xl font-display font-bold text-ink-strong leading-none">
             Gestão de Tarefas
           </h2>
-          <p className="text-xs text-zinc-500 mt-1.5">
+          <p className="text-xs text-ink-muted mt-1.5">
             Organize e filtre suas atividades diárias e compromissos importantes.
           </p>
         </div>
@@ -508,7 +508,7 @@ export default function TasksView({
         <button
           id="btn-new-task"
           onClick={handleOpenCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-3 py-1.5 text-white font-semibold rounded-md text-xs transition-colors self-start sm:self-auto btn-primary-shine"
+          className="btn btn-sm btn-primary self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           Nova Tarefa
@@ -516,8 +516,8 @@ export default function TasksView({
       </div>
 
       {/* 2. Advanced Filters Bar */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg p-3 shadow-sm space-y-2">
-        <div className="flex items-center gap-2 text-xs font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
+      <div className="bg-surface border border-default rounded-lg p-3 shadow-sm space-y-2">
+        <div className="flex items-center gap-2 text-xs font-bold text-ink-muted uppercase tracking-wider font-mono">
           <SlidersHorizontal className="w-3.5 h-3.5" />
           <span>Filtros e Busca</span>
         </div>
@@ -525,14 +525,14 @@ export default function TasksView({
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
           {/* Search bar */}
           <div className="relative">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-soft" />
             <input
               id="task-search-input"
               type="text"
               placeholder="Buscar pelo título..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="input w-full"
             />
           </div>
 
@@ -541,7 +541,7 @@ export default function TasksView({
             id="filter-status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="w-full px-3 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="select w-full"
           >
             <option value="All">Todos os Status</option>
             <option value="todo">A Fazer</option>
@@ -555,7 +555,7 @@ export default function TasksView({
             id="filter-priority"
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value as any)}
-            className="w-full px-3 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="select w-full"
           >
             <option value="All">Todas as Prioridades</option>
             <option value="low">Prioridade Baixa</option>
@@ -569,7 +569,7 @@ export default function TasksView({
             id="filter-category"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as any)}
-            className="w-full px-3 py-1.5 bg-[#F8F9FA] dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-md text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="select w-full"
           >
             <option value="All">Todas as Categorias</option>
             <option value="Trabalho">Trabalho</option>
@@ -582,13 +582,13 @@ export default function TasksView({
       </div>
 
       {/* 3. Task List Grid */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-lg overflow-hidden shadow-sm">
+      <div className="bg-surface border border-default rounded-lg overflow-hidden shadow-sm">
         {filteredTasks.length > 0 ? (
-          <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+          <div className="divide-y divide-soft">
             {filteredTasks.map((task) => (
               <div
                 key={task.id}
-                className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F8F9FA] dark:hover:bg-zinc-800/30 transition-colors"
+                className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover-bg-sunken transition-colors"
               >
                 {/* Title / Description */}
                 <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -598,29 +598,29 @@ export default function TasksView({
                     className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${getStatusStyle(task.status)}`}
                     title={`Status: ${getStatusLabel(task.status)}. Clique para alterar.`}
                   >
-                    {task.status === 'completed' && <span className="w-1.5 h-1.5 rounded-sm bg-white" />}
+                    {task.status === 'completed' && <span className="w-1.5 h-1.5 rounded-sm bg-surface" />}
                   </button>
                   <div className="min-w-0">
                     <h4 className={`text-sm font-semibold truncate ${task.status === 'completed'
-                      ? 'line-through text-zinc-400 dark:text-zinc-500'
-                      : 'text-zinc-900 dark:text-zinc-100'
+                      ? 'line-through text-ink-soft'
+                      : 'text-ink-strong'
                       }`}>
                       {task.title}
                     </h4>
                     {task.description && (
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed line-clamp-2 max-w-2xl">
+                      <p className="text-xs text-ink-muted mt-1 leading-relaxed line-clamp-2 max-w-2xl">
                         {task.description}
                       </p>
                     )}
 
                     {/* Tags row */}
                     <div className="flex flex-wrap items-center gap-3 mt-2">
-                      <span className="inline-flex items-center gap-1 text-[10px] text-zinc-500 font-medium">
-                        <Tag className="w-3 h-3 text-zinc-400 shrink-0" />
+                      <span className="inline-flex items-center gap-1 text-micro text-ink-muted font-medium">
+                        <Tag className="w-3 h-3 text-ink-soft shrink-0" />
                         {task.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] text-zinc-500 font-mono">
-                        <Calendar className="w-3 h-3 text-zinc-400 shrink-0" />
+                      <span className="inline-flex items-center gap-1 text-micro text-ink-muted font-mono">
+                        <Calendar className="w-3 h-3 text-ink-soft shrink-0" />
                         Prazo: {task.dueDate}
                       </span>
                       {/* E14/S11: Indicador real de sincronização com o Google Calendar.
@@ -635,7 +635,7 @@ export default function TasksView({
                             <button
                               type="button"
                               onClick={(e) => { e.stopPropagation(); onRetryCalendarSync({ id: task.id, title: task.title, description: task.description, dueDate: task.dueDate }); }}
-                              className="inline-flex items-center gap-1 text-[9px] font-mono text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 px-1.5 py-0.5 rounded border border-red-100 dark:border-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40"
+                              className="inline-flex items-center gap-1 text-micro font-mono text-error bg-error-soft px-1.5 py-0.5 rounded border border-[color:var(--color-error)]/30 hover-bg-error-soft"
                               title={`Falha ao sincronizar com o Google Calendar: ${failed}. Clique pra tentar de novo.`}
                             >
                               📅 Falhou · reenviar
@@ -644,19 +644,19 @@ export default function TasksView({
                         }
                         if (synced) {
                           return (
-                            <span className="inline-flex items-center gap-1 text-[9px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30 px-1.5 py-0.5 rounded border border-emerald-100 dark:border-emerald-900/20" title="Sincronizado com o Google Calendar">
+                            <span className="badge badge-success inline-flex" title="Sincronizado com o Google Calendar">
                               📅 GCal
                             </span>
                           );
                         }
                         return (
-                          <span className="inline-flex items-center gap-1 text-[9px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/60 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700/60" title="Sincronizando com o Google Calendar…">
+                          <span className="inline-flex items-center gap-1 text-micro font-mono text-ink-muted bg-surface-sunken px-1.5 py-0.5 rounded border border-default" title="Sincronizando com o Google Calendar…">
                             📅 Pendente
                           </span>
                         );
                       })()}
                       {task.recurrence && task.recurrence !== 'none' && (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-purple-600 dark:text-purple-400 font-medium bg-purple-50 dark:bg-purple-950/30 px-1.5 py-0.5 rounded-sm border border-purple-100 dark:border-purple-900/20 font-mono">
+                        <span className="inline-flex items-center gap-1 text-micro text-primary font-medium bg-primary-softer px-1.5 py-0.5 rounded-sm border border-[color:var(--color-primary)]/30 font-mono">
                           <RefreshCw className="w-2.5 h-2.5 shrink-0" />
                           {task.recurrence === 'daily' ? 'Diário' : task.recurrence === 'weekly' ? 'Semanal' : 'Mensal'}
                         </span>
@@ -665,7 +665,7 @@ export default function TasksView({
                         <button
                           type="button"
                           onClick={() => setExpandedTasks(prev => ({ ...prev, [task.id]: !prev[task.id] }))}
-                          className="inline-flex items-center gap-1 text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-micro text-primary font-semibold hover:underline cursor-pointer"
                         >
                           {task.subtasks.filter(s => s.completed).length}/{task.subtasks.length} Subtarefas
                           {expandedTasks[task.id] ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -675,7 +675,7 @@ export default function TasksView({
 
                     {/* Expanded Subtasks list */}
                     {expandedTasks[task.id] && task.subtasks && task.subtasks.length > 0 && (
-                      <div className="mt-3 pl-3 space-y-1.5 border-l-2 border-indigo-100 dark:border-indigo-900/50">
+                      <div className="mt-3 pl-3 space-y-1.5 border-l-2 border-[color:var(--color-primary)]/30">
                         {task.subtasks.map((sub) => (
                           <div key={sub.id} className="flex items-center gap-2 text-xs">
                             <button
@@ -692,15 +692,15 @@ export default function TasksView({
                                   return t;
                                 }));
                               }}
-                              className="text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                              className="text-ink-soft hover-text-primary transition-colors cursor-pointer"
                             >
                               {sub.completed ? (
-                                <CheckSquare className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-500" />
+                                <CheckSquare className="w-3.5 h-3.5 text-success" />
                               ) : (
                                 <Square className="w-3.5 h-3.5" />
                               )}
                             </button>
-                            <span className={sub.completed ? "line-through text-zinc-400 dark:text-zinc-500" : "text-zinc-700 dark:text-zinc-300 font-medium"}>
+                            <span className={sub.completed ? "line-through text-ink-soft" : "text-ink font-medium"}>
                               {sub.title}
                             </span>
                           </div>
@@ -712,19 +712,19 @@ export default function TasksView({
 
                 {/* Status Indicator & Operations */}
                 <div className="flex items-center justify-end gap-3 shrink-0">
-                  <span className={`text-[10px] font-semibold font-mono px-2 py-0.5 rounded-full ${getPriorityStyle(task.priority)}`}>
+                  <span className={`text-micro font-semibold font-mono px-2 py-0.5 rounded-full ${getPriorityStyle(task.priority)}`}>
                     {getPriorityLabel(task.priority)}
                   </span>
 
-                  <span className="text-[10px] font-mono text-zinc-400 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-0.5 uppercase">
+                  <span className="text-micro font-mono text-ink-soft border border-default rounded-md px-2 py-0.5 uppercase">
                     {getStatusLabel(task.status)}
                   </span>
 
-                  <div className="flex items-center border-l border-zinc-100 dark:border-zinc-800 pl-3 gap-1">
+                  <div className="flex items-center border-l border-soft pl-3 gap-1">
                     <button
                       id={`edit-task-btn-${task.id}`}
                       onClick={() => handleOpenEditModal(task)}
-                      className="p-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                      className="p-1.5 rounded-md hover-bg-sunken text-ink-muted hover-text-ink-strong transition-colors"
                       title="Editar"
                     >
                       <Edit3 className="w-4 h-4" />
@@ -732,7 +732,7 @@ export default function TasksView({
                     <button
                       id={`delete-task-btn-${task.id}`}
                       onClick={() => handleDelete(task.id)}
-                      className="p-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                      className="p-1.5 rounded-md hover-bg-sunken text-ink-muted hover-text-error transition-colors"
                       title="Excluir"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -756,17 +756,17 @@ export default function TasksView({
 
       {/* 4. Modular Edit/Create Modal Overlay */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 bg-overlay backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-surface border border-default rounded-xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
 
             {/* Modal Header */}
-            <div className="h-14 px-6 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-              <h3 className="font-semibold text-sm text-zinc-900 dark:text-white">
+            <div className="h-14 px-6 border-b border-soft flex items-center justify-between">
+              <h3 className="font-semibold text-sm text-ink-strong">
                 {editingTask ? 'Editar Tarefa' : 'Criar Nova Tarefa'}
               </h3>
-              <button
+              <button aria-label="Fechar"
                 onClick={handleCloseModal}
-                className="p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500"
+                className="p-1 rounded-md hover-bg-sunken text-ink-muted"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -777,8 +777,8 @@ export default function TasksView({
 
               {/* Template Picker (only for new tasks) */}
               {!editingTask && taskTemplates.length > 0 && (
-                <div className="flex items-center gap-2 p-3 bg-indigo-50 dark:bg-indigo-950/20 rounded-lg border border-indigo-200 dark:border-indigo-900">
-                  <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">📋 Template:</span>
+                <div className="flex items-center gap-2 p-3 bg-primary-softer rounded-lg border border-[color:var(--color-primary)]/30">
+                  <span className="text-xs font-semibold text-primary whitespace-nowrap">📋 Template:</span>
                   <select
                     id="task-template-picker"
                     value={selectedTemplateId}
@@ -796,7 +796,7 @@ export default function TasksView({
                         setSelectedTemplateId('');
                       }
                     }}
-                    className="flex-1 px-2 py-1 bg-white dark:bg-zinc-900 border border-indigo-200 dark:border-indigo-800 rounded-md text-xs text-zinc-900 dark:text-white focus:outline-none"
+                    className="flex-1 px-2 py-1 bg-surface border border-[color:var(--color-primary)]/30 rounded-md text-xs text-ink-strong"
                   >
                     <option value="">— Aplicar template —</option>
                     {taskTemplates.map(t => (
@@ -808,7 +808,7 @@ export default function TasksView({
                       type="button"
                       onClick={() => handleDeleteTemplate(selectedTemplateId)}
                       title="Excluir este template"
-                      className="p-1 rounded-md hover:bg-red-100 dark:hover:bg-red-950/40 text-red-500 shrink-0"
+                      className="p-1 rounded-md hover-bg-error-soft text-error shrink-0"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -819,13 +819,13 @@ export default function TasksView({
               {/* Fase 2.2 — Salvar esta tarefa como novo template (apenas ao criar) */}
               {!editingTask && (
                 <div className="space-y-2">
-                  <label className="flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 cursor-pointer select-none">
+                  <label className="flex items-center gap-2 text-xs font-medium text-ink-muted cursor-pointer select-none">
                     <input
                       id="save-as-template-toggle"
                       type="checkbox"
                       checked={showSaveTemplate}
                       onChange={(e) => setShowSaveTemplate(e.target.checked)}
-                      className="w-3.5 h-3.5 rounded border-zinc-300 dark:border-zinc-700 text-indigo-600 focus:ring-indigo-400"
+                      className="checkbox"
                     />
                     📋 Salvar esta tarefa como template
                   </label>
@@ -836,7 +836,7 @@ export default function TasksView({
                       value={templateSaveName}
                       onChange={(e) => setTemplateSaveName(e.target.value)}
                       placeholder="Nome do template (ex: Revisão semanal)"
-                      className="w-full px-2 py-1.5 text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                      className="input w-full"
                     />
                   )}
                 </div>
@@ -844,7 +844,7 @@ export default function TasksView({
 
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <label className="text-xs font-semibold text-ink">
                   Título da Tarefa *
                 </label>
                 <input
@@ -854,20 +854,20 @@ export default function TasksView({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Ex: Revisar relatório trimestral..."
-                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none focus:ring-1 focus:ring-zinc-800 dark:focus:ring-zinc-300 text-zinc-950 dark:text-white"
+                  className="input w-full"
                 />
                 <div className="flex flex-col items-end gap-1 mt-1">
                   <button
                     type="button"
                     onClick={handleAISuggestAttributes}
                     disabled={isSuggestingTask || !title.trim()}
-                    className="inline-flex items-center gap-1.5 text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline disabled:opacity-50 cursor-pointer font-bold uppercase tracking-wider"
+                    className="inline-flex items-center gap-1.5 text-micro text-primary hover:underline disabled:opacity-50 cursor-pointer font-bold uppercase tracking-wider"
                   >
                     <RefreshCw className={`w-3 h-3 ${isSuggestingTask ? 'animate-spin' : ''}`} />
                     {isSuggestingTask ? 'Sugerindo com IA...' : 'Sugerir Categoria e Prioridade com IA'}
                   </button>
                   {suggestError && (
-                    <p className="text-[10px] text-red-600 dark:text-red-400 font-mono font-bold">
+                    <p className="text-micro text-error font-mono font-bold">
                       ⚠️ {suggestError}
                     </p>
                   )}
@@ -876,7 +876,7 @@ export default function TasksView({
 
               {/* Description */}
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <label className="text-xs font-semibold text-ink">
                   Descrição (opcional)
                 </label>
                 <textarea
@@ -885,7 +885,7 @@ export default function TasksView({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Detalhamento adicional da atividade..."
-                  className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none focus:ring-1 focus:ring-zinc-800 dark:focus:ring-zinc-300 text-zinc-950 dark:text-white"
+                  className="textarea w-full"
                 />
               </div>
 
@@ -894,14 +894,14 @@ export default function TasksView({
 
                 {/* Category */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Categoria
                   </label>
                   <select
                     id="task-category-select"
                     value={category}
                     onChange={(e) => setCategory(e.target.value as Category)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="Trabalho">Trabalho</option>
                     <option value="Pessoal">Pessoal</option>
@@ -913,7 +913,7 @@ export default function TasksView({
 
                 {/* Due Date */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Prazo de Entrega
                   </label>
                   <input
@@ -921,13 +921,13 @@ export default function TasksView({
                     type="date"
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="input w-full"
                   />
                 </div>
 
                 {/* Due Time */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Hora (opcional)
                   </label>
                   <input
@@ -935,13 +935,13 @@ export default function TasksView({
                     type="time"
                     value={dueTime}
                     onChange={(e) => setDueTime(e.target.value)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-base md:text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="input w-full"
                   />
                 </div>
 
                 {/* Estimate */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Esforço Estimado (min)
                   </label>
                   <input
@@ -952,20 +952,20 @@ export default function TasksView({
                     value={estimateMinutes || ''}
                     onChange={(e) => setEstimateMinutes(Math.max(0, parseInt(e.target.value) || 0))}
                     placeholder="ex: 30, 60, 120"
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="input w-full"
                   />
                 </div>
 
                 {/* Priority */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Prioridade
                   </label>
                   <select
                     id="task-priority-select"
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as Priority)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="low">Baixa</option>
                     <option value="medium">Média</option>
@@ -976,14 +976,14 @@ export default function TasksView({
 
                 {/* Status */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Status
                   </label>
                   <select
                     id="task-status-select"
                     value={status}
                     onChange={(e) => setStatus(e.target.value as TaskStatus)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="todo">A Fazer</option>
                     <option value="in_progress">Em Andamento</option>
@@ -994,14 +994,14 @@ export default function TasksView({
 
                 {/* Recurrence */}
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  <label className="text-xs font-semibold text-ink">
                     Recorrência
                   </label>
                   <select
                     id="task-recurrence-select"
                     value={recurrence}
                     onChange={(e) => setRecurrence(e.target.value as any)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="none">Nenhuma</option>
                     <option value="daily">Diário</option>
@@ -1014,15 +1014,15 @@ export default function TasksView({
 
               {/* FASE 2.5 — Plan Link */}
               {plans && plans.length > 0 && (
-                <div className="space-y-1 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                <div className="space-y-1 border-t border-soft pt-3">
+                  <label className="text-xs font-semibold text-ink flex items-center gap-1.5">
                     <span>📋</span> Plano (opcional)
                   </label>
                   <select
                     id="task-plan-select"
                     value={planId}
                     onChange={(e) => setPlanId(e.target.value)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="">— Nenhum plano —</option>
                     {plans.filter(p => p.status === 'active').map(p => (
@@ -1030,7 +1030,7 @@ export default function TasksView({
                     ))}
                   </select>
                   {planId && (
-                    <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono mt-0.5">
+                    <p className="text-micro text-primary font-mono mt-0.5">
                       📋 Esta tarefa está vinculada ao plano "{plans.find(p => p.id === planId)?.title || '?'}"
                     </p>
                   )}
@@ -1039,15 +1039,15 @@ export default function TasksView({
 
               {/* Goal Link */}
               {goals.length > 0 && (
-                <div className="space-y-1 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
-                    <span>🎯</span> Meta Estratégica <span className="font-normal text-zinc-400">(opcional)</span>
+                <div className="space-y-1 border-t border-soft pt-3">
+                  <label className="text-xs font-semibold text-ink flex items-center gap-1.5">
+                    <span>🎯</span> Meta Estratégica <span className="font-normal text-ink-soft">(opcional)</span>
                   </label>
                   <select
                     id="task-goal-select"
                     value={goalId}
                     onChange={(e) => setGoalId(e.target.value)}
-                    className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 text-zinc-950 dark:text-white"
+                    className="select w-full"
                   >
                     <option value="">— Nenhuma meta —</option>
                     {goals.map(g => (
@@ -1057,7 +1057,7 @@ export default function TasksView({
                     ))}
                   </select>
                   {goalId && (
-                    <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono mt-0.5">
+                    <p className="text-micro text-primary font-mono mt-0.5">
                       ✓ Esta tarefa contribui para a meta seleccionada
                     </p>
                   )}
@@ -1065,36 +1065,36 @@ export default function TasksView({
               )}
 
               {/* Subtasks Builder */}
-              <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-                <label className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide block">
+              <div className="space-y-2 border-t border-soft pt-3">
+                <label className="text-xs font-bold text-ink uppercase tracking-wide block">
                   Subtarefas ({subtasks.length})
                 </label>
 
                 <div className="space-y-1.5 max-h-32 overflow-y-auto">
                   {subtasks.map((sub) => (
-                    <div key={sub.id} className="flex items-center justify-between gap-2 bg-zinc-50 dark:bg-zinc-950 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                    <div key={sub.id} className="flex items-center justify-between gap-2 bg-canvas px-2.5 py-1.5 rounded-lg border border-default">
                       <div className="flex items-center gap-2 min-w-0">
-                        <input
+                        <input aria-label={sub.title}
                           type="checkbox"
                           checked={sub.completed}
                           onChange={() => handleToggleSubtask(sub.id)}
-                          className="rounded text-indigo-600 focus:ring-indigo-500 h-3.5 w-3.5"
+                          className="checkbox"
                         />
-                        <span className={`text-xs ${sub.completed ? 'line-through text-zinc-400' : 'text-zinc-700 dark:text-zinc-300'} truncate`}>
+                        <span className={`text-xs ${sub.completed ? 'line-through text-ink-soft' : 'text-ink'} truncate`}>
                           {sub.title}
                         </span>
                       </div>
-                      <button
+                      <button aria-label="Remover subtarefa"
                         type="button"
                         onClick={() => handleDeleteSubtask(sub.id)}
-                        className="text-zinc-400 hover:text-red-500 p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                        className="text-ink-soft hover-text-error p-1 rounded hover-bg-sunken cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   ))}
                   {subtasks.length === 0 && (
-                    <p className="text-[11px] text-zinc-400 italic py-1">Nenhuma subtarefa adicionada.</p>
+                    <p className="text-micro text-ink-soft italic py-1">Nenhuma subtarefa adicionada.</p>
                   )}
                 </div>
 
@@ -1105,7 +1105,7 @@ export default function TasksView({
                     value={newSubtaskTitle}
                     onChange={(e) => setNewSubtaskTitle(e.target.value)}
                     placeholder="Adicionar nova subtarefa..."
-                    className="flex-1 px-3 py-1.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none"
+                    className="input flex-1"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         e.preventDefault();
@@ -1116,7 +1116,7 @@ export default function TasksView({
                   <button
                     type="button"
                     onClick={handleAddSubtask}
-                    className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg text-xs cursor-pointer"
+                    className="btn btn-sm btn-primary"
                   >
                     Adicionar
                   </button>
@@ -1125,29 +1125,29 @@ export default function TasksView({
 
               {/* Fase 2.1 — Notas ligadas (apenas ao editar tarefa já existente) */}
               {editingTask && (
-                <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-                  <label className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide block flex items-center gap-1.5">
+                <div className="space-y-2 border-t border-soft pt-3">
+                  <label className="text-xs font-bold text-ink uppercase tracking-wide block flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5" />
                     Notas Ligadas ({notes.filter(n => n.linkedTaskId === editingTask.id).length})
                   </label>
 
                   <div className="space-y-1.5 max-h-32 overflow-y-auto">
                     {notes.filter(n => n.linkedTaskId === editingTask.id).map(note => (
-                      <div key={note.id} className="flex items-start justify-between gap-2 bg-zinc-50 dark:bg-zinc-950 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800">
-                        <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed font-mono">
+                      <div key={note.id} className="flex items-start justify-between gap-2 bg-canvas px-2.5 py-1.5 rounded-lg border border-default">
+                        <p className="text-xs text-ink leading-relaxed font-mono">
                           {note.content}
                         </p>
-                        <button
+                        <button aria-label="Remover nota ligada"
                           type="button"
                           onClick={() => handleDeleteLinkedNote(note.id)}
-                          className="text-zinc-400 hover:text-red-500 p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer shrink-0"
+                          className="text-ink-soft hover-text-error p-1 rounded hover-bg-sunken cursor-pointer shrink-0"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     ))}
                     {notes.filter(n => n.linkedTaskId === editingTask.id).length === 0 && (
-                      <p className="text-[11px] text-zinc-400 italic py-1">Nenhuma nota ligada a esta tarefa.</p>
+                      <p className="text-micro text-ink-soft italic py-1">Nenhuma nota ligada a esta tarefa.</p>
                     )}
                   </div>
 
@@ -1158,7 +1158,7 @@ export default function TasksView({
                       value={newNoteContent}
                       onChange={(e) => setNewNoteContent(e.target.value)}
                       placeholder="Adicionar nota rápida sobre esta tarefa..."
-                      className="flex-1 px-3 py-1.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs text-zinc-950 dark:text-white focus:outline-none"
+                      className="input flex-1"
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') {
                           e.preventDefault();
@@ -1169,7 +1169,7 @@ export default function TasksView({
                     <button
                       type="button"
                       onClick={handleAddLinkedNote}
-                      className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg text-xs cursor-pointer"
+                      className="btn btn-sm btn-primary"
                     >
                       Adicionar
                     </button>
@@ -1179,25 +1179,25 @@ export default function TasksView({
 
               {/* Fase 5.2 — Anexos ligados a esta tarefa (apenas ao editar tarefa já existente) */}
               {editingTask && (
-                <div className="space-y-2 border-t border-zinc-100 dark:border-zinc-800 pt-3">
-                  <label className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-wide block flex items-center gap-1.5">
+                <div className="space-y-2 border-t border-soft pt-3">
+                  <label className="text-xs font-bold text-ink uppercase tracking-wide block flex items-center gap-1.5">
                     <Paperclip className="w-3.5 h-3.5" />
                     Anexos ({attachments.filter(a => a.linkedTaskId === editingTask.id).length})
                   </label>
 
                   <div className="space-y-1.5 max-h-32 overflow-y-auto">
                     {attachments.filter(a => a.linkedTaskId === editingTask.id).map(att => (
-                      <div key={att.id} className="flex items-center justify-between gap-2 bg-zinc-50 dark:bg-zinc-950 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                      <div key={att.id} className="flex items-center justify-between gap-2 bg-canvas px-2.5 py-1.5 rounded-lg border border-default">
                         <div className="flex items-center gap-2 min-w-0">
-                          <Paperclip className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                          <span className="text-xs font-mono text-zinc-700 dark:text-zinc-300 truncate">
+                          <Paperclip className="w-3.5 h-3.5 text-ink-soft shrink-0" />
+                          <span className="text-xs font-mono text-ink truncate">
                             {att.fileName}
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => onDeleteAttachment(att)}
-                          className="text-zinc-400 hover:text-red-500 p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer shrink-0"
+                          className="text-ink-soft hover-text-error p-1 rounded hover-bg-sunken cursor-pointer shrink-0"
                           title="Remover anexo"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1205,11 +1205,11 @@ export default function TasksView({
                       </div>
                     ))}
                     {attachments.filter(a => a.linkedTaskId === editingTask.id).length === 0 && (
-                      <p className="text-[11px] text-zinc-400 italic py-1">Nenhum anexo nesta tarefa.</p>
+                      <p className="text-micro text-ink-soft italic py-1">Nenhum anexo nesta tarefa.</p>
                     )}
                   </div>
 
-                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-50 dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer transition-colors">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-canvas hover-bg-sunken border border-default rounded-lg text-xs font-semibold text-ink cursor-pointer transition-colors">
                     <Paperclip className="w-3.5 h-3.5" />
                     <span>{isUploadingAttachment ? 'A carregar...' : 'Anexar ficheiro'}</span>
                     <input
@@ -1223,18 +1223,18 @@ export default function TasksView({
               )}
 
               {/* Botões do Footer */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="flex justify-end gap-3 pt-4 border-t border-default">
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="px-4 py-2 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+                  className="btn btn-sm btn-secondary"
                 >
                   Cancelar
                 </button>
                 <button
                   id="task-form-submit"
                   type="submit"
-                  className="px-4 py-2 text-white rounded-lg text-xs font-semibold btn-primary-shine"
+                  className="btn btn-sm btn-primary"
                 >
                   {editingTask ? 'Salvar Alterações' : 'Criar Tarefa'}
                 </button>

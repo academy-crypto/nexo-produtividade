@@ -48,7 +48,7 @@ export default function NoteEditorHeader({
                     {viewMode === 'view' && (
                         <button
                             onClick={onEnterEditMode}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold transition-colors btn-primary-shine"
+                            className="btn btn-sm btn-primary"
                         >
                             <span style={{ fontSize: '12px' }}>✏️</span>
                             <span>Editar</span>
@@ -59,7 +59,7 @@ export default function NoteEditorHeader({
                     {viewMode === 'edit' && (
                         <button
                             onClick={onTogglePreview}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-semibold transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-micro font-semibold transition-colors"
                             style={{
                                 backgroundColor: 'var(--bg-elevated)',
                                 color: 'var(--text-secondary)',
@@ -68,12 +68,12 @@ export default function NoteEditorHeader({
                         >
                             {isPreviewMode ? (
                                 <>
-                                    <span style={{ fontSize: '11px' }}>✏️</span>
+                                    <span style={{ fontSize: '12px' }}>✏️</span>
                                     <span>Editar</span>
                                 </>
                             ) : (
                                 <>
-                                    <span style={{ fontSize: '11px' }}>👁️</span>
+                                    <span style={{ fontSize: '12px' }}>👁️</span>
                                     <span>Preview</span>
                                 </>
                             )}
@@ -86,7 +86,7 @@ export default function NoteEditorHeader({
                             <button
                                 onClick={onUndo}
                                 disabled={!canUndo}
-                                className="px-1.5 py-0.5 rounded text-[11px] disabled:opacity-30 hover:bg-white/5 transition-colors"
+                                className="px-1.5 py-0.5 rounded text-micro disabled:opacity-30 hover-bg-sunken transition-colors"
                                 style={{ color: 'var(--text-muted)' }}
                                 title="Desfazer (Ctrl+Z)"
                             >
@@ -95,7 +95,7 @@ export default function NoteEditorHeader({
                             <button
                                 onClick={onRedo}
                                 disabled={!canRedo}
-                                className="px-1.5 py-0.5 rounded text-[11px] disabled:opacity-30 hover:bg-white/5 transition-colors"
+                                className="px-1.5 py-0.5 rounded text-micro disabled:opacity-30 hover-bg-sunken transition-colors"
                                 style={{ color: 'var(--text-muted)' }}
                                 title="Refazer (Ctrl+Y)"
                             >
@@ -112,8 +112,8 @@ export default function NoteEditorHeader({
                     {/* Botão Excluir */}
                     <button
                         onClick={onDelete}
-                        className="px-2 py-0.5 rounded text-[10px] font-semibold transition-colors hover:opacity-80"
-                        style={{ color: 'var(--danger)', backgroundColor: 'rgba(239,107,107,0.1)', border: '1px solid rgba(239,107,107,0.2)' }}
+                        className="px-2 py-0.5 rounded text-micro font-semibold transition-colors hover:opacity-80"
+                        style={{ color: 'var(--danger)', backgroundColor: 'color-mix(in srgb, var(--color-error) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--color-error) 20%, transparent)' }}
                         title="Mover para lixeira"
                     >
                         Excluir
@@ -123,17 +123,17 @@ export default function NoteEditorHeader({
 
             {/* Input de título (editável apenas no modo edit) */}
             {viewMode === 'edit' ? (
-                <input
+                <input aria-label="Título da nota"
                     type="text"
                     value={title}
                     onChange={(e) => onTitleChange(e.target.value)}
-                    className="w-full bg-transparent border-none outline-none font-syne font-bold text-lg"
+                    className="w-full bg-transparent border-none outline-none font-display font-bold text-lg"
                     style={{ color: 'var(--text-primary)', letterSpacing: '-0.03em' }}
                     placeholder="Título da nota..."
                 />
             ) : (
                 <h1
-                    className="w-full font-syne font-bold text-lg"
+                    className="w-full font-display font-bold text-lg"
                     style={{ color: 'var(--text-primary)', letterSpacing: '-0.03em' }}
                 >
                     {title || 'Sem Título'}

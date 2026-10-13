@@ -95,21 +95,21 @@ export default function AIChatMessages({
           {/* NEXO AI Avatar */}
           {msg.role === 'assistant' && (
             <div className="flex flex-col items-center gap-0.5 shrink-0 mb-0.5">
-              <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-blue-600 via-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-500/20 ring-1 ring-violet-500/30">
-                <Zap className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
+              <div className="w-7 h-7 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-[color:var(--color-primary)]/20 ring-1 ring-[color:var(--color-primary)]/30">
+                <Zap className="w-3.5 h-3.5 text-on-primary" strokeWidth={2.5} />
               </div>
-              <span className="text-[9px] font-bold tracking-widest text-violet-500 dark:text-violet-400 uppercase">NEXO</span>
+              <span className="text-micro font-bold tracking-widest text-primary uppercase">NEXO</span>
             </div>
           )}
           <div
             className={`group max-w-[78%] rounded-2xl text-sm leading-relaxed shadow-sm ${
               msg.role === 'user'
-                ? 'bg-gradient-to-br from-violet-600 to-blue-600 text-white rounded-br-sm px-4 py-2.5 shadow-violet-500/20'
-                : 'bg-white dark:bg-[#1a1d23] text-zinc-800 dark:text-zinc-100 border border-zinc-200/80 dark:border-zinc-700/60 rounded-bl-sm px-4 py-3'
+                ? 'bg-primary text-on-primary rounded-br-sm px-4 py-2.5 shadow-[color:var(--color-primary)]/20'
+                : 'bg-surface text-ink border border-[color:var(--color-border)]/80 rounded-bl-sm px-4 py-3'
             }`}
           >
             {msg.role === 'assistant' ? (
-              <div className="prose prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-headings:my-2 prose-headings:text-zinc-900 dark:prose-headings:text-zinc-100 prose-ul:my-1 prose-li:my-0.5 prose-strong:text-zinc-900 dark:prose-strong:text-zinc-100">
+              <div className="prose prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-headings:my-2 prose-headings:text-[color:var(--color-ink-strong)] prose-ul:my-1 prose-li:my-0.5 prose-strong:text-[color:var(--color-ink-strong)]">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {stripActionMarkers(msg.content)}
                 </ReactMarkdown>
@@ -120,13 +120,13 @@ export default function AIChatMessages({
 
             {msg.role === 'assistant' && msg.id === streamingMessageId && (
               <>
-                <span className="inline-block w-1.5 h-3.5 bg-violet-500 ml-0.5 align-middle animate-pulse rounded-sm" aria-hidden="true" />
+                <span className="inline-block w-1.5 h-3.5 bg-primary ml-0.5 align-middle animate-pulse rounded-sm" aria-hidden="true" />
                 <span aria-live="polite" className="sr-only">A resposta está a ser escrita</span>
               </>
             )}
 
             {msg.role === 'assistant' && msg.provider && (
-              <p className="mt-2 text-[10px] font-mono uppercase tracking-widest text-zinc-300 dark:text-zinc-600 flex items-center gap-1">
+              <p className="mt-2 text-micro font-mono uppercase tracking-widest text-ink-soft flex items-center gap-1">
                 <Zap className="w-2.5 h-2.5" /> NEXO · via {msg.provider}
               </p>
             )}
@@ -147,7 +147,7 @@ export default function AIChatMessages({
                 {msg.sources.map((s, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/30 text-[11px] font-mono text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-900/40"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-warning-soft text-micro font-mono text-warning border border-[color:var(--color-warning)]/30"
                   >
                     <StickyNote className="w-3 h-3 shrink-0" />
                     <span className="max-w-[180px] truncate">{s.title}</span>
@@ -165,8 +165,8 @@ export default function AIChatMessages({
                   title="Resposta útil"
                   aria-pressed={msg.feedback === 'up'}
                   className={`p-1 rounded transition-colors cursor-pointer ${msg.feedback === 'up'
-                      ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40'
-                      : 'text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/20'
+                      ? 'text-success bg-success-soft'
+                      : 'text-ink-soft hover-text-success hover-bg-success-soft'
                     }`}
                 >
                   <ThumbsUp className="w-3 h-3" />
@@ -177,8 +177,8 @@ export default function AIChatMessages({
                   title="Resposta não foi útil"
                   aria-pressed={msg.feedback === 'down'}
                   className={`p-1 rounded transition-colors cursor-pointer ${msg.feedback === 'down'
-                      ? 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40'
-                      : 'text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20'
+                      ? 'text-error bg-error-soft'
+                      : 'text-ink-soft hover-text-error hover-bg-error-soft'
                     }`}
                 >
                   <ThumbsDown className="w-3 h-3" />
@@ -187,7 +187,7 @@ export default function AIChatMessages({
             )}
 
             {/* Timestamp */}
-            <p className="mt-1 text-[11px] text-zinc-400 dark:text-zinc-600 opacity-0 group-hover:opacity-100 transition-opacity">
+            <p className="mt-1 text-micro text-ink-soft opacity-0 group-hover:opacity-100 transition-opacity">
               {formatTimestamp(msg.timestamp)}
             </p>
 
@@ -203,23 +203,23 @@ export default function AIChatMessages({
             {/* Revisão semanal */}
             {msg.role === 'assistant' && msg.compositeAction?.type === 'save_weekly_review' && onSaveReview && (
               <ChatActionCardWrapper>
-                <p className="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wide font-mono">
+                <p className="text-xs font-bold text-primary uppercase tracking-wide font-mono">
                   📊 Revisão Semanal Gerada
                 </p>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  <span className="font-semibold text-zinc-700 dark:text-zinc-300">Bem-estar:</span>{' '}
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  <span className="font-semibold text-ink">Bem-estar:</span>{' '}
                   {'★'.repeat(msg.compositeAction.wellbeingScore)}{'☆'.repeat(5 - msg.compositeAction.wellbeingScore)}
                 </p>
                 {msg.compositeAction.focusNextWeek.length > 0 && (
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                    <span className="font-semibold text-zinc-700 dark:text-zinc-300">Focos:</span>{' '}
+                  <p className="text-xs text-ink-muted">
+                    <span className="font-semibold text-ink">Focos:</span>{' '}
                     {msg.compositeAction.focusNextWeek.map((f) => f.text).join(' · ')}
                   </p>
                 )}
                 <button
                   type="button"
                   onClick={() => onSaveReview(msg.compositeAction as CompositeReviewAction)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-medium rounded-md transition-colors cursor-pointer w-full justify-center mt-1"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-success-soft hover-bg-success-soft text-success text-micro font-medium rounded-md transition-colors cursor-pointer w-full justify-center mt-1"
                 >
                   <ClipboardCheck className="w-3.5 h-3.5" />
                   Salvar Revisão Semanal
@@ -229,10 +229,10 @@ export default function AIChatMessages({
 
             {/* Ação confirmável */}
             {msg.role === 'assistant' && msg.confirmableAction && (
-              <div className="mt-2.5 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="mt-2.5 pt-2 border-t border-default">
                 {confirmedActionIds.has(msg.id) ? (
                   <div className="space-y-1.5">
-                    <p className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                    <p className="flex items-center gap-1.5 text-micro font-medium text-success">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       Feito
                     </p>
@@ -240,7 +240,7 @@ export default function AIChatMessages({
                       <button
                         type="button"
                         onClick={() => onUndo(msg.id)}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 border border-zinc-200 dark:border-zinc-700 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                        className="btn btn-sm btn-secondary"
                       >
                         <Undo2 className="w-3 h-3" />
                         Desfazer
@@ -258,7 +258,7 @@ export default function AIChatMessages({
                       <button
                         type="button"
                         onClick={() => onConfirmAction(msg)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-medium rounded-md transition-colors cursor-pointer w-full justify-center"
+                        className="btn btn-sm btn-primary w-full"
                       >
                         {msg.confirmableAction.type === 'complete_task' && (
                           <><CheckCircle2 className="w-3.5 h-3.5" />Concluir "{msg.confirmableAction.taskTitle}"</>
@@ -284,9 +284,9 @@ export default function AIChatMessages({
 
             {/* Automação proposta */}
             {msg.role === 'assistant' && msg.proposedAutomation && (
-              <div className="mt-2.5 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="mt-2.5 pt-2 border-t border-default">
                 {confirmedActionIds.has(msg.id) ? (
-                  <p className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                  <p className="flex items-center gap-1.5 text-micro font-medium text-success">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Regra criada
                   </p>
@@ -305,7 +305,7 @@ export default function AIChatMessages({
                 <button
                   type="button"
                   onClick={() => navigator.clipboard.writeText(stripMarkdownForPlainText(msg.content))}
-                  className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 p-0.5 rounded transition-colors"
+                  className="text-ink-soft hover-text-ink-muted p-0.5 rounded transition-colors"
                   title="Copiar resposta"
                 >
                   <Copy className="w-3 h-3" />
@@ -314,7 +314,7 @@ export default function AIChatMessages({
                   <button
                     type="button"
                     onClick={onRegenerate}
-                    className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 p-0.5 rounded transition-colors"
+                    className="text-ink-soft hover-text-ink-muted p-0.5 rounded transition-colors"
                     title="Regenerar resposta"
                   >
                     <RotateCcw className="w-3 h-3" />
@@ -328,7 +328,7 @@ export default function AIChatMessages({
               <button
                 type="button"
                 onClick={onRegenerate}
-                className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400 text-[11px] font-medium rounded-md hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors cursor-pointer w-full justify-center"
+                className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 bg-warning-soft border border-[color:var(--color-warning)]/30 text-warning text-micro font-medium rounded-md hover:bg-[var(--color-warning-soft)] transition-colors cursor-pointer w-full justify-center"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Tentar novamente
@@ -344,12 +344,12 @@ export default function AIChatMessages({
 
       {isLoading && (
         <div className="flex justify-start" role="status" aria-live="polite">
-          <div className="w-6 h-6 rounded-full bg-violet-600/20 border border-violet-500/30 flex items-center justify-center mr-2 mt-1 shrink-0">
-            <Bot className="w-3 h-3 text-violet-400" />
+          <div className="w-6 h-6 rounded-full bg-primary-soft border border-[color:var(--color-primary)]/30 flex items-center justify-center mr-2 mt-1 shrink-0">
+            <Bot className="w-3 h-3 text-primary" />
           </div>
-          <div className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-2 ai-glass">
-            <Loader2 className="w-3.5 h-3.5 text-violet-500 dark:text-violet-400 animate-spin" />
-            <span className="text-xs text-zinc-500">Pensando...</span>
+          <div className="bg-surface-sunken border border-default rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-2 ai-glass">
+            <Loader2 className="w-3.5 h-3.5 text-primary animate-spin" />
+            <span className="text-xs text-ink-muted">Pensando...</span>
           </div>
         </div>
       )}

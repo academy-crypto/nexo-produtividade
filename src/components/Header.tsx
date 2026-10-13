@@ -224,31 +224,31 @@ export default function Header({
   const expandedGroups = fullResults ? [
     {
       key: 'tasks', label: 'Tarefas',
-      rows: fullResults.tasks.map(t => ({ id: t.id, title: t.title, meta: t.status, metaClass: 'text-indigo-600 dark:text-indigo-400 uppercase font-semibold', onClick: () => handleResultClick('tasks', t.id) })),
+      rows: fullResults.tasks.map(t => ({ id: t.id, title: t.title, meta: t.status, metaClass: 'text-primary uppercase font-semibold', onClick: () => handleResultClick('tasks', t.id) })),
     },
     {
       key: 'goals', label: 'Metas',
-      rows: fullResults.goals.map(g => ({ id: g.id, title: g.title, meta: `${g.progress}%`, metaClass: 'text-emerald-600 dark:text-emerald-400 font-bold', onClick: () => handleResultClick('goals') })),
+      rows: fullResults.goals.map(g => ({ id: g.id, title: g.title, meta: `${g.progress}%`, metaClass: 'text-success font-bold', onClick: () => handleResultClick('goals') })),
     },
     {
       key: 'habits', label: 'Hábitos',
-      rows: fullResults.habits.map(h => ({ id: h.id, title: h.title, meta: `🔥 ${h.streak}d`, metaClass: 'text-amber-600 dark:text-amber-400 font-bold', onClick: () => handleResultClick('habits') })),
+      rows: fullResults.habits.map(h => ({ id: h.id, title: h.title, meta: `🔥 ${h.streak}d`, metaClass: 'text-warning font-bold', onClick: () => handleResultClick('habits') })),
     },
     {
       key: 'notes', label: 'Notas & Documentos',
-      rows: fullResults.notes.map(n => ({ id: n.id, title: n.title, meta: 'Nota', metaClass: 'text-zinc-400', onClick: () => handleResultClick('notes') })),
+      rows: fullResults.notes.map(n => ({ id: n.id, title: n.title, meta: 'Nota', metaClass: 'text-ink-soft', onClick: () => handleResultClick('notes') })),
     },
     {
       key: 'plans', label: 'Planos',
-      rows: fullResults.plans.map(p => ({ id: p.id, title: p.title, meta: 'Plano', metaClass: 'text-zinc-400', onClick: () => handleResultClick('plans') })),
+      rows: fullResults.plans.map(p => ({ id: p.id, title: p.title, meta: 'Plano', metaClass: 'text-ink-soft', onClick: () => handleResultClick('plans') })),
     },
     {
       key: 'attachments', label: 'Anexos',
-      rows: fullResults.attachments.map(a => ({ id: a.id, title: a.fileName, meta: 'Anexo', metaClass: 'text-zinc-400', onClick: () => handleAttachmentClick(a) })),
+      rows: fullResults.attachments.map(a => ({ id: a.id, title: a.fileName, meta: 'Anexo', metaClass: 'text-ink-soft', onClick: () => handleAttachmentClick(a) })),
     },
     {
       key: 'templates', label: 'Modelos de Tarefa',
-      rows: fullResults.templates.map(tp => ({ id: tp.id, title: tp.title, meta: 'Modelo', metaClass: 'text-zinc-400', onClick: () => handleResultClick('tasks') })),
+      rows: fullResults.templates.map(tp => ({ id: tp.id, title: tp.title, meta: 'Modelo', metaClass: 'text-ink-soft', onClick: () => handleResultClick('tasks') })),
     },
   ] : [];
 
@@ -358,7 +358,7 @@ export default function Header({
     : 'OH';
 
   return (
-    <header className="h-16 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-4 md:px-6 flex items-center justify-between sticky top-0 z-30 font-dmsans">
+    <header className="h-16 border-b border-default bg-canvas px-4 md:px-6 flex items-center justify-between sticky top-0 z-30 font-body">
 
       {/* Left side: Hamburger (Mobile) + Global Search */}
       <div className="flex items-center gap-3 flex-1 max-w-xl">
@@ -366,7 +366,7 @@ export default function Header({
         <button
           id="mobile-menu-toggle"
           onClick={onMenuToggle}
-          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-200/60 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 lg:hidden shrink-0 cursor-pointer"
+          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-[var(--color-border)]/60 text-ink-muted lg:hidden shrink-0 cursor-pointer"
           aria-label="Abrir menu"
         >
           <Menu className="w-5 h-5" />
@@ -381,7 +381,7 @@ export default function Header({
                 setIsMobileSearchOpen(true);
                 setTimeout(() => searchInputRef.current?.focus(), 50);
               }}
-              className="md:hidden p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-200/60 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 cursor-pointer"
+              className="md:hidden p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-[var(--color-border)]/60 text-ink-muted cursor-pointer"
               aria-label="Abrir busca"
             >
               <Search className="w-5 h-5" />
@@ -389,8 +389,8 @@ export default function Header({
           )}
 
           {/* Search Input Box */}
-          <div className={`${isMobileSearchOpen ? 'flex absolute inset-x-0 -top-4 z-50 bg-zinc-50 dark:bg-zinc-950 p-2 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-lg' : 'hidden md:flex'} relative items-center`}>
-            <Search className="absolute left-3 w-4 h-4 text-zinc-400 dark:text-zinc-500 pointer-events-none" />
+          <div className={`${isMobileSearchOpen ? 'flex absolute inset-x-0 -top-4 z-50 bg-canvas p-2 border border-default rounded-lg shadow-lg' : 'hidden md:flex'} relative items-center`}>
+            <Search className="absolute left-3 w-4 h-4 text-ink-soft pointer-events-none" />
             <input
               id="global-search-input"
               ref={searchInputRef}
@@ -403,17 +403,17 @@ export default function Header({
               }}
               onFocus={() => setShowResults(true)}
               placeholder="Buscar tarefas, metas ou documentos..."
-              className="w-full pl-9 pr-14 py-2 text-base md:text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+              className="input w-full"
             />
             {isMobileSearchOpen ? (
-              <button
+              <button aria-label="Fechar pesquisa"
                 onClick={() => setIsMobileSearchOpen(false)}
-                className="absolute right-2 p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+                className="absolute right-2 p-1 text-ink-soft hover-text-ink-muted"
               >
                 <X className="w-4 h-4" />
               </button>
             ) : (
-              <kbd className="hidden sm:inline-block absolute right-3 text-[10px] font-mono text-zinc-400 dark:text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">
+              <kbd className="hidden sm:inline-block absolute right-3 text-micro font-mono text-ink-soft bg-surface-sunken px-1.5 py-0.5 rounded border border-default">
                 ⌘K
               </kbd>
             )}
@@ -421,15 +421,15 @@ export default function Header({
 
           {/* Item 7 (auditoria): buscas recentes quando campo está vazio e dropdown aberto */}
           {showResults && searchQuery.trim().length === 0 && recentSearches.length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl overflow-hidden z-50 font-dmsans">
+            <div className="absolute top-full left-0 right-0 mt-2 bg-surface border border-default rounded-lg shadow-xl overflow-hidden z-50 font-body">
               <div className="p-2">
                 <div className="flex items-center justify-between px-2 py-1">
-                  <span className="text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                  <span className="text-micro font-bold font-mono uppercase text-ink-soft">
                     Pesquisas recentes
                   </span>
                   <button
                     onClick={handleClearRecentSearches}
-                    className="text-[10px] text-zinc-400 hover:text-red-500 dark:hover:text-red-400 font-mono flex items-center gap-1 cursor-pointer"
+                    className="text-micro text-ink-soft hover-text-error font-mono flex items-center gap-1 cursor-pointer"
                   >
                     <Trash2 className="w-3 h-3" />
                     Limpar
@@ -440,10 +440,10 @@ export default function Header({
                     <button
                       key={`${query}-${i}`}
                       onClick={() => handleRecentSearchClick(query)}
-                      className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center gap-2 text-xs cursor-pointer"
+                      className="w-full text-left p-2 rounded-md hover-bg-sunken flex items-center gap-2 text-xs cursor-pointer"
                     >
-                      <Clock className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
-                      <span className="text-zinc-700 dark:text-zinc-300 truncate">{query}</span>
+                      <Clock className="w-3.5 h-3.5 text-ink-soft shrink-0" />
+                      <span className="text-ink truncate">{query}</span>
                     </button>
                   ))}
                 </div>
@@ -453,17 +453,17 @@ export default function Header({
 
           {/* Grouped Search Results Dropdown */}
           {showResults && searchQuery.trim().length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl overflow-hidden z-50 max-h-[70vh] overflow-y-auto font-dmsans">
+            <div className="absolute top-full left-0 right-0 mt-2 bg-surface border border-default rounded-lg shadow-xl overflow-hidden z-50 max-h-[70vh] overflow-y-auto font-body">
               {/* Item 8 (auditoria): chips de filtro por tipo */}
-              <div className="px-2 pt-2 flex items-center gap-1 flex-wrap border-b border-zinc-100 dark:border-zinc-800 pb-2">
-                <Filter className="w-3 h-3 text-zinc-400 dark:text-zinc-500 shrink-0" />
+              <div className="px-2 pt-2 flex items-center gap-1 flex-wrap border-b border-soft pb-2">
+                <Filter className="w-3 h-3 text-ink-soft shrink-0" />
                 {/* Item 10 (Auditoria): toggle busca semantica */}
                 <button
                   onClick={handleSemanticSearch}
                   disabled={isSearchingSemantic}
-                  className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer flex items-center gap-1 ${semanticMode
-                      ? 'bg-violet-100 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                  className={`text-micro font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer flex items-center gap-1 ${semanticMode
+                      ? 'bg-primary-soft text-primary'
+                      : 'text-ink-muted hover-bg-sunken'
                     }`}
                   title="Busca Inteligente (IA)"
                 >
@@ -478,9 +478,9 @@ export default function Header({
                   <button
                     key={type}
                     onClick={() => setSearchFilter(type)}
-                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer ${searchFilter === type
-                      ? 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'
-                      : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                    className={`text-micro font-mono font-bold px-2 py-0.5 rounded-full transition-colors cursor-pointer ${searchFilter === type
+                      ? 'bg-primary-soft text-primary'
+                      : 'text-ink-muted hover-bg-sunken'
                       }`}
                   >
                     {type === 'all' ? 'Tudo' : type === 'tasks' ? 'Tarefas' : type === 'goals' ? 'Metas' : type === 'habits' ? 'Hábitos' : type === 'notes' ? 'Notas' : 'Planos'}
@@ -489,7 +489,7 @@ export default function Header({
               </div>
 
               {totalMatches === 0 ? (
-                <div className="p-4 text-center text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+                <div className="p-4 text-center text-xs text-ink-muted font-mono">
                   Nenhum resultado encontrado para "{searchQuery}"
                 </div>
               ) : showAllResults ? (
@@ -498,13 +498,13 @@ export default function Header({
                   <button
                     type="button"
                     onClick={() => setShowAllResults(false)}
-                    className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 font-medium px-1 cursor-pointer"
+                    className="btn btn-sm btn-ghost"
                   >
                     ← Voltar
                   </button>
                   {expandedGroups.map((group) => group.rows.length > 0 && (
                     <div key={group.key}>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-micro font-bold font-mono uppercase text-ink-soft">
                         {group.label} ({group.rows.length})
                       </div>
                       <div className="space-y-1">
@@ -512,10 +512,10 @@ export default function Header({
                           <button
                             key={row.id}
                             onClick={row.onClick}
-                            className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
+                            className="w-full text-left p-2 rounded-md hover-bg-sunken flex items-center justify-between text-xs cursor-pointer"
                           >
-                            <span className="text-zinc-800 dark:text-zinc-200 truncate">{row.title}</span>
-                            <span className={`text-[10px] font-mono shrink-0 ${row.metaClass}`}>{row.meta}</span>
+                            <span className="text-ink truncate">{row.title}</span>
+                            <span className={`text-micro font-mono shrink-0 ${row.metaClass}`}>{row.meta}</span>
                           </button>
                         ))}
                       </div>
@@ -528,7 +528,7 @@ export default function Header({
                   {/* Matched Tasks */}
                   {matchedTasks.length > 0 && (
                     <div>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-micro font-bold font-mono uppercase text-ink-soft">
                         Tarefas ({matchedTasks.length})
                       </div>
                       <div className="space-y-1">
@@ -536,10 +536,10 @@ export default function Header({
                           <button
                             key={t.id}
                             onClick={() => handleResultClick('tasks', t.id)}
-                            className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
+                            className="w-full text-left p-2 rounded-md hover-bg-sunken flex items-center justify-between text-xs cursor-pointer"
                           >
-                            <span className="text-zinc-800 dark:text-zinc-200 truncate">{t.title}</span>
-                            <span className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 uppercase shrink-0 font-semibold">{t.status}</span>
+                            <span className="text-ink truncate">{t.title}</span>
+                            <span className="text-micro font-mono text-primary uppercase shrink-0 font-semibold">{t.status}</span>
                           </button>
                         ))}
                       </div>
@@ -549,7 +549,7 @@ export default function Header({
                   {/* Matched Goals */}
                   {matchedGoals.length > 0 && (
                     <div>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-micro font-bold font-mono uppercase text-ink-soft">
                         Metas ({matchedGoals.length})
                       </div>
                       <div className="space-y-1">
@@ -557,10 +557,10 @@ export default function Header({
                           <button
                             key={g.id}
                             onClick={() => handleResultClick('goals')}
-                            className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
+                            className="w-full text-left p-2 rounded-md hover-bg-sunken flex items-center justify-between text-xs cursor-pointer"
                           >
-                            <span className="text-zinc-800 dark:text-zinc-200 truncate">{g.title}</span>
-                            <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold shrink-0">{g.progress}%</span>
+                            <span className="text-ink truncate">{g.title}</span>
+                            <span className="text-micro font-mono text-success font-bold shrink-0">{g.progress}%</span>
                           </button>
                         ))}
                       </div>
@@ -570,7 +570,7 @@ export default function Header({
                   {/* Matched Habits */}
                   {matchedHabits.length > 0 && (
                     <div>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-micro font-bold font-mono uppercase text-ink-soft">
                         Hábitos ({matchedHabits.length})
                       </div>
                       <div className="space-y-1">
@@ -578,10 +578,10 @@ export default function Header({
                           <button
                             key={h.id}
                             onClick={() => handleResultClick('habits')}
-                            className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
+                            className="w-full text-left p-2 rounded-md hover-bg-sunken flex items-center justify-between text-xs cursor-pointer"
                           >
-                            <span className="text-zinc-800 dark:text-zinc-200 truncate">{h.title}</span>
-                            <span className="text-[10px] font-mono text-amber-600 dark:text-amber-400 font-bold shrink-0">🔥 {h.streak}d</span>
+                            <span className="text-ink truncate">{h.title}</span>
+                            <span className="text-micro font-mono text-warning font-bold shrink-0">🔥 {h.streak}d</span>
                           </button>
                         ))}
                       </div>
@@ -591,7 +591,7 @@ export default function Header({
                   {/* Matched Notes */}
                   {matchedNotes.length > 0 && (
                     <div>
-                      <div className="px-2 py-1 text-[10px] font-bold font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                      <div className="px-2 py-1 text-micro font-bold font-mono uppercase text-ink-soft">
                         Notas & Documentos ({matchedNotes.length})
                       </div>
                       <div className="space-y-1">
@@ -599,10 +599,10 @@ export default function Header({
                           <button
                             key={n.id}
                             onClick={() => handleResultClick('notes')}
-                            className="w-full text-left p-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/60 flex items-center justify-between text-xs cursor-pointer"
+                            className="w-full text-left p-2 rounded-md hover-bg-sunken flex items-center justify-between text-xs cursor-pointer"
                           >
-                            <span className="text-zinc-800 dark:text-zinc-200 truncate">{n.title}</span>
-                            <span className="text-[10px] font-mono text-zinc-400 shrink-0">Nota</span>
+                            <span className="text-ink truncate">{n.title}</span>
+                            <span className="text-micro font-mono text-ink-soft shrink-0">Nota</span>
                           </button>
                         ))}
                       </div>
@@ -610,11 +610,11 @@ export default function Header({
                   )}
 
                   {/* F4: Botão Ver Todos os Resultados — agora abre o modo expandido em vez de navegar e perder a busca */}
-                  <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 text-center">
+                  <div className="pt-2 border-t border-soft text-center">
                     <button
                       type="button"
                       onClick={() => setShowAllResults(true)}
-                      className="w-full text-center py-1 text-xs text-indigo-600 dark:text-indigo-400 font-medium hover:underline cursor-pointer"
+                      className="w-full text-center py-1 text-xs text-primary font-medium hover:underline cursor-pointer"
                     >
                       Ver todos os resultados ({totalMatches}) →
                     </button>
@@ -632,10 +632,10 @@ export default function Header({
             onClick={onOpenQuickCapture}
             title="Captura rápida de tarefa (⌘⇧K)"
             aria-label="Captura rápida de tarefa"
-            className="hidden md:flex items-center gap-1.5 shrink-0 px-2.5 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="hidden md:flex items-center gap-1.5 shrink-0 px-2.5 py-2 rounded-lg text-ink-muted hover:bg-[var(--color-border)]/60 transition-colors cursor-pointer"
           >
             <Zap className="w-4 h-4" />
-            <kbd className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700">
+            <kbd className="text-micro font-mono text-ink-soft bg-surface-sunken px-1.5 py-0.5 rounded border border-default">
               ⌘⇧K
             </kbd>
           </button>
@@ -649,20 +649,20 @@ export default function Header({
         {saveStatus !== 'idle' && (
           <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono border transition-all duration-200">
             {saveStatus === 'saving' && (
-              <span className="text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
+              <span className="text-ink-muted flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-warning animate-ping" />
                 A guardar...
               </span>
             )}
             {saveStatus === 'saved' && (
-              <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="text-success flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-success" />
                 Guardado ✓
               </span>
             )}
             {saveStatus === 'error' && (
-              <span className="text-red-600 dark:text-red-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+              <span className="text-error flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-error" />
                 Erro ao guardar
               </span>
             )}
@@ -673,14 +673,14 @@ export default function Header({
         <button
           id="btn-header-theme-toggle"
           onClick={handleToggleTheme}
-          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-default bg-surface hover-bg-sunken text-ink-muted hover-text-ink-strong transition-colors cursor-pointer"
           title={currentDarkMode ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
           aria-label="Alternar tema"
         >
           {currentDarkMode ? (
-            <Sun className="w-4 h-4 text-amber-400" />
+            <Sun className="w-4 h-4 text-warning" />
           ) : (
-            <Moon className="w-4 h-4 text-zinc-700" />
+            <Moon className="w-4 h-4 text-ink" />
           )}
         </button>
 
@@ -689,42 +689,42 @@ export default function Header({
           <button
             id="btn-header-notifications"
             onClick={() => setShowNotifications(!showNotifications)}
-            className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer relative"
+            className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-default bg-surface hover-bg-sunken text-ink-muted hover-text-ink-strong transition-colors cursor-pointer relative"
             title="Notificações"
             aria-label="Notificações"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error animate-pulse" />
             )}
           </button>
 
           {/* Notifications Dropdown */}
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl overflow-hidden z-50 font-dmsans">
-              <div className="p-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50 dark:bg-zinc-950">
-                <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 font-syne">Notificações</span>
+            <div className="absolute right-0 mt-2 w-80 bg-surface border border-default rounded-lg shadow-xl overflow-hidden z-50 font-body">
+              <div className="p-3 border-b border-default flex items-center justify-between bg-canvas">
+                <span className="text-xs font-bold text-ink-strong font-display">Notificações</span>
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllNotificationsAsRead}
-                    className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                    className="text-micro font-mono text-primary hover:underline cursor-pointer"
                   >
                     Marcar lidas
                   </button>
                 )}
               </div>
 
-              <div className="max-h-72 overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-800/60">
+              <div className="max-h-72 overflow-y-auto divide-y divide-soft">
                 {derivedNotifications.map((notif) => (
                   <div
                     key={notif.id}
-                    className={`p-3 text-xs flex items-start gap-2.5 transition-colors ${notif.read ? 'bg-white dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400' : 'bg-indigo-50/50 dark:bg-indigo-950/30 text-zinc-900 dark:text-zinc-200 font-medium'
+                    className={`p-3 text-xs flex items-start gap-2.5 transition-colors ${notif.read ? 'bg-surface text-ink-muted' : 'bg-primary-soft text-ink-strong font-medium'
                       }`}
                   >
-                    <div className="w-2 h-2 rounded-full bg-indigo-500 shrink-0 mt-1.5" />
+                    <div className="w-2 h-2 rounded-full bg-primary-graphic shrink-0 mt-1.5" />
                     <div className="flex-1 min-w-0">
                       <p className="leading-snug">{notif.text}</p>
-                      <span className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 mt-1 block">{notif.time}</span>
+                      <span className="text-micro font-mono text-ink-soft mt-1 block">{notif.time}</span>
                     </div>
                   </div>
                 ))}
@@ -737,17 +737,17 @@ export default function Header({
         <button
           id="btn-header-profile"
           onClick={() => setActiveTab('settings')}
-          className="flex items-center gap-2.5 p-1 sm:px-2 py-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          className="flex items-center gap-2.5 p-1 sm:px-2 py-1 rounded-lg border border-default bg-surface hover-bg-sunken transition-colors cursor-pointer"
           title="Ver perfil e configurações"
         >
-          <div className="w-7 h-7 rounded-md bg-indigo-600 flex items-center justify-center text-xs font-bold text-white font-mono shrink-0">
+          <div className="w-7 h-7 rounded-md bg-primary flex items-center justify-center text-xs font-bold text-on-primary font-mono shrink-0">
             {userInitials}
           </div>
           <div className="hidden sm:block text-left pr-1">
-            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 block truncate max-w-[110px]">
+            <span className="text-xs font-semibold text-ink-strong block truncate max-w-[110px]">
               {userName}
             </span>
-            <span className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 block leading-none">
+            <span className="text-micro font-mono text-ink-soft block leading-none">
               Pro Account
             </span>
           </div>

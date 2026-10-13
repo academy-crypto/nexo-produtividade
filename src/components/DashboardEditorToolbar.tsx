@@ -53,15 +53,15 @@ export default function DashboardEditorToolbar({
     onShowWidget, onHideWidget, onApplyPreset, onReset,
 }: DashboardEditorToolbarProps) {
     return (
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 shadow-sm space-y-3">
+        <div className="bg-surface border border-default rounded-lg p-3 shadow-sm space-y-3">
             {/* Header: toggle + presets + reset */}
             <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                     <button
                         onClick={onToggleEdit}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${editing
-                            ? 'bg-indigo-100 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'
-                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700'
+                            ? 'bg-primary-soft text-primary'
+                            : 'bg-surface-sunken text-ink-muted hover-bg-border'
                             }`}
                     >
                         <Settings2 className="w-3.5 h-3.5" />
@@ -70,19 +70,19 @@ export default function DashboardEditorToolbar({
 
                     {editing && (
                         <>
-                            <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500">Presets:</span>
+                            <span className="text-micro font-mono text-ink-soft">Presets:</span>
                             {(Object.keys(PRESET_LABELS) as Array<keyof typeof PRESETS>).map(k => (
                                 <button
                                     key={k}
                                     onClick={() => onApplyPreset(k)}
-                                    className="text-[10px] font-mono font-bold px-2 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+                                    className="text-micro font-mono font-bold px-2 py-1 rounded-full bg-surface-sunken text-ink-muted hover-bg-border transition-colors cursor-pointer"
                                 >
                                     {PRESET_LABELS[k]}
                                 </button>
                             ))}
                             <button
                                 onClick={onReset}
-                                className="text-[10px] font-mono text-zinc-400 hover:text-red-500 dark:hover:text-red-400 transition-colors cursor-pointer ml-1"
+                                className="text-micro font-mono text-ink-soft hover-text-error transition-colors cursor-pointer ml-1"
                             >
                                 Reset
                             </button>
@@ -91,7 +91,7 @@ export default function DashboardEditorToolbar({
                 </div>
 
                 {editing && (
-                    <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500">
+                    <span className="text-micro font-mono text-ink-soft">
                         {visibleWidgets.length} / {ALL_WIDGETS.length} widgets
                     </span>
                 )}
@@ -100,12 +100,12 @@ export default function DashboardEditorToolbar({
             {/* Hidden widgets (adicionar) */}
             {editing && hiddenWidgets.length > 0 && (
                 <div className="flex items-center gap-1.5 flex-wrap">
-                    <Plus className="w-3 h-3 text-zinc-400 dark:text-zinc-500 shrink-0" />
+                    <Plus className="w-3 h-3 text-ink-soft shrink-0" />
                     {hiddenWidgets.map(id => (
                         <button
                             key={id}
                             onClick={() => onShowWidget(id)}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors cursor-pointer flex items-center gap-1"
+                            className="text-micro font-mono px-2 py-0.5 rounded-full bg-surface-sunken text-ink-muted hover-bg-border transition-colors cursor-pointer flex items-center gap-1"
                             title={`Adicionar widget: ${WIDGET_LABELS[id]}`}
                         >
                             <Eye className="w-3 h-3" />
@@ -118,12 +118,12 @@ export default function DashboardEditorToolbar({
             {/* Widgets visiveis (rapido esconder) */}
             {editing && (
                 <div className="flex items-center gap-1.5 flex-wrap">
-                    <LayoutGrid className="w-3 h-3 text-zinc-400 dark:text-zinc-500 shrink-0" />
+                    <LayoutGrid className="w-3 h-3 text-ink-soft shrink-0" />
                     {ALL_WIDGETS.filter(id => visibleWidgets.includes(id)).map(id => (
                         <button
                             key={id}
                             onClick={() => onHideWidget(id)}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-500 dark:hover:text-red-400 transition-colors cursor-pointer flex items-center gap-1"
+                            className="text-micro font-mono px-2 py-0.5 rounded-full bg-surface-sunken text-ink-muted hover-bg-error-soft hover-text-error transition-colors cursor-pointer flex items-center gap-1"
                             title={`Esconder widget: ${WIDGET_LABELS[id]}`}
                         >
                             <EyeOff className="w-3 h-3" />

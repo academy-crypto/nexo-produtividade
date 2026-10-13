@@ -69,21 +69,21 @@ function NavButtonContent({ item, isActive, isCollapsed, Icon, onClick, setActiv
       onClick={() => { setActiveTab(item.id); setIsOpen(false); }}
       className={`relative w-full flex items-center py-2.5 min-h-[44px] text-xs sm:text-sm font-medium transition-all cursor-pointer rounded-lg ${isCollapsed ? 'justify-center px-0' : 'gap-3 px-3'
         } ${isActive
-          ? 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 font-semibold'
-          : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 hover:text-zinc-900 dark:hover:text-zinc-100'
+          ? 'bg-primary-softer text-primary font-semibold'
+          : 'text-ink-muted hover-bg-sunken hover-text-ink-strong'
         }`}
     >
       <span className="relative shrink-0">
-        <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-zinc-400 dark:text-zinc-500'}`} />
+        <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-primary' : 'text-ink-soft'}`} />
         {isCollapsed && item.badge !== undefined && (
-          <span className={`absolute -top-1 -right-1 rounded-full bg-red-500 ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[14px] h-[14px] px-[3px] text-[9px] leading-[14px] text-white font-bold text-center'}`}>
+          <span className={`absolute -top-1 -right-1 rounded-full bg-error ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[14px] h-[14px] px-[3px] text-micro leading-[14px] text-on-error font-bold text-center'}`}>
             {item.badge !== 'dot' && (item.badge > 99 ? '99+' : item.badge)}
           </span>
         )}
       </span>
       {!isCollapsed && <span className="truncate flex-1 text-left">{item.label}</span>}
       {!isCollapsed && item.badge !== undefined && (
-        <span className={`shrink-0 rounded-full bg-red-500 text-white font-bold text-center ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[18px] h-[18px] px-1.5 text-[10px] leading-[18px]'}`}>
+        <span className={`shrink-0 rounded-full bg-error text-on-error font-bold text-center ${item.badge === 'dot' ? 'w-2 h-2' : 'min-w-[18px] h-[18px] px-1.5 text-micro leading-[18px]'}`}>
           {item.badge !== 'dot' && (item.badge > 99 ? '99+' : item.badge)}
         </span>
       )}
@@ -169,7 +169,7 @@ export default function Sidebar({
 
     return (
       <div key={item.id} className="relative my-1">
-        <span className={`absolute left-0 top-1/2 -translate-y-1/2 h-6 w-[3px] rounded-r-md bg-indigo-600 dark:bg-indigo-500 transition-all duration-200 ${isActive ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-50'}`} />
+        <span className={`absolute left-0 top-1/2 -translate-y-1/2 h-6 w-[3px] rounded-r-md bg-primary-graphic transition-all duration-200 ${isActive ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-50'}`} />
         {/* Item 1 (Auditoria): Tooltip customizado substitui title nativo no modo colapsado */}
         {isCollapsed ? (
           <Tooltip content={item.label} position="right">
@@ -191,7 +191,7 @@ export default function Sidebar({
   return (
     <>
       {isOpen && (
-        <div id="sidebar-backdrop" className="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 lg:hidden transition-opacity duration-200" onClick={() => setIsOpen(false)} />
+        <div id="sidebar-backdrop" className="fixed inset-0 bg-overlay backdrop-blur-xs z-40 lg:hidden transition-opacity duration-200" onClick={() => setIsOpen(false)} />
       )}
 
       <aside
@@ -200,28 +200,28 @@ export default function Sidebar({
         role="navigation"
         aria-label="Navegacao principal"
         {...(isOpen ? { role: 'dialog', 'aria-modal': true, 'aria-label': 'Menu de navegacao' } : {})}
-        className={`fixed inset-y-0 left-0 bg-white dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 flex flex-col z-50 transition-all duration-300 ease-in-out lg:translate-x-0 lg:static lg:h-screen font-dmsans ${isOpen ? 'translate-x-0 w-[260px]' : '-translate-x-full lg:translate-x-0'} ${isCollapsed ? 'lg:w-[64px]' : 'lg:w-[260px]'}`}
+        className={`fixed inset-y-0 left-0 bg-surface border-r border-default flex flex-col z-50 transition-all duration-300 ease-in-out lg:translate-x-0 lg:static lg:h-screen font-body ${isOpen ? 'translate-x-0 w-[260px]' : '-translate-x-full lg:translate-x-0'} ${isCollapsed ? 'lg:w-[64px]' : 'lg:w-[260px]'}`}
       >
         {/* Header */}
-        <div className={`h-16 flex items-center border-b border-zinc-200 dark:border-zinc-800 px-4 ${isCollapsed ? 'justify-center' : 'justify-between px-5'}`}>
+        <div className={`h-16 flex items-center border-b border-default px-4 ${isCollapsed ? 'justify-center' : 'justify-between px-5'}`}>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold shadow-sm shrink-0">
-              <Target className="w-4.5 h-4.5 text-white stroke-[2]" />
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold shadow-sm shrink-0">
+              <Target className="w-4.5 h-4.5 text-on-primary stroke-[2]" />
             </div>
             {!isCollapsed && (
               <div className="overflow-hidden whitespace-nowrap">
-                <h1 className="font-syne font-bold text-base tracking-tight text-zinc-900 dark:text-white leading-none">
-                  Organiza <span className="text-indigo-600 dark:text-indigo-400">Hub</span>
+                <h1 className="font-display font-bold text-base tracking-tight text-ink-strong leading-none">
+                  Organiza <span className="text-primary">Hub</span>
                 </h1>
-                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-sans tracking-tight block mt-0.5">Personal Productivity</span>
+                <span className="text-micro text-ink-muted font-sans tracking-tight block mt-0.5">Personal Productivity</span>
               </div>
             )}
           </div>
           <div className="flex items-center gap-1">
-            <button onClick={handleToggleCollapse} title={isCollapsed ? "Expandir menu" : "Recolher menu"} className="hidden lg:flex p-2 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-colors cursor-pointer" aria-label={isCollapsed ? "Expandir menu" : "Recolher menu"}>
+            <button onClick={handleToggleCollapse} title={isCollapsed ? "Expandir menu" : "Recolher menu"} className="hidden lg:flex p-2 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg hover-bg-sunken text-ink-muted transition-colors cursor-pointer" aria-label={isCollapsed ? "Expandir menu" : "Recolher menu"}>
               {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
             </button>
-            <button id="close-sidebar-btn" className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 lg:hidden cursor-pointer" onClick={() => setIsOpen(false)} aria-label="Fechar menu">
+            <button id="close-sidebar-btn" className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover-bg-sunken text-ink-muted lg:hidden cursor-pointer" onClick={() => setIsOpen(false)} aria-label="Fechar menu">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -233,48 +233,48 @@ export default function Sidebar({
             {renderNavButton(topDashboardItem)}
             {renderNavButton(aiHubItem)}
           </div>
-          <div className="border-t border-zinc-200 dark:border-zinc-800/80 my-2" />
+          <div className="border-t border-default my-2" />
           {menuGroups.map((group, gIdx) => (
             <div key={group.label}>
-              {!isCollapsed && <p className="px-3 mb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-mono">{group.label}</p>}
+              {!isCollapsed && <p className="px-3 mb-1 text-micro font-bold uppercase tracking-wider text-ink-soft font-mono">{group.label}</p>}
               <div>{group.items.map(renderNavButton)}</div>
-              {gIdx < menuGroups.length - 1 && <div className="border-t border-zinc-200 dark:border-zinc-800/80 my-2" />}
+              {gIdx < menuGroups.length - 1 && <div className="border-t border-default my-2" />}
             </div>
           ))}
         </nav>
 
         {/* DEV Only */}
         {import.meta.env.DEV && (
-          <div className={`px-3 py-1.5 border-t border-zinc-200/60 dark:border-zinc-800/60 ${isCollapsed ? 'flex justify-center' : ''}`}>
+          <div className={`px-3 py-1.5 border-t border-[color:var(--color-border)]/60 ${isCollapsed ? 'flex justify-center' : ''}`}>
             <button id="sidebar-link-landing" title={isCollapsed ? 'Ver Landing Page (DEV)' : undefined}
               onClick={() => { window.history.pushState({}, '', '/landing'); setIsOpen(false); }}
-              className={`w-full flex items-center min-h-[44px] py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/40 transition-all cursor-pointer ${isCollapsed ? 'justify-center px-0' : 'gap-2 px-2.5'}`}
+              className={`w-full flex items-center min-h-[44px] py-1 rounded-md text-micro font-medium text-ink-soft hover-text-ink hover-bg-sunken transition-all cursor-pointer ${isCollapsed ? 'justify-center px-0' : 'gap-2 px-2.5'}`}
             >
-              <Sparkles className="w-3.5 h-3.5 shrink-0 text-indigo-400" />
+              <Sparkles className="w-3.5 h-3.5 shrink-0 text-primary" />
               {!isCollapsed && <span className="truncate">Landing Page [DEV]</span>}
             </button>
           </div>
         )}
 
         {/* Footer */}
-        <div className="border-t border-zinc-200 dark:border-zinc-800 p-2 space-y-1 bg-zinc-50/50 dark:bg-zinc-950/40">
+        <div className="border-t border-default p-2 space-y-1 bg-[var(--color-canvas)]/50">
           <div className={`flex items-center rounded-lg px-1 py-1 ${isCollapsed ? 'flex-col gap-1.5' : 'gap-2'}`}>
             {isCollapsed ? (
               <Tooltip content={userName} position="right">
-                <div className="w-7 h-7 shrink-0 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-[11px] font-bold text-zinc-700 dark:text-zinc-300 uppercase">{initials}</div>
+                <div className="w-7 h-7 shrink-0 rounded-full bg-border flex items-center justify-center text-micro font-bold text-ink uppercase">{initials}</div>
               </Tooltip>
             ) : (
-              <div className="w-7 h-7 shrink-0 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-[11px] font-bold text-zinc-700 dark:text-zinc-300 uppercase">{initials}</div>
+              <div className="w-7 h-7 shrink-0 rounded-full bg-border flex items-center justify-center text-micro font-bold text-ink uppercase">{initials}</div>
             )}
-            {!isCollapsed && <span className="flex-1 min-w-0 text-xs font-semibold text-zinc-700 dark:text-zinc-200 truncate">{userName}</span>}
+            {!isCollapsed && <span className="flex-1 min-w-0 text-xs font-semibold text-ink truncate">{userName}</span>}
             {isCollapsed ? (
               <Tooltip content="Sair da conta" position="right">
-                <button id="sidebar-logout-btn" aria-label="Sair da conta" onClick={() => onLogout()} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors cursor-pointer shrink-0">
+                <button id="sidebar-logout-btn" aria-label="Sair da conta" onClick={() => onLogout()} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover-bg-sunken text-ink-soft hover-text-error transition-colors cursor-pointer shrink-0">
                   <LogOut className="w-4 h-4" />
                 </button>
               </Tooltip>
             ) : (
-              <button id="sidebar-logout-btn" title="Sair da conta" aria-label="Sair da conta" onClick={() => onLogout()} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-red-500 dark:text-zinc-500 dark:hover:text-red-400 transition-colors cursor-pointer shrink-0">
+              <button id="sidebar-logout-btn" title="Sair da conta" aria-label="Sair da conta" onClick={() => onLogout()} className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover-bg-sunken text-ink-soft hover-text-error transition-colors cursor-pointer shrink-0">
                 <LogOut className="w-4 h-4" />
               </button>
             )}

@@ -37,14 +37,14 @@ export default function NoteMetadataCard({
     return (
         <div className="space-y-2">
             <h4
-                className="font-syne text-[10px] font-semibold uppercase tracking-wider"
+                className="font-display text-micro font-semibold uppercase tracking-wider"
                 style={{ color: 'var(--text-muted)' }}
             >
                 Metadados
             </h4>
 
             {/* Datas */}
-            <div className="space-y-1.5 text-[11px] font-mono">
+            <div className="space-y-1.5 text-micro font-mono">
                 <div className="flex justify-between">
                     <span style={{ color: 'var(--text-muted)' }}>Criado</span>
                     <span style={{ color: 'var(--text-secondary)' }}>
@@ -62,15 +62,15 @@ export default function NoteMetadataCard({
             {/* Categoria */}
             <div className="pt-1">
                 {readOnly ? (
-                    <div className="text-[11px] py-1 px-2 rounded" style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}>
+                    <div className="text-micro py-1 px-2 rounded" style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}>
                         {noteCategory || 'Sem categoria'}
                     </div>
                 ) : (
-                    <select
+                    <select aria-label="Categoria da nota"
                         value={noteCategory || ''}
                         onChange={(e) => onCategoryChange?.(e.target.value as Category | '')}
-                        className="notes-input w-full text-[10px] py-1"
-                        style={{ fontSize: '10px' }}
+                        className="notes-input w-full text-micro py-1"
+                        style={{ fontSize: '12px' }}
                     >
                         <option value="">Sem categoria</option>
                         {NOTES_CATEGORIES.filter(c => c !== 'All').map(cat => (
@@ -90,8 +90,8 @@ export default function NoteMetadataCard({
                                 {!readOnly && (
                                     <button
                                         onClick={() => onRemoveTag?.(tag)}
-                                        className="hover:text-red-400 transition-colors"
-                                        style={{ fontSize: '8px' }}
+                                        className="hover-text-error transition-colors"
+                                        style={{ fontSize: '12px' }}
                                         title={`Remover tag "${tag}"`}
                                     >
                                         ✕
@@ -100,12 +100,12 @@ export default function NoteMetadataCard({
                             </span>
                         ))
                     ) : (
-                        <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>Sem tags</span>
+                        <span className="text-micro" style={{ color: 'var(--text-muted)' }}>Sem tags</span>
                     )}
                 </div>
                 {!readOnly && (
                     <div className="flex gap-1">
-                        <input
+                        <input aria-label="Nova tag"
                             type="text"
                             value={tagInput}
                             onChange={(e) => onTagInputChange?.(e.target.value)}
@@ -116,12 +116,12 @@ export default function NoteMetadataCard({
                                 }
                             }}
                             placeholder="Nova tag..."
-                            className="notes-input flex-1 text-[10px] py-0.5"
-                            style={{ fontSize: '10px' }}
+                            className="notes-input flex-1 text-micro py-0.5"
+                            style={{ fontSize: '12px' }}
                         />
                         <button
                             onClick={onAddTag}
-                            className="px-2 py-0.5 rounded text-[10px] font-semibold text-white btn-primary-shine"
+                            className="btn btn-sm btn-primary px-2"
                         >
                             +
                         </button>

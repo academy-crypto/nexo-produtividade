@@ -32,7 +32,7 @@ export default function NoteAttachmentsCard({
     return (
         <div className="space-y-2 pt-2 border-t notes-divider">
             <h4
-                className="font-syne text-[10px] font-semibold uppercase tracking-wider"
+                className="font-display text-micro font-semibold uppercase tracking-wider"
                 style={{ color: 'var(--text-muted)' }}
             >
                 Anexos ({attachments.length})
@@ -43,7 +43,7 @@ export default function NoteAttachmentsCard({
                 {attachments.map(a => (
                     <div
                         key={a.id}
-                        className="flex items-center justify-between gap-2 px-2 py-1 rounded text-[10px]"
+                        className="flex items-center justify-between gap-2 px-2 py-1 rounded text-micro"
                         style={{
                             backgroundColor: 'var(--bg-elevated)',
                             border: '1px solid var(--border-subtle)',
@@ -57,7 +57,7 @@ export default function NoteAttachmentsCard({
                                 {a.fileName}
                             </p>
                             {a.fileSize !== undefined && (
-                                <p className="text-[9px]" style={{ color: 'var(--text-muted)' }}>
+                                <p className="text-micro" style={{ color: 'var(--text-muted)' }}>
                                     {formatFileSize(a.fileSize)}
                                 </p>
                             )}
@@ -66,7 +66,7 @@ export default function NoteAttachmentsCard({
                             <button
                                 onClick={() => onDownload(a)}
                                 disabled={downloadingId === a.id}
-                                className="p-1 rounded hover:bg-white/10 transition-colors disabled:opacity-40"
+                                className="p-1 rounded hover-bg-sunken transition-colors disabled:opacity-40"
                                 style={{ color: 'var(--text-muted)' }}
                                 title="Download"
                             >
@@ -74,7 +74,7 @@ export default function NoteAttachmentsCard({
                             </button>
                             <button
                                 onClick={() => onDeleteConfirm(a)}
-                                className="p-1 rounded hover:bg-red-500/20 transition-colors"
+                                className="p-1 rounded hover-bg-error-soft transition-colors"
                                 style={{ color: 'var(--danger)' }}
                                 title="Excluir anexo"
                             >
@@ -85,7 +85,7 @@ export default function NoteAttachmentsCard({
                 ))}
                 {attachments.length === 0 && (
                     <p
-                        className="text-[10px] italic py-1"
+                        className="text-micro italic py-1"
                         style={{ color: 'var(--text-muted)' }}
                     >
                         Nenhum anexo.
@@ -95,11 +95,11 @@ export default function NoteAttachmentsCard({
 
             {/* Upload */}
             <label
-                className="block w-full text-center px-3 py-1.5 rounded-lg text-[10px] font-semibold cursor-pointer transition-colors"
+                className="block w-full text-center px-3 py-1.5 rounded-lg text-micro font-semibold cursor-pointer transition-colors"
                 style={{
                     backgroundColor: 'var(--accent-soft)',
-                    color: 'var(--accent)',
-                    border: '1px solid rgba(99,102,241,0.2)',
+                    color: 'var(--accent-ink)',
+                    border: '1px solid color-mix(in srgb, var(--color-primary) 20%, transparent)',
                 }}
             >
                 {isUploading ? 'Enviando...' : '📎 Upload'}
@@ -113,7 +113,7 @@ export default function NoteAttachmentsCard({
 
             {uploadFeedback && (
                 <p
-                    className="text-[10px]"
+                    className="text-micro"
                     style={{
                         color: uploadFeedback.includes('sucesso') ? 'var(--success)' : 'var(--danger)',
                     }}

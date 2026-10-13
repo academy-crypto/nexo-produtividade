@@ -126,7 +126,7 @@ export default function Tooltip({ content, position = 'right', delay = 300, chil
           <div
             ref={tooltipRef}
             role="tooltip"
-            className="fixed z-[200] px-2.5 py-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[11px] font-medium leading-tight shadow-lg pointer-events-none animate-in fade-in zoom-in-95 transition-opacity duration-150"
+            className="fixed z-[200] px-2.5 py-1.5 rounded-lg bg-[var(--color-ink-strong)] text-[color:var(--color-canvas)] text-micro font-medium leading-tight shadow-lg pointer-events-none animate-in fade-in zoom-in-95 transition-opacity duration-150"
             style={{
               top: `${coords.top}px`,
               left: `${coords.left}px`,
@@ -136,7 +136,7 @@ export default function Tooltip({ content, position = 'right', delay = 300, chil
             {content}
             {/* Seta */}
             <div
-              className={`absolute w-2 h-2 rotate-45 bg-zinc-900 dark:bg-zinc-100 ${
+              className={`absolute w-2 h-2 rotate-45 bg-surface ${
                 position === 'right' ? 'left-[-4px] top-1/2 -translate-y-1/2' :
                 position === 'bottom' ? 'top-[-4px] left-1/2 -translate-x-1/2' :
                 'bottom-[-4px] left-1/2 -translate-x-1/2'

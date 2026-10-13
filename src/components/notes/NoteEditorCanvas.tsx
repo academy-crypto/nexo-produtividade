@@ -44,10 +44,10 @@ export default function NoteEditorCanvas({
 
     return (
         <div className="flex-1 overflow-y-auto min-h-0 p-6">
-            <textarea
+            <textarea aria-label="Escreva sua nota aqui... Markdown suportado."
                 value={content}
                 onChange={(e) => onContentChange(e.target.value)}
-                className="w-full h-full min-h-[300px] bg-transparent border-none outline-none resize-none font-dmsans leading-relaxed mx-auto block"
+                className="w-full h-full min-h-[300px] bg-transparent border-none outline-none resize-none font-body leading-relaxed mx-auto block"
                 style={{
                     color: 'var(--text-primary)',
                     fontSize: '0.875rem',

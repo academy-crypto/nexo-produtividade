@@ -102,30 +102,30 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
   const [activeTab, setActiveTab] = useState<'kanban' | 'habits' | 'review'>('kanban');
 
   return (
-    <div className="landing-page min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 selection:bg-indigo-600 selection:text-white font-dmsans transition-colors duration-200">
+    <div className="landing-page min-h-screen flex flex-col bg-canvas text-ink-strong font-body transition-colors duration-200">
       
       {/* Structural Top Glow (Clean solid radial blur, non-gradient) */}
       <div className="glow-top" />
 
       {/* HEADER / NAVIGATION BAR */}
-      <header className="sticky top-0 z-50 w-full bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80">
+      <header className="sticky top-0 z-50 w-full bg-[var(--color-surface)]/90 backdrop-blur-md border-b border-default">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
           
           {/* Brand Logo - Retains Target icon for AuthView brand consistency */}
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-sm">
-              <Target className="w-4.5 h-4.5 text-white stroke-[2]" />
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shadow-sm">
+              <Target className="w-4.5 h-4.5 text-on-primary stroke-[2]" />
             </div>
-            <span className="font-syne font-bold text-lg tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-1.5">
-              Organiza <span className="text-indigo-600 dark:text-indigo-500 font-bold">Hub</span>
+            <span className="font-display font-bold text-lg tracking-tight text-ink-strong flex items-center gap-1.5">
+              Organiza <span className="text-primary font-bold">Hub</span>
             </span>
           </div>
 
           {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600 dark:text-zinc-400">
-            <a href="#como-funciona" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Como Funciona</a>
-            <a href="#recursos" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Recursos</a>
-            <a href="#filosofia" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Filosofia</a>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-ink-muted">
+            <a href="#como-funciona" className="hover-text-ink-strong transition-colors">Como Funciona</a>
+            <a href="#recursos" className="hover-text-ink-strong transition-colors">Recursos</a>
+            <a href="#filosofia" className="hover-text-ink-strong transition-colors">Filosofia</a>
           </nav>
 
           {/* Action Buttons & Theme Toggle */}
@@ -133,17 +133,17 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
             {/* Dark/Light Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/60 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+              className="p-2 rounded-lg border border-default bg-surface-sunken hover-bg-border text-ink-muted hover-text-ink-strong transition-colors cursor-pointer"
               title={isDarkMode ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
               aria-label="Alternar tema"
             >
-              {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-zinc-700" />}
+              {isDarkMode ? <Sun className="w-4 h-4 text-warning" /> : <Moon className="w-4 h-4 text-ink" />}
             </button>
 
             {/* Separate Actions: Login vs Sign-up */}
             <button
               onClick={() => navigateToLogin('login')}
-              className="hidden sm:inline-flex px-3.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex px-3.5 py-2 text-xs font-semibold text-ink hover-text-ink-strong transition-colors cursor-pointer"
             >
               Entrar
             </button>
@@ -151,7 +151,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
             <button
               id="btn-landing-top-register"
               onClick={() => navigateToLogin('register')}
-              className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-lg btn-primary-shine border border-indigo-500/30 hover:bg-indigo-500 transition-all cursor-pointer shadow-sm"
+              className="btn btn-sm btn-primary transition-all cursor-pointer"
             >
               Começar Agora
             </button>
@@ -171,19 +171,19 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
         <div className="lg:col-span-7 flex flex-col space-y-6 text-left">
           
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/40 rounded-md text-xs font-mono font-medium text-indigo-700 dark:text-indigo-300 self-start">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-softer border border-[color:var(--color-primary)]/30 rounded-md text-xs font-mono font-medium text-primary self-start">
+            <Sparkles className="w-3.5 h-3.5 text-primary" />
             <span>BANCADA DE TRABALHO INTELIGENTE</span>
           </div>
 
           {/* Headline (Syne Font) */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-syne leading-[1.08] tracking-tight text-zinc-900 dark:text-zinc-50">
-            Sua mente serve para criar, não para <span className="text-indigo-600 dark:text-indigo-400">acumular</span>.
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-display leading-[1.08] tracking-tight text-ink-strong">
+            Sua mente serve para criar, não para <span className="text-primary">acumular</span>.
           </h1>
 
           {/* Description (DM Sans) */}
-          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl font-normal leading-relaxed">
-            Uma estrutura unificada e sem ruído para sincronizar seu <strong className="text-zinc-900 dark:text-zinc-200 font-semibold">Kanban</strong>, seu <strong className="text-zinc-900 dark:text-zinc-200 font-semibold">Mapa de Consistência</strong> e sua <strong className="text-zinc-900 dark:text-zinc-200 font-semibold">Revisão Semanal</strong> orientada a IA.
+          <p className="text-base sm:text-lg text-ink-muted max-w-xl font-normal leading-relaxed">
+            Uma estrutura unificada e sem ruído para sincronizar seu <strong className="text-ink-strong font-semibold">Kanban</strong>, seu <strong className="text-ink-strong font-semibold">Mapa de Consistência</strong> e sua <strong className="text-ink-strong font-semibold">Revisão Semanal</strong> orientada a IA.
           </p>
 
           {/* Primary Action Buttons */}
@@ -191,7 +191,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
             <button
               id="btn-landing-hero-start"
               onClick={() => navigateToLogin('register')}
-              className="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold rounded-lg btn-primary-shine text-white flex items-center justify-center gap-2 group cursor-pointer transition-all active:scale-[0.98] shadow-sm"
+              className="btn btn-md btn-primary flex items-center justify-center gap-2 group cursor-pointer transition-all active:scale-[0.98]"
             >
               Começar Agora — É Grátis
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -199,53 +199,53 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
 
             <button
               onClick={() => navigateToLogin('login')}
-              className="px-6 py-3.5 bg-white dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-sm font-semibold rounded-lg text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
+              className="px-6 py-3.5 bg-surface hover-bg-sunken border border-default text-sm font-semibold rounded-lg text-ink hover-text-ink-strong flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
             >
               Ver Como Funciona
             </button>
           </div>
 
           {/* Technical Proof & RLS Security Badges (JetBrains Mono) */}
-          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-200 dark:border-zinc-800/60 max-w-lg">
+          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-default max-w-lg">
             <div>
-              <div className="text-xl font-bold font-syne text-zinc-900 dark:text-zinc-100">Supabase RLS</div>
-              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono mt-0.5">DADOS POR CONTA</div>
+              <div className="text-xl font-bold font-display text-ink-strong">Supabase RLS</div>
+              <div className="text-micro text-ink-muted font-mono mt-0.5">DADOS POR CONTA</div>
             </div>
             <div>
-              <div className="text-xl font-bold font-syne text-zinc-900 dark:text-zinc-100">Zero Ruído</div>
-              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono mt-0.5">ESTILO LINEAR</div>
+              <div className="text-xl font-bold font-display text-ink-strong">Zero Ruído</div>
+              <div className="text-micro text-ink-muted font-mono mt-0.5">ESTILO LINEAR</div>
             </div>
             <div>
-              <div className="text-xl font-bold font-syne text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+              <div className="text-xl font-bold font-display text-primary flex items-center gap-1.5">
                 Gemini IA
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400 inline-block pulse-dot" />
+                <span className="w-1.5 h-1.5 rounded-full bg-primary-graphic inline-block pulse-dot" />
               </div>
-              <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono mt-0.5">RETROSPECTIVA AMBIENTE</div>
+              <div className="text-micro text-ink-muted font-mono mt-0.5">RETROSPECTIVA AMBIENTE</div>
             </div>
           </div>
         </div>
 
         {/* Right Column: Asymmetric CSS Native Dashboard Mockup */}
         <div className="lg:col-span-5 relative flex justify-center lg:justify-end mt-6 lg:mt-0">
-          <div className="w-full max-w-[490px] rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
+          <div className="w-full max-w-[490px] rounded-xl border border-default bg-surface shadow-2xl overflow-hidden">
             
             {/* Window Topbar */}
-            <div className="h-9 border-b border-zinc-200 dark:border-zinc-800/80 px-3.5 flex items-center justify-between bg-zinc-100 dark:bg-zinc-950/60">
+            <div className="h-9 border-b border-default px-3.5 flex items-center justify-between bg-surface-sunken">
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
+                <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
+                <span className="w-2.5 h-2.5 rounded-full bg-border-strong" />
               </div>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono font-bold tracking-wider">ORGANIZA HUB WORKSPACE</span>
-              <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/40">RLS SECURE</span>
+              <span className="text-micro text-ink-muted font-mono font-bold tracking-wider">ORGANIZA HUB WORKSPACE</span>
+              <span className="text-micro font-mono text-success bg-success-soft px-1.5 py-0.5 rounded border border-[color:var(--color-success)]/30">RLS SECURE</span>
             </div>
 
             {/* Interactive Tab Header */}
-            <div className="flex border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/30 text-xs font-mono">
+            <div className="flex border-b border-default bg-canvas text-xs font-mono">
               <button
                 onClick={() => setActiveTab('kanban')}
                 className={`flex-1 py-2.5 px-3 border-b-2 text-center transition-colors cursor-pointer ${
-                  activeTab === 'kanban' ? 'border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-zinc-900/60 font-semibold' : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-300'
+                  activeTab === 'kanban' ? 'border-primary text-primary bg-surface font-semibold' : 'border-transparent text-ink-muted hover-text-ink-strong'
                 }`}
               >
                 Kanban
@@ -253,7 +253,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
               <button
                 onClick={() => setActiveTab('habits')}
                 className={`flex-1 py-2.5 px-3 border-b-2 text-center transition-colors cursor-pointer ${
-                  activeTab === 'habits' ? 'border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-zinc-900/60 font-semibold' : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-300'
+                  activeTab === 'habits' ? 'border-primary text-primary bg-surface font-semibold' : 'border-transparent text-ink-muted hover-text-ink-strong'
                 }`}
               >
                 Mapa de Consistência
@@ -261,7 +261,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
               <button
                 onClick={() => setActiveTab('review')}
                 className={`flex-1 py-2.5 px-3 border-b-2 text-center transition-colors cursor-pointer ${
-                  activeTab === 'review' ? 'border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-zinc-900/60 font-semibold' : 'border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-300'
+                  activeTab === 'review' ? 'border-primary text-primary bg-surface font-semibold' : 'border-transparent text-ink-muted hover-text-ink-strong'
                 }`}
               >
                 Revisão Semanal
@@ -269,21 +269,21 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
             </div>
 
             {/* Simulated Live Workspace UI Content */}
-            <div className="p-4 space-y-3.5 bg-zinc-50 dark:bg-zinc-900">
+            <div className="p-4 space-y-3.5 bg-surface-sunken">
               
               {/* User Header Snippet (JetBrains Mono accent) */}
-              <div className="flex items-center justify-between p-2.5 bg-white dark:bg-zinc-950/60 rounded-lg border border-zinc-200 dark:border-zinc-800/60">
+              <div className="flex items-center justify-between p-2.5 bg-surface rounded-lg border border-default">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-[10px] font-bold text-white font-mono">
+                  <div className="w-6 h-6 rounded bg-primary flex items-center justify-center text-micro font-bold text-on-primary font-mono">
                     OH
                   </div>
                   <div>
-                    <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Alexandre Rivera</h4>
-                    <span className="text-[9px] text-zinc-500 dark:text-zinc-400 font-mono">WORKSPACE ATIVO</span>
+                    <h4 className="text-xs font-semibold text-ink-strong">Alexandre Rivera</h4>
+                    <span className="text-micro text-ink-muted font-mono">WORKSPACE ATIVO</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 text-[10px] font-mono text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded border border-amber-200 dark:border-amber-800/40">
-                  <Flame className="w-3 h-3 text-amber-500 dark:text-amber-400" />
+                <div className="flex items-center gap-1 text-micro font-mono text-warning bg-warning-soft px-2 py-0.5 rounded border border-[color:var(--color-warning)]/30">
+                  <Flame className="w-3 h-3 text-warning" />
                   <span>14d Streak</span>
                 </div>
               </div>
@@ -291,62 +291,62 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
               {/* Dynamic View Panel */}
               {activeTab === 'kanban' && (
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                  <div className="flex items-center justify-between text-micro font-mono text-ink-muted uppercase tracking-wider">
                     <span>Kanban do Dia</span>
-                    <span className="text-indigo-600 dark:text-indigo-400 font-bold">2/3 Concluídos</span>
+                    <span className="text-primary font-bold">2/3 Concluídos</span>
                   </div>
                   
                   {/* Task Card 1 */}
-                  <div className="p-2.5 rounded-lg bg-white dark:bg-zinc-950/40 border border-emerald-200 dark:border-emerald-900/40 flex items-center justify-between">
+                  <div className="p-2.5 rounded-lg bg-surface border border-[color:var(--color-success)]/30 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0" />
-                      <span className="text-xs text-zinc-500 dark:text-zinc-400 line-through">Revisar metas trimestrais de produto</span>
+                      <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
+                      <span className="text-xs text-ink-muted line-through">Revisar metas trimestrais de produto</span>
                     </div>
-                    <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.5 rounded">DONE</span>
+                    <span className="text-micro font-mono text-success bg-success-soft px-1.5 py-0.5 rounded">DONE</span>
                   </div>
 
                   {/* Task Card 2 */}
-                  <div className="p-2.5 rounded-lg bg-white dark:bg-zinc-950/80 border border-indigo-200 dark:border-indigo-800/50 flex items-center justify-between">
+                  <div className="p-2.5 rounded-lg bg-surface border border-[color:var(--color-primary)]/30 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-3.5 h-3.5 rounded-full border border-indigo-500 flex items-center justify-center">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400" />
+                      <div className="w-3.5 h-3.5 rounded-full border border-primary flex items-center justify-center">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary-graphic" />
                       </div>
-                      <span className="text-xs text-zinc-900 dark:text-zinc-100 font-medium">Executar sprint no Kanban do Organiza</span>
+                      <span className="text-xs text-ink-strong font-medium">Executar sprint no Kanban do Organiza</span>
                     </div>
-                    <span className="text-[9px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-1.5 py-0.5 rounded">IN FOCUS</span>
+                    <span className="text-micro font-mono text-primary bg-primary-softer px-1.5 py-0.5 rounded">IN FOCUS</span>
                   </div>
 
                   {/* Task Card 3 */}
-                  <div className="p-2.5 rounded-lg bg-white dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-800/60 flex items-center justify-between">
+                  <div className="p-2.5 rounded-lg bg-surface border border-default flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-3.5 h-3.5 rounded-full border border-zinc-300 dark:border-zinc-600" />
-                      <span className="text-xs text-zinc-700 dark:text-zinc-300">Consolidar notas da Revisão Semanal</span>
+                      <div className="w-3.5 h-3.5 rounded-full border border-strong" />
+                      <span className="text-xs text-ink">Consolidar notas da Revisão Semanal</span>
                     </div>
-                    <span className="text-[9px] font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 rounded">TODO</span>
+                    <span className="text-micro font-mono text-ink-muted bg-surface-sunken px-1.5 py-0.5 rounded">TODO</span>
                   </div>
                 </div>
               )}
 
               {activeTab === 'habits' && (
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                  <div className="flex items-center justify-between text-micro font-mono text-ink-muted uppercase tracking-wider">
                     <span>Mapa de Consistência</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">100% HOJE</span>
+                    <span className="text-success font-bold">100% HOJE</span>
                   </div>
 
                   <div className="space-y-2">
                     {['Foco Profundo (90m)', 'Leitura Técnica', 'Exercício Matinal'].map((habit, idx) => (
-                      <div key={habit} className="p-2 bg-white dark:bg-zinc-950/40 rounded-lg border border-zinc-200 dark:border-zinc-800/60 space-y-1">
-                        <div className="flex justify-between items-center text-xs text-zinc-800 dark:text-zinc-200 font-medium">
+                      <div key={habit} className="p-2 bg-surface rounded-lg border border-default space-y-1">
+                        <div className="flex justify-between items-center text-xs text-ink font-medium">
                           <span>{habit}</span>
-                          <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">Ativo</span>
+                          <span className="text-micro font-mono text-success font-bold">Ativo</span>
                         </div>
                         <div className="flex gap-1">
                           {[true, true, true, true, idx !== 1, true, true].map((done, dIdx) => (
                             <div 
                               key={dIdx}
-                              className={`h-5 flex-1 rounded text-[8px] font-mono flex items-center justify-center font-bold ${
-                                done ? 'bg-emerald-500 text-white dark:text-zinc-950' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-500'
+                              className={`h-5 flex-1 rounded text-micro font-mono flex items-center justify-center font-bold ${
+                                done ? 'bg-success-soft text-success' : 'bg-border text-ink-muted'
                               }`}
                             >
                               {['S','T','Q','Q','S','S','D'][dIdx]}
@@ -361,17 +361,17 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
 
               {activeTab === 'review' && (
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                  <div className="flex items-center justify-between text-micro font-mono text-ink-muted uppercase tracking-wider">
                     <span>Retrospectiva IA</span>
-                    <span className="text-indigo-600 dark:text-indigo-400 font-bold">GEMINI IA</span>
+                    <span className="text-primary font-bold">GEMINI IA</span>
                   </div>
 
-                  <div className="p-3 bg-white dark:bg-zinc-950/80 border border-indigo-200 dark:border-indigo-900/50 rounded-lg space-y-2 font-mono text-[11px]">
-                    <div className="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 font-bold">
+                  <div className="p-3 bg-surface border border-[color:var(--color-primary)]/30 rounded-lg space-y-2 font-mono text-micro">
+                    <div className="flex items-center gap-1.5 text-primary font-bold">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>RELATÓRIO DE DESEMPENHO</span>
                     </div>
-                    <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-[10px]">
+                    <p className="text-ink leading-relaxed text-micro">
                       "Alexandre, seu Mapa de Consistência atingiu 92% de adesão nos hábitos operacionais. No Kanban, 18 de 20 tarefas com alta prioridade foram entregues."
                     </p>
                   </div>
@@ -379,7 +379,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
               )}
 
               {/* Bottom Status Terminal (JetBrains Mono) */}
-              <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+              <div className="pt-2 border-t border-default flex items-center justify-between text-micro font-mono text-ink-muted">
                 <span>STATUS: KAIZEN_SYNC</span>
                 <span>LATÊNCIA: 12ms</span>
               </div>
@@ -393,7 +393,7 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
         id="como-funciona"
         ref={sectionRefs.demo}
         data-section-id="demo"
-        className={`relative z-10 bg-zinc-100 dark:bg-zinc-950 py-20 border-y border-zinc-200 dark:border-zinc-800/60 transition-all duration-700 ${
+        className={`relative z-10 bg-surface-sunken py-20 border-y border-default transition-all duration-700 ${
           revealedSections.demo ? 'reveal-active' : 'opacity-0 translate-y-4'
         }`}
       >
@@ -401,11 +401,11 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
           
           {/* Section Header */}
           <div className="text-left max-w-2xl space-y-3">
-            <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">FLUXO CONTINUO DE TRABALHO</span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-syne text-zinc-900 dark:text-zinc-50">
+            <span className="text-xs font-mono font-semibold text-primary uppercase tracking-wider">FLUXO CONTINUO DE TRABALHO</span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-ink-strong">
               Sincronia total entre pensar e fazer
             </h2>
-            <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+            <p className="text-ink-muted text-sm sm:text-base leading-relaxed">
               Metas, hábitos e tarefas deixam de ser módulos isolados em aplicativos diferentes. No Organiza Hub, cada ação diária realimenta o seu progresso geral.
             </p>
           </div>
@@ -414,54 +414,54 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
             {/* Block 1: Kanban & Metas (Text + Visual Interactive Preview) */}
-            <div className="lg:col-span-7 bg-white dark:bg-zinc-900 p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between space-y-6 shadow-xs">
+            <div className="lg:col-span-7 bg-surface p-6 sm:p-8 rounded-xl border border-default flex flex-col justify-between space-y-6 shadow-xs">
               <div className="space-y-4">
-                <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <div className="w-10 h-10 rounded-lg bg-primary-softer border border-[color:var(--color-primary)]/30 flex items-center justify-center text-primary">
                   <LayoutDashboard className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold font-syne text-zinc-900 dark:text-zinc-50">
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-ink-strong">
                   1. Kanban de Alta Performance & Metas
                 </h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <p className="text-sm text-ink-muted leading-relaxed">
                   Transforme suas metas estratégicas de longo prazo em quadros Kanban operacionais claros. Organize prioridades, visualize estados de execução em tempo real e elimine a paralisia por excesso de escolhas.
                 </p>
               </div>
 
               {/* Integrated Visual Snippet inside Block 1 */}
-              <div className="p-4 bg-zinc-50 dark:bg-zinc-950/80 rounded-lg border border-zinc-200 dark:border-zinc-800 space-y-2.5 font-mono text-xs">
-                <div className="flex justify-between items-center text-zinc-500 dark:text-zinc-400 text-[10px]">
+              <div className="p-4 bg-canvas rounded-lg border border-default space-y-2.5 font-mono text-xs">
+                <div className="flex justify-between items-center text-ink-muted text-micro">
                   <span>VÍNCULO ESTRATÉGICO</span>
-                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">100% ALINHADO</span>
+                  <span className="text-success font-bold">100% ALINHADO</span>
                 </div>
-                <div className="flex items-center justify-between p-2 bg-white dark:bg-zinc-900 rounded border border-zinc-200 dark:border-zinc-800">
-                  <span className="text-zinc-800 dark:text-zinc-200 truncate">Meta: Lançar MVP do Módulo</span>
-                  <span className="text-indigo-600 dark:text-indigo-400 font-bold shrink-0">Kanban → 5/5 Tasks</span>
+                <div className="flex items-center justify-between p-2 bg-surface rounded border border-default">
+                  <span className="text-ink truncate">Meta: Lançar MVP do Módulo</span>
+                  <span className="text-primary font-bold shrink-0">Kanban → 5/5 Tasks</span>
                 </div>
               </div>
             </div>
 
             {/* Block 2: Mapa de Consistência & Hábitos */}
-            <div className="lg:col-span-5 bg-white dark:bg-zinc-900 p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between space-y-6 shadow-xs">
+            <div className="lg:col-span-5 bg-surface p-6 sm:p-8 rounded-xl border border-default flex flex-col justify-between space-y-6 shadow-xs">
               <div className="space-y-4">
-                <div className="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-800/40 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                <div className="w-10 h-10 rounded-lg bg-warning-soft border border-[color:var(--color-warning)]/30 flex items-center justify-center text-warning">
                   <Flame className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold font-syne text-zinc-900 dark:text-zinc-50">
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-ink-strong">
                   2. Mapa de Consistência
                 </h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <p className="text-sm text-ink-muted leading-relaxed">
                   Acompanhe seus hábitos diários com métricas visuais contínuas. Mantenha sequências de dias e transforme repetição em identidade produtiva sem esforço cognitivo desnecessário.
                 </p>
               </div>
 
-              <div className="p-4 bg-zinc-50 dark:bg-zinc-950/80 rounded-lg border border-zinc-200 dark:border-zinc-800 space-y-2 font-mono text-xs">
-                <div className="flex justify-between text-zinc-500 dark:text-zinc-400 text-[10px]">
+              <div className="p-4 bg-canvas rounded-lg border border-default space-y-2 font-mono text-xs">
+                <div className="flex justify-between text-ink-muted text-micro">
                   <span>SEQUÊNCIA ATUAL</span>
-                  <span className="text-amber-600 dark:text-amber-400 font-bold">14 DIAS SEGUIDOS</span>
+                  <span className="text-warning font-bold">14 DIAS SEGUIDOS</span>
                 </div>
                 <div className="flex gap-1 pt-1">
                   {[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map((day) => (
-                    <div key={day} className="h-4 flex-1 bg-amber-500 rounded-[2px]" title={`Dia ${day}`} />
+                    <div key={day} className="h-4 flex-1 bg-warning rounded-[2px]" title={`Dia ${day}`} />
                   ))}
                 </div>
               </div>
@@ -470,23 +470,23 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
           </div>
 
           {/* Standout Isolated Banner: Point 3 - Revisão Semanal com IA */}
-          <div className="bg-white dark:bg-zinc-900 p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
+          <div className="bg-surface p-6 sm:p-8 rounded-xl border border-default flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800/50 rounded text-[11px] font-mono text-indigo-700 dark:text-indigo-400 font-bold">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-primary-softer border border-[color:var(--color-primary)]/30 rounded text-micro font-mono text-primary font-bold">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>3. LOOP FECHADO COM IA</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold font-syne text-zinc-900 dark:text-zinc-50">
+              <h3 className="text-xl sm:text-2xl font-bold font-display text-ink-strong">
                 Revisão Semanal Inteligente com Gemini
               </h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-sm text-ink-muted leading-relaxed">
                 Ao final de cada ciclo, o assistente Gemini analisa o seu volume de entregas no Kanban e sua taxa no Mapa de Consistência, gerando diagnósticos objetivos para refinar sua próxima semana.
               </p>
             </div>
 
             <button
               onClick={() => navigateToLogin('register')}
-              className="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white rounded-lg btn-primary-shine shrink-0 transition-all cursor-pointer shadow-sm"
+              className="btn btn-sm btn-primary shrink-0 transition-all cursor-pointer"
             >
               Experimentar Revisão
             </button>
@@ -497,31 +497,31 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
 
       {/* CONTEXTUAL AI BLOCK (Gemini IA Terminal) */}
       <section className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-16">
-        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 sm:p-10 space-y-6 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
+        <div className="bg-surface border border-default rounded-xl p-6 sm:p-10 space-y-6 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-default pb-5">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/40">
+              <div className="w-9 h-9 rounded-lg bg-primary-softer flex items-center justify-center text-primary border border-[color:var(--color-primary)]/30">
                 <BrainCircuit className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-lg font-bold font-syne text-zinc-900 dark:text-zinc-50">Assistente Gemini Conectado</h3>
-                <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">ANÁLISE CONTEXTUAL DO WORKSPACE REAL</span>
+                <h3 className="text-lg font-bold font-display text-ink-strong">Assistente Gemini Conectado</h3>
+                <span className="text-xs font-mono text-ink-muted">ANÁLISE CONTEXTUAL DO WORKSPACE REAL</span>
               </div>
             </div>
-            <span className="text-xs font-mono text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2.5 py-1 rounded border border-indigo-200 dark:border-indigo-800/40 self-start sm:self-auto font-semibold">
+            <span className="text-xs font-mono text-primary bg-primary-softer px-2.5 py-1 rounded border border-[color:var(--color-primary)]/30 self-start sm:self-auto font-semibold">
               GEMINI IA
             </span>
           </div>
 
           {/* Simulated AI Markdown/JSON Output Card (JetBrains Mono) */}
-          <div className="bg-zinc-50 dark:bg-zinc-950 p-5 rounded-lg border border-zinc-200 dark:border-zinc-800/80 font-mono text-xs sm:text-sm text-zinc-800 dark:text-zinc-300 space-y-3 leading-relaxed">
-            <div className="text-indigo-600 dark:text-indigo-400 font-bold text-xs flex items-center gap-2">
+          <div className="bg-canvas p-5 rounded-lg border border-default font-mono text-xs sm:text-sm text-ink space-y-3 leading-relaxed">
+            <div className="text-primary font-bold text-xs flex items-center gap-2">
               <span>[REVISÃO SEMANAL — INSIGHT AUTOMÁTICO]</span>
             </div>
-            <p className="text-zinc-700 dark:text-zinc-300 font-mono">
-              "Analisando sua última semana no Organiza Hub: você atingiu <strong className="text-emerald-600 dark:text-emerald-400">88% de conclusão no Kanban</strong> e manteve o hábito <strong className="text-amber-600 dark:text-amber-400">'Foco Profundo'</strong> por 14 dias seguidos. Notamos uma desaceleração nas tarefas de Quinta-feira. Recomendação: redistribua 2 tarefas de alta carga para a Terça-feira matinal."
+            <p className="text-ink font-mono">
+              "Analisando sua última semana no Organiza Hub: você atingiu <strong className="text-success">88% de conclusão no Kanban</strong> e manteve o hábito <strong className="text-warning">'Foco Profundo'</strong> por 14 dias seguidos. Notamos uma desaceleração nas tarefas de Quinta-feira. Recomendação: redistribua 2 tarefas de alta carga para a Terça-feira matinal."
             </p>
-            <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-500 pt-2 border-t border-zinc-200 dark:border-zinc-900">
+            <div className="flex items-center justify-between text-micro text-ink-muted pt-2 border-t border-default">
               <span>CONEXÃO SEGUIRA VIA SUPABASE RLS</span>
               <span>DADOS NUNCA REPASSADOS PARA TREINO</span>
             </div>
@@ -539,11 +539,11 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
         }`}
       >
         <div className="text-left max-w-2xl space-y-3 mb-14">
-          <span className="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">FERRAMENTAS ESSENCIAIS</span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold font-syne text-zinc-900 dark:text-zinc-50">
+          <span className="text-xs font-mono font-semibold text-primary uppercase tracking-wider">FERRAMENTAS ESSENCIAIS</span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-ink-strong">
             Projetado para quem produz de verdade
           </h2>
-          <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-ink-muted text-sm sm:text-base leading-relaxed">
             Sem excesso de botões irrelevantes. Cada módulo do Organiza cumpre um papel direto na sua rotina.
           </p>
         </div>
@@ -552,76 +552,76 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
           {/* Card 1: Planejamento & Kanban */}
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/30 transition-colors flex flex-col justify-between space-y-6 shadow-xs">
+          <div className="bg-surface p-6 rounded-xl border border-default hover:border-[color:var(--color-primary)]/30 transition-colors flex flex-col justify-between space-y-6 shadow-xs">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+              <div className="w-9 h-9 rounded-lg bg-primary-softer flex items-center justify-center text-primary">
                 <Clock className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold font-syne text-zinc-900 dark:text-zinc-100">Planejamento Diário & Kanban</h3>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <h3 className="text-lg font-bold font-display text-ink-strong">Planejamento Diário & Kanban</h3>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                 Organize seu dia definindo focos prioritários. Arraste e execute tarefas com clareza visual absoluta.
               </p>
             </div>
-            <div className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">MÓDULO OPERACIONAL</div>
+            <div className="text-micro font-mono text-ink-soft font-bold uppercase">MÓDULO OPERACIONAL</div>
           </div>
 
           {/* Card 2: Metas Estratégicas (Uses Flag icon - Preserves Target logo) */}
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/30 transition-colors flex flex-col justify-between space-y-6 shadow-xs">
+          <div className="bg-surface p-6 rounded-xl border border-default hover:border-[color:var(--color-primary)]/30 transition-colors flex flex-col justify-between space-y-6 shadow-xs">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+              <div className="w-9 h-9 rounded-lg bg-success-soft flex items-center justify-center text-success">
                 <Flag className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold font-syne text-zinc-900 dark:text-zinc-100">Metas Estratégicas</h3>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <h3 className="text-lg font-bold font-display text-ink-strong">Metas Estratégicas</h3>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                 Mapeie seus grandes objetivos e veja barras de progresso avançarem matematicamente conforme executa suas tarefas.
               </p>
             </div>
-            <div className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">VISÃO ESTRATÉGICA</div>
+            <div className="text-micro font-mono text-ink-soft font-bold uppercase">VISÃO ESTRATÉGICA</div>
           </div>
 
           {/* Card 3: Mapa de Consistência */}
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/30 transition-colors flex flex-col justify-between space-y-6 shadow-xs">
+          <div className="bg-surface p-6 rounded-xl border border-default hover:border-[color:var(--color-primary)]/30 transition-colors flex flex-col justify-between space-y-6 shadow-xs">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-950 flex items-center justify-center text-amber-600 dark:text-amber-400">
+              <div className="w-9 h-9 rounded-lg bg-warning-soft flex items-center justify-center text-warning">
                 <Flame className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold font-syne text-zinc-900 dark:text-zinc-100">Mapa de Consistência</h3>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <h3 className="text-lg font-bold font-display text-ink-strong">Mapa de Consistência</h3>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                 Construa hábitos sustentáveis com o visual de mapa de calor de contribuições ativas.
               </p>
             </div>
-            <div className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">COMPORTAMENTO</div>
+            <div className="text-micro font-mono text-ink-soft font-bold uppercase">COMPORTAMENTO</div>
           </div>
 
           {/* Card 4: Revisão Semanal Gemini (Col Span 2 on Desktop) */}
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/30 transition-colors md:col-span-2 flex flex-col justify-between space-y-6 shadow-xs">
+          <div className="bg-surface p-6 rounded-xl border border-default hover:border-[color:var(--color-primary)]/30 transition-colors md:col-span-2 flex flex-col justify-between space-y-6 shadow-xs">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+              <div className="w-9 h-9 rounded-lg bg-primary-softer flex items-center justify-center text-primary">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold font-syne text-zinc-900 dark:text-zinc-100">Revisão Semanal Inteligente</h3>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <h3 className="text-lg font-bold font-display text-ink-strong">Revisão Semanal Inteligente</h3>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                 Nosso motor inteligente alimentado pelo Gemini lê as métricas reais da sua semana no Supabase para entregar conselhos personalizados sem expor seus arquivos.
               </p>
             </div>
-            <div className="flex justify-between items-center text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">
+            <div className="flex justify-between items-center text-micro font-mono text-ink-soft font-bold uppercase">
               <span>IA INTEGRADA</span>
-              <span className="text-indigo-600 dark:text-indigo-400">RETROSPECTIVA AUTOMÁTICA</span>
+              <span className="text-primary">RETROSPECTIVA AUTOMÁTICA</span>
             </div>
           </div>
 
           {/* Card 5: Histórico & Automação */}
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/30 transition-colors flex flex-col justify-between space-y-6 shadow-xs">
+          <div className="bg-surface p-6 rounded-xl border border-default hover:border-[color:var(--color-primary)]/30 transition-colors flex flex-col justify-between space-y-6 shadow-xs">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-sky-50 dark:bg-sky-950 flex items-center justify-center text-sky-600 dark:text-sky-400">
+              <div className="w-9 h-9 rounded-lg bg-info-soft flex items-center justify-center text-info">
                 <Workflow className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold font-syne text-zinc-900 dark:text-zinc-100">Histórico & Automação</h3>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <h3 className="text-lg font-bold font-display text-ink-strong">Histórico & Automação</h3>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                 Consulte registros passados e automatize rotinas recorrentes de planejamento com um clique.
               </p>
             </div>
-            <div className="text-[10px] font-mono text-zinc-400 dark:text-zinc-500 font-bold uppercase">SISTEMA</div>
+            <div className="text-micro font-mono text-ink-soft font-bold uppercase">SISTEMA</div>
           </div>
 
         </div>
@@ -632,57 +632,57 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
         id="filosofia"
         ref={sectionRefs.details}
         data-section-id="details"
-        className={`relative z-10 bg-zinc-100 dark:bg-zinc-900 py-20 border-t border-zinc-200 dark:border-zinc-800 transition-all duration-700 ${
+        className={`relative z-10 bg-surface-sunken py-20 border-t border-default transition-all duration-700 ${
           revealedSections.details ? 'reveal-active' : 'opacity-0 translate-y-4'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           
           <div className="space-y-6">
-            <span className="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">FILOSOFIA DO PRODUTO</span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-syne text-zinc-900 dark:text-zinc-50 leading-tight">
+            <span className="text-xs font-mono font-semibold text-success uppercase tracking-wider">FILOSOFIA DO PRODUTO</span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-ink-strong leading-tight">
               Engenharia voltada ao trabalho profundo
             </h2>
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed font-normal">
               Softwares de produtividade modernos se tornaram redes sociais disfarçadas, repletos de notificações barulhentas e recursos cosméticos.
             </p>
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed font-normal">
               O Organiza Hub adota o minimalismo funcional: velocidade imediata, zero propaganda, sem gamificação vazia e com rigor técnico na proteção dos seus dados.
             </p>
 
             <div className="space-y-3 pt-2">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                <span className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-200">
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-50">Dados Isolados por Conta:</strong> Criptografia e Row-Level Security (RLS) via Supabase Postgres.
+                <ShieldCheck className="w-5 h-5 text-success shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-ink">
+                  <strong className="font-semibold text-ink-strong">Dados Isolados por Conta:</strong> Criptografia e Row-Level Security (RLS) via Supabase Postgres.
                 </span>
               </div>
               <div className="flex items-start gap-3">
-                <Zap className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                <span className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-200">
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-50">Zero Latência:</strong> Resposta reativa instantânea para cadastrar e reorganizar tarefas no Kanban.
+                <Zap className="w-5 h-5 text-success shrink-0 mt-0.5" />
+                <span className="text-xs sm:text-sm text-ink">
+                  <strong className="font-semibold text-ink-strong">Zero Latência:</strong> Resposta reativa instantânea para cadastrar e reorganizar tarefas no Kanban.
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-zinc-950 p-6 sm:p-8 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-5 font-mono text-xs shadow-xs">
-            <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
-              <span className="text-zinc-500 dark:text-zinc-400 font-bold uppercase">ARQUITETURA DE DADOS</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold">STATUS: PROTEGIDO</span>
+          <div className="bg-surface p-6 sm:p-8 rounded-xl border border-default space-y-5 font-mono text-xs shadow-xs">
+            <div className="flex items-center justify-between border-b border-default pb-3">
+              <span className="text-ink-muted font-bold uppercase">ARQUITETURA DE DADOS</span>
+              <span className="text-success font-bold">STATUS: PROTEGIDO</span>
             </div>
             
-            <div className="space-y-3 text-zinc-700 dark:text-zinc-300">
-              <div className="p-2.5 bg-zinc-50 dark:bg-zinc-900 rounded border border-zinc-200 dark:border-zinc-800">
-                <span className="text-indigo-600 dark:text-indigo-400 font-bold block mb-0.5">AUTH & PERMISSÕES</span>
+            <div className="space-y-3 text-ink">
+              <div className="p-2.5 bg-surface-sunken rounded border border-default">
+                <span className="text-primary font-bold block mb-0.5">AUTH & PERMISSÕES</span>
                 <span>Sessões gerenciadas por Token com isolamento estrito por `user_id`.</span>
               </div>
-              <div className="p-2.5 bg-zinc-50 dark:bg-zinc-900 rounded border border-zinc-200 dark:border-zinc-800">
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold block mb-0.5">POSTGRES RLS ENGINE</span>
+              <div className="p-2.5 bg-surface-sunken rounded border border-default">
+                <span className="text-success font-bold block mb-0.5">POSTGRES RLS ENGINE</span>
                 <span>Políticas de tabela aplicadas na camada do banco de dados.</span>
               </div>
-              <div className="p-2.5 bg-zinc-50 dark:bg-zinc-900 rounded border border-zinc-200 dark:border-zinc-800">
-                <span className="text-amber-600 dark:text-amber-400 font-bold block mb-0.5">MODELO DE IA PRIVADO</span>
+              <div className="p-2.5 bg-surface-sunken rounded border border-default">
+                <span className="text-warning font-bold block mb-0.5">MODELO DE IA PRIVADO</span>
                 <span>Solicitações à IA sempre disparadas por ações explícitas do usuário, nunca em segundo plano.</span>
               </div>
             </div>
@@ -699,14 +699,14 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
           revealedSections.cta ? 'reveal-active' : 'opacity-0 translate-y-4'
         }`}
       >
-        <div className="bg-indigo-600 p-8 sm:p-14 rounded-xl border border-indigo-500/40 text-center space-y-6 shadow-xl">
+        <div className="bg-primary p-8 sm:p-14 rounded-xl border border-[color:var(--color-primary)]/40 text-center space-y-6 shadow-xl">
           
           <div className="space-y-3 max-w-2xl mx-auto">
-            <span className="text-xs font-mono font-bold text-indigo-100 uppercase tracking-wider">PRONTO PARA TRANSFORMAR SEU FLUXO?</span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-syne text-white">
+            <span className="text-xs font-mono font-bold text-on-primary uppercase tracking-wider">PRONTO PARA TRANSFORMAR SEU FLUXO?</span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-on-primary">
               Assuma o controle da sua produtividade hoje
             </h2>
-            <p className="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            <p className="text-on-primary text-sm sm:text-base leading-relaxed">
               Junte-se à bancada de trabalho pensada para quem busca clareza mental e execução diária com o Organiza Hub.
             </p>
           </div>
@@ -715,19 +715,19 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
             <button
               id="btn-landing-cta-start"
               onClick={() => navigateToLogin('register')}
-              className="px-8 py-3.5 text-sm font-semibold text-indigo-950 bg-zinc-50 hover:bg-white rounded-lg btn-primary-shine transition-all cursor-pointer w-full sm:w-auto shadow-md"
+              className="btn btn-md btn-secondary transition-all cursor-pointer w-full sm:w-auto"
             >
               Começar Agora — É Grátis
             </button>
             <button
               onClick={() => navigateToLogin('login')}
-              className="px-8 py-3.5 text-sm font-semibold text-white border border-white/20 hover:bg-indigo-700/50 rounded-lg transition-all cursor-pointer w-full sm:w-auto"
+              className="px-8 py-3.5 text-sm font-semibold text-on-primary border border-[color:var(--color-on-primary)]/20 hover-bg-surface rounded-lg transition-all cursor-pointer w-full sm:w-auto"
             >
               Já Tenho uma Conta
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-indigo-100 font-mono pt-4 border-t border-indigo-500/40 max-w-md mx-auto">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-on-primary font-mono pt-4 border-t border-[color:var(--color-on-primary)]/40 max-w-md mx-auto">
             <span>✓ Supabase RLS</span>
             <span>✓ Sem Custos Ocultos</span>
             <span>✓ Setup Rápido</span>
@@ -737,21 +737,21 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
       </section>
 
       {/* FOOTER (Section 9 of DESIGN.md) */}
-      <footer className="relative z-20 border-t border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-950 mt-auto">
+      <footer className="relative z-20 border-t border-default bg-surface mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
           
           {/* Logo & Copyright */}
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-white">
+            <div className="w-6 h-6 rounded bg-primary flex items-center justify-center text-on-primary">
               <Target className="w-3.5 h-3.5" />
             </div>
-            <span className="font-syne font-bold text-sm tracking-tight text-zinc-900 dark:text-zinc-100">
+            <span className="font-display font-bold text-sm tracking-tight text-ink-strong">
               Organiza Hub © 2026
             </span>
           </div>
 
           {/* Technical Specs */}
-          <div className="flex items-center gap-6 text-zinc-500 dark:text-zinc-400 font-mono text-xs">
+          <div className="flex items-center gap-6 text-ink-muted font-mono text-xs">
             <span>React 19</span>
             <span>•</span>
             <span>TypeScript</span>
@@ -760,10 +760,10 @@ export default function LandingView({ onEnterApp }: LandingViewProps) {
           </div>
 
           {/* Links */}
-          <div className="flex items-center gap-6 text-zinc-600 dark:text-zinc-400 text-xs">
+          <div className="flex items-center gap-6 text-ink-muted text-xs">
             <button 
               onClick={() => navigateToLogin('login')} 
-              className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer font-medium"
+              className="hover-text-ink-strong transition-colors cursor-pointer font-medium"
             >
               Acessar o App
             </button>

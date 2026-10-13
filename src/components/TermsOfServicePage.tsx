@@ -152,26 +152,26 @@ export default function TermsOfServicePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07070d] text-zinc-100 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-canvas text-ink font-body">
       <div
         className="fixed inset-0 pointer-events-none opacity-15"
         style={{
-          backgroundImage: `radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.2), transparent 60%),
-                            radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.1), transparent 60%)`,
+          backgroundImage: `radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--color-primary) 20%, transparent), transparent 60%),
+                            radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 60%)`,
         }}
       />
 
-      <header className="sticky top-0 z-50 bg-[#07070d]/90 backdrop-blur-md border-b border-zinc-800/80">
+      <header className="sticky top-0 z-50 bg-[color:var(--color-canvas)]/90 backdrop-blur-md border-b border-default">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-sm">
-              <Target className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center elev-xs">
+              <Target className="w-4 h-4 text-on-primary" />
             </div>
-            <span className="text-sm font-semibold text-zinc-200 font-syne">Organiza Hub</span>
+            <span className="text-sm font-semibold text-ink font-display">Organiza Hub</span>
           </div>
           <button
             onClick={handleGoBack}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-200 bg-zinc-800/50 hover:bg-zinc-800 rounded-lg transition-colors"
+            className="btn btn-sm btn-ghost"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Voltar
@@ -180,27 +180,27 @@ export default function TermsOfServicePage() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14">
-        <div className="flex items-center gap-2 text-xs text-zinc-500 mb-2">
-          <FileText className="w-3.5 h-3.5 text-indigo-400" />
+        <div className="flex items-center gap-2 text-caption mb-2">
+          <FileText className="w-3.5 h-3.5 text-primary" />
           Termos de Serviço
         </div>
-        <h1 className="font-syne text-2xl sm:text-3xl font-semibold text-zinc-100 mb-1">
+        <h1 className="text-display-lg mb-1">
           As regras de uso do Organiza Hub
         </h1>
-        <p className="text-sm text-zinc-500 mb-8">Última atualização: {LAST_UPDATED}</p>
+        <p className="text-body-sm text-ink-muted mb-8">Última atualização: {LAST_UPDATED}</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
           {QUICK_FACTS.map(({ icon: Icon, title, text }) => (
             <div
               key={title}
-              className="flex gap-3 p-4 rounded-xl bg-[#11111a] border border-zinc-800/80"
+              className="flex gap-3 p-4 rounded-xl bg-surface border border-default"
             >
-              <div className="w-9 h-9 shrink-0 rounded-lg bg-indigo-500/10 flex items-center justify-center">
-                <Icon className="w-4.5 h-4.5 text-indigo-400" />
+              <div className="w-9 h-9 shrink-0 rounded-lg bg-primary-soft flex items-center justify-center">
+                <Icon className="w-4.5 h-4.5 text-primary" />
               </div>
               <div>
-                <p className="text-sm font-medium text-zinc-200">{title}</p>
-                <p className="text-xs text-zinc-500 mt-0.5 leading-relaxed">{text}</p>
+                <p className="text-body-sm weight-medium text-ink">{title}</p>
+                <p className="text-caption mt-0.5">{text}</p>
               </div>
             </div>
           ))}
@@ -209,16 +209,16 @@ export default function TermsOfServicePage() {
         <div className="grid lg:grid-cols-[200px_1fr] gap-8">
           <nav className="hidden lg:block">
             <div className="sticky top-24 space-y-1">
-              <p className="text-xs font-medium text-zinc-600 uppercase tracking-wide mb-3 px-3">
+              <p className="text-eyebrow mb-3 px-3">
                 Nesta página
               </p>
               {TOC.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollTo(item.id)}
-                  className={`block w-full text-left text-sm px-3 py-1.5 rounded-lg transition-colors ${activeId === item.id
-                      ? 'text-indigo-300 bg-indigo-500/10'
-                      : 'text-zinc-500 hover:text-zinc-300'
+                  className={`block w-full text-left text-sm px-3 py-1.5 rounded-lg motion-colors ${activeId === item.id
+                      ? 'text-primary bg-primary-soft'
+                      : 'text-ink-muted hover-text-ink'
                     }`}
                 >
                   {item.label}
@@ -227,18 +227,8 @@ export default function TermsOfServicePage() {
             </div>
           </nav>
 
-          <div className="bg-[#11111a] border border-zinc-800/80 rounded-xl p-6 sm:p-10 shadow-lg">
-            <article className="prose prose-invert prose-zinc max-w-none
-              prose-headings:font-syne prose-headings:text-zinc-100 prose-headings:font-semibold
-              prose-h2:text-lg prose-h2:sm:text-xl prose-h2:mt-10 prose-h2:mb-3 prose-h2:text-indigo-300 prose-h2:scroll-mt-24 first:prose-h2:mt-0
-              prose-h3:text-base prose-h3:mt-6 prose-h3:mb-2 prose-h3:text-zinc-200
-              prose-p:text-sm prose-p:sm:text-[0.9375rem] prose-p:text-zinc-400 prose-p:leading-relaxed prose-p:mb-3
-              prose-strong:text-zinc-200 prose-strong:font-semibold
-              prose-ul:text-zinc-400 prose-ul:text-sm prose-ul:sm:text-[0.9375rem]
-              prose-li:text-zinc-400 prose-li:my-1
-              prose-a:text-indigo-400 prose-a:no-underline hover:prose-a:underline hover:prose-a:text-indigo-300
-              prose-hr:border-zinc-800/80
-            ">
+          <div className="bg-surface border border-default rounded-xl p-6 sm:p-10 elev-md">
+            <article className="legal-prose max-w-none">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
@@ -256,16 +246,16 @@ export default function TermsOfServicePage() {
         </div>
       </main>
 
-      <footer className="border-t border-zinc-800/80 py-6">
+      <footer className="border-t border-default py-6">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="flex items-center gap-2 text-xs text-zinc-500 hover:text-indigo-400 transition-colors"
+            className="flex items-center gap-2 text-caption hover-text-primary motion-colors"
           >
             <Mail className="w-3.5 h-3.5" />
             {CONTACT_EMAIL}
           </a>
-          <p className="text-xs text-zinc-600">
+          <p className="text-caption text-ink-faint">
             © {new Date().getFullYear()} Organiza Hub — Termos de Serviço
           </p>
         </div>

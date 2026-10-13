@@ -36,7 +36,7 @@ export default function NotesToolbar({
         <div className="p-3 space-y-2 border-b notes-divider">
             {/* Linha 1: Título + botões */}
             <div className="flex items-center justify-between">
-                <h3 className="font-syne font-bold text-sm" style={{ color: 'var(--text-primary)' }}>
+                <h3 className="font-display font-bold text-sm" style={{ color: 'var(--text-primary)' }}>
                     Base de Conhecimento
                 </h3>
 
@@ -44,11 +44,11 @@ export default function NotesToolbar({
                     {/* Botão Lixeira */}
                     <button
                         onClick={onToggleTrash}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-semibold transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded text-micro font-semibold transition-colors"
                         style={{
-                            backgroundColor: showTrash ? 'rgba(239,107,107,0.15)' : 'var(--bg-elevated)',
+                            backgroundColor: showTrash ? 'color-mix(in srgb, var(--color-error) 15%, transparent)' : 'var(--bg-elevated)',
                             color: showTrash ? 'var(--danger)' : 'var(--text-muted)',
-                            border: `1px solid ${showTrash ? 'rgba(239,107,107,0.25)' : 'var(--border-subtle)'}`,
+                            border: `1px solid ${showTrash ? 'color-mix(in srgb, var(--color-error) 25%, transparent)' : 'var(--border-subtle)'}`,
                         }}
                         title={showTrash ? 'Voltar às notas ativas' : 'Lixeira'}
                     >
@@ -59,17 +59,17 @@ export default function NotesToolbar({
                     <div className="relative flex">
                         <button
                             onClick={onCreateNote}
-                            className="btn-primary-shine inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-white font-semibold rounded-md text-xs rounded-r-none"
+                            className="btn btn-sm btn-primary rounded-r-none"
                             title="Nova nota em branco"
                         >
                             + Nova
                         </button>
                         <button
                             onClick={onToggleTemplateMenu}
-                            className="btn-primary-shine inline-flex items-center justify-center px-1.5 py-1.5 text-white font-semibold rounded-md text-xs rounded-l-none border-l border-white/20"
+                            className="btn btn-sm btn-primary rounded-l-none border-l border-[color:var(--color-on-primary)]/30"
                             title="Novo a partir de template"
                         >
-                            <span style={{ fontSize: '10px' }}>&#9662;</span>
+                            <span style={{ fontSize: '12px' }}>&#9662;</span>
                         </button>
 
                         {/* Dropdown de templates */}
@@ -82,7 +82,7 @@ export default function NotesToolbar({
                                     <button
                                         key={tpl.id}
                                         onClick={() => onCreateFromTemplate(tpl)}
-                                        className="w-full text-left px-3 py-2 text-xs hover:bg-white/5 flex items-center gap-2 transition-colors"
+                                        className="w-full text-left px-3 py-2 text-xs hover-bg-sunken flex items-center gap-2 transition-colors"
                                         style={{ color: 'var(--text-primary)' }}
                                     >
                                         <span>{tpl.icon || '📄'}</span>
@@ -96,7 +96,7 @@ export default function NotesToolbar({
             </div>
 
             {/* Linha 2: Busca */}
-            <input
+            <input aria-label="Pesquisar na base"
                 type="text"
                 value={search}
                 onChange={(e) => onSearchChange(e.target.value)}
